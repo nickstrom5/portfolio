@@ -6,6 +6,7 @@
  * (src/lib/parts.ts) are slots, filled when the case is opened.
  */
 import type { CaseStudy } from '@/lib/clickup/types';
+import { keepArrows } from '@/lib/keep-whole';
 import { namesOf } from '@/lib/clickup/engine';
 import { fedBy } from '@/lib/clickup/parts';
 import { inFull } from '@/lib/parts';
@@ -76,7 +77,7 @@ const inList = (name: string) => processes.filter((p) => p.location.list === nam
               <span class="gx-j-num">{p.number}</span>
               <span class="gx-j-name">{p.name}</span>
               <span class="gx-j-trigger"><Icon name="bolt" size={14} />{p.automations.length} Automations{'\u00a0'}· {p.location.list}</span>
-              <span class="gx-j-out">{w.handoff[p.id] ?? p.kicker}</span>
+              <span class="gx-j-out">{keepArrows(w.handoff[p.id] ?? p.kicker)}</span>
             </a>
           </li>
         ))}

@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { url } from '@/lib/url';
 import { categoryLabel } from '@/lib/categories';
+import { displayTitle, keepParens } from '@/lib/keep-whole';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -12,8 +13,8 @@ const { project, level = 3 } = Astro.props;
 const { title, client, summary, stack, year, category, platforms, placeholder } = project.data;
 const showBadge = import.meta.env.DEV && placeholder;
 const Heading = `h${level}` as 'h2' | 'h3';
-// A phrase compound stays whole when the title wraps ("fold-to-focus", not "fold-to- / focus"), as on the case study.
-const shownTitle = title.replace(/\w+(?:-\w+){2,}/g, (w) => w.replaceAll('-', '\u2011'));
+// The same line-break rules as the case study's own heading ("a dog walk tracker" and "fold-to-focus" stay whole).
+const shownTitle = displayTitle(title);
 const tags = stack.slice(0, 3);
 ---
 
@@ -24,7 +25,7 @@ const tags = stack.slice(0, 3);
     <span class="muted">{year}</span>
   </div>
   <Heading class="title"><a href={url(`/work/${project.id}`)}>{shownTitle}</a></Heading>
-  <p class="muted client">{client}{platforms.length ? ` · ${platforms.join(' / ')}` : ''}</p>
+  <p class="muted client">{keepParens(client)}{platforms.length ? ` · ${platforms.join(' / ')}` : ''}</p>
   <p class="summary">{summary}</p>
   <p class="stack muted">{tags.map((s, i) => <><span>{s}{i < tags.length - 1 && ' ·'}</span>{' '}</>)}</p>
 </article>
@@ -66,6 +67,7 @@ const tags = stack.slice(0, 3);
   }
   .summary {
     margin: 0.25rem 0 0.5rem;
+    text-wrap: pretty;
   }
   .cat {
     font-size: 0.75rem;

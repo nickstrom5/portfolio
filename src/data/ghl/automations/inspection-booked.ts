@@ -101,7 +101,7 @@ export const inspectionBooked: Automation = {
         action: 'remove_from_workflow',
         title: 'Remove from Workflow',
         label: 'Stop lead follow-up',
-        summary: 'Another Workflow: 01 · Speed to Lead, 02 · Missed-Call Text-Back and 07 · Database Reactivation, before anything else runs. Nobody with an inspection on the calendar gets a "still interested?" text.',
+        summary: 'Another Workflow: 01 · Speed to Lead, 02 · Missed\u2011Call Text\u2011Back and 07 · Database Reactivation, before anything else runs. Nobody with an inspection on the calendar gets a "still interested?" text.',
         run: ({ contact }) => ({ vars: { owner: contact.assignedTo ?? '' } }),
       },
       {

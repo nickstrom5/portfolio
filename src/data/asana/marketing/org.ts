@@ -158,7 +158,7 @@ export const marketingOrg: Org = {
     ],
   },
   workload: {
-    note: 'Effort points per week against each maker’s capacity. Theo is over in week 2, so the 15-second cutdowns move to week 3 before anyone burns out.',
+    note: 'Effort points per week against each maker’s capacity. Theo is over in week 2, so the 15\u2011second cutdowns move to week 3 before anyone burns out.',
     weeks: ['Week 1', 'Week 2', 'Week 3'],
     load: { ava: [9, 11, 8], marisol: [7, 10, 6], theo: [14, 19, 9], jun: [12, 15, 10], ines: [8, 11, 12] },
   },

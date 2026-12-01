@@ -33,7 +33,11 @@ h1 em, h2 em { color: var(--clay); white-space: nowrap; }
 .top { position: sticky; top: 0; z-index: 20; background: rgb(250 245 234 / 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; position: relative; }
 .logo { display: flex; align-items: center; gap: 10px; font: 500 1.35rem Fraunces, serif; text-decoration: none; white-space: nowrap; }
-.logo svg { width: 34px; height: 34px; }
+.logo svg { flex: none; width: 34px; height: 34px; }
+/* Phones: a slightly smaller wordmark, on two lines if it must, rather than a squeezed icon or menu button. */
+@media (max-width: 420px) { .bar .logo { min-width: 0; font-size: 1.2rem; line-height: 1.05; white-space: normal; } }
+/* Body copy avoids a lone last word; headings already balance. */
+p, li { text-wrap: pretty; }
 nav { display: flex; align-items: center; gap: 2px; }
 nav a { padding: 9px 14px; border-radius: 999px; font-weight: 500; text-decoration: none; }
 nav a:hover { background: var(--sage-light); }
@@ -93,15 +97,17 @@ nav .btn:hover { background: var(--clay); }
   .hero .arch { max-width: 340px; margin-inline: auto; }
 }
 .values { border-block: 1px solid var(--line); }
-.values .wrap { display: grid; grid-template-columns: repeat(3, 1fr); }
-.values div { padding: 30px 28px; }
-.values div + div { border-left: 1px solid var(--line); }
+/* The cells are the .wrap's children: a bare ".values div" also matched the .wrap and indented the strip twice. */
+.values .wrap { display: grid; grid-template-columns: repeat(3, 1fr); padding-block: 30px; }
+.values .wrap > div { padding: 30px 28px; }
+.values .wrap > div:first-child { padding-left: 0; }
+.values .wrap > div + div { border-left: 1px solid var(--line); }
 .values h2 { margin-bottom: 6px; font-size: 1.3rem; }
 .values p { color: var(--soft); }
 @media (max-width: 860px) {
-  .values .wrap { grid-template-columns: 1fr; }
-  .values div { padding: 24px 0; }
-  .values div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .values .wrap { grid-template-columns: 1fr; padding-block: 24px; }
+  .values .wrap > div { padding: 24px 0; }
+  .values .wrap > div + div { border-left: 0; border-top: 1px solid var(--line); }
 }
 
 /* Program cards */
@@ -176,7 +182,7 @@ nav .btn:hover { background: var(--clay); }
 
 /* Call to action */
 .cta .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
-.cta p { max-width: 30em; margin-top: 10px; color: #d7e0d6; font-size: 1.1rem; }
+.cta p { max-width: 32em; margin-top: 10px; color: #d7e0d6; font-size: 1.1rem; }
 
 /* Inner page hero */
 .page-hero { padding: clamp(44px, 7vw, 88px) 0 clamp(20px, 3vw, 32px); }

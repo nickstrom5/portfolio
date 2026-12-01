@@ -59,7 +59,7 @@ nav .btn:hover { background: var(--coral); }
 .pill::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--coral); }
 .pill.is-open::before { background: #16a34a; }
 .tag { display: inline-block; padding: 4px 12px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font-size: 0.82rem; font-weight: 900; }
-.ticks li { position: relative; margin-top: 8px; padding-left: 30px; }
+.ticks li { position: relative; margin-top: 8px; padding-left: 30px; text-wrap: balance; }
 .ticks li::before { content: ''; position: absolute; left: 0; top: 0.3em; width: 18px; height: 18px; border-radius: 50%; background: var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.7 2.7L13 6.5' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 
 /* Sections */
@@ -156,6 +156,8 @@ nav .btn:hover { background: var(--coral); }
 .option { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 2.5px solid var(--ink); border-radius: 18px; background: #fff; font-weight: 700; cursor: pointer; }
 .option:has(input:checked) { background: var(--mint); }
 .option input { flex: none; width: 20px; height: 20px; accent-color: var(--ink); }
+/* A long extra ("Coffee and pastries for the grown-ups") wraps in two even lines, not one word alone. */
+.option > span { text-wrap: balance; }
 .option small { color: var(--ink-soft); font-size: 0.9rem; font-weight: 600; }
 .option span:last-child { margin-left: auto; font-weight: 900; white-space: nowrap; }
 input[type='range'] { width: 100%; height: 32px; accent-color: var(--coral); }
@@ -169,9 +171,11 @@ input[type='range'] { width: 100%; height: 32px; accent-color: var(--coral); }
 .events li { display: grid; grid-template-columns: 92px 1fr auto; gap: 20px; align-items: center; padding: 20px 0; border-bottom: 2px solid var(--line); }
 .date { display: grid; place-items: center; padding: 10px 6px; border: 2.5px solid var(--ink); border-radius: 18px; background: #fff; font: 600 1.6rem/1.05 Fredoka, sans-serif; text-align: center; }
 .date small { font: 900 0.8rem Nunito, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: var(--coral); }
-.events p { color: var(--ink-soft); }
+.events p { color: var(--ink-soft); text-wrap: pretty; }
 @media (max-width: 640px) {
-  .events li { grid-template-columns: 76px 1fr; }
+  /* The date tile spans the text and the tag, so a short description does not sit lower than a long one. */
+  .events li { grid-template-columns: 76px 1fr; align-items: start; row-gap: 12px; }
+  .events .date { grid-row: span 2; }
   .events .tag { grid-column: 2; justify-self: start; }
 }
 

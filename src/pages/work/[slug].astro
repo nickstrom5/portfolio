@@ -13,6 +13,7 @@ import { url } from '@/lib/url';
 import { shareCard } from '@/lib/share-card';
 import { showcaseAsset } from '@/lib/showcase-images';
 import { categoryLabel } from '@/lib/categories';
+import { displayTitle, keepParens } from '@/lib/keep-whole';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects', ({ data }) => !data.hidden);
@@ -47,14 +48,7 @@ const peers = alone ? visible.filter((p) => p.data.source !== 'personal' || p.id
 const i = peers.findIndex((p) => p.id === project.id);
 const related = [...peers.slice(i + 1), ...peers.slice(0, i)].slice(0, 2);
 const relatedHeading = d.featured ? 'Other long-term roles' : alone ? 'More client work' : `More ${categoryLabel(d.category).toLowerCase()} work`;
-// A phrase compound stays whole when the heading wraps ("fold-to-focus", not "fold-to- / focus"); a
-// two-part one like "community-space" may still break at its hyphen, which keeps long titles narrow on phones.
-// Balanced lines must not split these phrases ("a dog / walk tracker"); no-break spaces keep them whole.
-const KEEP_TOGETHER = ['a dog walk tracker'];
-const heading = KEEP_TOGETHER.reduce(
-  (t, phrase) => t.replace(phrase, phrase.replaceAll(' ', '\u00a0')),
-  d.title.replace(/\w+(?:-\w+){2,}/g, (w) => w.replaceAll('-', '\u2011')),
-);
+const heading = displayTitle(d.title);
 
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const iso = (dt: Date) => dt.toISOString().slice(0, 10);
@@ -134,7 +128,7 @@ const links = [
               {d.links.live && d.source !== 'personal' ? (
                 <a class="client-link" href={d.links.live} target="_blank" rel="noopener">{d.client} <span aria-hidden="true">↗</span></a>
               ) : (
-                d.client
+                keepParens(d.client)
               )}
             </dd>
             <dt>Engagement</dt>

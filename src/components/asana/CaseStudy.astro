@@ -7,6 +7,7 @@
  * (src/lib/parts.ts) are slots, filled when the case is opened.
  */
 import type { CaseStudy } from '@/lib/asana/types';
+import { keepArrows } from '@/lib/keep-whole';
 import { countActions, describeTrigger } from '@/lib/asana/engine';
 import { bodyProps } from '@/lib/asana/parts';
 import { inFull } from '@/lib/parts';
@@ -86,7 +87,7 @@ const shots = screenshots[o.id] ?? [];
               <span class="gx-j-num">{a.number}</span>
               <span class="gx-j-name">{a.name}</span>
               <span class="gx-j-trigger"><Icon name="bolt" size={14} />{describeTrigger(a.automation.triggers[0]).title}</span>
-              <span class="gx-j-out">{o.handoff[a.id] ?? a.kicker}</span>
+              <span class="gx-j-out">{keepArrows(o.handoff[a.id] ?? a.kicker)}</span>
             </a>
           </li>
         ))}

@@ -6,6 +6,7 @@
  * (src/lib/parts.ts) are slots, filled when the case is opened.
  */
 import type { CaseStudy } from '@/lib/zapier/types';
+import { keepArrows } from '@/lib/keep-whole';
 import { countSteps } from '@/lib/zapier/engine';
 import { fedBy } from '@/lib/zapier/parts';
 import { inFull } from '@/lib/parts';
@@ -80,7 +81,7 @@ const kind = { instant: 'Instant', polling: `Polling, every ${b.pollMinutes} min
               <span class="gx-j-num">{z.number}</span>
               <span class="gx-j-name">{z.name}</span>
               <span class="gx-j-trigger"><Icon name="bolt" size={14} />{z.trigger.app} · {z.trigger.event}</span>
-              <span class="gx-j-out">{b.handoff[z.id] ?? z.kicker}</span>
+              <span class="gx-j-out">{keepArrows(b.handoff[z.id] ?? z.kicker)}</span>
             </a>
           </li>
         ))}

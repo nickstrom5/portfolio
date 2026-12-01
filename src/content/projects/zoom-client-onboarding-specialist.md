@@ -17,7 +17,7 @@ updated: 2026-10-09
 
 ## The engagement
 
-A service business hired me through Upwork in April 2026 as a client onboarding specialist: a friendly, detail-oriented host for their Zoom onboarding calls, four to five a week at 30+ hours. The first contract ended in August with client feedback, and a second contract started three days later with a new manager and ran until September 2026.
+A service business hired me through Upwork in April 2026 as a client onboarding specialist: a friendly, detail-oriented host for their Zoom onboarding calls, four to five a week at 30+&nbsp;hours. The first contract ended in August with client feedback, and a second contract started three days later with a new manager and ran until September 2026.
 
 ## What I did
 

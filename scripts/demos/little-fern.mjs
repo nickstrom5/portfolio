@@ -1,5 +1,5 @@
 // Little Fern Playhouse: concept site for a small play studio. Calm and editorial, the opposite of Wiggle Room.
-import { head, conceptNote, target } from './shared.mjs';
+import { head, conceptNote, target, eventDate } from './shared.mjs';
 
 const slug = 'little-fern';
 const base = `/demos/${slug}/`;
@@ -57,15 +57,19 @@ const timetable = {
   Sat: [['9:00am', 'Open Play', 'All ages'], ['10:45am', 'Open Play', 'All ages'], ['1:00pm', 'Celebrations', 'Private bookings']],
 };
 
+// [category, weekday (0 = Sunday), weeks ahead, name, text, details], soonest first on the day the
+// pages are generated. See eventDate in shared.mjs: nothing here is tied to a month or a season.
 const events = [
-  ['family', 'Sat', '21', 'Nov', 'Lantern Walk', 'Make a paper lantern in the studio, then carry it through the orchard at dusk.', '4:30pm · Free for members, $10 per family'],
-  ['workshop', 'Wed', '25', 'Nov', 'Clay Morning', 'Pinch pots and tiny creatures with ceramicist Ana Ruiz. Pieces are fired and ready a week later.', '9:30am · Ages 3 to 6 · $24'],
-  ['grownups', 'Thu', '3', 'Dec', 'New Parent Circle', 'An easy evening for parents of babies under one. Bring your questions, or just bring yourself.', '7:00pm · Free · Babies in arms welcome'],
-  ['workshop', 'Sat', '5', 'Dec', 'Wreath Making', 'Foraged greenery, dried orange and ribbon. One wreath per family to take home.', '1:30pm · All ages · $30 per family'],
-  ['family', 'Fri', '11', 'Dec', 'Winter Story Evening', 'Pyjamas on, lights low, three stories and a cup of warm milk before bed.', '5:30pm · Ages 2 to 6 · $8'],
-  ['grownups', 'Thu', '17', 'Dec', 'First Aid for Little Ones', 'A two-hour practical session on choking, bumps and fevers with a paediatric nurse.', '6:30pm · Adults only · $40'],
-];
-const eventRow = ([cat, day, num, month, name, text, info]) => `<li data-cat="${cat}"><p class="date"><small>${day}</small>${num}<small style="margin:4px 0 0">${month}</small></p><div><h3>${name}</h3><p>${text}</p><p class="info">${info}</p></div><a class="btn btn-line" href="${base}contact/">Save a place</a></li>`;
+  ['family', 6, 0, 'Lantern Walk', 'Make a paper lantern in the studio, then carry it through the orchard at dusk.', '4:30pm · Free for members, $10 per family'],
+  ['workshop', 3, 0, 'Clay Morning', 'Pinch pots and tiny creatures with ceramicist Ana Ruiz. Pieces are fired and ready a week later.', '9:30am · Ages 3 to 6 · $24'],
+  ['grownups', 4, 1, 'New Parent Circle', 'An easy evening for parents of babies under one. Bring your questions, or just bring yourself.', '7:00pm · Free · Babies in arms welcome'],
+  ['workshop', 6, 2, 'Wreath Making', 'Foraged greenery, dried flowers and ribbon. One wreath per family to take home.', '1:30pm · All ages · $30 per family'],
+  ['family', 5, 3, 'Bedtime Story Evening', 'Pyjamas on, lights low, three stories and a cup of warm milk before bed.', '5:30pm · Ages 2 to 6 · $8'],
+  ['grownups', 4, 4, 'First Aid for Little Ones', 'A two-hour practical session on choking, bumps and fevers with a paediatric nurse.', '6:30pm · Adults only · $40'],
+]
+  .map((e) => ({ e, when: eventDate(e[1], e[2]) }))
+  .sort((a, b) => a.when.ahead - b.when.ahead);
+const eventRow = ({ e: [cat, weekday, weeks, name, text, info], when }) => `<li data-cat="${cat}" data-when="${weekday},${weeks}"><p class="date"><small>${when.weekday}</small><span data-day>${when.day}</span><small data-month style="margin:4px 0 0">${when.month}</small></p><div><h3>${name}</h3><p>${text}</p><p class="info">${info}</p></div><a class="btn btn-line" href="${base}contact/">Save a place</a></li>`;
 
 const cta = (title, text, label = 'Book a first visit') => `<section class="sec bg-forest cta"><div class="wrap"><div><h2>${title}</h2><p>${text}</p></div><a class="btn" href="${base}contact/">${label}</a></div></section>`;
 
@@ -89,7 +93,7 @@ const pages = [
 <div class="grid g3">${programs.slice(0, 3).map((p) => `<article class="program"><div class="arch">${art[p.key]}</div><span class="tag" style="align-self:flex-start">${p.age}</span><h3>${p.name}</h3><p>${p.short}</p></article>`).join('')}</div>
 <div class="btns"><a class="btn btn-line" href="${base}programs/">All programs and the timetable</a></div></div></section>
 <section class="sec bg-forest"><div class="wrap"><blockquote class="pull"><p>“It is the one place my daughter slows down. She spent forty minutes pouring water between two jugs and came out glowing.”</p><footer>Hannah, parent of a three-year-old</footer></blockquote></div></section>
-<section class="sec"><div class="wrap"><div class="sec-head"><p class="eyebrow">Coming up</p><h2>At the playhouse this month</h2></div>
+<section class="sec"><div class="wrap"><div class="sec-head"><p class="eyebrow">Coming up</p><h2>Next at the playhouse</h2></div>
 <ul class="events">${events.slice(0, 3).map(eventRow).join('')}</ul>
 <div class="btns"><a class="btn btn-line" href="${base}events/">See every event</a></div></div></section>
 <section class="sec bg-sage"><div class="wrap grid g2" style="align-items:center"><div><p class="eyebrow">Membership</p><h2>Make it part of your week</h2><p class="lead">Members book a week ahead of everyone else and pay from $14.75 a session. Pause or cancel whenever you need to.</p><div class="btns"><a class="btn" href="${base}pricing/">See pricing</a></div></div>
@@ -132,7 +136,7 @@ ${cta('Not sure where to start?', 'Your first Open Play session is on us. Come a
 <div class="faq">
 <details><summary>Can I try it before joining?</summary><p>Yes. Your first Open Play session is free. Book a first visit from the Contact page and we will find a quiet time to show you round.</p></details>
 <details><summary>What if we miss a session?</summary><p>Cancel up to two hours before and the session goes back on your account. Unused membership sessions roll over for one month.</p></details>
-<details><summary>Can I pause my membership?</summary><p>Any time, for as long as you need. There is no joining fee and no contract, so you can also stop altogether with a week's notice.</p></details>
+<details><summary>Can I pause my membership?</summary><p>Any time, for as long as you need. There is no joining fee and no contract, so you can also stop altogether with a week’s notice.</p></details>
 <details><summary>Do grandparents or nannies need their own pass?</summary><p>No. The price covers one child and whichever grown-up brings them that day. A second adult is always welcome at no charge.</p></details>
 </div></div></section>
 ${cta('Start with a free session', 'Tell us your child’s age and a day that suits, and we will do the rest.')}`,
@@ -143,10 +147,10 @@ ${cta('Start with a free session', 'Tell us your child’s age and a day that su
     desc: 'Seasonal workshops, family evenings and sessions for parents at Little Fern Playhouse. Filter by type and save a place.',
     hero: ['Events', 'Small gatherings, worth leaving the house for', 'Workshops, family evenings and a few things just for the grown-ups. Places are limited, so each one is booked ahead.'],
     body: `<section class="sec" data-scope><div class="wrap">
-<div class="sec-head"><h2>What's coming up</h2></div>
+<div class="sec-head"><h2>What’s coming up</h2></div>
 <div class="tabs" data-tabs role="group" aria-label="Filter events"><button type="button" data-tab="all" aria-pressed="true">All events</button><button type="button" data-tab="workshop" aria-pressed="false">Workshops</button><button type="button" data-tab="family" aria-pressed="false">Family</button><button type="button" data-tab="grownups" aria-pressed="false">For grown-ups</button></div>
 <ul class="events">${events.map(eventRow).join('')}</ul>
-<p class="count" aria-live="polite">Showing <span data-count>${events.length}</span> events through December.</p></div></section>
+<p class="count" aria-live="polite">Showing <span data-count>${events.length}</span> events over the next five weeks.</p></div></section>
 <section class="sec bg-sage"><div class="wrap grid g2" style="align-items:center"><div><p class="eyebrow">Host your own</p><h2>Borrow the studio</h2><p class="lead">Baby showers, playgroup meetups, a class of your own. The studio is free on Sundays and most evenings.</p><div class="btns"><a class="btn" href="${base}contact/">Ask about hiring</a></div></div>
 <ul class="ticks" style="font-size:1.1rem"><li>Room for 30 adults, or 12 children with their grown-ups</li><li>Kitchenette, sound system and a projector</li><li>Step-free, with stroller parking inside</li></ul></div></section>`,
   },
@@ -158,7 +162,7 @@ ${cta('Start with a free session', 'Tell us your child’s age and a day that su
     body: `<section class="sec"><div class="wrap grid g2">
 <div><form class="form" data-demo-form>
 <div class="pair"><label>Your name<input type="text" name="name" autocomplete="name" required></label><label>Email<input type="email" name="email" autocomplete="email" required></label></div>
-<div class="pair"><label>Child's age<select name="age"><option>Under 1</option><option>1 to 2</option><option>3 to 4</option><option>5 to 6</option></select></label><label>A day that suits<select name="day"><option>Any weekday</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select></label></div>
+<div class="pair"><label>Child’s age<select name="age"><option>Under 1</option><option>1 to 2</option><option>3 to 4</option><option>5 to 6</option></select></label><label>A day that suits<select name="day"><option>Any weekday</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select></label></div>
 <label>Anything we should know? <textarea name="message" rows="5" placeholder="Allergies, nap times, what they love"></textarea></label>
 <button class="btn" type="submit">Request a first visit</button></form>
 <div class="thanks" data-thanks hidden tabindex="-1"><h2>Thank you</h2><p>On a live site this would reach the studio and you would hear back with two or three times to choose from. This is a concept site, so nothing was sent.</p></div></div>

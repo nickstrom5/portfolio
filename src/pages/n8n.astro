@@ -15,7 +15,7 @@ import { hasLoader } from '@/lib/n8n/load-case';
 import { countBranches, countNodes, formatDuration, formatTime, simulate } from '@/lib/n8n/engine';
 import { site } from '@/data/site';
 import { url } from '@/lib/url';
-import { caseStepLabel } from '@/lib/keep-whole';
+import { caseStepLabel, keepUnits, noBreak } from '@/lib/keep-whole';
 
 // A case appears once it has workflows, so a half-finished case never ships as an empty tab.
 const cases = allCases.filter((c) => c.automations.length > 0);
@@ -46,7 +46,7 @@ const peek = peekRun.steps
   .filter((s) => s.messages?.length && !s.workflow)
   .flatMap((s) => s.messages!.map((m) => ({ s, m })))
   .map(({ s, m }) => {
-    const when = s.t - peekRun.start < 1000 ? 'Right away' : `${formatDuration(s.t - peekRun.start)} later`;
+    const when = s.t - peekRun.start < 1000 ? 'Right away' : `${noBreak(formatDuration(s.t - peekRun.start))} later`;
     if (m.channel === 'email') return { when: `${when} · email to the café`, cls: 'g-mail', subject: m.subject, body: `${m.body.split('\n\n').slice(0, 2).join('\n\n')} …` };
     return { when: `${when} · Slack ${m.to}`, cls: 'g-note', label: 'To the team', subject: m.subject, body: m.body };
   });
@@ -170,7 +170,7 @@ const description =
         </div>
         <aside class="gx-peek" aria-labelledby="peek-title">
           <p class="gx-peek-kicker" id="peek-title">What one wholesale inquiry gets</p>
-          <p class="gx-peek-sub">A café fills in {peekCase.business.name}’s wholesale form at {formatTime(peekRun.start)}. Workflow {peekAuto.number} · {peekAuto.name} does the rest:</p>
+          <p class="gx-peek-sub">A café fills in {peekCase.business.name}’s wholesale form at {noBreak(formatTime(peekRun.start))}. Workflow {peekAuto.number}{'\u00a0'}· {peekAuto.name} does the rest:</p>
           <ol class="gx-peek-list">
             {peek.map((p) => (
               <li>
@@ -183,7 +183,7 @@ const description =
               </li>
             ))}
           </ol>
-          <p class="gx-peek-end">The café is scored, in HubSpot and answered in about {formatDuration(peekRun.end - peekRun.start)}, with no one at Copperleaf touching it.</p>
+          <p class="gx-peek-end">The café is scored, in HubSpot and answered in about {noBreak(formatDuration(peekRun.end - peekRun.start))}, with no one at Copperleaf touching it.</p>
           <a class="gx-peek-link" href={`#${peekCase.business.id}-${peekAuto.id}`} data-open-auto={`${peekCase.business.id}-${peekAuto.id}`}>Run it yourself →</a>
         </aside>
       </div>

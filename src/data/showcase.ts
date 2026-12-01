@@ -171,7 +171,7 @@ export const projects: Project[] = [
       { label: 'Visit eatsranked.com', href: 'https://eatsranked.com', primary: true },
       { label: 'Chicago app on the App Store', href: 'https://apps.apple.com/us/app/chicago-restaurants-ranked/id6816931379' },
     ],
-    status: 'Live on the web in all 50 states and DC · Chicago app on the App Store, more coming',
+    status: 'Live on the web in all 50 states and DC · Chicago app on the App\u00a0Store, more coming',
   },
   {
     id: 'goodwalk',

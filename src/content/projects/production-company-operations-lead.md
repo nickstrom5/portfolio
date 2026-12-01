@@ -2,7 +2,7 @@
 title: 'Operations Lead for a production company'
 shortTitle: 'Operations lead, production company'
 client: 'Production company'
-summary: 'Full-time operations lead for a production company, May to September 2026: owning the work between marketing, tech and the other departments.'
+summary: 'Full-time operations lead for a production company, May to September 2026: owning the work between marketing, tech and the other departments.'
 category: 'operations'
 platforms: ['Remote']
 stack: ['Cross-team operations', 'Process documentation', 'Zapier', 'HubSpot', 'Keap']
@@ -18,7 +18,7 @@ updated: 2026-10-21
 
 ## The engagement
 
-In May 2026 a production company hired me through Upwork as a full-time operations lead. The role sat between departments: marketing, tech and the rest of the business all ran work through me. The contract ran until September 2026 and closed with a 5.0 rating.
+In May 2026 a production company hired me through Upwork as a full-time operations lead. The role sat between departments: marketing, tech and the rest of the business all ran work through me. The contract ran until September&nbsp;2026 and closed with a 5.0 rating.
 
 ## What I did
 
