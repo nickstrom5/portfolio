@@ -148,7 +148,7 @@ export function describeAction(a: Action, people: People = {}): { kind: string; 
     case 'comment':
       return { kind: 'Add comment', summary: a.body };
     case 'subtasks':
-      return { kind: 'Add subtasks', summary: a.items.map((s) => s.name).join(' · ') };
+      return { kind: 'Add subtasks', summary: a.items.map((s) => s.name.replaceAll(' ', '\u00a0')).join('\u00a0· ') };
     case 'create_task':
       return { kind: 'Create task', summary: `“${a.name}” in ${a.project}${a.section ? ` › ${a.section}` : ''}${a.assignee ? `, for ${nameOf(people, a.assignee)}` : ''}` };
     case 'add_project':

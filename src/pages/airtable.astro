@@ -17,7 +17,7 @@ import { hasLoader } from '@/lib/airtable/load-case';
 import { allActions, allGroups, formatDuration, formatTime, simulate } from '@/lib/airtable/engine';
 import { site } from '@/data/site';
 import { url } from '@/lib/url';
-import { caseStepLabel } from '@/lib/keep-whole';
+import { caseStepLabel, keepUnits, noBreak } from '@/lib/keep-whole';
 
 // A case appears once it has automations, so a half-finished case never ships as an empty tab.
 const cases = allCases.filter((c) => c.automations.length > 0);
@@ -51,7 +51,7 @@ const t0 = peekRun.steps.find((s) => s.kind === 'form')?.t ?? peekRun.start;
 const peek = peekRun.steps
   .flatMap((s) => (s.messages ?? []).map((m) => ({ s, m })))
   .map(({ s, m }) => {
-    const when = `${formatDuration(s.t - t0)} later`;
+    const when = `${noBreak(formatDuration(s.t - t0))} later`;
     if (m.channel === 'email') return { when: `${when} · email to the speaker`, cls: 'g-mail', label: undefined, subject: m.subject, body: `${m.body.split('\n\n').slice(0, 2).join('\n\n')} …` };
     return { when: `${when} · Slack ${m.to}`, cls: 'g-note', label: 'To the team', subject: undefined, body: m.body };
   });
@@ -185,7 +185,7 @@ const description =
         </div>
         <aside class="gx-peek" aria-labelledby="peek-title">
           <p class="gx-peek-kicker" id="peek-title">What one speaker pitch gets</p>
-          <p class="gx-peek-sub">A first-time speaker sends {peekCase.business.name}’s pitch form at {formatTime(t0)}. Automation {peekAuto.number} · {peekAuto.name} does the rest:</p>
+          <p class="gx-peek-sub">A first-time speaker fills in the {peekCase.business.name} pitch form at {noBreak(formatTime(t0))}. Automation {peekAuto.number}{'\u00a0'}· {peekAuto.name} does the rest:</p>
           <ol class="gx-peek-list">
             {peek.map((p) => (
               <li>
@@ -198,7 +198,7 @@ const description =
               </li>
             ))}
           </ol>
-          <p class="gx-peek-end">A speaker record is created, the pitch linked to it{linked ? ' and moved into review' : ''}, all in about {formatDuration(peekRun.end - t0)}, with no one at Brightwater touching it.</p>
+          <p class="gx-peek-end">A speaker record is created, the pitch linked to it{linked ? ' and moved into review' : ''}, all in about {noBreak(formatDuration(peekRun.end - t0))}, with no one at Brightwater touching it.</p>
           <a class="gx-peek-link" href={`#${peekCase.business.id}-${peekAuto.id}`} data-open-auto={`${peekCase.business.id}-${peekAuto.id}`}>Run it yourself →</a>
         </aside>
       </div>

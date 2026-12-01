@@ -16,7 +16,7 @@ import { hasLoader } from '@/lib/zapier/load-case';
 import { formatDuration, formatTime, outcomes, simulate } from '@/lib/zapier/engine';
 import { site } from '@/data/site';
 import { url } from '@/lib/url';
-import { caseStepLabel } from '@/lib/keep-whole';
+import { caseStepLabel, keepUnits, noBreak } from '@/lib/keep-whole';
 
 // A case appears once it has Zaps, so a half-finished case never ships as an empty tab.
 const cases = allCases.filter((c) => c.zaps.length > 0);
@@ -51,9 +51,9 @@ const t0 = peekRun.start;
 const peek = peekRun.steps
   .flatMap((s) => (s.messages ?? []).map((m) => ({ s, m })))
   .map(({ s, m }) => {
-    const when = `${formatDuration(s.t - t0)} later`;
+    const when = `${noBreak(formatDuration(s.t - t0))} later`;
     if (m.channel === 'email') return { when: `${when} · email to the customer`, cls: 'g-mail', label: undefined, subject: m.subject, body: `${m.body.split('\n\n').slice(0, 3).join('\n\n')} …` };
-    return { when: `${when} · Slack ${m.to}`, cls: 'g-note', label: 'To the office', subject: undefined, body: m.body };
+    return { when: `${when} · Slack ${m.to}`, cls: 'g-note', label: 'To the office', subject: undefined, body: keepUnits(m.body) };
   });
 
 /** Links to Zaps by "case/zap"; missing ones are skipped. */
@@ -183,7 +183,7 @@ const description =
         </div>
         <aside class="gx-peek" aria-labelledby="peek-title">
           <p class="gx-peek-kicker" id="peek-title">What one quote request gets</p>
-          <p class="gx-peek-sub">Someone sends {peekCase.business.name}’s quote form at {formatTime(t0)}. Zap {peekZap.number} · {peekZap.name} does the rest:</p>
+          <p class="gx-peek-sub">Someone sends {peekCase.business.name}’s quote form at {noBreak(formatTime(t0))}. Zap {peekZap.number}{'\u00a0'}· {peekZap.name} does the rest:</p>
           <ol class="gx-peek-list">
             {peek.map((p) => (
               <li>
@@ -196,7 +196,7 @@ const description =
               </li>
             ))}
           </ol>
-          <p class="gx-peek-end">The lead is in the spreadsheet too. All of it took about {formatDuration(peekRun.end - t0)} and {plural(peekRun.tasks, 'task', 'tasks')}, with no one at the office touching it.</p>
+          <p class="gx-peek-end">The lead is in the spreadsheet too. All of it took about {noBreak(formatDuration(peekRun.end - t0))} and {noBreak(plural(peekRun.tasks, 'task', 'tasks'))}, with no one at the office touching it.</p>
           <a class="gx-peek-link" href={`#${peekCase.business.id}-${peekZap.id}`} data-open-auto={`${peekCase.business.id}-${peekZap.id}`}>Run it yourself →</a>
         </aside>
       </div>

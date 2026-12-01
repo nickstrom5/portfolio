@@ -15,7 +15,7 @@ import { countSteps, formatDuration, formatTime, simulate } from '@/lib/ghl/engi
 import type { Step } from '@/lib/ghl/types';
 import { site } from '@/data/site';
 import { url } from '@/lib/url';
-import { caseStepLabel } from '@/lib/keep-whole';
+import { caseStepLabel, keepUnits, noBreak } from '@/lib/keep-whole';
 
 // A case appears once it has workflows, so a half-finished case never ships as an empty tab.
 const cases = allCases.filter((c) => c.automations.length > 0);
@@ -62,11 +62,11 @@ const peek = peekRun.steps
   .filter((s) => s.message)
   .map((s) => {
     const m = s.message!;
-    const when = s.t === peekRun.start ? 'Right away' : `${formatDuration(s.t - peekRun.start)} later`;
+    const when = s.t === peekRun.start ? 'Right away' : `${noBreak(formatDuration(s.t - peekRun.start))} later`;
     if (m.channel === 'sms') return { when: `${when} · ${m.direction === 'in' ? `${lead} replies` : `text to ${lead}`}`, cls: `g-bubble ${m.direction}`, body: m.body };
     // The email's greeting and first paragraph are enough to show what it says.
     if (m.channel === 'email') return { when: `${when} · email to ${lead}`, cls: 'g-mail', subject: m.subject, body: `${m.body.split('\n\n').slice(0, 2).join('\n\n')} …` };
-    return { when: `${when} · alert to ${(m.to ?? 'the team').replace(/ \(.*\)$/, '')}`, cls: 'g-note', label: 'To the team', subject: m.subject, body: m.body };
+    return { when: `${when} · alert to ${(m.to ?? 'the team').replace(/ \(.*\)$/, '')}`, cls: 'g-note', label: 'To the team', subject: m.subject, body: keepUnits(m.body) };
   });
 const peekEnd =
   peekRun.outcome === 'stopped'
@@ -94,7 +94,7 @@ const compliance = [
   },
   {
     title: 'Opt-outs by any reasonable means',
-    body: 'STOP and the other standard keywords switch on SMS DND automatically. “Please stop texting me” does not, and since April 11, 2025 the FCC requires honoring it too, within 10 business days. The reactivation workflow catches it and switches DND on; where a person reads every reply, as with missed calls, the alert tells them to do it the same day.',
+    body: 'STOP and the other standard keywords switch on SMS DND automatically. “Please stop texting me” does not, and since April\u00a011, 2025 the FCC requires honoring it too, within 10 business days. The reactivation workflow catches it and switches DND on; where a person reads every reply, as with missed calls, the alert tells them to do it the same day.',
     where: ['roofing/missed-call', 'roofing/reactivation'],
   },
   {
@@ -201,7 +201,7 @@ const description =
         </div>
         <aside class="gx-peek" aria-labelledby="peek-title">
           <p class="gx-peek-kicker" id="peek-title">What one new lead gets</p>
-          <p class="gx-peek-sub">{lead} fills in {peekCase.business.name}’s website form at {formatTime(peekRun.start)}. Workflow {peekAuto.number} · {peekAuto.name} does the rest:</p>
+          <p class="gx-peek-sub">{lead} fills in {peekCase.business.name}’s website form at {noBreak(formatTime(peekRun.start))}. Workflow {peekAuto.number}{'\u00a0'}· {peekAuto.name} does the rest:</p>
           <ol class="gx-peek-list">
             {peek.map((p) => (
               <li>

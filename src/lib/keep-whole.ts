@@ -10,3 +10,31 @@ export const keepWhole = (s: string) => s.replaceAll(' ', '\u00a0').replaceAll('
  * the step name, so the only break is after the dot and a line never starts with "·".
  */
 export const caseStepLabel = (caseName: string, number: string, step: string) => `${keepWhole(caseName)}\u00a0${number}\u00a0· ${keepWhole(step)}`;
+
+/** A short formatted value that must stay on one line: a time ("2:14 PM"), a duration ("5.5 s"), a count ("3 tasks"). */
+export const noBreak = (s: string) => s.replaceAll(' ', '\u00a0');
+
+/** In running text, a number stays with the unit after it ("3 bedrooms", "24 hours"), and a range stays whole ("6–12 weeks"). */
+export const keepUnits = (s: string) =>
+  s.replace(/(\S)–(?=\S)/g, '$1–\u2060').replace(/(\d\+?) (?=(?:bedrooms?|weeks?|days?|hours?|hrs?|minutes?|min|seconds?|AM|PM)\b)/g, '$1\u00a0');
+
+/** A parenthetical stays whole when its line wraps: "… startup / (San Francisco Bay Area)", not "(San / Francisco Bay Area)". */
+export const keepParens = (s: string) => s.replace(/\([^)]*\)/g, (m) => m.replaceAll(' ', '\u00a0'));
+
+// Phrases a balanced title must not split ("a dog / walk tracker", "$99 / websites").
+const KEEP_TOGETHER = ['a dog walk tracker', '$99 websites'];
+
+/**
+ * A case-study title as shown in a heading or on a card. A phrase compound stays whole when the
+ * title wraps ("fold-to-focus", not "fold-to- / focus"); a two-part one like "community-space" may
+ * still break at its hyphen, which keeps long titles narrow on phones. The phrases above keep
+ * their spaces too.
+ */
+export const displayTitle = (title: string) =>
+  KEEP_TOGETHER.reduce(
+    (t, phrase) => t.replace(phrase, phrase.replaceAll(' ', '\u00a0')),
+    title.replace(/\w+(?:-\w+){2,}/g, (w) => w.replaceAll('-', '\u2011')),
+  );
+
+/** "Booked → Inspected" may wrap after its arrow but never before it: a line must not start with "→". */
+export const keepArrows = (s: string) => s.replaceAll(' →', '\u00a0→');

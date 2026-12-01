@@ -34,7 +34,7 @@ const linkedinLive = !site.links.linkedin.includes('REPLACE');
           <input name="email" type="email" autocomplete="email" required />
         </label>
         <label>
-          <span>What it's about</span>
+          <span>What it’s about</span>
           <select name="type" data-about>
             <option value="" selected>Choose one</option>
             <option>Full-time role</option>
@@ -73,7 +73,7 @@ const linkedinLive = !site.links.linkedin.includes('REPLACE');
         )}
         <button class="btn btn-primary wide" type="submit" data-send>Send message</button>
         <p class="form-error wide" data-form-error role="alert" hidden>
-          That didn't go through. Please try again, or email me at <a href={`mailto:${site.email}`}>{site.email}</a>. Your message is still here.
+          That didn’t go through. Please try again, or email me at <a href={`mailto:${site.email}`}>{site.email}</a>. Your message is still here.
         </p>
         {!hasEndpoint && (
           <p class="muted small wide">This opens your email client with the message pre-filled.</p>

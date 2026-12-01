@@ -632,6 +632,10 @@
 .a-port {
   min-width: 600px;
 }
+/* The table scrolls sideways on phones, so nothing in it needs to wrap ("Creative / Requests", a bar above its figure). */
+.a-port td {
+  white-space: nowrap;
+}
 .a-goals {
   list-style: none;
   margin: 0;

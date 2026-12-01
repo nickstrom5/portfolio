@@ -16,7 +16,7 @@ import { hasLoader } from '@/lib/clickup/load-case';
 import { formatDuration, formatTime, simulate } from '@/lib/clickup/engine';
 import { site } from '@/data/site';
 import { url } from '@/lib/url';
-import { caseStepLabel } from '@/lib/keep-whole';
+import { caseStepLabel, keepUnits, noBreak } from '@/lib/keep-whole';
 
 // A case appears once it has processes, so a half-finished case never ships as an empty tab.
 const cases = allCases.filter((c) => c.processes.length > 0);
@@ -55,9 +55,9 @@ const peek = peekRun.steps
   .filter((s) => s.kind === 'action' || (s.kind === 'event' && s !== peekRun.steps[0]))
   .slice(0, 9)
   .map((s) => {
-    const when = s.t === peekRun.start ? 'Right away' : `${formatDuration(s.t - peekRun.start)} later`;
+    const when = s.t === peekRun.start ? 'Right away' : `${noBreak(formatDuration(s.t - peekRun.start))} later`;
     if (s.kind === 'event') return { when: `${when} · a person`, cls: 'g-note cu-peek-person', body: s.title };
-    if (s.message) return { when: `${when} · ${s.message.kind === 'chat' ? `Chat, ${s.message.from}` : 'comment'}`, cls: 'g-note', body: s.message.body };
+    if (s.message) return { when: `${when} · ${s.message.kind === 'chat' ? `Chat, ${s.message.from}` : 'comment'}`, cls: 'g-note', body: keepUnits(s.message.body) };
     // Built once, so no calendar dates: "1 day after trigger date", not the sample week's Tuesday.
     const detail = (s.detail ?? '').replace(/: (Mon|Tue|Wed|Thu|Fri|Sat|Sun), \w+ \d+(, \d{4})?/, '');
     return { when: `${when} · Automation`, cls: 'g-note cu-peek-action', body: `${s.title}: ${detail}` };
@@ -187,7 +187,7 @@ const description =
         </div>
         <aside class="gx-peek" aria-labelledby="peek-title">
           <p class="gx-peek-kicker" id="peek-title">What one new request gets</p>
-          <p class="gx-peek-sub">{peekProc.scenarios[0].task.name} sends {peekCase.workspace.name}’s Form at {formatTime(peekRun.start)}. The {peekProc.location.list} List does the rest:</p>
+          <p class="gx-peek-sub">{peekProc.scenarios[0].task.name} sends {peekCase.workspace.name}’s Form at {noBreak(formatTime(peekRun.start))}. The {peekProc.location.list} List does the rest:</p>
           <ol class="gx-peek-list">
             {peek.map((p) => (
               <li>

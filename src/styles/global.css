@@ -330,13 +330,24 @@ p {
   .section-head a,
   .back,
   .channels a,
-  .more a,
   .detail,
-  .edu a,
   .devlinks a,
   .follow .inline,
   .client .foot a {
     display: inline-block;
+    padding-block: 0.55rem;
+  }
+  /* Where the padding showed as uneven spacing (a link beside its heading, links in a list among
+     plain rows), a matching negative margin keeps the tap area and gives the space back. */
+  .section-head a,
+  .channels a,
+  .detail {
+    margin-block: -0.55rem;
+  }
+  /* Links inside a sentence stay inline so they wrap with it; vertical padding on an inline box
+     grows the tap area without making its line taller. */
+  .more a,
+  .edu a {
     padding-block: 0.55rem;
   }
 }

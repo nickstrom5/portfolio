@@ -6,6 +6,7 @@
  * leaves out (src/lib/parts.ts) are slots, filled when the case is opened.
  */
 import type { CaseStudy } from '@/lib/ghl/types';
+import { keepArrows } from '@/lib/keep-whole';
 import { countSteps } from '@/lib/ghl/engine';
 import { inFull } from '@/lib/parts';
 import { feedsName as fedName } from '@/lib/ghl/parts';
@@ -73,7 +74,7 @@ const steps = automations.reduce((n, a) => n + countSteps(a.workflow.steps), 0);
               <span class="gx-j-num">{a.number}</span>
               <span class="gx-j-name">{a.name}</span>
               <span class="gx-j-trigger"><Icon name="bolt" size={14} />{a.workflow.triggers[0].title}</span>
-              <span class="gx-j-out">{b.handoff[a.id] ?? a.kicker}</span>
+              <span class="gx-j-out">{keepArrows(b.handoff[a.id] ?? a.kicker)}</span>
             </a>
           </li>
         ))}

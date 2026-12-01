@@ -17,7 +17,7 @@ import { hasLoader } from '@/lib/asana/load-case';
 import { countActions, describeAction, formatTime, simulate } from '@/lib/asana/engine';
 import { site } from '@/data/site';
 import { url } from '@/lib/url';
-import { caseStepLabel } from '@/lib/keep-whole';
+import { caseStepLabel, keepUnits, noBreak } from '@/lib/keep-whole';
 
 const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five'];
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -168,7 +168,7 @@ const description = `Three Asana case studies you can test: a marketing team, an
         </div>
         <aside class="gx-peek" aria-labelledby="peek-title">
           <p class="gx-peek-kicker" id="peek-title">What one new request gets</p>
-          <p class="gx-peek-sub">{requester} submits “{peekScenario.task.name}” to {peekCase.org.name}’s creative team at {formatTime(peekRun.start)}. Automation {peekAuto.number} · {peekAuto.name} reads the request type and, in the same minute:</p>
+          <p class="gx-peek-sub">{requester} submits “{peekScenario.task.name}” to {peekCase.org.name}’s creative team at {noBreak(formatTime(peekRun.start))}. Automation {peekAuto.number}{'\u00a0'}· {peekAuto.name} reads the request type and, in the same minute:</p>
           <ol class="gx-peek-list">
             {peek.map((p) => (
               <li>

@@ -25,7 +25,7 @@ export const business: Business = {
   handoff: {
     'new-pitch': 'Pitch sent → speaker matched, thanked, team told',
     'pitch-accepted': 'Accepted → tasks for slides, travel and room',
-    'slides-chase': 'Every Monday → one digest and one nudge per speaker',
+    'slides-chase': 'Mondays → one digest, one nudge per speaker',
   },
   tint: { light: '#0b6f8a', dark: '#7fd0ea' },
 };

@@ -33,6 +33,22 @@ export const setTarget = (name) => {
   target = targets[name];
 };
 
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/**
+ * When an event happens. Events are not given dates, which would be in the past a few weeks after
+ * the pages were written: each has a weekday (0 = Sunday) and a number of weeks, and happens on the
+ * next such weekday after today plus that many weeks. The pages carry the dates as of the day they
+ * were generated, and site.js works them out again in the browser ("Event dates" there uses the same
+ * sum), so a visitor never sees a date that has passed. `ahead` is days from today, for sorting.
+ */
+export function eventDate(weekday, weeks, from = new Date()) {
+  const ahead = ((weekday - from.getDay() + 6) % 7) + 1 + weeks * 7;
+  const d = new Date(from.getFullYear(), from.getMonth(), from.getDate() + ahead);
+  return { weekday: WEEKDAYS[weekday], day: d.getDate(), month: MONTHS[d.getMonth()], ahead };
+}
+
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
 /** <head> for a concept-site page. Concept sites are noindex and use their own fonts and CSS. */

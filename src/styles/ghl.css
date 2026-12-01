@@ -2774,3 +2774,40 @@ a[href='#decoder'] {
 .gx-next label {
   text-wrap: pretty;
 }
+
+/* QA 2026-12-01. Short labels that ended on one word, or started a line with their arrow, balance;
+   sentences in the hero card and the test-event descriptions use pretty. */
+.gx-j-out,
+.lp-h,
+.g-triggers li span,
+.g-b-cond {
+  text-wrap: balance;
+}
+.gx-peek-sub,
+.gx-peek-end,
+.gx-peek .g-note,
+.g-scen-opt span span,
+.g-sum {
+  text-wrap: pretty;
+}
+/* A card whose last paragraph is its body (no "See …" line) keeps the same space below as above. */
+.gx-cards > li > p:last-child {
+  margin-bottom: 0;
+}
+/* Hand-off cards in one row share row tracks (subgrid: number, name, trigger, result), so their
+   dashed dividers are level however the name and trigger above them wrap. */
+.gx-journey li,
+.gx-j {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+}
+.gx-journey li {
+  row-gap: 0;
+}
+.gx-j {
+  row-gap: 0.35rem;
+}
+.gx-j-out {
+  margin-top: 0;
+}

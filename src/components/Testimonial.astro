@@ -87,6 +87,10 @@ const hoursLabel = hours && hours > 1 ? `${hours.toLocaleString()} hours` : '';
   figcaption > * {
     align-self: start;
   }
+  /* No pills: the date line takes the pills' row too, so the card does not end on an empty row and its gap. */
+  figcaption > span:last-child {
+    grid-row: span 2;
+  }
   .tags {
     margin-top: 0.1rem;
     align-content: flex-start;

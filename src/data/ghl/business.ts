@@ -112,7 +112,7 @@ export const roofingBusiness: Business = {
     'missed-call': 'New Lead from a missed call',
     'inspection-booked': 'Inspection Booked → Inspected',
     'estimate-follow-up': 'Estimate Sent → Won',
-    'job-handoff': 'Job Scheduled → Job Complete',
+    'job-handoff': 'Job Scheduled → Job\u00a0Complete',
     'reviews-referrals': 'Review and referral asks',
     reactivation: 'Old leads back to New Lead',
   },

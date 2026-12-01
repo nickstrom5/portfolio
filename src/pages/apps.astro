@@ -35,7 +35,7 @@ const kickerParts = (k: string) => k.split(' · ').map((s, i, a) => (i < a.lengt
   <section class="intro">
     <div class="container">
       <span class="eyebrow">AI Projects</span>
-      <h1>Built with AI. Directed by me.</h1>
+      <h1><span>Built with AI.</span> <span>Directed by me.</span></h1>
       <p class="lede">
         Projects that answer the same question: how much of a real product, or a real business, can you ship by describing it well and directing the models? Pick one to walk through it. The {platformList} builds are on <a href={url('/case-studies')}>Case studies</a>.
       </p>
@@ -506,6 +506,10 @@ const kickerParts = (k: string) => k.split(' · ').map((s, i, a) => (i < a.lengt
     font-size: 1.1rem;
     opacity: 0.85;
     max-width: 52ch;
+  }
+  /* The heading is two sentences; on a phone it breaks between them, not inside one. */
+  .intro h1 span {
+    display: inline-block;
   }
   .hero .status {
     font-size: 0.9rem;

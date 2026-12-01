@@ -122,7 +122,7 @@ export const speedToLead: Automation = {
         action: 'remove_from_workflow',
         title: 'Remove from Workflow',
         label: 'One follow-up at a time',
-        summary: 'Another Workflow: 02 · Missed-Call Text-Back and 07 · Database Reactivation. A caller or an old lead who fills in the form gets this follow-up only, not a second one running alongside it.',
+        summary: 'Another Workflow: 02 · Missed\u2011Call Text\u2011Back and 07 · Database Reactivation. A caller or an old lead who fills in the form gets this follow-up only, not a second one running alongside it.',
       },
       {
         id: 'find-opp',

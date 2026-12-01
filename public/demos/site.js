@@ -36,6 +36,24 @@
     }
   });
 
+  // Event dates. A row with data-when="weekday,weeks" (0 = Sunday) happens on the next such weekday
+  // after today, plus that many weeks, so a list never shows a date that has passed. The HTML carries
+  // the dates from the day the pages were generated (eventDate in scripts/demos/shared.mjs, the same
+  // sum); this replaces them and puts each list back in date order.
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const lists = new Set();
+  $$('[data-when]').forEach((row) => {
+    const [weekday, weeks] = row.dataset.when.split(',').map(Number);
+    const now = new Date();
+    const ahead = ((weekday - now.getDay() + 6) % 7) + 1 + weeks * 7;
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + ahead);
+    row.querySelector('[data-day]').textContent = String(d.getDate());
+    row.querySelector('[data-month]').textContent = months[d.getMonth()];
+    row.dataset.ahead = String(ahead);
+    lists.add(row.parentElement);
+  });
+  lists.forEach((list) => [...list.children].sort((a, b) => a.dataset.ahead - b.dataset.ahead).forEach((row) => list.append(row)));
+
   // Tabs and filters. A [data-tabs] group holds buttons with data-tab; picking one shows the
   // [data-panel] that matches, shows [data-cat] items in that category ("all" shows every one),
   // and swaps the text of anything carrying a data-v-<tab> attribute (the pricing toggle).

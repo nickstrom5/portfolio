@@ -55,6 +55,12 @@
 .cu-auto {
   --g-tone: var(--g-logic);
   --g-tone-bg: var(--g-logic-bg);
+  /* Fill the canvas: the shared .g-step cap (420px) left these hugging its left edge. */
+  max-width: none;
+}
+.cu-auto dd,
+.cu-auto li {
+  text-wrap: pretty;
 }
 .cu-auto::before {
   display: none;
@@ -287,6 +293,8 @@
 .cu-widgets li,
 .cu-docs li {
   display: grid;
+  /* A card stretched to its neighbour's height keeps its lines together at the top. */
+  align-content: start;
   gap: 0.1rem;
   padding: 0.55rem 0.7rem;
   border-radius: var(--radius-sm);

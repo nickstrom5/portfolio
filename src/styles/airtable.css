@@ -98,6 +98,14 @@
 .a-fields td {
   vertical-align: top;
 }
+@media (min-width: 561px) {
+  .a-fields td:first-child {
+    white-space: nowrap;
+  }
+}
+.a-fields .a-note {
+  text-wrap: pretty;
+}
 .a-fields td:nth-child(3) {
   min-width: 16rem;
 }

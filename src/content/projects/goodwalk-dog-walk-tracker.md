@@ -26,7 +26,7 @@ Your dog needs a walk every day. Good Walk turns that into a streak: a daily tar
 
 - Set the concept and the constraints, then directed Claude Code through the screens, the reminder and streak logic, and the launch plan.
 - Had the landing site built first: how it works, pricing, an FAQ, three guides on how long and how often to walk a dog, plus privacy and terms.
-- Registered getgoodwalk.app, wrote the launch plan and shipped the app: Good Walk went live on the App Store on November 8, 2026.
+- Registered getgoodwalk.app, wrote the launch plan and shipped the app: Good Walk went live on the App Store on November&nbsp;8,&nbsp;2026.
 
 ## Why it matters
 
