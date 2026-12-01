@@ -15,7 +15,7 @@ import CaseStudyView from '@/components/airtable/CaseStudy.astro';
 import { cases as allCases } from '@/data/airtable';
 import { hasLoader } from '@/lib/airtable/load-case';
 import { allActions, allGroups, formatDuration, formatTime, simulate } from '@/lib/airtable/engine';
-import { site } from '@/data/site';
+import { site, upworkProof } from '@/data/site';
 import { url } from '@/lib/url';
 import { caseStepLabel, keepUnits, noBreak } from '@/lib/keep-whole';
 
@@ -161,6 +161,8 @@ const description =
   cases.length === 3
     ? `Three Airtable case studies you can run: a conference team, an equipment rental house and a recruiting firm, with linked bases and ${all.length} working automations.`
     : `Airtable case studies you can run: ${plural(all.length, 'working automation', 'working automations')}, linked bases and the build notes behind each.`;
+// Contact links carry the topic and this page, as the case-study buttons do (the form reads both).
+const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automation', from: 'airtable' })}`);
 ---
 
 <Base title={title} description={description} breadcrumbs={[{ name: 'Case studies', path: '/case-studies/' }, { name: 'Airtable', path: '/airtable/' }]}>
@@ -175,12 +177,12 @@ const description =
             {cases.length === 3
               ? `I built a base and ${all.length} automations for three made-up businesses: a conference team, a film-equipment rental house and a small recruiting firm. Each has a form you can fill in. Everything runs here in your browser, on test events or on your own answers.`
               : `I built ${all.length} of them for ${caseWord.toLowerCase()} made-up ${cases.length === 1 ? 'business' : 'businesses'}, each with a form. Everything runs here in your browser.`}{' '}
-            Need this for your business, or hiring for Airtable? <a href={url('/contact')}>Get in touch</a>.
+            Need this for your business, or hiring for Airtable? <a href={contactHref}>Get in touch</a>.
           </p>
           <div class="gx-cta">
             <a class="btn btn-primary" href={`#${cases[0].business.id}-demo`} data-open-auto={`${cases[0].business.id}-demo`}>Try it: fill in a form</a>
             <a class="btn btn-secondary" href="#cases">See the {caseWord.toLowerCase()} {cases.length === 1 ? 'business' : 'businesses'}</a>
-            <a class="btn btn-secondary" href={url('/contact')}>Get in touch</a>
+            <a class="btn btn-secondary" href={contactHref}>Get in touch</a>
           </div>
         </div>
         <aside class="gx-peek" aria-labelledby="peek-title">
@@ -226,8 +228,8 @@ const description =
         </div>
         <div>
           <h2 class="gx-real-title">Who built this</h2>
-          <p>I’m {site.name}, a project and operations lead who builds the systems teams run on. My client automation work so far has been in GoHighLevel and Zapier (<a href={`${url('/work')}#contracts`}>see recent contracts</a>), and there are <a href={url('/ghl')}>GoHighLevel</a>, <a href={url('/zapier')}>Zapier</a> and <a href={url('/n8n')}>n8n</a> versions of this page. These Airtable cases are not client work: I built them to show how I design, test and hand off an Airtable base. This page and its simulator were built by directing AI, like the projects on my <a href={url('/apps')}>AI Projects page</a>.</p>
-          <p class="gx-real-links"><a href={url('/case-studies')}>All case studies</a> · <a href="#process">How I work</a> · <a href={url('/contact')}>Get in touch</a></p>
+          <p>I’m {site.name}, a freelance senior project manager and operations lead ({upworkProof}) who builds the systems teams run on. My client automation work so far has been in GoHighLevel and Zapier (<a href={`${url('/work')}#contracts`}>see recent contracts</a>), and there are <a href={url('/ghl')}>GoHighLevel</a>, <a href={url('/zapier')}>Zapier</a> and <a href={url('/n8n')}>n8n</a> versions of this page. These Airtable cases are not client work: I built them to show how I design, test and hand off an Airtable base. This page and its simulator were built by directing AI, like the projects on my <a href={url('/apps')}>AI Projects page</a>.</p>
+          <p class="gx-real-links"><a href={url('/resume')}>View resume</a> · <a href={url('/case-studies')}>All case studies</a> · <a href="#process">How I work</a> · <a href={contactHref}>Get in touch</a></p>
         </div>
       </div>
 
@@ -350,7 +352,7 @@ const description =
         <p class="muted">I design, build, fix and document Airtable bases: the data model, the interfaces people work in, the automations around them, and the handoff so a team can run it. If you’re hiring for an operations or systems role or need this for your business, I’d like to hear about it.</p>
       </div>
       <div class="gx-cta">
-        <a class="btn btn-primary" href={url('/contact')}>Get in touch</a>
+        <a class="btn btn-primary" href={contactHref}>Get in touch</a>
         <a class="btn btn-secondary" href={url('/resume')}>View resume</a>
         <a class="btn btn-secondary" href={`mailto:${site.email}`}>Email me</a>
       </div>

@@ -68,6 +68,19 @@ const upworkLive = !site.links.upwork.includes('REPLACE');
     </div>
   </section>
 
+  <section class="section" id="testimonials">
+    <div class="container">
+      <span class="eyebrow">Feedback</span>
+      <div class="section-head">
+        <h2>What clients say</h2>
+        {upworkLive && <a href={site.links.upwork} target="_blank" rel="noopener">Read all reviews on Upwork →</a>}
+      </div>
+      <div class="grid grid-3">
+        {testimonials.slice(0, 3).map((t) => <Testimonial {...t} />)}
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="services">
     <div class="container">
       <span class="eyebrow">What I do</span>
@@ -132,19 +145,6 @@ const upworkLive = !site.links.upwork.includes('REPLACE');
       </div>
       <div class="grid grid-3">
         {featuredApps.map((f) => <AppCard app={f.app} story={f.story} />)}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="testimonials">
-    <div class="container">
-      <span class="eyebrow">Feedback</span>
-      <div class="section-head">
-        <h2>What clients say</h2>
-        {upworkLive && <a href={site.links.upwork} target="_blank" rel="noopener">Read all reviews on Upwork →</a>}
-      </div>
-      <div class="grid grid-3">
-        {testimonials.slice(0, 3).map((t) => <Testimonial {...t} />)}
       </div>
     </div>
   </section>

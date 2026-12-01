@@ -45,6 +45,9 @@ export const site = {
   contactEndpoint: 'https://formspree.io/f/xvkggbvq',
 } as const;
 
+/** The proof line a visitor from search needs on a page that is otherwise a demo: who built it, and that he is hireable. */
+export const upworkProof = `Top Rated Plus on Upwork, with ${upworkJobs} contracts and ${site.stats[1].value} hours there`;
+
 /**
  * Footer links. The top nav is the same list minus the footer-only ones below.
  * Work is the Clients page (/clients); the full case-study list at /work is

@@ -14,7 +14,7 @@ import CaseStudyView from '@/components/clickup/CaseStudy.astro';
 import { cases as allCases } from '@/data/clickup';
 import { hasLoader } from '@/lib/clickup/load-case';
 import { formatDuration, formatTime, simulate } from '@/lib/clickup/engine';
-import { site } from '@/data/site';
+import { site, upworkProof } from '@/data/site';
 import { url } from '@/lib/url';
 import { caseStepLabel, keepUnits, noBreak } from '@/lib/keep-whole';
 
@@ -163,6 +163,8 @@ const description =
   cases.length === 3
     ? `Three ClickUp case studies you can test: an agency, an operations team and a product team, with ${automations.length} Automations, working Forms and the build notes.`
     : `ClickUp case studies you can test: ${plural(automations.length, 'Automation', 'Automations')}, working Forms and the build notes behind each.`;
+// Contact links carry the topic and this page, as the case-study buttons do (the form reads both).
+const contactHref = url(`/contact?${new URLSearchParams({ about: 'Project management', from: 'clickup' })}`);
 ---
 
 <Base title={title} description={description} breadcrumbs={[{ name: 'Case studies', path: '/case-studies/' }, { name: 'ClickUp', path: '/clickup/' }]}>
@@ -177,12 +179,12 @@ const description =
             {cases.length === 3
               ? `I set up ${all.length} processes for three made-up teams: a design agency, a property management office and a software product team. Each one has a working Form and a simulator that runs sample tasks through the real Automations, here in your browser.`
               : `I set up ${all.length} processes for ${caseWord.toLowerCase()} made-up ${cases.length === 1 ? 'team' : 'teams'}, each with a working Form and a simulator that runs sample tasks through the real Automations, here in your browser.`}{' '}
-            Need this for your team, or hiring someone who knows ClickUp? <a href={url('/contact')}>Get in touch</a>.
+            Need this for your team, or hiring someone who knows ClickUp? <a href={contactHref}>Get in touch</a>.
           </p>
           <div class="gx-cta">
             <a class="btn btn-primary" href={`#${cases[0].workspace.id}-demo`} data-open-auto={`${cases[0].workspace.id}-demo`}>Try it: fill in a Form</a>
             <a class="btn btn-secondary" href="#cases">See the {caseWord.toLowerCase()} {cases.length === 1 ? 'team' : 'teams'}</a>
-            <a class="btn btn-secondary" href={url('/contact')}>Get in touch</a>
+            <a class="btn btn-secondary" href={contactHref}>Get in touch</a>
           </div>
         </div>
         <aside class="gx-peek" aria-labelledby="peek-title">
@@ -224,8 +226,8 @@ const description =
         </div>
         <div>
           <h2 class="gx-real-title">Who built this</h2>
-          <p>I’m {site.name}, a project and operations lead. ClickUp is one of the project tools I work in, alongside Asana, Monday, Jira and Notion, and I build CRM and workflow automations too (<a href={url('/case-studies')}>see the other case studies</a>). This page and its simulator were built by directing AI, like the projects on my <a href={url('/apps')}>AI Projects page</a>.</p>
-          <p class="gx-real-links"><a href={url('/resume')}>View resume</a> · <a href="#process">How I work</a> · <a href={url('/contact')}>Get in touch</a></p>
+          <p>I’m {site.name}, a freelance senior project manager and operations lead: {upworkProof}. ClickUp is one of the project tools I work in, alongside Asana, Monday, Jira and Notion, and I build CRM and workflow automations too (<a href={url('/case-studies')}>see the other case studies</a>). This page and its simulator were built by directing AI, like the projects on my <a href={url('/apps')}>AI Projects page</a>.</p>
+          <p class="gx-real-links"><a href={url('/resume')}>View resume</a> · <a href="#process">How I work</a> · <a href={contactHref}>Get in touch</a></p>
         </div>
       </div>
 
@@ -348,7 +350,7 @@ const description =
         <p class="muted">I set up, clean up and document ClickUp Workspaces: the hierarchy, statuses, fields, Forms, Automations, Dashboards and the handbook that keeps them working. If you’re hiring a project or operations lead who knows ClickUp, or need this for your team, I’d like to hear about it.</p>
       </div>
       <div class="gx-cta">
-        <a class="btn btn-primary" href={url('/contact')}>Get in touch</a>
+        <a class="btn btn-primary" href={contactHref}>Get in touch</a>
         <a class="btn btn-secondary" href={url('/resume')}>View resume</a>
         <a class="btn btn-secondary" href={`mailto:${site.email}`}>Email me</a>
       </div>

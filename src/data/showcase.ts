@@ -106,7 +106,7 @@ export const projects: Project[] = [
     tone: 'light',
     hero: {
       title: 'Where to eat, from the public record.',
-      sub: 'Eats Ranked is a family of free restaurant guides, one per state, built from public records, open map data and cited public sources. Each state gets its own iPhone and iPad app, a website and a web version, with local favorites checked one place at a time, from Wisconsin fish fries to New Haven apizza. All 50 states and DC are live on the web, and Chicago Restaurants: Ranked is the first app on the App Store.',
+      sub: 'Eats Ranked is a family of free restaurant guides, one per state, built from public records, open map data and cited public sources. Each state gets its own website and web version, with local favorites checked one place at a time, from Wisconsin fish fries to New Haven apizza. All 50 states and DC are live on the web. Chicago Restaurants: Ranked is on the App Store, and Eats Ranked for iPhone and iPad, one free app with 48 states and Washington, D.C. inside, is coming soon.',
       screen: 'image',
       image: '/showcase/eatsranked-map.jpg',
       frame: 'laptop',
@@ -376,7 +376,7 @@ export const projects: Project[] = [
     fgDark: '#74d2f4',
     tone: 'light',
     // The web version is live at a provisional address; the iPhone app is not on the App Store yet.
-    href: 'https://scrounge.fly.dev',
+    href: 'https://getscrounge.app',
     comingSoon: true,
   },
   {

@@ -11,7 +11,10 @@ export const ids = {
   profile: `${site.url}/about/#webpage`,
 };
 
-export const sameAs = Object.values(site.links).filter((l) => l && !l.includes('REPLACE'));
+// Profiles only: the Calendly link is a booking page, not a profile of the person.
+export const sameAs = Object.entries(site.links)
+  .filter(([key, l]) => key !== 'calendly' && l && !l.includes('REPLACE'))
+  .map(([, l]) => l);
 
 export function websiteNode() {
   return {

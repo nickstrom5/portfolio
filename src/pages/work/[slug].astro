@@ -70,6 +70,8 @@ const cta =
     : ({ admin: 'Get support like this', automation: 'Automate something similar' } as Record<string, string>)[d.category] ?? 'Talk about a project like this';
 const topic = build
   ? 'Website or app build'
+  : /project manager/i.test(d.title)
+    ? 'Project management'
   : ({ admin: 'Executive & admin support', operations: 'Operations & systems setup', automation: 'CRM & automation', video: 'Events, webinars & video', consulting: 'Project management' } as Record<string, string>)[d.category];
 const ctaHref = url(`/contact?${new URLSearchParams({ ...(topic ? { about: topic } : {}), from: project.id })}`);
 // "Remote" alone says nothing a case study doesn't already.

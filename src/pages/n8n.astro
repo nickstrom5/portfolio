@@ -13,7 +13,7 @@ import CaseStudyView from '@/components/n8n/CaseStudy.astro';
 import { cases as allCases } from '@/data/n8n';
 import { hasLoader } from '@/lib/n8n/load-case';
 import { countBranches, countNodes, formatDuration, formatTime, simulate } from '@/lib/n8n/engine';
-import { site } from '@/data/site';
+import { site, upworkProof } from '@/data/site';
 import { url } from '@/lib/url';
 import { caseStepLabel, keepUnits, noBreak } from '@/lib/keep-whole';
 
@@ -146,6 +146,8 @@ const description =
   cases.length === 3
     ? `Three n8n automation case studies you can run: a coffee roaster, a bookkeeping firm and a recruiting agency, with ${all.length} working workflows and test forms.`
     : `n8n automation case studies you can run: ${plural(all.length, 'working workflow', 'working workflows')}, test forms and the build notes behind each.`;
+// Contact links carry the topic and this page, as the case-study buttons do (the form reads both).
+const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automation', from: 'n8n' })}`);
 ---
 
 <Base title={title} description={description} breadcrumbs={[{ name: 'Case studies', path: '/case-studies/' }, { name: 'n8n', path: '/n8n/' }]}>
@@ -160,12 +162,12 @@ const description =
             {cases.length === 3
               ? `I built ${all.length} of them for three made-up businesses: a coffee roaster on Shopify, a bookkeeping firm and a recruiting agency. Each has a test form you can fill in. Everything runs here in your browser, on test events or on your own answers.`
               : `I built ${all.length} of them for ${caseWord.toLowerCase()} made-up ${cases.length === 1 ? 'business' : 'businesses'}, each with a test form. Everything runs here in your browser, on test events or on your own answers.`}{' '}
-            Need this for your business, or hiring for n8n? <a href={url('/contact')}>Get in touch</a>.
+            Need this for your business, or hiring for n8n? <a href={contactHref}>Get in touch</a>.
           </p>
           <div class="gx-cta">
             <a class="btn btn-primary" href={`#${cases[0].business.id}-demo`} data-open-auto={`${cases[0].business.id}-demo`}>Try it: fill in a form</a>
             <a class="btn btn-secondary" href="#cases">See the {caseWord.toLowerCase()} {cases.length === 1 ? 'business' : 'businesses'}</a>
-            <a class="btn btn-secondary" href={url('/contact')}>Get in touch</a>
+            <a class="btn btn-secondary" href={contactHref}>Get in touch</a>
           </div>
         </div>
         <aside class="gx-peek" aria-labelledby="peek-title">
@@ -235,8 +237,8 @@ const description =
         </div>
         <div>
           <h2 class="gx-real-title">Who built this</h2>
-          <p>I’m {site.name}, a project and operations lead who builds automations. My client automation work so far has been in GoHighLevel and Zapier (<a href={`${url('/work')}#contracts`}>see recent contracts</a>), and there are <a href={url('/ghl')}>GoHighLevel</a> and <a href={url('/zapier')}>Zapier</a> versions of this page. These n8n cases are not client work: I built them to show how I design, test and hand off an n8n build. This page and its simulator were built by directing AI, like the projects on my <a href={url('/apps')}>AI Projects page</a>.</p>
-          <p class="gx-real-links"><a href={url('/resume')}>View resume</a> · <a href="#process">How I work</a> · <a href={url('/contact')}>Get in touch</a></p>
+          <p>I’m {site.name}, a freelance senior project manager and operations lead ({upworkProof}) who builds automations. My client automation work so far has been in GoHighLevel and Zapier (<a href={`${url('/work')}#contracts`}>see recent contracts</a>), and there are <a href={url('/ghl')}>GoHighLevel</a> and <a href={url('/zapier')}>Zapier</a> versions of this page. These n8n cases are not client work: I built them to show how I design, test and hand off an n8n build. This page and its simulator were built by directing AI, like the projects on my <a href={url('/apps')}>AI Projects page</a>.</p>
+          <p class="gx-real-links"><a href={url('/resume')}>View resume</a> · <a href="#process">How I work</a> · <a href={contactHref}>Get in touch</a></p>
         </div>
       </div>
 
@@ -329,7 +331,7 @@ const description =
         <p class="muted">I design, build, fix and document automations: the workflows, the error handling around them, and the handoff so a team can run them. If you’re hiring for an automation role or need this for your business, I’d like to hear about it.</p>
       </div>
       <div class="gx-cta">
-        <a class="btn btn-primary" href={url('/contact')}>Get in touch</a>
+        <a class="btn btn-primary" href={contactHref}>Get in touch</a>
         <a class="btn btn-secondary" href={url('/resume')}>View resume</a>
         <a class="btn btn-secondary" href={`mailto:${site.email}`}>Email me</a>
       </div>
