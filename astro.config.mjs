@@ -13,12 +13,12 @@ const base = process.env.BASE_PATH || '/';
 // last commit that changed that page's content. Needs full git history in CI.
 /** @type {Record<string, string[]>} */
 const pageSources = {
-  '/': ['src/pages/index.astro', 'src/data/services.ts', 'src/data/apps.json', 'src/data/testimonials.json'],
+  '/': ['src/pages/index.astro', 'src/data/services.ts', 'src/data/apps.json', 'src/data/testimonials.json', 'src/data/site.ts', 'src/data/clients.json', 'src/data/caseStudies.ts', 'src/data/showcase.ts', 'src/content/projects'],
   '/about/': ['src/pages/about.astro', 'src/data/personal.json', 'src/data/site.ts'],
   '/apps/': ['src/pages/apps.astro', 'src/data/showcase.ts'],
   '/case-studies/': ['src/pages/case-studies.astro', 'src/data/caseStudies.ts', 'src/data/ghl', 'src/data/zapier', 'src/data/n8n', 'src/data/clickup', 'src/data/asana', 'src/data/airtable'],
   '/clickup/': ['src/pages/clickup.astro', 'src/components/clickup', 'src/data/clickup', 'src/assets/clickup'],
-  '/clients/': ['src/pages/clients.astro', 'src/data/clients.json', 'src/data/testimonials.json'],
+  '/clients/': ['src/pages/clients.astro', 'src/data/clients.json', 'src/data/testimonials.json', 'src/data/site.ts'],
   '/contact/': ['src/pages/contact.astro', 'src/data/site.ts'],
   '/asana/': ['src/pages/asana.astro', 'src/components/asana', 'src/data/asana'],
   '/ghl/': ['src/pages/ghl.astro', 'src/components/ghl', 'src/data/ghl'],
@@ -26,7 +26,7 @@ const pageSources = {
   '/zapier/': ['src/pages/zapier.astro', 'src/components/zapier', 'src/data/zapier'],
   '/airtable/': ['src/pages/airtable.astro', 'src/components/airtable', 'src/data/airtable'],
   '/resume/': ['src/pages/resume.astro', 'src/data/experience.ts', 'src/data/services.ts', 'src/data/site.ts'],
-  '/work/': ['src/pages/work/index.astro', 'src/content/projects', 'src/data/contracts.json', 'src/data/experience.ts'],
+  '/work/': ['src/pages/work/index.astro', 'src/content/projects', 'src/data/contracts.json', 'src/data/experience.ts', 'src/data/site.ts'],
 };
 /** @param {string[]} paths */
 const lastCommit = (paths) => {
