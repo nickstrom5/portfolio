@@ -14,7 +14,7 @@ import CaseStudyView from '@/components/zapier/CaseStudy.astro';
 import { cases as allCases } from '@/data/zapier';
 import { hasLoader } from '@/lib/zapier/load-case';
 import { formatDuration, formatTime, outcomes, simulate } from '@/lib/zapier/engine';
-import { site } from '@/data/site';
+import { site, upworkProof } from '@/data/site';
 import { url } from '@/lib/url';
 import { caseStepLabel, keepUnits, noBreak } from '@/lib/keep-whole';
 
@@ -159,6 +159,8 @@ const description =
   cases.length === 3
     ? `${all.length} Zapier automations for a cleaning company, a solar sales team and a workshop business: lead routing, invoices, reminders and follow-up. Run each one.`
     : `Zapier automation examples you can run: ${plural(all.length, 'working Zap', 'working Zaps')}, working forms and the build notes behind each.`;
+// Contact links carry the topic and this page, as the case-study buttons do (the form reads both).
+const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automation', from: 'zapier' })}`);
 ---
 
 <Base title={title} description={description} breadcrumbs={[{ name: 'Case studies', path: '/case-studies/' }, { name: 'Zapier', path: '/zapier/' }]}>
@@ -173,12 +175,12 @@ const description =
             {cases.length === 3
               ? `I built ${all.length} Zaps for three made-up businesses: a home-cleaning company, a solar sales team and a company that runs paid workshops on Zoom. Each has a form you can fill in. Everything runs here in your browser, on test events or on your own answers.`
               : `I built ${all.length} of them for ${caseWord.toLowerCase()} made-up ${cases.length === 1 ? 'business' : 'businesses'}, each with a form. Everything runs here in your browser.`}{' '}
-            Need this for your business, or hiring for Zapier? <a href={url('/contact')}>Get in touch</a>.
+            Need this for your business, or hiring for Zapier? <a href={contactHref}>Get in touch</a>.
           </p>
           <div class="gx-cta">
             <a class="btn btn-primary" href={`#${cases[0].business.id}-demo`} data-open-auto={`${cases[0].business.id}-demo`}>Try it: fill in a form</a>
             <a class="btn btn-secondary" href="#cases">See the {caseWord.toLowerCase()} {cases.length === 1 ? 'business' : 'businesses'}</a>
-            <a class="btn btn-secondary" href={url('/contact')}>Get in touch</a>
+            <a class="btn btn-secondary" href={contactHref}>Get in touch</a>
           </div>
         </div>
         <aside class="gx-peek" aria-labelledby="peek-title">
@@ -224,8 +226,8 @@ const description =
         </div>
         <div>
           <h2 class="gx-real-title">Who built this</h2>
-          <p>I’m {site.name}, a project and operations lead who builds automations. My client automation work so far has been in Zapier and GoHighLevel, including a 2025 Upwork contract for GoHighLevel, Zapier and Slack automations (<a href={`${url('/work')}#contracts`}>see recent contracts</a>). Those Zaps belong to the clients, so the ones here are samples I built to show how I design, test and hand off a Zap. This page and its simulator were built by directing AI, like the projects on my <a href={url('/apps')}>AI Projects page</a>.</p>
-          <p class="gx-real-links"><a href={url('/resume')}>View resume</a> · <a href="#process">How I work</a> · <a href={url('/contact')}>Get in touch</a></p>
+          <p>I’m {site.name}, a freelance senior project manager and operations lead ({upworkProof}) who builds automations. My client automation work so far has been in Zapier and GoHighLevel, including a 2025 Upwork contract for GoHighLevel, Zapier and Slack automations (<a href={`${url('/work')}#contracts`}>see recent contracts</a>) and a <a href={url('/work/production-company-operations-lead')}>2026 operations lead role</a> where I kept the Zapier workflows running. Those Zaps belong to the clients, so the ones here are samples I built to show how I design, test and hand off a Zap. This page and its simulator were built by directing AI, like the projects on my <a href={url('/apps')}>AI Projects page</a>.</p>
+          <p class="gx-real-links"><a href={url('/resume')}>View resume</a> · <a href="#process">How I work</a> · <a href={contactHref}>Get in touch</a></p>
         </div>
       </div>
 
@@ -348,7 +350,7 @@ const description =
         <p class="muted">I build, fix and document Zaps: the triggers and steps, the error handling around them, the task budget, and the handoff so a team can run them. If you’re hiring for an operations or automation role or need this for your business, I’d like to hear about it.</p>
       </div>
       <div class="gx-cta">
-        <a class="btn btn-primary" href={url('/contact')}>Get in touch</a>
+        <a class="btn btn-primary" href={contactHref}>Get in touch</a>
         <a class="btn btn-secondary" href={url('/resume')}>View resume</a>
         <a class="btn btn-secondary" href={`mailto:${site.email}`}>Email me</a>
       </div>

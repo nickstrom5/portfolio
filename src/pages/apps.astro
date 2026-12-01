@@ -9,6 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { projects, surface, surfaceDark, type StoryProject } from '@/data/showcase';
 import { platforms } from '@/data/caseStudies';
 import { url } from '@/lib/url';
+import { ids } from '@/lib/schema';
 
 // Commits to the site itself (not the separate signalrig/ and yetour/ apps), counted
 // at build time. A shallow clone would undercount, so it falls back to the stored value.
@@ -28,10 +29,36 @@ const platformList = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${
 
 // Tile kickers split at the "·", with the dot kept on the part before it, so a narrow
 // tile breaks between parts, never mid-phrase or just before a dot.
+// Structured data for the apps that are on the App Store: name and category as the store lists them.
+// (No rating yet, so this is for search engines to tie each app to its maker, not for a rich result.)
+const storeListing: Record<string, { name: string; category: string }> = {
+  eatsranked: { name: 'Chicago Restaurants: Ranked', category: 'Food & Drink' },
+  goodwalk: { name: 'Good Walk: Dog Walk Streak', category: 'Health & Fitness' },
+  cartworth: { name: 'Cartworth: Grocery Prices', category: 'Shopping' },
+};
+const appNodes = projects
+  .filter((p): p is StoryProject => !p.comingSoon)
+  .flatMap((p) => {
+  const listing = storeListing[p.id];
+  const store = p.links.find((l) => l.href.includes('apps.apple.com/') && l.href.includes('/app/'));
+  if (!listing || !store) return [];
+  return [
+    {
+      '@type': 'MobileApplication',
+      name: listing.name,
+      operatingSystem: 'iOS',
+      applicationCategory: listing.category,
+      offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+      url: p.siteShot.url,
+      installUrl: store.href,
+      creator: { '@id': ids.person },
+    },
+  ];
+  });
 const kickerParts = (k: string) => k.split(' · ').map((s, i, a) => (i < a.length - 1 ? `${s} ·` : s));
 ---
 
-<Base title="AI-built apps and websites" description="What Nick Soderstrom built by directing AI: Eats Ranked, Good Walk, Cartworth, LaunchNeat, Clam, SignalRig and this site.">
+<Base title="AI-built apps and websites" description="What Nick Soderstrom built by directing AI: Eats Ranked, Good Walk, Cartworth, LaunchNeat, Clam, SignalRig and this site." jsonLd={appNodes}>
   <section class="intro">
     <div class="container">
       <span class="eyebrow">AI Projects</span>

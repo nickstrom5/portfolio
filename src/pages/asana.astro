@@ -15,7 +15,7 @@ import CaseStudyView from '@/components/asana/CaseStudy.astro';
 import { cases } from '@/data/asana';
 import { hasLoader } from '@/lib/asana/load-case';
 import { countActions, describeAction, formatTime, simulate } from '@/lib/asana/engine';
-import { site } from '@/data/site';
+import { site, upworkProof } from '@/data/site';
 import { url } from '@/lib/url';
 import { caseStepLabel, keepUnits, noBreak } from '@/lib/keep-whole';
 
@@ -146,6 +146,8 @@ const decoder: [string, string][] = [
 const caseWord = words[cases.length] ?? String(cases.length);
 const title = 'Asana case studies: automations and forms';
 const description = `Three Asana case studies you can test: a marketing team, an accounting firm and a nonprofit, with ${all.length} working automations, intake forms and portfolios.`;
+// Contact links carry the topic and this page, as the case-study buttons do (the form reads both).
+const contactHref = url(`/contact?${new URLSearchParams({ about: 'Project management', from: 'asana' })}`);
 ---
 
 <Base title={title} description={description} breadcrumbs={[{ name: 'Case studies', path: '/case-studies/' }, { name: 'Asana', path: '/asana/' }]}>
@@ -158,12 +160,12 @@ const description = `Three Asana case studies you can test: a marketing team, an
           <p class="lede">Asana is where many teams keep their work: every task with an owner and a due date, grouped into projects, rolled up into portfolios and goals for leadership. An automation (Asana used to call them rules) does the routine moving: when a request comes in, it can assign the right person, set the deadline, add the checklist and tell the lead, before anyone opens it.</p>
           <p class="gx-hero-sub">
             I set up three made-up organizations the way I would a real one: {listOf(cases.map((c) => `a ${c.org.industry.toLowerCase()}`))}. Each has a working intake form, its projects in every view, the portfolio and goals leadership reads, and the automations that move the work. Everything runs here in your browser, on sample tasks or on a request you submit.{' '}
-            Need this for your team, or hiring a project manager who knows Asana? <a href={url('/contact')}>Get in touch</a>.
+            Need this for your team, or hiring a project manager who knows Asana? <a href={contactHref}>Get in touch</a>.
           </p>
           <div class="gx-cta">
             <a class="btn btn-primary" href={`#${cases[0].org.id}-form`} data-open-auto={`${cases[0].org.id}-form`}>Try it: submit a request</a>
             <a class="btn btn-secondary" href="#cases">See the {caseWord.toLowerCase()} {cases.length === 1 ? 'organization' : 'organizations'}</a>
-            <a class="btn btn-secondary" href={url('/contact')}>Get in touch</a>
+            <a class="btn btn-secondary" href={contactHref}>Get in touch</a>
           </div>
         </div>
         <aside class="gx-peek" aria-labelledby="peek-title">
@@ -203,8 +205,8 @@ const description = `Three Asana case studies you can test: a marketing team, an
         </div>
         <div>
           <h2 class="gx-real-title">Who built this</h2>
-          <p>I’m {site.name}, a freelance senior project manager and operations lead: Top Rated Plus on Upwork, with {site.stats[0].note.replace(' on Upwork', '')} contracts and {site.stats[1].value} hours there. Asana is the first tool in my project management stack, alongside ClickUp, Monday and Jira. This page and its simulator were built by directing AI, like the projects on my <a href={url('/apps')}>AI Projects page</a>.</p>
-          <p class="gx-real-links"><a href={url('/resume')}>View resume</a> · <a href="#process">How I work</a> · <a href={url('/contact')}>Get in touch</a></p>
+          <p>I’m {site.name}, a freelance senior project manager and operations lead: {upworkProof}. Asana is the first tool in my project management stack, alongside ClickUp, Monday and Jira. This page and its simulator were built by directing AI, like the projects on my <a href={url('/apps')}>AI Projects page</a>.</p>
+          <p class="gx-real-links"><a href={url('/resume')}>View resume</a> · <a href="#process">How I work</a> · <a href={contactHref}>Get in touch</a></p>
         </div>
       </div>
 
@@ -321,7 +323,7 @@ const description = `Three Asana case studies you can test: a marketing team, an
         <p class="muted">I plan, run and set up projects in Asana: intake forms, automations, templates, portfolios, goals and the weekly reporting around them. If you’re hiring for a project or operations role or want your workspace cleaned up, I’d like to hear about it.</p>
       </div>
       <div class="gx-cta">
-        <a class="btn btn-primary" href={url('/contact')}>Get in touch</a>
+        <a class="btn btn-primary" href={contactHref}>Get in touch</a>
         <a class="btn btn-secondary" href={url('/resume')}>View resume</a>
         <a class="btn btn-secondary" href={`mailto:${site.email}`}>Email me</a>
       </div>
