@@ -26,6 +26,8 @@ export interface HomeRun {
   id: 'ghl' | 'clickup' | 'asana';
   /** Tab label: what arrives. */
   tab: string;
+  /** The same in one word, for the narrowest phones. */
+  tabShort: string;
   tool: string;
   /** Clock time the run starts. */
   at: string;
@@ -62,6 +64,7 @@ function ghlRun(): HomeRun {
   return {
     id: 'ghl',
     tab: 'New lead',
+    tabShort: 'Lead',
     tool: 'GoHighLevel',
     at: noBreak(ghlTime(run.start)),
     trigger: `${lead} fills in ${c.business.name}’s website form.`,
@@ -91,6 +94,7 @@ function clickupRun(): HomeRun {
   return {
     id: 'clickup',
     tab: 'Project request',
+    tabShort: 'Project',
     tool: 'ClickUp',
     at: noBreak(clickupTime(run.start)),
     trigger: `${proc.scenarios[0].task.name} sends ${c.workspace.name}’s Form.`,
@@ -116,6 +120,7 @@ function asanaRun(): HomeRun {
   return {
     id: 'asana',
     tab: 'Creative request',
+    tabShort: 'Creative',
     tool: 'Asana',
     at: noBreak(asanaTime(run.start)),
     trigger: `${requester} submits “${scenario.task.name}” to ${c.org.name}’s creative team.`,

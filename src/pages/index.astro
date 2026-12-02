@@ -76,7 +76,7 @@ const proof = [
       <figure class="pull">
         <blockquote>“{pull.quote}”</blockquote>
         <figcaption>
-          <span><strong>{pull.contract}</strong><span aria-hidden="true"> · </span>{pull.hours && `${pull.hours.toLocaleString()} hours`}<span aria-hidden="true"> · </span>{pull.period}<span aria-hidden="true"> · </span>via {pull.source}</span>
+          <span><strong>{pull.contract}</strong> · {pull.hours && `${pull.hours.toLocaleString()} hours`} · {pull.period} · via {pull.source}</span>
           <a href={url('/clients')}>More clients and reviews →</a>
         </figcaption>
       </figure>

@@ -17,7 +17,7 @@ const runs = homeRuns();
   <div class="run-bar">
     <div class="run-tabs" role="tablist" aria-label="What arrives">
       {runs.map((r, i) => (
-        <button type="button" role="tab" id={`run-tab-${r.id}`} aria-controls={`run-panel-${r.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-run-tab={r.id}>{r.tab}</button>
+        <button type="button" role="tab" id={`run-tab-${r.id}`} aria-controls={`run-panel-${r.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-run-tab={r.id} aria-label={r.tab}><span class="tab-long">{r.tab}</span><span class="tab-short">{r.tabShort}</span></button>
       ))}
     </div>
     <button type="button" class="run-replay" data-run-replay aria-label="Play it again">
@@ -133,6 +133,9 @@ const runs = homeRuns();
     overflow: hidden;
     font-size: 0.9rem;
     line-height: 1.45;
+    /* The bar adapts to the box's own width, not the screen's: the box is narrow beside the
+       headline on a small laptop as well as on a phone. */
+    container-type: inline-size;
   }
   :global(:root[data-theme='dark']) .run {
     --r-bg: #151920;
@@ -363,11 +366,21 @@ const runs = homeRuns();
       }
     }
   }
-  .run-replay-foot {
+  .run-replay-foot,
+  .tab-short {
     display: none;
   }
-  /* Phones: the three tabs share the bar, and Replay sits at the foot of the panel. */
-  @media (max-width: 520px) {
+  /* The narrowest phones: one-word tabs. */
+  @container (max-width: 345px) {
+    .tab-long {
+      display: none;
+    }
+    .tab-short {
+      display: inline;
+    }
+  }
+  /* A narrow box: the three tabs share the bar, and Replay sits at the foot of the panel. */
+  @container (max-width: 470px) {
     .run-bar {
       padding: 0.5rem;
     }
