@@ -1,151 +1,160 @@
 ---
 import { Image } from 'astro:assets';
 import portrait from '@/assets/nick-soderstrom.jpg';
-import { getCollection } from 'astro:content';
 import Base from '@/layouts/Base.astro';
-import ProjectCard from '@/components/ProjectCard.astro';
-import AppCard from '@/components/AppCard.astro';
-import Testimonial from '@/components/Testimonial.astro';
-import ClientStrip from '@/components/ClientStrip.astro';
+import LiveRun from '@/components/LiveRun.astro';
+import Phone from '@/components/showcase/Phone.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import { site } from '@/data/site';
-import { services } from '@/data/services';
+import { roles } from '@/data/experience';
 import { platforms } from '@/data/caseStudies';
-import apps from '@/data/apps.json';
+import clients from '@/data/clients.json';
 import { projects as showcase } from '@/data/showcase';
 import testimonials from '@/data/testimonials.json';
 import { url } from '@/lib/url';
 
-const projects = (await getCollection('projects', ({ data }) => !data.hidden))
-  .filter((p) => p.data.featured)
-  .sort((a, b) => b.data.year - a.data.year)
-  .slice(0, 3);
-// The first three AI Projects tiles that have an app card, in the same order as /apps/,
-// each with its story on that page when it has one.
-const featuredApps = showcase
-  .flatMap((p) => {
-    const app = apps.find((a) => a.name === p.name);
-    return app ? [{ app, story: !p.comingSoon ? p.id : undefined }] : [];
-  })
-  .slice(0, 3);
 const upworkLive = !site.links.upwork.includes('REPLACE');
+const featuredClients = clients.filter((c) => c.featured).slice(0, 6);
+// One quote, set large. The full set is on the Clients page.
+const pull = testimonials.find((t) => 'pull' in t && t.pull) ?? testimonials[0];
+// Client roles that have a case study, newest first: what a recruiter scans for.
+const roleRows = roles.filter((r) => r.slug && !r.staff).slice(0, 5);
+// Three apps, each shown by a real screenshot of its main screen.
+const buildShots: Record<string, string> = {
+  eatsranked: '/showcase/eatsranked-chicago-map.jpg',
+  goodwalk: '/showcase/goodwalk-iphone-home.jpg',
+  cartworth: '/showcase/cartworth-iphone-compare.jpg',
+};
+const builds = showcase.flatMap((p) => (buildShots[p.id] ? [{ id: p.id, name: p.name, kicker: p.kicker, line: p.tileBlurb, image: buildShots[p.id] }] : []));
+// The four facts under the buttons, as one line instead of four blocks.
+const proof = [
+  { strong: site.stats[0].value, rest: 'contracts' },
+  { strong: site.stats[1].value, rest: 'hours' },
+  { strong: site.stats[2].value, rest: 'job success' },
+  { strong: 'Top Rated Plus', rest: 'on Upwork' },
+];
 ---
 
 <Base>
   <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="who">
+          <Image class="portrait" src={portrait} alt={site.name} width={44} height={44} densities={[1, 2, 3]} format="webp" loading="eager" />
+          <p class="avail"><span class="dot" aria-hidden="true"></span>{site.availability}</p>
+        </div>
+        <h1>{site.role}{' '}<span class="soft">for teams that need things to actually move.</span></h1>
+        <p class="lede">I’m <a href={url('/about')}>{site.name}</a>, based in Chicago and available remote across the US or onsite. Ten-plus years running projects for federal research institutions, universities, corporations, startups and nonprofits.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href={url('/contact')}>Hire me</a>
+          <a class="btn btn-secondary" href={url('/resume')}>Resume</a>
+        </div>
+        <ul class="proof">
+          {proof.map((p) => <li><strong>{p.strong}</strong> {p.rest}</li>)}
+        </ul>
+      </div>
+      <div class="hero-demo">
+        <p class="demo-label">Watch a request get handled</p>
+        <LiveRun />
+      </div>
+    </div>
+  </section>
+
+  <section class="section trust" id="clients">
     <div class="container">
-      <div class="who">
-        <Image class="portrait" src={portrait} alt={site.name} width={56} height={56} densities={[1, 2, 3]} format="webp" loading="eager" />
-        <p class="avail"><span class="dot" aria-hidden="true"></span>{site.availability}</p>
-      </div>
-      <h1>{site.role}{' '}<span class="accent">for teams that need things to actually move.</span></h1>
-      <p class="lede">I’m <a href={url('/about')}>{site.name}</a>, based in Chicago and available for remote work across the US or onsite. Ten-plus years running projects for federal research institutions, universities, corporations, startups and nonprofits, including multi-year roles with SPARC.science, Symplicity and BARBRI.</p>
-      <div class="cta">
-        <a class="btn btn-primary" href={url('/contact')}>Hire me</a>
-        <a class="btn btn-secondary" href={url('/resume')}>Resume</a>
-        <a class="btn btn-secondary" href={url('/clients')}>My work</a>
-        {upworkLive && <a class="btn btn-secondary" href={site.links.upwork} target="_blank" rel="noopener">Upwork</a>}
-      </div>
-      <dl class="stats">
-        {site.stats.map((s) => (
-          <div>
-            <dt>{s.label}{'note' in s && s.note && <span class="note"><span class="sep" aria-hidden="true"> · </span>{s.note}</span>}</dt>
-            <dd>{s.value}</dd>
-          </div>
+      <h2 class="label">Who I’ve worked with</h2>
+      <ul class="client-row">
+        {featuredClients.map((c) => (
+          <li>
+            <a href={url(`/clients#${c.slug}`)}>
+              <span class="client-name">{c.name}</span>
+              <span class="client-meta">{c.scale}</span>
+            </a>
+          </li>
         ))}
-      </dl>
+      </ul>
+      <figure class="pull">
+        <blockquote>“{pull.quote}”</blockquote>
+        <figcaption>
+          <span><strong>{pull.contract}</strong><span aria-hidden="true"> · </span>{pull.hours && `${pull.hours.toLocaleString()} hours`}<span aria-hidden="true"> · </span>{pull.period}<span aria-hidden="true"> · </span>via {pull.source}</span>
+          <a href={url('/clients')}>More clients and reviews →</a>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="section" id="clients">
+  <section class="section" id="work">
     <div class="container">
-      <span class="eyebrow">Clients</span>
       <div class="section-head">
-        <h2>Who I’ve worked with</h2>
-        <a href={url('/clients')}>Featured clients →</a>
+        <h2>Recent roles</h2>
+        <a href={url('/work')}>All client work →</a>
       </div>
-      <ClientStrip />
+      <ol class="rows">
+        {roleRows.map((r) => (
+          <li>
+            <a href={url(`/work/${r.slug}`)}>
+              <span class="row-years">{r.start}–{r.end}</span>
+              <span class="row-what"><strong>{r.title}</strong><span class="row-co">{r.company}</span></span>
+              <span class="row-go">Case study <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
-  <section class="section" id="testimonials">
+  <section class="section" id="apps">
     <div class="container">
-      <span class="eyebrow">Feedback</span>
       <div class="section-head">
-        <h2>What clients say</h2>
-        {upworkLive && <a href={site.links.upwork} target="_blank" rel="noopener">Read all reviews on Upwork →</a>}
+        <h2>Things I’ve built</h2>
+        <a href={url('/apps')}>All AI projects →</a>
       </div>
-      <div class="grid grid-3">
-        {testimonials.slice(0, 3).map((t) => <Testimonial {...t} />)}
+      <div class="builds">
+        {builds.map((b) => (
+          <article class="build">
+            <div class="build-text">
+              <span class="build-kicker">{b.kicker}</span>
+              <h3><a href={url(`/apps#${b.id}`)}>{b.name}</a></h3>
+              <p>{b.line}</p>
+            </div>
+            <div class="build-shot" aria-hidden="true">
+              <Phone screen="image" image={url(b.image)} alt="" size="sm" />
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
   <section class="section" id="services">
     <div class="container">
-      <span class="eyebrow">What I do</span>
       <div class="section-head">
-        <h2>Systems, tools and the details, handled</h2>
+        <h2>What I do</h2>
       </div>
-      <div class="grid services">
-        {services.map((s) => (
-          <article class="card service">
-            <h3>{s.title}</h3>
-            <p class="muted">{s.description}</p>
-            <ul>
-              {s.bullets.map((b) => <li>{b}</li>)}
-            </ul>
-            {s.links && <p class="service-links">{s.links.map((l) => <a href={url(l.href)}>{l.label} →</a>)}</p>}
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="work">
-    <div class="container">
-      <span class="eyebrow">Selected work</span>
-      <div class="section-head">
-        <h2>Featured client projects</h2>
-        <a href={url('/work')}>All projects →</a>
-      </div>
-      <div class="grid grid-3">
-        {projects.map((p) => <ProjectCard project={p} />)}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="demos">
-    <div class="container">
-      <span class="eyebrow">Try it yourself</span>
-      <div class="section-head">
-        <h2>Automations you can run in your browser</h2>
-        <a href={url('/case-studies')}>All case studies →</a>
-      </div>
-      <p class="lede demos-lede">Sample businesses set up end to end in the tools teams already use. Fill in a form as the customer and watch every email, task and hand-off go out.</p>
-      <div class="grid grid-3">
-        {platforms.map((p) => (
-          <article class="card demo">
-            <span class="demo-kicker">{p.kicker}</span>
-            <h3><a href={url(p.href)}>{p.name}</a></h3>
-            <p class="muted">{p.tileBlurb}</p>
-            <span class="demo-cta" aria-hidden="true">Try it →</span>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="apps">
-    <div class="container">
-      <span class="eyebrow">Builds</span>
-      <div class="section-head">
-        <h2>Things I’ve built</h2>
-        <a href={url("/apps")}>AI Projects →</a>
-      </div>
-      <div class="grid grid-3">
-        {featuredApps.map((f) => <AppCard app={f.app} story={f.story} />)}
-      </div>
+      <ul class="does">
+        <li>
+          <h3>Run the work</h3>
+          <div>
+            <p>Project and operations management and executive support: planning, tracking and reporting, the inbox and the calendar, for one executive or a full department.</p>
+            <p class="does-links"><a href={url('/work/symplicity-design-projects')}>Project management at Symplicity →</a><a href={url('/work/data-trust-ceo-executive-assistant')}>Executive assistant case study →</a></p>
+          </div>
+        </li>
+        <li>
+          <h3>Build the systems</h3>
+          <div>
+            <p>CRM, automation and the tools teams already run on. Each of these is a working example you can run in your browser.</p>
+            <p class="does-links tools">{platforms.map((p) => <a href={url(p.href)}>{p.name}</a>)}<a href={url('/case-studies')}>All examples →</a></p>
+          </div>
+        </li>
+        <li>
+          <h3>Produce and ship</h3>
+          <div>
+            <p>Zoom webinars for 200+ attendees, livestream and video production, and websites and iPhone apps built by directing AI.</p>
+            <p class="does-links"><a href={url('/work/association-president-webinars-support')}>Webinar production case study →</a><a href={url('/apps')}>Apps and sites built with AI →</a></p>
+          </div>
+        </li>
+      </ul>
+      {upworkLive && <p class="history muted">Selected from 300+ contracts since 2015. <a href={site.links.upwork} target="_blank" rel="noopener">Full history on Upwork</a></p>}
     </div>
   </section>
 
@@ -153,62 +162,47 @@ const upworkLive = !site.links.upwork.includes('REPLACE');
 </Base>
 
 <style>
-  .demos-lede {
-    max-width: 60ch;
-    margin-bottom: 1.5rem;
-  }
-  .demo {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-  .demo-kicker {
-    font-size: 0.75rem;
+  /* Headings on this page: large, but at a medium weight. */
+  h1,
+  h2,
+  h3 {
     font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--text-muted);
   }
-  .demo h3 {
-    margin: 0;
+  h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    letter-spacing: -0.025em;
   }
-  .demo h3 a {
-    color: var(--text);
-  }
-  /* Stretched link: the whole card is the target. */
-  .demo h3 a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-  }
-  .demo p {
-    margin: 0;
-    flex: 1;
-  }
-  .demo-cta {
-    color: var(--accent);
-    font-weight: 600;
-    font-size: 0.95rem;
-  }
+
+  /* Hero: the claim on the left, an automation running on the right. */
   .hero {
-    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 4vw, 3rem);
+    padding-block: clamp(2rem, 5vw, 4rem) clamp(2.5rem, 5vw, 4rem);
     background:
-      radial-gradient(60% 50% at 80% 0%, var(--accent-soft) 0%, transparent 70%),
+      radial-gradient(60% 50% at 85% 0%, var(--accent-soft) 0%, transparent 70%),
       var(--bg);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+  @media (min-width: 1000px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 3.5rem;
+      align-items: center;
+    }
   }
   .who {
     display: flex;
     align-items: center;
-    gap: 0.9rem;
+    gap: 0.7rem;
     margin-bottom: 1.25rem;
   }
   .portrait {
-    width: 56px;
-    height: 56px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     object-fit: cover;
-    box-shadow: var(--shadow);
   }
   .avail {
     display: inline-flex;
@@ -227,108 +221,320 @@ const upworkLive = !site.links.upwork.includes('REPLACE');
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--success) 20%, transparent);
   }
   h1 {
-    max-width: 18ch;
-  }
-  /* The tagline always starts its own line; balance keeps single-word lines off phones. */
-  .accent {
-    color: var(--accent);
-    display: block;
+    font-size: clamp(2.1rem, 4vw, 2.95rem);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    margin-bottom: 1.25rem;
     text-wrap: balance;
   }
-  @media (max-width: 640px) {
-    h1 {
-      text-wrap: balance;
-    }
+  /* The second half of the sentence starts its own line, a tone quieter. */
+  .soft {
+    display: block;
+    color: var(--text-faint);
+    text-wrap: balance;
+  }
+  .hero .lede {
+    font-size: 1.1rem;
+    max-width: 52ch;
+    margin-bottom: 0;
   }
   .cta {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
     gap: 0.75rem;
-    margin: 1.75rem 0 2.25rem;
+    margin: 1.75rem 0 1.5rem;
   }
-  @media (max-width: 480px) {
-    .cta {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-    }
-    .cta .btn {
-      justify-content: center;
-    }
-  }
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
-    gap: 1rem;
+  .proof {
+    list-style: none;
     margin: 0;
-    padding-top: 1.75rem;
-    border-top: 1px solid var(--border);
-  }
-  .stats dt {
-    font-size: 0.8rem;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.25rem;
+    font-size: 0.9rem;
     color: var(--text-muted);
-    order: 2;
   }
-  .stats .note {
-    font-size: 0.72rem;
-    color: var(--text-faint);
+  .proof li {
     white-space: nowrap;
   }
-  /* Narrow columns: the note gets its own line, whole, without the dot. */
-  @media (max-width: 899px) {
-    .stats .note {
-      display: block;
-    }
-    .stats .note .sep {
-      display: none;
-    }
+  .proof strong {
+    color: var(--text);
+    font-weight: 650;
   }
-  .stats dd {
-    margin: 0;
-    font-size: 1.9rem;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
+  .demo-label {
+    margin: 0 0 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
   }
-  .stats div {
-    display: flex;
-    flex-direction: column;
-  }
-  /* The hero has no divider below it, so the first section starts closer than the rest
-     (about 110px below the stats on desktop instead of 180px). */
+
+  /* Trust: client names in one row, then one quote. */
   .hero + .section {
-    padding-top: clamp(2.5rem, 5vw, 4rem);
+    border-top: 1px solid var(--border);
+    padding-block: clamp(2.5rem, 5vw, 3.75rem);
   }
-  .services {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  .label {
+    margin: 0 0 1.25rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-faint);
   }
-  @media (min-width: 700px) {
-    .services {
-      grid-template-columns: repeat(2, 1fr);
+  .client-row {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1.5rem;
+  }
+  @media (min-width: 640px) {
+    .client-row {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
-  /* Cards in a row share row tracks (subgrid), so each list and link block starts on
-     the same line across the row. Grid margins don't collapse, so the list's top margin
-     goes (the description's bottom margin already spaces it). */
-  .service {
+  @media (min-width: 1000px) {
+    .client-row {
+      grid-template-columns: repeat(6, auto);
+      justify-content: space-between;
+    }
+  }
+  .client-row a {
     display: grid;
-    grid-row: span 4;
-    grid-template-rows: subgrid;
-    row-gap: 0;
-    align-content: start;
+    gap: 0.1rem;
+    color: inherit;
   }
-  .service ul {
-    margin: 0;
-    padding-left: 1.1rem;
+  .client-name {
+    font-size: 1.15rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .client-row a:hover .client-name {
+    color: var(--accent);
+  }
+  .client-meta {
+    font-size: 0.8rem;
     color: var(--text-muted);
-    font-size: 0.95rem;
+    text-wrap: balance;
   }
-  .service-links {
+  .pull {
+    margin: clamp(2.25rem, 5vw, 3.5rem) 0 0;
+    max-width: 62rem;
+  }
+  .pull blockquote {
+    margin: 0;
+    font-size: clamp(1.35rem, 2.9vw, 2.1rem);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    text-wrap: pretty;
+  }
+  .pull figcaption {
     display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-    margin: 0.75rem 0 0;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 1.1rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+  .pull figcaption strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .pull figcaption a {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Roles: dated rows, each one a link to its case study. */
+  .rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+  }
+  .rows a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.15rem 1rem;
+    align-items: baseline;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+    color: inherit;
+  }
+  .row-years {
+    grid-column: 1 / -1;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-faint);
+  }
+  .row-what {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.6rem;
+    align-items: baseline;
+  }
+  .row-what strong {
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .row-co {
+    color: var(--text-muted);
+  }
+  .row-go {
     font-size: 0.9rem;
     font-weight: 600;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .rows a:hover strong {
+    color: var(--accent);
+  }
+  @media (min-width: 700px) {
+    .rows a {
+      grid-template-columns: 8rem 1fr auto;
+      padding: 1.1rem 0;
+    }
+    .row-years {
+      grid-column: auto;
+    }
+  }
+
+  /* Builds: three apps, each a real screen rising out of its tile. */
+  .builds {
+    display: grid;
+    gap: 1rem;
+    grid-auto-flow: column;
+    grid-auto-columns: min(78%, 300px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    /* The row runs to the screen edges on phones so the next tile peeks in. */
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .builds::-webkit-scrollbar {
+    display: none;
+  }
+  @media (min-width: 760px) {
+    .builds {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-columns: auto;
+      overflow: visible;
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+  }
+  .build {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    scroll-snap-align: start;
+    border-radius: var(--radius);
+    background: var(--bg-muted);
+    overflow: hidden;
+    transition: transform 0.2s ease;
+  }
+  .build:hover {
+    transform: translateY(-3px);
+  }
+  .build-text {
+    padding: 1.25rem 1.25rem 0;
+  }
+  .build-kicker {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .build h3 {
+    margin: 0.3rem 0 0.35rem;
+    font-size: 1.3rem;
+    letter-spacing: -0.02em;
+  }
+  .build h3 a {
+    color: var(--text);
+  }
+  /* The whole tile is the link. */
+  .build h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .build p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    text-wrap: pretty;
+  }
+  .build-shot {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    height: 290px;
+    margin-top: 1.25rem;
+    overflow: hidden;
+  }
+
+  /* What I do: three lines, not six cards. */
+  .does {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+  }
+  .does li {
+    display: grid;
+    gap: 0.4rem 2rem;
+    padding: 1.4rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  @media (min-width: 800px) {
+    .does li {
+      grid-template-columns: 16rem 1fr;
+      align-items: baseline;
+    }
+  }
+  .does h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    letter-spacing: -0.02em;
+  }
+  .does p {
+    margin: 0;
+    color: var(--text-muted);
+    max-width: 62ch;
+    text-wrap: pretty;
+  }
+  .does-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.5rem;
+    margin-top: 0.6rem !important;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+  .does-links.tools {
+    gap: 0.3rem 1.1rem;
+  }
+  .history {
+    margin: 1.25rem 0 0;
+    font-size: 0.9rem;
+  }
+  .history a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
   }
 </style>

@@ -1,0 +1,371 @@
+---
+/**
+ * An automation running on the page: pick what arrives, and the steps play out one by one.
+ * The steps are real runs from the tool pages' simulators (src/lib/home-runs.ts).
+ *
+ * Without JavaScript, or with reduced motion, every step of the first run is simply shown.
+ * All three panels share one grid cell, so the box is as tall as the tallest from the start
+ * and nothing below it moves while a run plays or a tab changes.
+ */
+import { homeRuns } from '@/lib/home-runs';
+import { url } from '@/lib/url';
+
+const runs = homeRuns();
+---
+
+<div class="run" data-run>
+  <div class="run-bar">
+    <div class="run-tabs" role="tablist" aria-label="What arrives">
+      {runs.map((r, i) => (
+        <button type="button" role="tab" id={`run-tab-${r.id}`} aria-controls={`run-panel-${r.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-run-tab={r.id}>{r.tab}</button>
+      ))}
+    </div>
+    <button type="button" class="run-replay" data-run-replay aria-label="Play it again">
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2v3h-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      <span>Replay</span>
+    </button>
+  </div>
+  <div class="run-stage">
+    {runs.map((r, i) => (
+      <div class="run-panel" role="tabpanel" id={`run-panel-${r.id}`} aria-labelledby={`run-tab-${r.id}`} data-run-panel={r.id} data-active={i === 0 ? '' : undefined}>
+        <p class="run-trigger"><span class="run-at">{r.at}</span><span>{r.trigger}</span></p>
+        <ol class="run-steps">
+          {r.steps.map((s, k) => (
+            <li class={`run-step is-${s.kind}`} style={`--i:${k}`}>
+              <span class="run-when">{s.when}<span aria-hidden="true"> · </span>{s.who}</span>
+              <span class="run-msg">
+                {s.title && <strong>{s.title}</strong>}
+                <span>{s.body}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+        <p class="run-end" style={`--i:${r.steps.length}`}>
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor" opacity="0.18" /><path d="M4.8 8.3l2.1 2.1 4.3-4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <span>{r.end}</span>
+        </p>
+        <p class="run-more">
+          <a href={url(r.href)}>Run it yourself in {r.tool} →</a>
+          <span>{r.more}</span>
+        </p>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  // A build-processed script (not is:inline): the site's content-security policy only runs
+  // scripts the build has fingerprinted.
+  document.querySelectorAll<HTMLElement>('[data-run]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-run-tab]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-run-panel]')];
+    const active = () => panels.find((p) => p.hasAttribute('data-active'));
+    // Restart the CSS animations: drop the flag, let the browser notice, set it again.
+    const play = (panel: HTMLElement) => {
+      panel.removeAttribute('data-play');
+      void panel.offsetWidth;
+      panel.setAttribute('data-play', '');
+    };
+    const show = (id: string | undefined, focus = false) => {
+      tabs.forEach((t) => {
+        const on = t.dataset.runTab === id;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (on && focus) t.focus();
+      });
+      panels.forEach((p) => {
+        const on = p.dataset.runPanel === id;
+        p.toggleAttribute('data-active', on);
+        if (on) play(p);
+        else p.removeAttribute('data-play');
+      });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(t.dataset.runTab));
+      t.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        show(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length].dataset.runTab, true);
+      });
+    });
+    root.querySelector('[data-run-replay]')?.addEventListener('click', () => {
+      const p = active();
+      if (p) play(p);
+    });
+    // From here the steps wait, hidden, until the box is on screen.
+    root.setAttribute('data-ready', '');
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        const p = active();
+        if (p) play(p);
+        io.disconnect();
+      },
+      { threshold: 0.3 },
+    );
+    io.observe(root);
+  });
+</script>
+
+<style>
+  /* Always a dark surface, in both themes: it stages the run the way a product screen would. */
+  .run {
+    --r-bg: #10131a;
+    --r-elev: #1a1f29;
+    --r-line: #2a303c;
+    --r-text: #eef0f4;
+    --r-muted: #a0a8b6;
+    --r-accent: #8fb0ff;
+    --r-accent-bg: #1c2a4a;
+    --r-ok: #5ad29a;
+    --r-ok-bg: #16352a;
+    background: var(--r-bg);
+    color: var(--r-text);
+    border: 1px solid var(--r-line);
+    border-radius: 18px;
+    box-shadow: 0 30px 60px -32px rgb(15 30 70 / 0.5);
+    overflow: hidden;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+  :global(:root[data-theme='dark']) .run {
+    --r-bg: #151920;
+    --r-line: #2e3542;
+    box-shadow: 0 30px 60px -32px rgb(0 0 0 / 0.8);
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .run {
+      --r-bg: #151920;
+      --r-line: #2e3542;
+      box-shadow: 0 30px 60px -32px rgb(0 0 0 / 0.8);
+    }
+  }
+  .run-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.6rem 0.6rem 0.6rem 0.7rem;
+    border-bottom: 1px solid var(--r-line);
+  }
+  .run-tabs {
+    display: flex;
+    gap: 0.2rem;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .run-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .run-tabs button,
+  .run-replay {
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--r-muted);
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    padding: 0.4rem 0.75rem;
+    white-space: nowrap;
+    cursor: pointer;
+    /* Tabs and Replay are at least 36px tall. */
+    min-height: 36px;
+  }
+  .run-tabs button:hover,
+  .run-replay:hover {
+    color: var(--r-text);
+  }
+  .run-tabs button[aria-selected='true'] {
+    color: var(--r-text);
+    background: var(--r-elev);
+    box-shadow: inset 0 0 0 1px var(--r-line);
+  }
+  .run-tabs button:focus-visible,
+  .run-replay:focus-visible,
+  .run-more a:focus-visible {
+    outline: 2px solid var(--r-accent);
+    outline-offset: 2px;
+  }
+  .run-replay {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex: none;
+  }
+  .run-stage {
+    display: grid;
+  }
+  .run-panel {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.1rem 1.1rem;
+    visibility: hidden;
+  }
+  .run-panel[data-active] {
+    visibility: visible;
+  }
+  .run-trigger {
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+    margin: 0 0 0.9rem;
+    font-weight: 600;
+    text-wrap: pretty;
+  }
+  .run-at {
+    flex: none;
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--r-bg);
+    background: var(--r-text);
+    border-radius: 6px;
+    padding: 0.1rem 0.4rem;
+  }
+  .run-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 1.15rem;
+    display: grid;
+    gap: 0.7rem;
+    /* The rail the dots sit on. */
+    border-left: 2px solid var(--r-line);
+    margin-left: 0.3rem;
+  }
+  .run-step {
+    position: relative;
+    display: grid;
+    gap: 0.25rem;
+  }
+  .run-step::before {
+    content: '';
+    position: absolute;
+    left: calc(-1.15rem - 6px);
+    top: 0.3rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--r-accent);
+    box-shadow: 0 0 0 3px var(--r-bg);
+  }
+  .run-step.is-in::before,
+  .run-step.is-person::before {
+    background: var(--r-ok);
+  }
+  .run-when {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--r-muted);
+  }
+  .run-msg {
+    display: grid;
+    gap: 0.1rem;
+    justify-self: start;
+    max-width: 100%;
+    padding: 0.5rem 0.7rem;
+    border-radius: 12px;
+    background: var(--r-elev);
+    border: 1px solid var(--r-line);
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+  .run-msg strong {
+    font-weight: 650;
+  }
+  /* Going out to the customer. */
+  .is-out .run-msg {
+    background: var(--r-accent-bg);
+    border-color: transparent;
+  }
+  /* Coming back from the customer: on the right, like a reply. */
+  .is-in .run-when {
+    justify-self: end;
+  }
+  .is-in .run-msg {
+    justify-self: end;
+    background: var(--r-ok-bg);
+    border-color: transparent;
+  }
+  /* A field change: one line, "Change due date  1 day after trigger date". */
+  .is-change .run-msg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 0.5rem;
+  }
+  .is-change .run-msg span {
+    color: var(--r-muted);
+  }
+  .is-person .run-msg {
+    border-style: dashed;
+    background: transparent;
+  }
+  .run-end {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    margin: 0.95rem 0 0;
+    color: var(--r-ok);
+    font-weight: 600;
+    text-wrap: pretty;
+  }
+  .run-end svg {
+    flex: none;
+    margin-top: 0.15rem;
+  }
+  .run-more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.9rem;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: auto 0 0;
+    padding-top: 0.9rem;
+    font-size: 0.82rem;
+    color: var(--r-muted);
+  }
+  .run-more a {
+    color: var(--r-accent);
+    font-weight: 650;
+    font-size: 0.9rem;
+  }
+  .run-more a:hover {
+    color: var(--r-text);
+  }
+
+  /* Playing. Until the box is on screen the steps wait, hidden; then each one arrives in turn. */
+  @media (prefers-reduced-motion: no-preference) {
+    .run[data-ready] .run-panel:not([data-play]) .run-step,
+    .run[data-ready] .run-panel:not([data-play]) .run-end {
+      opacity: 0;
+    }
+    .run-panel[data-play] .run-step,
+    .run-panel[data-play] .run-end {
+      animation: run-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-delay: calc(var(--i) * 0.75s + 0.35s);
+    }
+    @keyframes run-in {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  }
+  @media (max-width: 520px) {
+    .run-replay span {
+      display: none;
+    }
+    .run-replay {
+      padding-inline: 0.6rem;
+    }
+    .run-panel {
+      padding: 0.9rem 0.9rem 1rem;
+    }
+  }
+</style>
