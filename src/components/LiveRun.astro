@@ -32,7 +32,7 @@ const runs = homeRuns();
         <ol class="run-steps">
           {r.steps.map((s, k) => (
             <li class={`run-step is-${s.kind}`} style={`--i:${k}`}>
-              <span class="run-when">{s.when}<span aria-hidden="true"> · </span>{s.who}</span>
+              <span class="run-when">{s.when} · {s.who}</span>
               <span class="run-msg">
                 {s.title && <strong>{s.title}</strong>}
                 <span>{s.body}</span>
