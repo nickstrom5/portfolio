@@ -47,6 +47,10 @@ const runs = homeRuns();
         <p class="run-more">
           <a href={url(r.href)}>Run it yourself in {r.tool} →</a>
           <span>{r.more}</span>
+          <button type="button" class="run-replay run-replay-foot" data-run-replay>
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2v3h-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            Replay
+          </button>
         </p>
       </div>
     ))}
@@ -88,10 +92,12 @@ const runs = homeRuns();
         show(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length].dataset.runTab, true);
       });
     });
-    root.querySelector('[data-run-replay]')?.addEventListener('click', () => {
-      const p = active();
-      if (p) play(p);
-    });
+    root.querySelectorAll('[data-run-replay]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const p = active();
+        if (p) play(p);
+      }),
+    );
     // From here the steps wait, hidden, until the box is on screen.
     root.setAttribute('data-ready', '');
     const io = new IntersectionObserver(
@@ -357,15 +363,38 @@ const runs = homeRuns();
       }
     }
   }
+  .run-replay-foot {
+    display: none;
+  }
+  /* Phones: the three tabs share the bar, and Replay sits at the foot of the panel. */
   @media (max-width: 520px) {
-    .run-replay span {
+    .run-bar {
+      padding: 0.5rem;
+    }
+    .run-bar > .run-replay {
       display: none;
     }
-    .run-replay {
+    .run-tabs {
+      flex: 1;
+      justify-content: space-between;
+    }
+    .run-tabs button {
+      padding-inline: 0.6rem;
+      font-size: 0.8rem;
+    }
+    .run-replay-foot {
+      display: inline-flex;
+      margin-left: -0.6rem;
       padding-inline: 0.6rem;
     }
+    .run-more {
+      justify-content: flex-start;
+    }
+    .run-more span {
+      flex-basis: 100%;
+    }
     .run-panel {
-      padding: 0.9rem 0.9rem 1rem;
+      padding: 0.9rem 0.9rem 0.8rem;
     }
   }
 </style>

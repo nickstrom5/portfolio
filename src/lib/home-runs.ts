@@ -61,7 +61,7 @@ function ghlRun(): HomeRun {
     });
   return {
     id: 'ghl',
-    tab: 'A new lead',
+    tab: 'New lead',
     tool: 'GoHighLevel',
     at: noBreak(ghlTime(run.start)),
     trigger: `${lead} fills in ${c.business.name}’s website form.`,
@@ -90,7 +90,7 @@ function clickupRun(): HomeRun {
     });
   return {
     id: 'clickup',
-    tab: 'A project request',
+    tab: 'Project request',
     tool: 'ClickUp',
     at: noBreak(clickupTime(run.start)),
     trigger: `${proc.scenarios[0].task.name} sends ${c.workspace.name}’s Form.`,
@@ -115,7 +115,7 @@ function asanaRun(): HomeRun {
   });
   return {
     id: 'asana',
-    tab: 'A creative request',
+    tab: 'Creative request',
     tool: 'Asana',
     at: noBreak(asanaTime(run.start)),
     trigger: `${requester} submits “${scenario.task.name}” to ${c.org.name}’s creative team.`,

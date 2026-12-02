@@ -20,12 +20,12 @@ const pull = testimonials.find((t) => 'pull' in t && t.pull) ?? testimonials[0];
 // Client roles that have a case study, newest first: what a recruiter scans for.
 const roleRows = roles.filter((r) => r.slug && !r.staff).slice(0, 5);
 // Three apps, each shown by a real screenshot of its main screen.
-const buildShots: Record<string, string> = {
-  eatsranked: '/showcase/eatsranked-chicago-map.jpg',
-  goodwalk: '/showcase/goodwalk-iphone-home.jpg',
-  cartworth: '/showcase/cartworth-iphone-compare.jpg',
+const buildShots: Record<string, { image: string; alt: string }> = {
+  eatsranked: { image: '/showcase/eatsranked-chicago-map.jpg', alt: 'Chicago Restaurants: Ranked on iPhone: a street map of Chicago with a graded pin on each restaurant.' },
+  goodwalk: { image: '/showcase/goodwalk-iphone-home.jpg', alt: 'Good Walk on iPhone: “Rex wants more”, a ring around the dog’s picture and 25 of 60 minutes walked today.' },
+  cartworth: { image: '/showcase/cartworth-iphone-compare.jpg', alt: 'Cartworth on iPhone: basmati rice at $1.00 a pound, and the cheapest match at each nearby store.' },
 };
-const builds = showcase.flatMap((p) => (buildShots[p.id] ? [{ id: p.id, name: p.name, kicker: p.kicker, line: p.tileBlurb, image: buildShots[p.id] }] : []));
+const builds = showcase.flatMap((p) => (buildShots[p.id] ? [{ id: p.id, name: p.name, kicker: p.kicker, line: p.tileBlurb, ...buildShots[p.id] }] : []));
 // The four facts under the buttons, as one line instead of four blocks.
 const proof = [
   { strong: site.stats[0].value, rest: 'contracts' },
@@ -117,8 +117,8 @@ const proof = [
               <h3><a href={url(`/apps#${b.id}`)}>{b.name}</a></h3>
               <p>{b.line}</p>
             </div>
-            <div class="build-shot" aria-hidden="true">
-              <Phone screen="image" image={url(b.image)} alt="" size="sm" />
+            <div class="build-shot">
+              <Phone screen="image" image={url(b.image)} alt={b.alt} size="sm" />
             </div>
           </article>
         ))}
@@ -187,8 +187,8 @@ const proof = [
   }
   @media (min-width: 1000px) {
     .hero-grid {
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: 3.5rem;
+      grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.86fr);
+      gap: 3rem;
       align-items: center;
     }
   }
@@ -388,6 +388,10 @@ const proof = [
   .row-co {
     color: var(--text-muted);
   }
+  .row-what strong,
+  .row-co {
+    text-wrap: balance;
+  }
   .row-go {
     font-size: 0.9rem;
     font-weight: 600;
@@ -451,6 +455,8 @@ const proof = [
     padding: 1.25rem 1.25rem 0;
   }
   .build-kicker {
+    display: block;
+    text-wrap: balance;
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.06em;
@@ -533,6 +539,7 @@ const proof = [
     font-size: 0.9rem;
   }
   .history a {
+    white-space: nowrap;
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.18em;
