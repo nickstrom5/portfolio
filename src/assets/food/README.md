@@ -14,5 +14,14 @@ the same `--name` and delete the old file first.
 
 In `src/data/food.json`, give each photo a title, a one-line note and alt text.
 Photos listed there appear first, in that order; any others follow, newest first.
+
+A photo can carry a second one, for a before and after. Add both with the script,
+then name the second under the first photo's entry:
+
+    "hover": { "file": "round-braided-challah-baked.jpg", "caption": "Out of the oven.", "alt": "…" }
+
+Pointing at the tile shows the second photo, and the full-size view steps through
+both (the only way a phone reaches it). The second photo gets no tile of its own.
+
 The build, `npm run qa` and every commit fail if any image in the repo still
 carries metadata (`npm run photos:check` runs the same check).
