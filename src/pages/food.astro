@@ -15,7 +15,8 @@ import food from '@/data/food.json';
 
 // Per-photo title, one-line note and alt text; photos listed here come first, in this order.
 type Second = { file: string; caption?: string; alt?: string };
-type Entry = { title?: string; note?: string; alt?: string; hover?: Second };
+// crop: which part of a tall photo the square tile shows (the middle unless said).
+type Entry = { title?: string; note?: string; alt?: string; hover?: Second; crop?: 'high' | 'low' };
 const entries = food.photos as Record<string, Entry>;
 const order = Object.keys(entries);
 
@@ -47,7 +48,7 @@ const photos = await Promise.all(
     // enlarge, so a fixed width is safe for small photos.
     const h = e.hover;
     const second = h && { img: byFile.get(h.file)!, full: await large(byFile.get(h.file)!), alt: h.alt ?? `${title}, second photo`, caption: h.caption ?? title };
-    return { file, date, title, note: e.note ?? '', alt: e.alt ?? title, img, full: await large(img), second };
+    return { file, date, title, note: e.note ?? '', alt: e.alt ?? title, img, full: await large(img), second, crop: e.crop };
   }),
 );
 // Listed photos in food.json order, then the rest newest first.
@@ -75,7 +76,7 @@ const preview = photos[0]
         <ul class="gallery" data-gallery>
           {photos.map((p, i) => (
             <li>
-              <a href={p.full} data-full data-caption={p.note ? `${p.title}. ${p.note}` : p.title} data-second={p.second?.full} data-second-caption={p.second?.caption}>
+              <a href={p.full} class:list={[p.crop && `crop-${p.crop}`]} data-full data-caption={p.note ? `${p.title}. ${p.note}` : p.title} data-second={p.second?.full} data-second-caption={p.second?.caption}>
                 <Image src={p.img} alt={p.alt} widths={[320, 640]} sizes="(max-width: 640px) 50vw, 300px" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
                 {p.second && (
                   <>
@@ -193,6 +194,13 @@ const preview = photos[0]
     aspect-ratio: 1;
     object-fit: cover;
     transition: transform 0.2s ease;
+  }
+  /* A tall photo whose subject sits above or below the middle. */
+  .gallery .crop-high img {
+    object-position: 50% 15%;
+  }
+  .gallery .crop-low img {
+    object-position: 50% 85%;
   }
   .gallery a:hover img {
     transform: scale(1.03);

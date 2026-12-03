@@ -23,5 +23,8 @@ then name the second under the first photo's entry:
 Pointing at the tile shows the second photo, and the full-size view steps through
 both (the only way a phone reaches it). The second photo gets no tile of its own.
 
+The tiles are square and show the middle of each photo. If the dish sits above or
+below the middle of a tall photo, add `"crop": "high"` or `"crop": "low"` to its entry.
+
 The build, `npm run qa` and every commit fail if any image in the repo still
 carries metadata (`npm run photos:check` runs the same check).

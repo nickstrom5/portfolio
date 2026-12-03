@@ -1,7 +1,7 @@
 {
   "eyebrow": "Portfolio",
   "title": "Some food I’ve made",
-  "intro": "Baking and pasta samples.",
+  "intro": "Baking, pasta and grilling samples.",
   "description": "Food portfolio by Nick Soderstrom.",
   "photos": {
     "salmon-en-croute.jpg": {
@@ -27,7 +27,14 @@
     "tavern-style-pizza.jpg": {
       "title": "Tavern-style pizza",
       "note": "Thin, crisp crust with cheese and pepperoni to the edge.",
-      "alt": "Thin-crust tavern-style pizza with cupped pepperoni, browned to the edge, held up on a wooden peel"
+      "alt": "Thin-crust tavern-style pizza with cupped pepperoni, browned to the edge, held up on a wooden peel",
+      "crop": "high"
+    },
+    "grilled-chicken-souvlaki.jpg": {
+      "title": "Grilled chicken souvlaki",
+      "note": "Chicken skewers, grilled by the lake.",
+      "alt": "Four grilled chicken souvlaki skewers on an orange plate beside a portable grill, with Lake Michigan and the Chicago skyline behind",
+      "crop": "low"
     },
     "sourdough-pumpkin-loaf.jpg": {
       "title": "Sourdough pumpkin loaf",
