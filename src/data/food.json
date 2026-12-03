@@ -4,6 +4,31 @@
   "intro": "Baking and pasta samples.",
   "description": "Food portfolio by Nick Soderstrom.",
   "photos": {
+    "salmon-en-croute.jpg": {
+      "title": "Salmon en croûte",
+      "note": "Salmon baked in puff pastry, on creamed leeks.",
+      "alt": "A slice of salmon en croûte with golden, scored puff pastry, on creamed leeks in a blue and white patterned bowl"
+    },
+    "green-lasagna.jpg": {
+      "title": "Green lasagna",
+      "note": "Homemade pasta, béchamel and a four‑meat sauce.",
+      "alt": "A tall square of lasagna: green pasta sheets layered with shredded meat sauce and béchamel, browned on top, on a patterned plate"
+    },
+    "round-braided-challah.jpg": {
+      "title": "Round braided challah",
+      "note": "Braided by hand and glazed, before and after the oven.",
+      "alt": "Unbaked round braided challah, glazed, on a baking mat",
+      "hover": {
+        "file": "round-braided-challah-baked.jpg",
+        "caption": "Round braided challah, out of the oven.",
+        "alt": "The same challah baked, deep golden brown and glossy, on a baking tray"
+      }
+    },
+    "tavern-style-pizza.jpg": {
+      "title": "Tavern-style pizza",
+      "note": "Thin, crisp crust with cheese and pepperoni to the edge.",
+      "alt": "Thin-crust tavern-style pizza with cupped pepperoni, browned to the edge, held up on a wooden peel"
+    },
     "sourdough-pumpkin-loaf.jpg": {
       "title": "Sourdough pumpkin loaf",
       "note": "Home-baked sourdough, shaped and scored by hand.",
@@ -13,11 +38,6 @@
       "title": "Homemade bagels",
       "note": "Baked on a pizza steel.",
       "alt": "Eight homemade bagels topped with sesame, poppy and everything seasoning, cooling on a wire rack"
-    },
-    "round-braided-challah.jpg": {
-      "title": "Round braided challah",
-      "note": "Braided by hand, glazed and ready for the oven.",
-      "alt": "Unbaked round braided challah, glazed, on a baking mat"
     },
     "handmade-filled-pasta.jpg": {
       "title": "Handmade filled pasta",
