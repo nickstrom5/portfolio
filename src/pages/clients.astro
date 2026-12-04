@@ -1,50 +1,50 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '@/layouts/Base.astro';
-import ProjectCard from '@/components/ProjectCard.astro';
+import ProofLine from '@/components/ProofLine.astro';
 import clients from '@/data/clients.json';
 import testimonials from '@/data/testimonials.json';
-import Testimonial from '@/components/Testimonial.astro';
 import { site } from '@/data/site';
 import { url } from '@/lib/url';
+import { displayTitle } from '@/lib/keep-whole';
 
 const featured = clients.filter((c) => c.featured);
-// The newest client case studies (not the featured long-term roles above), so this
-// section stays current whenever a case study is added.
+// The newest client case studies that are not one of the featured clients above, so this list
+// stays current whenever a case study is added. Within a year, operations and project work
+// lead and the newest write-up comes first.
 const featuredSlugs = new Set(featured.map((c) => c.slug));
+const lead = ['operations', 'consulting', 'automation', 'video', 'admin'];
+const rank = (category: string) => (lead.includes(category) ? lead.indexOf(category) : lead.length);
 const recent = (await getCollection('projects', ({ data, id }) => !data.hidden && data.source !== 'personal' && !featuredSlugs.has(id)))
-  .sort((a, b) => b.data.year - a.data.year || +(b.data.updated ?? b.data.published ?? 0) - +(a.data.updated ?? a.data.published ?? 0))
-  .slice(0, 9);
+  .sort(
+    (a, b) =>
+      b.data.year - a.data.year ||
+      rank(a.data.category) - rank(b.data.category) ||
+      +(b.data.updated ?? b.data.published ?? 0) - +(a.data.updated ?? a.data.published ?? 0),
+  )
+  .slice(0, 6);
 const upworkLive = !site.links.upwork.includes('REPLACE');
-// Full rows only: a multiple of 12 fills the grid evenly at 1, 2, 3 or 4 columns.
-// Overflow drops the last entries of testimonials.json, whose order is the display order.
-const feedback = testimonials.slice(0, Math.max(12, Math.floor(testimonials.length / 12) * 12));
-const sectors = [
-  'Federal research institutions',
-  'Major universities',
-  'Large corporations',
-  'Startups',
-  'Nonprofits',
-  'Agencies',
-];
+// Three reviews set large (marked "featured" in testimonials.json); the rest sit behind one line.
+// Every review is verbatim. A review with a case study can name the one sentence to show large
+// (pullQuote); the whole review is on that case study.
+const said = testimonials.filter((t) => 'featured' in t && t.featured);
+const more = testimonials.filter((t) => !said.includes(t));
+// The last two words of a quote stay together, so none ends on a single word.
+const tied = (s: string) => s.replace(/ (\S+)$/, '\u00a0$1');
+const shown = (t: (typeof testimonials)[number]) => tied(('pullQuote' in t && t.pullQuote) || t.quote);
+const fives = testimonials.filter((t) => t.rating === 5).length;
+const others = testimonials.filter((t) => t.rating !== 5).map((t) => t.rating.toFixed(1));
 ---
 
 <Base title="Clients: SPARC, BARBRI, Rippling and more" description="Who Nick Soderstrom has worked with: SPARC.science, Symplicity, BARBRI, Rippling, Blackdove Art and OFFX, plus client feedback from 300+ contracts since 2015.">
-  <section class="section">
+  <section class="section intro">
     <div class="container">
-      <span class="eyebrow">Clients</span>
+      <span class="eyebrow">Work</span>
       <h1>Who I’ve worked with</h1>
       <p class="lede">
-        A few of the companies I’ve spent the most time with. They’re a small slice of the 300+ contracts I’ve completed since 2015, {site.upworkJobs} of them on Upwork, across {sectors.slice(0, -1).join(', ').toLowerCase()} and {sectors.at(-1)!.toLowerCase()}. The full case studies, featured roles and recent contracts are on the <a href={url('/work')}>Work page</a>.
+        The clients I’ve worked with longest, my newest contracts and what clients said about the work, since 2015. For everything else, see <a href={url('/work')}>all case studies</a>.
       </p>
-      <dl class="stats">
-        {site.stats.map((s) => (
-          <div>
-            <dd>{s.value}</dd>
-            <dt>{s.label}{'note' in s && s.note && <span class="note"><span class="sep" aria-hidden="true"> · </span>{s.note}</span>}</dt>
-          </div>
-        ))}
-      </dl>
+      <ProofLine />
     </div>
   </section>
 
@@ -53,27 +53,21 @@ const sectors = [
       <div class="section-head">
         <h2>Featured clients</h2>
       </div>
-      <ul class="clients">
+      <ol class="rows detailed">
         {featured.map((c) => (
-          <li class="card client" id={c.slug}>
-            {'logo' in c && c.logo ? (
-              <img class="mark mark-img" src={url(c.logo)} alt="" width="52" height="52" loading="lazy" decoding="async" />
-            ) : (
-              <div class="mark" aria-hidden="true">{c.initials}</div>
-            )}
-            <div class="body">
-              <h3>{c.name}</h3>
-              <p class="meta muted">{c.industry} <span class="period">{c.period}</span></p>
-              <p class="role">{c.role}</p>
-              <p class="blurb muted">{c.blurb}</p>
-              <div class="foot">
-                <span class="tag scale">{c.scale}</span>
-                {c.slug && <a href={url(`/work/${c.slug}`)}>{c.name} case study →</a>}
-              </div>
-            </div>
+          <li id={c.slug}>
+            <a href={url(`/work/${c.slug}`)}>
+              <span class="row-years">{c.period}<span class="row-sub">{c.scale}</span></span>
+              <span class="row-what">
+                <strong>{c.name}</strong>
+                <span class="row-co">{c.role}&nbsp;· {c.industry}</span>
+                <span class="row-note">{c.blurb}</span>
+              </span>
+              <span class="row-go">Case study <span aria-hidden="true">→</span></span>
+            </a>
           </li>
         ))}
-      </ul>
+      </ol>
     </div>
   </section>
 
@@ -83,22 +77,59 @@ const sectors = [
         <h2>Recent engagements</h2>
         <a href={url('/work')}>All client work →</a>
       </div>
-      <div class="grid grid-3">
-        {recent.map((p) => <ProjectCard project={p} />)}
-      </div>
+      <ol class="rows detailed">
+        {recent.map((p) => (
+          <li>
+            <a href={url(`/work/${p.id}`)}>
+              <span class="row-years">{p.data.year}</span>
+              <span class="row-what">
+                <strong>{displayTitle(p.data.title)}</strong>
+                <span class="row-note row-tools">{p.data.stack.slice(0, 3).map((s, i, all) => <><span>{s}{i < all.length - 1 && ' ·'}</span>{' '}</>)}</span>
+              </span>
+              <span class="row-go">Case study <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <h2>Client feedback</h2>
+        <h2>What clients said</h2>
         {upworkLive && <a href={site.links.upwork} target="_blank" rel="noopener">All reviews on Upwork →</a>}
       </div>
-      <p class="lede">Verbatim from Upwork contracts. Upwork shows clients by first name only, so they’re identified by the contract here.</p>
-      <div class="grid grid-3 feedback">
-        {feedback.map((t) => <Testimonial {...t} />)}
+      <div class="said">
+        {said.map((t) => (
+          <figure>
+            <blockquote>“{shown(t)}”</blockquote>
+            <figcaption>
+              <strong>{t.contract}</strong>
+              <span class="facts">{t.hours && t.hours >= 100 && <>{t.hours.toLocaleString()}&nbsp;hours&nbsp;· </>}{t.period}</span>
+            </figcaption>
+          </figure>
+        ))}
       </div>
+      {more.length > 0 && (
+        <details class="more">
+          <summary>{more.length} more reviews</summary>
+          <div class="more-list">
+            {more.map((t) => (
+              <figure>
+                <blockquote>“{tied(t.quote)}”</blockquote>
+                <figcaption>
+                  <strong>{t.contract}</strong>
+                  <span class="facts">{t.period}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </details>
+      )}
+      <p class="fine muted">
+        Verbatim from Upwork, which shows clients by first name only, so each is named by its contract. {fives} of the {testimonials.length} are rated 5.0{others.length > 0 && ` and the ${others.length === 1 ? 'other' : 'rest'} ${others.join(', ')}`}.
+      </p>
     </div>
   </section>
 
@@ -111,181 +142,104 @@ const sectors = [
         </p>
       </div>
       <div class="band-actions">
-        <a class="btn btn-primary" href={url('/contact')}>Start a project</a>
+        <a class="btn btn-primary" href={url('/contact')}>Get in touch</a>
         {upworkLive && <a class="btn btn-secondary" href={site.links.upwork} target="_blank" rel="noopener">View Upwork profile</a>}
-        <a class="btn btn-secondary" href={url('/work#contracts')}>Recent contract titles</a>
       </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
-    gap: 1rem;
-    margin: 2rem 0 0;
-    padding-top: 1.5rem;
+  .intro .lede {
+    margin-bottom: 1.5rem;
+  }
+  /* Reviews: the client's words carry the section. No stars, counters or badges. */
+  .said {
     border-top: 1px solid var(--border);
   }
-  .stats div {
-    display: flex;
-    flex-direction: column;
-  }
-  .stats dd {
+  .said figure {
     margin: 0;
-    font-size: 1.8rem;
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
+    padding: 1.6rem 0;
+    border-bottom: 1px solid var(--border);
   }
-  .stats dt {
-    font-size: 0.8rem;
+  .said blockquote {
+    margin: 0;
+    max-width: 50rem;
+    font-size: clamp(1.15rem, 2.1vw, 1.45rem);
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    text-wrap: pretty;
+  }
+  figcaption {
+    margin-top: 0.7rem;
+    font-size: 0.9rem;
     color: var(--text-muted);
+    text-wrap: balance;
   }
-  .stats .note {
-    color: var(--text-faint);
+  figcaption strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+  /* The contract name, then hours and year: on one line where they fit, the facts on their own
+     line on a phone so a long name never wraps into them. */
+  .facts {
+    display: block;
+  }
+  @media (min-width: 700px) {
+    .facts {
+      display: inline;
+    }
+    .facts::before {
+      content: '\00a0· ';
+    }
+  }
+  /* Each tool in an engagement row stays whole, with its dot: a wrap never splits one or starts
+     a line with "·", and two lines share the tools evenly so none sits alone. */
+  .row-tools {
+    text-wrap: balance;
+  }
+  .row-tools span {
     white-space: nowrap;
   }
-  /* Narrow columns: the note gets its own line, whole, without the dot (as on Home). */
-  @media (max-width: 899px) {
-    .stats .note {
-      display: block;
-    }
-    .stats .note .sep {
-      display: none;
-    }
+  /* The other reviews, one line until opened. */
+  .more {
+    border-bottom: 1px solid var(--border);
   }
-  .clients {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-    gap: 1.25rem;
-  }
-  .client {
-    display: flex;
-    gap: 1rem;
-    scroll-margin-top: 10px;
-  }
-  .mark {
-    flex: none;
-    width: 52px;
-    height: 52px;
-    border-radius: 12px;
-    display: grid;
-    place-items: center;
-    font-weight: 800;
+  .more summary {
+    padding: 1rem 0;
     font-size: 0.95rem;
-    letter-spacing: 0.02em;
-    color: #fff;
-    background: linear-gradient(135deg, var(--accent-btn), var(--accent-btn-hover));
-  }
-  @media (max-width: 640px) {
-    .client {
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-    .mark {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-    }
-  }
-  /* The client's own logo, in the same rounded square. */
-  .mark-img {
-    display: block;
-    object-fit: cover;
-    background: #fff;
-    /* A hairline ring keeps a white logo tile visible on the light card. */
-    box-shadow: 0 0 0 1px var(--border);
-  }
-  .mark.alt {
-    background: var(--bg-muted);
-    color: var(--text-muted);
-    border: 1px solid var(--border);
-  }
-  .body {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    min-width: 0;
-  }
-  /* Side by side, cards in a row share row tracks (subgrid, as on the project cards): role and
-     blurb start on the same line even when one card's role wraps. */
-  @media (min-width: 641px) {
-    .client {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      grid-row: span 5;
-      grid-template-rows: subgrid;
-      column-gap: 1rem;
-      row-gap: 0.25rem;
-    }
-    .mark {
-      grid-row: 1 / span 5;
-    }
-    .body {
-      display: contents;
-    }
-    .body > * {
-      grid-column: 2;
-    }
-  }
-  /* The years get their own line on every card, so none ends a line on a dangling "·". */
-  .period {
-    display: block;
-  }
-  h3 {
-    margin: 0;
-    font-size: 1.15rem;
-  }
-  .meta,
-  .blurb {
-    margin: 0;
-    font-size: 0.9rem;
-  }
-  .role {
-    margin: 0;
     font-weight: 600;
-    font-size: 0.95rem;
-  }
-  .blurb {
-    flex: 1;
-    margin-top: 0.25rem;
-  }
-  /* Hours or years first, then the case study link: the same layout on every card. */
-  .foot {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
-    margin-top: 0.75rem;
-    font-size: 0.9rem;
-    font-weight: 600;
-  }
-  .scale {
-    background: var(--accent-soft);
     color: var(--accent);
-    border-color: transparent;
-    font-weight: 600;
-    white-space: nowrap;
+    cursor: pointer;
+    width: fit-content;
   }
-  /* A wall of reviews: each card is as tall as its own quote, stacked in columns. In
-     rows, a one-line "Great work!" sat in a card as tall as the longest quote beside it. */
-  .feedback {
-    display: block;
-    columns: 3 300px;
-    column-gap: 1.25rem;
-    margin-top: 1.5rem;
+  .more-list {
+    columns: 2 22rem;
+    column-gap: 3rem;
+    padding: 0.25rem 0 0.75rem;
   }
-  .feedback > :global(figure) {
+  .more-list figure {
+    margin: 0 0 1.4rem;
     break-inside: avoid;
-    margin-bottom: 1.25rem;
   }
+  .more-list blockquote {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .more-list figcaption {
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+  }
+  .fine {
+    margin: 1rem 0 0;
+    max-width: 62ch;
+    font-size: 0.85rem;
+    text-wrap: pretty;
+  }
+
   .band {
     background: var(--bg-muted);
   }

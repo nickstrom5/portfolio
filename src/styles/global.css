@@ -274,6 +274,98 @@ p {
   margin: 0;
 }
 
+/* Hairline rows: a dated list where each row is one link (roles on the home page, clients and
+   engagements on Work). Years on the left, what it was in the middle, where the link goes on
+   the right. On a phone the years sit on their own line above. */
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+.rows a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.15rem 1rem;
+  align-items: baseline;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+  color: inherit;
+}
+.row-years {
+  grid-column: 1 / -1;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-faint);
+}
+.row-what {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.6rem;
+  align-items: baseline;
+}
+.row-what strong {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.row-co {
+  color: var(--text-muted);
+}
+.row-what strong,
+.row-co {
+  text-wrap: balance;
+}
+.row-go {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.rows a:hover strong {
+  color: var(--accent);
+}
+/* A second fact with the years (hours, or how long): beside them on a phone, under them on a
+   wide screen. */
+.row-sub::before {
+  content: ' · ';
+}
+/* One plain line under the name. */
+.row-note {
+  flex-basis: 100%;
+  margin-top: 0.2rem;
+  max-width: 62ch;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+/* Rows that carry a note: on a phone the text takes the full width and the link goes under it. */
+.rows.detailed a {
+  grid-template-columns: 1fr;
+}
+.rows.detailed .row-go {
+  margin-top: 0.35rem;
+}
+@media (min-width: 700px) {
+  .rows a,
+  .rows.detailed a {
+    grid-template-columns: 8rem 1fr auto;
+    padding: 1.1rem 0;
+  }
+  .row-years {
+    grid-column: auto;
+  }
+  .row-sub {
+    display: block;
+  }
+  .row-sub::before {
+    content: none;
+  }
+  .rows.detailed .row-go {
+    margin-top: 0;
+  }
+}
+
 .placeholder-badge {
   position: absolute;
   top: 0.75rem;
