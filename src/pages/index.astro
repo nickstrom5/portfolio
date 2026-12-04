@@ -24,7 +24,7 @@ const pullText = ('pullQuote' in pull && pull.pullQuote) || pull.quote;
 const roleRows = roles.filter((r) => r.slug && !r.staff).slice(0, 5);
 // Three apps, each shown by a real screenshot of its main screen.
 const buildShots: Record<string, { image: string; alt: string }> = {
-  eatsranked: { image: '/showcase/eatsranked-chicago-map.jpg', alt: 'Chicago Restaurants: Ranked on iPhone: a street map of Chicago with a graded pin on each restaurant.' },
+  eatsranked: { image: '/showcase/eatsranked-chicago-home.jpg', alt: 'Chicago Restaurants: Ranked on iPhone: the home screen, with a search field and boards for Top Ranked, Cleanest Kitchens, Hot Dogs & Beef and Michelin & Beard.' },
   goodwalk: { image: '/showcase/goodwalk-iphone-home.jpg', alt: 'Good Walk on iPhone: “Rex wants more”, a ring around the dog’s picture and 25 of 60 minutes walked today.' },
   cartworth: { image: '/showcase/cartworth-iphone-compare.jpg', alt: 'Cartworth on iPhone: basmati rice at $1.00 a pound, and the cheapest match at each nearby store.' },
 };

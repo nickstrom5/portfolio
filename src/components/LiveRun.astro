@@ -3,7 +3,8 @@
  * An automation running on the page: pick what arrives, and the steps play out one by one.
  * The steps are real runs from the tool pages' simulators (src/lib/home-runs.ts).
  *
- * Without JavaScript, or with reduced motion, every step of the first run is simply shown.
+ * Without JavaScript every step of the first run is simply shown. With reduced motion the steps
+ * still arrive in turn, without the movement.
  * All three panels share one grid cell, so the box is as tall as the tallest from the start
  * and nothing below it moves while a run plays or a tab changes.
  */
@@ -30,8 +31,8 @@ const runs = homeRuns();
       <div class="run-panel" role="tabpanel" id={`run-panel-${r.id}`} aria-labelledby={`run-tab-${r.id}`} data-run-panel={r.id} data-active={i === 0 ? '' : undefined}>
         <p class="run-trigger"><span class="run-at">{r.at}</span><span>{r.trigger}</span></p>
         <ol class="run-steps">
-          {r.steps.map((s, k) => (
-            <li class={`run-step is-${s.kind}`} style={`--i:${k}`}>
+          {r.steps.map((s) => (
+            <li class={`run-step is-${s.kind}`}>
               <span class="run-when">{s.when} · {s.who}</span>
               <span class="run-msg">
                 {s.title && <strong>{s.title}</strong>}
@@ -40,7 +41,7 @@ const runs = homeRuns();
             </li>
           ))}
         </ol>
-        <p class="run-end" style={`--i:${r.steps.length}`}>
+        <p class="run-end">
           <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor" opacity="0.18" /><path d="M4.8 8.3l2.1 2.1 4.3-4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
           <span>{r.end}</span>
         </p>
@@ -64,11 +65,46 @@ const runs = homeRuns();
     const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-run-tab]')];
     const panels = [...root.querySelectorAll<HTMLElement>('[data-run-panel]')];
     const active = () => panels.find((p) => p.hasAttribute('data-active'));
-    // Restart the CSS animations: drop the flag, let the browser notice, set it again.
+    const FIRST_MS = 350;
+    const STEP_MS = 750;
+    /** How far above the bottom of the screen a step's top must be before it arrives. */
+    const EDGE = 64;
+    let timer = 0;
+    let waiting: IntersectionObserver | undefined;
+    const stop = () => {
+      window.clearTimeout(timer);
+      waiting?.disconnect();
+      waiting = undefined;
+    };
+    const onScreen = (el: HTMLElement) => el.getBoundingClientRect().top < window.innerHeight - EDGE;
+    // Each step arrives in turn, and never before it is on screen. On a phone the box is taller
+    // than the screen, so a run on one timer finished below the fold before anyone scrolled to
+    // it; this way it keeps pace with the scroll.
     const play = (panel: HTMLElement) => {
-      panel.removeAttribute('data-play');
-      void panel.offsetWidth;
-      panel.setAttribute('data-play', '');
+      stop();
+      const items = [...panel.querySelectorAll<HTMLElement>('.run-step, .run-end')];
+      items.forEach((el) => el.removeAttribute('data-on'));
+      let i = 0;
+      const next = () => {
+        const el = items[i];
+        if (!el) return;
+        if (onScreen(el)) {
+          el.setAttribute('data-on', '');
+          i++;
+          timer = window.setTimeout(next, STEP_MS);
+          return;
+        }
+        waiting = new IntersectionObserver(
+          (entries) => {
+            if (!entries.some((e) => e.isIntersecting)) return;
+            stop();
+            next();
+          },
+          { rootMargin: `0px 0px -${EDGE}px 0px` },
+        );
+        waiting.observe(el);
+      };
+      timer = window.setTimeout(next, FIRST_MS);
     };
     const show = (id: string | undefined, focus = false) => {
       tabs.forEach((t) => {
@@ -81,7 +117,6 @@ const runs = homeRuns();
         const on = p.dataset.runPanel === id;
         p.toggleAttribute('data-active', on);
         if (on) play(p);
-        else p.removeAttribute('data-play');
       });
     };
     tabs.forEach((t, i) => {
@@ -98,18 +133,10 @@ const runs = homeRuns();
         if (p) play(p);
       }),
     );
-    // From here the steps wait, hidden, until the box is on screen.
+    // From here the steps wait, hidden, each until it is on screen and its turn has come.
     root.setAttribute('data-ready', '');
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((e) => e.isIntersecting)) return;
-        const p = active();
-        if (p) play(p);
-        io.disconnect();
-      },
-      { threshold: 0.3 },
-    );
-    io.observe(root);
+    const first = active();
+    if (first) play(first);
   });
 </script>
 
@@ -344,16 +371,17 @@ const runs = homeRuns();
     color: var(--r-text);
   }
 
-  /* Playing. Until the box is on screen the steps wait, hidden; then each one arrives in turn. */
+  /* Playing. Each step waits, hidden, until the script turns it on: in turn, and on screen. */
+  .run[data-ready] .run-step:not([data-on]),
+  .run[data-ready] .run-end:not([data-on]) {
+    opacity: 0;
+  }
+  /* The small rise as a step arrives is only for those who have not asked for less motion;
+     with reduced motion a step simply appears. */
   @media (prefers-reduced-motion: no-preference) {
-    .run[data-ready] .run-panel:not([data-play]) .run-step,
-    .run[data-ready] .run-panel:not([data-play]) .run-end {
-      opacity: 0;
-    }
-    .run-panel[data-play] .run-step,
-    .run-panel[data-play] .run-end {
+    .run-step[data-on],
+    .run-end[data-on] {
       animation: run-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-      animation-delay: calc(var(--i) * 0.75s + 0.35s);
     }
     @keyframes run-in {
       from {

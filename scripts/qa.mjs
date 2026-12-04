@@ -292,6 +292,34 @@ for (const p of ['ghl', 'zapier', 'n8n', 'clickup', 'asana', 'airtable']) {
 }
 await demoCtx.close();
 
+// Platform pages: a simulator runs on a phone however the visitor reached it. A reloaded or
+// restored tab opens mid-page, past the form and the tabs whose arrival on screen used to be
+// the only thing that loaded a case's data, and Run was then a dead button. Land straight on
+// the first simulator, press Run at once, and the log must fill a line at a time: with reduced
+// motion as well, where Run used to jump to the result.
+for (const reducedMotion of ['no-preference', 'reduce']) {
+  const simCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion });
+  const simPage = await simCtx.newPage();
+  simPage.on('pageerror', (e) => findings.push('simulator error: ' + e.message));
+  for (const p of ['ghl', 'zapier', 'n8n', 'clickup', 'asana', 'airtable']) {
+    await simPage.goto(`${base}/${p}/`, { waitUntil: 'networkidle' });
+    const run = simPage.locator('[data-sim] button[data-run]:visible').first();
+    if (!(await run.count())) { findings.push(`/${p}/ simulator: no Run button is shown on a phone`); continue; }
+    await run.evaluate((b) => b.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await run.click();
+    const counts = [];
+    for (let i = 0; i < 40 && counts.length < 4; i++) {
+      const n = await run.evaluate((b) => b.closest('[data-sim]').querySelector('[data-log]').children.length);
+      if (counts.at(-1) !== n) counts.push(n);
+      await simPage.waitForTimeout(150);
+    }
+    const how = reducedMotion === 'reduce' ? ' with reduced motion' : '';
+    if (counts.length === 1) findings.push(`/${p}/ simulator: on a phone opened at the simulator, Run does nothing${how}`);
+    else if (counts.length < 4) findings.push(`/${p}/ simulator: on a phone${how} the run does not step through (log lines seen: ${counts.join(', ')})`);
+  }
+  await simCtx.close();
+}
+
 // Platform case-study pages: a link into another case, then Back, returns to the earlier
 // case at the same scroll, and Forward returns to the jump. html scrolls smoothly, so every
 // position is read once scrolling has stopped.
