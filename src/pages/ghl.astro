@@ -181,7 +181,7 @@ const description =
 const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automation', from: 'ghl' })}`);
 ---
 
-<Base title={title} description={description} breadcrumbs={[{ name: 'Case studies', path: '/case-studies/' }, { name: 'GoHighLevel', path: '/ghl/' }]}>
+<Base title={title} description={description} breadcrumbs={[{ name: 'Automation examples', path: '/case-studies/' }, { name: 'GoHighLevel', path: '/ghl/' }]}>
   <section class="gx-hero">
     <div class="container">
       <div class="gx-hero-grid">
@@ -262,7 +262,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
 
   <div class="gx-switch" id="cases">
     <div class="container">
-      <div class="gx-switch-grid" role="tablist" aria-label="Case studies">
+      <div class="gx-switch-grid" role="tablist" aria-label="Sample businesses">
         {cases.map((c, i) => (
           <button
             type="button"
@@ -278,7 +278,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
             style={`--case: ${c.business.tint.light}; --case-dark: ${c.business.tint.dark}`}
           >
             <span class="gx-switch-state" aria-hidden="true">Showing</span>
-            <span class="gx-switch-kicker" aria-hidden="true">Case study {i + 1}<span class="gx-switch-sector"> {c.business.industry}</span></span>
+            <span class="gx-switch-kicker" aria-hidden="true">Sample business {i + 1}<span class="gx-switch-sector"> {c.business.industry}</span></span>
             <span class="gx-switch-name" id={`case-name-${c.business.id}`}>{c.business.name}</span>
             <span class="gx-switch-blurb" id={`case-blurb-${c.business.id}`}><span class="sr-only">{c.business.industry}.</span> {c.business.blurb} <span class="sr-only">{plural(c.automations.length, 'workflow', 'workflows')} and a working landing page.</span></span>
             <span class="gx-switch-meta" aria-hidden="true">{plural(c.automations.length, 'workflow', 'workflows')} · a working landing page</span>
@@ -296,7 +296,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
       <div class="section-head">
         <h2 id="compliance-title">Compliance is part of the build, not a checkbox</h2>
       </div>
-      <p class="lede">A workflow that texts the wrong person at the wrong time costs more than it earns. These rules are built into the workflows in every case study. In plain words: no texts to anyone who didn’t agree to them, no sales texts at night, anyone who asks to stop is stopped, every customer gets the same review request, and emails are set up to reach the inbox.</p>
+      <p class="lede">A workflow that texts the wrong person at the wrong time costs more than it earns. These rules are built into the workflows for every sample business. In plain words: no texts to anyone who didn’t agree to them, no sales texts at night, anyone who asks to stop is stopped, every customer gets the same review request, and emails are set up to reach the inbox.</p>
       <ul class="gx-cards">
         {compliance.map((x) => {
           const refs = x.where.map(find).filter((r): r is NonNullable<ReturnType<typeof find>> => !!r);

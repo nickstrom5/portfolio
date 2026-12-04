@@ -42,7 +42,7 @@ const shots = screenshots[o.id] ?? [];
 >
   <header class="gx-case-head">
     <div class="container">
-      <span class="eyebrow gx-case-eyebrow">Case study {index + 1} · {o.industry}</span>
+      <span class="eyebrow gx-case-eyebrow">Sample business {index + 1} · {o.industry}</span>
       <h2>{o.name}</h2>
       <p class="lede">{o.intro}</p>
       <dl class="gx-case-facts">
@@ -58,7 +58,7 @@ const shots = screenshots[o.id] ?? [];
         </ul>
       </div>
       <p class="gx-disclaimer">{o.disclaimer}</p>
-      <ul class="gx-jump" aria-label={`Jump to a part of the ${o.name} case study`}>
+      <ul class="gx-jump" aria-label={`Jump to a part of ${o.name}`}>
         <li><a href={`#${o.id}-system`} data-open-auto={`${o.id}-system`}>The system</a></li>
         <li><a href={`#${o.id}-form`} data-open-auto={`${o.id}-form`}>The intake form</a></li>
         <li><a href={`#${o.id}-projects`} data-open-auto={`${o.id}-projects`}>The projects</a></li>

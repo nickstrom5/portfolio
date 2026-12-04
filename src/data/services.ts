@@ -24,9 +24,9 @@ export const services: Service[] = [
     bullets: ['Asana, ClickUp, Monday, Jira, Trello', 'Notion, Airtable, Confluence', 'Microsoft 365: Planner, Teams, SharePoint'],
     links: [
       { href: '/work/zoho-one-admin-association-chapter', label: 'Zoho One administration case study' },
-      { href: '/clickup', label: 'ClickUp case studies' },
-      { href: '/asana', label: 'Asana automation case studies' },
-      { href: '/airtable', label: 'Airtable case studies' },
+      { href: '/clickup', label: 'ClickUp automation examples' },
+      { href: '/asana', label: 'Asana automation examples' },
+      { href: '/airtable', label: 'Airtable automation examples' },
     ],
   },
   {
@@ -35,9 +35,9 @@ export const services: Service[] = [
       'Lead tracking, funnels and workflow automation that remove the manual steps between a lead arriving and a deal closing.',
     bullets: ['GoHighLevel, HubSpot, Salesforce, Zoho', 'Zapier and Power Automate', 'AI-assisted workflows and reporting'],
     links: [
-      { href: '/ghl', label: 'GoHighLevel automation case studies' },
-      { href: '/zapier', label: 'Zapier automation case studies' },
-      { href: '/n8n', label: 'n8n automation case studies' },
+      { href: '/ghl', label: 'GoHighLevel workflow examples' },
+      { href: '/zapier', label: 'Zapier automation examples' },
+      { href: '/n8n', label: 'n8n workflow examples' },
     ],
   },
   {

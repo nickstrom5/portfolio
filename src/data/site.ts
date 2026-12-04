@@ -52,18 +52,18 @@ export const upworkProof = `Top Rated Plus on Upwork, with ${upworkJobs} contrac
  * Footer links. The top nav is the same list minus the footer-only ones below.
  * Work is the Clients page (/clients); the full case-study list at /work is
  * linked from there, the home page and the case studies, and the platform
- * pages (GHL, n8n…) from Case studies.
+ * pages (GHL, n8n…) from Automation examples (/case-studies).
  */
 export const footerNav = [
   { href: '/clients', label: 'Work' },
-  { href: '/case-studies', label: 'Case studies' },
+  { href: '/case-studies', label: 'Automation examples' },
   { href: '/apps', label: 'AI Projects' },
   { href: '/resume', label: 'Resume' },
   { href: '/about', label: 'About' },
 ] as const;
 
 /**
- * Header/nav: the footer links minus Case studies, which stays in the footer
+ * Header/nav: the footer links minus Automation examples, which stays in the footer
  * only and is reached from the home page and its card on AI Projects. Resume is
  * in the header so a recruiter landing on any page is one click from it; the
  * header also carries a Hire me button (Nav.astro).

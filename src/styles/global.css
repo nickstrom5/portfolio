@@ -112,6 +112,8 @@ a:hover {
   text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
 }
 
+/* One heading style on every page, set by the home page: large, at a medium weight. Nothing
+   outside the simulators and the resume goes heavier than 600. */
 h1,
 h2,
 h3,
@@ -119,13 +121,16 @@ h4 {
   line-height: 1.15;
   letter-spacing: -0.02em;
   margin: 0 0 0.5em;
-  font-weight: 700;
+  font-weight: 600;
 }
 h1 {
-  font-size: clamp(2.1rem, 5.5vw, 3.6rem);
+  font-size: clamp(2.1rem, 4vw, 2.95rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
 }
 h2 {
-  font-size: clamp(1.6rem, 3.5vw, 2.25rem);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: -0.025em;
 }
 h3 {
   font-size: 1.25rem;

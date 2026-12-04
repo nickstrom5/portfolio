@@ -15,8 +15,10 @@ import { url } from '@/lib/url';
 
 const upworkLive = !site.links.upwork.includes('REPLACE');
 const featuredClients = clients.filter((c) => c.featured).slice(0, 6);
-// One quote, set large. The full set is on the Clients page.
+// One quote, set large. The full set is on the Clients page. A review can name the one
+// sentence to show here (pullQuote, the client's words unchanged); the whole review stays there.
 const pull = testimonials.find((t) => 'pull' in t && t.pull) ?? testimonials[0];
+const pullText = 'pullQuote' in pull ? pull.pullQuote : pull.quote;
 // Client roles that have a case study, newest first: what a recruiter scans for.
 const roleRows = roles.filter((r) => r.slug && !r.staff).slice(0, 5);
 // Three apps, each shown by a real screenshot of its main screen.
@@ -74,7 +76,7 @@ const proof = [
         ))}
       </ul>
       <figure class="pull">
-        <blockquote>“{pull.quote}”</blockquote>
+        <blockquote>“{pullText}”</blockquote>
         <figcaption>
           <span><strong>{pull.contract}</strong> · {pull.hours && `${pull.hours.toLocaleString()} hours`} · {pull.period} · via {pull.source}</span>
           <a href={url('/clients')}>More clients and reviews →</a>
@@ -162,17 +164,6 @@ const proof = [
 </Base>
 
 <style>
-  /* Headings on this page: large, but at a medium weight. */
-  h1,
-  h2,
-  h3 {
-    font-weight: 600;
-  }
-  h2 {
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    letter-spacing: -0.025em;
-  }
-
   /* Hero: the claim on the left, an automation running on the right. */
   .hero {
     padding-block: clamp(2rem, 5vw, 4rem) clamp(2.5rem, 5vw, 4rem);
@@ -221,9 +212,6 @@ const proof = [
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--success) 20%, transparent);
   }
   h1 {
-    font-size: clamp(2.1rem, 4vw, 2.95rem);
-    line-height: 1.1;
-    letter-spacing: -0.035em;
     margin-bottom: 1.25rem;
     text-wrap: balance;
   }

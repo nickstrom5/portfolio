@@ -261,6 +261,37 @@ else {
 await page.unroute('https://formspree.io/**');
 await ctx.close();
 
+// Platform pages: send the try-it form on a phone. Sending reveals what the form captured (on
+// three pages a block of JSON whose lines do not wrap), and body hides horizontal overflow, so
+// anything that makes the page wider than the screen is cut off where nobody can reach it.
+const demoCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+const demoPage = await demoCtx.newPage();
+demoPage.on('pageerror', (e) => findings.push('try-it form error: ' + e.message));
+const demoAnswers = { email: 'jennifer.martinez@example.com', tel: '(312) 555-0142', number: '12', url: 'https://example.com', date: '2030-01-15', time: '10:30', 'datetime-local': '2030-01-15T10:30', month: '2030-01', textarea: 'Looking for a quote on a weekly service starting next month.' };
+for (const p of ['ghl', 'zapier', 'n8n', 'clickup', 'asana', 'airtable']) {
+  await demoPage.goto(`${base}/${p}/`, { waitUntil: 'networkidle' });
+  const demoForm = demoPage.locator('form:visible').first();
+  if (!(await demoForm.count())) { findings.push(`/${p}/ try-it form: no form is shown on a phone`); continue; }
+  for (const f of await demoForm.locator('input:visible, textarea:visible, select:visible').all()) {
+    const kind = await f.evaluate((e) => (e.tagName === 'INPUT' ? e.type : e.tagName.toLowerCase()));
+    if (kind === 'select') await f.selectOption({ index: 1 });
+    else if (kind === 'checkbox' || kind === 'radio') await f.check();
+    else await f.fill(demoAnswers[kind] ?? 'Jennifer Martinez');
+  }
+  await demoForm.locator('button[type=submit]').first().click();
+  const captured = demoPage.locator('.gx-demo [data-captured]').first();
+  if (await captured.count()) await captured.waitFor({ state: 'visible', timeout: 5000 }).catch(() => findings.push(`/${p}/ try-it form: sending it on a phone did not show what was captured`));
+  else await demoPage.waitForTimeout(1200);
+  const wide = await demoPage.evaluate(() => {
+    const w = document.documentElement.clientWidth;
+    if (document.documentElement.scrollWidth <= w) return null;
+    const past = [...document.querySelectorAll('body *')].filter((el) => { const b = el.getBoundingClientRect(); return b.right > w + 1 && b.width > 0; });
+    return `${document.documentElement.scrollWidth}px wide on a ${w}px screen (${past.slice(0, 3).map((el) => el.tagName + '.' + el.className).join(', ')})`;
+  });
+  if (wide) findings.push(`/${p}/ try-it form: after sending on a phone the page is ${wide}`);
+}
+await demoCtx.close();
+
 // Platform case-study pages: a link into another case, then Back, returns to the earlier
 // case at the same scroll, and Forward returns to the jump. html scrolls smoothly, so every
 // position is read once scrolling has stopped.
