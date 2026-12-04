@@ -41,7 +41,7 @@ const inList = (name: string) => processes.filter((p) => p.location.list === nam
 >
   <header class="gx-case-head">
     <div class="container">
-      <span class="eyebrow gx-case-eyebrow">Case study {index + 1} · {w.industry}</span>
+      <span class="eyebrow gx-case-eyebrow">Sample business {index + 1} · {w.industry}</span>
       <h2>{w.name}</h2>
       <p class="lede">{w.intro}</p>
       <dl class="gx-case-facts">
@@ -57,7 +57,7 @@ const inList = (name: string) => processes.filter((p) => p.location.list === nam
         </ul>
       </div>
       <p class="gx-disclaimer">{w.disclaimer}</p>
-      <ul class="gx-jump" aria-label={`Jump to a part of the ${w.name} case study`}>
+      <ul class="gx-jump" aria-label={`Jump to a part of ${w.name}`}>
         <li><a href={`#${w.id}-journey`} data-open-auto={`${w.id}-journey`}>The Workspace</a></li>
         <li><a href={`#${w.id}-demo`} data-open-auto={`${w.id}-demo`}>The Form</a></li>
         <li><a href={`#${w.id}-workflows`} data-open-auto={`${w.id}-workflows`}>The processes</a></li>

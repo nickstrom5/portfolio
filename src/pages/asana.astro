@@ -144,13 +144,13 @@ const decoder: [string, string][] = [
 ];
 
 const caseWord = words[cases.length] ?? String(cases.length);
-const title = 'Asana case studies: automations and forms';
-const description = `Three Asana case studies you can test: a marketing team, an accounting firm and a nonprofit, with ${all.length} working automations, intake forms and portfolios.`;
+const title = `Asana automation examples: ${all.length} rules you can try`;
+const description = `${all.length} Asana rules for a marketing team, an accounting firm and a nonprofit: request triage, review hand-offs, sign-offs, reminders and overdue escalation. Try each one.`;
 // Contact links carry the topic and this page, as the case-study buttons do (the form reads both).
 const contactHref = url(`/contact?${new URLSearchParams({ about: 'Project management', from: 'asana' })}`);
 ---
 
-<Base title={title} description={description} breadcrumbs={[{ name: 'Case studies', path: '/case-studies/' }, { name: 'Asana', path: '/asana/' }]}>
+<Base title={title} description={description} breadcrumbs={[{ name: 'Automation examples', path: '/case-studies/' }, { name: 'Asana', path: '/asana/' }]}>
   <section class="gx-hero">
     <div class="container">
       <div class="gx-hero-grid">
@@ -221,7 +221,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'Project manage
 
   <div class="gx-switch" id="cases">
     <div class="container">
-      <div class="gx-switch-grid" role="tablist" aria-label="Case studies">
+      <div class="gx-switch-grid" role="tablist" aria-label="Sample businesses">
         {cases.map((c, i) => (
           <button
             type="button"
@@ -237,7 +237,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'Project manage
             style={`--case: ${c.org.tint.light}; --case-dark: ${c.org.tint.dark}`}
           >
             <span class="gx-switch-state" aria-hidden="true">Showing</span>
-            <span class="gx-switch-kicker" aria-hidden="true">Case study {i + 1}<span class="gx-switch-sector"> {c.org.industry}</span></span>
+            <span class="gx-switch-kicker" aria-hidden="true">Sample business {i + 1}<span class="gx-switch-sector"> {c.org.industry}</span></span>
             <span class="gx-switch-name" id={`case-name-${c.org.id}`}>{c.org.name}</span>
             <span class="gx-switch-blurb" id={`case-blurb-${c.org.id}`}><span class="sr-only">{c.org.industry}.</span> {c.org.blurb} <span class="sr-only">{plural(c.automations.length, 'automation', 'automations')}, an intake form and a portfolio.</span></span>
             <span class="gx-switch-meta" aria-hidden="true">{plural(c.automations.length, 'automation', 'automations')} · {plural(c.projects.length, 'project', 'projects')} · a working form</span>

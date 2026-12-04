@@ -37,7 +37,7 @@ const steps = automations.reduce((n, a) => n + countSteps(a.workflow.steps), 0);
 >
   <header class="gx-case-head">
     <div class="container">
-      <span class="eyebrow gx-case-eyebrow">Case study {index + 1} · {b.industry}</span>
+      <span class="eyebrow gx-case-eyebrow">Sample business {index + 1} · {b.industry}</span>
       <h2>{b.name}</h2>
       <p class="lede">{b.intro}</p>
       <dl class="gx-case-facts">
@@ -53,7 +53,7 @@ const steps = automations.reduce((n, a) => n + countSteps(a.workflow.steps), 0);
         </ul>
       </div>
       <p class="gx-disclaimer">{b.disclaimer}</p>
-      <ul class="gx-jump" aria-label={`Jump to a part of the ${b.name} case study`}>
+      <ul class="gx-jump" aria-label={`Jump to a part of ${b.name}`}>
         <li><a href={`#${b.id}-journey`} data-open-auto={`${b.id}-journey`}>The system</a></li>
         <li><a href={`#${b.id}-demo`} data-open-auto={`${b.id}-demo`}>The landing page</a></li>
         <li><a href={`#${b.id}-workflows`} data-open-auto={`${b.id}-workflows`}>The workflows</a></li>

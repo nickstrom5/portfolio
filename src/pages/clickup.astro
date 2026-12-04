@@ -158,16 +158,16 @@ const decoder: [string, string][] = [
   ['Guest', 'Someone outside the team, such as a client, given access to only what they need.'],
   ['Chat channel', 'ClickUp’s built-in team chat. Automations can post a message to a channel.'],
 ];
-const title = 'ClickUp Automation case studies';
+const title = `ClickUp automation examples: ${automations.length} you can run`;
 const description =
   cases.length === 3
-    ? `Three ClickUp case studies you can test: an agency, an operations team and a product team, with ${automations.length} Automations, working Forms and the build notes.`
-    : `ClickUp case studies you can test: ${plural(automations.length, 'Automation', 'Automations')}, working Forms and the build notes behind each.`;
+    ? `${automations.length} ClickUp Automations for an agency, an operations team and a product team: project intake, client reviews, maintenance requests and bug triage. Watch each one run.`
+    : `ClickUp automation examples you can test: ${plural(automations.length, 'Automation', 'Automations')}, working Forms and the build notes behind each.`;
 // Contact links carry the topic and this page, as the case-study buttons do (the form reads both).
 const contactHref = url(`/contact?${new URLSearchParams({ about: 'Project management', from: 'clickup' })}`);
 ---
 
-<Base title={title} description={description} breadcrumbs={[{ name: 'Case studies', path: '/case-studies/' }, { name: 'ClickUp', path: '/clickup/' }]}>
+<Base title={title} description={description} breadcrumbs={[{ name: 'Automation examples', path: '/case-studies/' }, { name: 'ClickUp', path: '/clickup/' }]}>
   <section class="gx-hero">
     <div class="container">
       <div class="gx-hero-grid">
@@ -226,7 +226,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'Project manage
         </div>
         <div>
           <h2 class="gx-real-title">Who built this</h2>
-          <p>I’m {site.name}, a freelance senior project manager and operations lead: {upworkProof}. ClickUp is one of the project tools I work in, alongside Asana, Monday, Jira and Notion, and I build CRM and workflow automations too (<a href={url('/case-studies')}>see the other case studies</a>). This page and its simulator were built by directing AI, like the projects on my <a href={url('/apps')}>AI Projects page</a>.</p>
+          <p>I’m {site.name}, a freelance senior project manager and operations lead: {upworkProof}. ClickUp is one of the project tools I work in, alongside Asana, Monday, Jira and Notion, and I build CRM and workflow automations too (<a href={url('/case-studies')}>see the other automation examples</a>). This page and its simulator were built by directing AI, like the projects on my <a href={url('/apps')}>AI Projects page</a>.</p>
           <p class="gx-real-links"><a href={url('/resume')}>View resume</a> · <a href="#process">How I work</a> · <a href={contactHref}>Get in touch</a></p>
         </div>
       </div>
@@ -244,7 +244,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'Project manage
 
   <div class="gx-switch" id="cases">
     <div class="container">
-      <div class="gx-switch-grid" role="tablist" aria-label="Case studies">
+      <div class="gx-switch-grid" role="tablist" aria-label="Sample businesses">
         {cases.map((c, i) => (
           <button
             type="button"
@@ -260,7 +260,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'Project manage
             style={`--case: ${c.workspace.tint.light}; --case-dark: ${c.workspace.tint.dark}`}
           >
             <span class="gx-switch-state" aria-hidden="true">Showing</span>
-            <span class="gx-switch-kicker" aria-hidden="true">Case study {i + 1} · {c.workspace.industry}</span>
+            <span class="gx-switch-kicker" aria-hidden="true">Sample business {i + 1}<span class="gx-switch-sector"> {c.workspace.industry}</span></span>
             <span class="gx-switch-name" id={`case-name-${c.workspace.id}`}>{c.workspace.name}</span>
             <span class="gx-switch-blurb" id={`case-blurb-${c.workspace.id}`}><span class="sr-only">{c.workspace.industry}.</span> {c.workspace.blurb} <span class="sr-only">{plural(c.processes.length, 'process', 'processes')} and a working Form.</span></span>
             <span class="gx-switch-meta" aria-hidden="true">{plural(c.processes.length, 'process', 'processes')} · {plural(c.processes.reduce((n, p) => n + p.automations.length, 0), 'Automation', 'Automations')} · a working Form</span>

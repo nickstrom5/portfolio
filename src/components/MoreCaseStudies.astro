@@ -16,12 +16,12 @@ const { current } = Astro.props;
 const others = platforms.filter((p) => p.id !== current);
 ---
 
-<nav class="container" aria-label="More case studies">
+<nav class="container" aria-label="More automation examples">
   <div class="more-cases">
-    <span class="more-label">More case studies</span>
+    <span class="more-label">More examples</span>
     <ul>
       {others.map((p) => <li><a href={url(p.href)}>{p.name}</a></li>)}
-      <li><a href={url('/case-studies')}>All case studies</a></li>
+      <li><a href={url('/case-studies')}>All examples</a></li>
     </ul>
   </div>
 </nav>

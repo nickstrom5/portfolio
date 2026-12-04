@@ -141,16 +141,16 @@ const decoder: [string, string][] = [
   ['Information Extractor, chat model', 'An AI node that pulls the fields you describe out of free text, like years of experience from a résumé, using a language model such as OpenAI’s, attached as a sub-node.'],
   ['Self-hosted', 'Running n8n on your own server instead of n8n Cloud, for control over where data goes.'],
 ];
-const title = 'n8n automation case studies';
+const title = `n8n workflow examples: ${all.length} you can run`;
 const description =
   cases.length === 3
-    ? `Three n8n automation case studies you can run: a coffee roaster, a bookkeeping firm and a recruiting agency, with ${all.length} working workflows and test forms.`
-    : `n8n automation case studies you can run: ${plural(all.length, 'working workflow', 'working workflows')}, test forms and the build notes behind each.`;
+    ? `${all.length} n8n workflows for a coffee roaster, a bookkeeping firm and a recruiting agency: wholesale inquiries, order routing, onboarding and error handling. Run each one.`
+    : `n8n workflow examples you can run: ${plural(all.length, 'working workflow', 'working workflows')}, test forms and the build notes behind each.`;
 // Contact links carry the topic and this page, as the case-study buttons do (the form reads both).
 const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automation', from: 'n8n' })}`);
 ---
 
-<Base title={title} description={description} breadcrumbs={[{ name: 'Case studies', path: '/case-studies/' }, { name: 'n8n', path: '/n8n/' }]}>
+<Base title={title} description={description} breadcrumbs={[{ name: 'Automation examples', path: '/case-studies/' }, { name: 'n8n', path: '/n8n/' }]}>
   <section class="gx-hero">
     <div class="container">
       <div class="gx-hero-grid">
@@ -200,7 +200,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
 
   <div class="gx-switch" id="cases">
     <div class="container">
-      <div class="gx-switch-grid" role="tablist" aria-label="Case studies">
+      <div class="gx-switch-grid" role="tablist" aria-label="Sample businesses">
         {cases.map((c, i) => (
           <button
             type="button"
@@ -216,7 +216,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
             style={`--case: ${c.business.tint.light}; --case-dark: ${c.business.tint.dark}`}
           >
             <span class="gx-switch-state" aria-hidden="true">Showing</span>
-            <span class="gx-switch-kicker" aria-hidden="true">Case study {i + 1}<span class="gx-switch-sector"> {c.business.industry}</span></span>
+            <span class="gx-switch-kicker" aria-hidden="true">Sample business {i + 1}<span class="gx-switch-sector"> {c.business.industry}</span></span>
             <span class="gx-switch-name" id={`case-name-${c.business.id}`}>{c.business.name}</span>
             <span class="gx-switch-blurb" id={`case-blurb-${c.business.id}`}><span class="sr-only">{c.business.industry}.</span> {c.business.blurb} <span class="sr-only">{plural(c.automations.length, 'workflow', 'workflows')} and a test form.</span></span>
             <span class="gx-switch-meta" aria-hidden="true">{plural(c.automations.length, 'workflow', 'workflows')} · a test form</span>
@@ -228,7 +228,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
 
   {cases.map((c, i) => <CaseStudyView study={c} index={i} hidden={i !== 0} />)}
 
-  <section class="section n-about-section" aria-label="About these case studies">
+  <section class="section n-about-section" aria-label="About these examples">
     <div class="container">
       <div class="gx-real">
         <div>
@@ -259,7 +259,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
       <div class="section-head">
         <h2 id="reliability-title">Built for the day something fails</h2>
       </div>
-      <p class="lede">An automation that works in a demo is easy. One that a business can forget about has to survive slow APIs, duplicate events, revoked logins and empty days without losing anything or crying wolf. These habits are in every case study. In plain words: nothing fails silently, nothing happens twice, secrets stay locked away, and the workflows stay quiet unless a person needs to act.</p>
+      <p class="lede">An automation that works in a demo is easy. One that a business can forget about has to survive slow APIs, duplicate events, revoked logins and empty days without losing anything or crying wolf. These habits are in every example. In plain words: nothing fails silently, nothing happens twice, secrets stay locked away, and the workflows stay quiet unless a person needs to act.</p>
       <ul class="gx-cards">
         {reliability.map((x) => {
           const refs = x.where.map(find).filter((r): r is NonNullable<ReturnType<typeof find>> => !!r);

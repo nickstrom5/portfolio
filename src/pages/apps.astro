@@ -64,7 +64,7 @@ const kickerParts = (k: string) => k.split(' · ').map((s, i, a) => (i < a.lengt
       <span class="eyebrow">AI Projects</span>
       <h1><span>Built with AI.</span> <span>Directed by me.</span></h1>
       <p class="lede">
-        Projects that answer the same question: how much of a real product, or a real business, can you ship by describing it well and directing the models? Pick one to walk through it. The {platformList} builds are on <a href={url('/case-studies')}>Case studies</a>.
+        Projects that answer the same question: how much of a real product, or a real business, can you ship by describing it well and directing the models? Pick one to walk through it. The {platformList} builds are on <a href={url('/case-studies')}>Automation examples</a>.
       </p>
 
       <div class="tiles" role="group" aria-label="Projects">
@@ -122,9 +122,9 @@ const kickerParts = (k: string) => k.split(' · ').map((s, i, a) => (i < a.lengt
           style={`--tile-bg: ${surface}; --tile-fg: #6a3fc0; --tile-bg-dark: ${surfaceDark}; --tile-fg-dark: #b79bff`}
         >
           <span class="t-kicker">{kickerParts('Platform builds · sample businesses').map((s, j) => <>{j > 0 && ' '}<span class="seg">{s}</span></>)}</span>
-          <span class="t-name">Case studies</span>
+          <span class="t-name">Automation examples</span>
           <span class="t-blurb">{`Sample businesses built end to end in ${platformList}, runnable in your browser.`}</span>
-          <span class="t-cta">View case studies →</span>
+          <span class="t-cta">See the examples →</span>
         </a>
       </div>
     </div>
@@ -467,7 +467,7 @@ const kickerParts = (k: string) => k.split(' · ').map((s, i, a) => (i < a.lengt
   }
   .t-name {
     font-size: 1.6rem;
-    font-weight: 800;
+    font-weight: 600;
     overflow-wrap: anywhere;
     letter-spacing: -0.02em;
     line-height: 1.1;
@@ -525,7 +525,7 @@ const kickerParts = (k: string) => k.split(' · ').map((s, i, a) => (i < a.lengt
     margin-bottom: 0.9rem;
   }
   .hero h2 {
-    font-size: clamp(2rem, 4.6vw, 3.4rem);
+    font-size: clamp(2rem, 4vw, 2.8rem);
     letter-spacing: -0.03em;
     margin-bottom: 1rem;
   }
@@ -737,7 +737,7 @@ const kickerParts = (k: string) => k.split(' · ').map((s, i, a) => (i < a.lengt
   }
   .num {
     font-size: 2.6rem;
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: -0.04em;
     line-height: 1;
     color: var(--accent);
@@ -811,7 +811,7 @@ const kickerParts = (k: string) => k.split(' · ').map((s, i, a) => (i < a.lengt
   .prompt-stats dd {
     margin: 0;
     font-size: 1.8rem;
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: -0.03em;
     line-height: 1.1;
   }

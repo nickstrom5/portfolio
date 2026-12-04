@@ -12,12 +12,13 @@ import { url } from '@/lib/url';
 
 const names = platforms.map((p) => p.name);
 const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
+const howMany = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][names.length] ?? String(names.length);
 ---
 
-<Base title="Case studies" breadcrumbs={[{ name: 'Case studies', path: '/case-studies/' }]} description={`Sample businesses built end to end in ${list}, with every workflow runnable in your browser. By Nick Soderstrom.`}>
+<Base title={`Automation examples you can run, in ${howMany} tools`} breadcrumbs={[{ name: 'Automation examples', path: '/case-studies/' }]} description={`Working automation examples in ${list}, built for sample businesses. Run every workflow in your browser.`}>
   <section class="intro">
     <div class="container">
-      <span class="eyebrow">Case studies</span>
+      <span class="eyebrow">Automation examples</span>
       <h1>Built in the tools you already use.</h1>
       <p class="lede">
         Sample businesses set up end to end in {list}, the tools many teams run on, with the automations a real client asks for: new leads answered, requests sent to the right person, follow-ups done on time. The companies are made up; the setups are real and work the way they would for a client. Pick a tool to see what I built. My client work is on <a href={url('/clients')}>Work</a>.
@@ -37,7 +38,7 @@ const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at
             <span class="t-kicker">{p.kicker}</span>
             <span class="t-name">{p.name}</span>
             <span class="t-blurb">{p.tileBlurb}</span>
-            <span class="t-cta">View case studies →</span>
+            <span class="t-cta">See the examples →</span>
           </button>
         ))}
       </div>
@@ -169,7 +170,7 @@ const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at
   }
   .t-name {
     font-size: 1.6rem;
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: -0.02em;
     line-height: 1.1;
   }
