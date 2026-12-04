@@ -30,6 +30,21 @@ async function fillParts(href: string): Promise<Element[]> {
 }
 
 /**
+ * A press on a simulator's button before that simulator has started (its case's data still on
+ * the way) is not lost: the case loads, and the press is made again once the simulator is up.
+ * `isStarted` says whether a [data-sim] element has its simulator yet.
+ */
+export function pressWhenStarted(isStarted: (sim: HTMLElement) => boolean, ensureCase: (caseId: string) => Promise<void>) {
+  document.addEventListener('click', (e) => {
+    const btn = e.target instanceof Element ? e.target.closest<HTMLButtonElement>('[data-sim] button') : null;
+    const sim = btn?.closest<HTMLElement>('[data-sim]');
+    const caseId = sim?.dataset.case;
+    if (!btn || !sim || !caseId || isStarted(sim)) return;
+    void ensureCase(caseId).then(() => isStarted(sim) && btn.click());
+  });
+}
+
+/**
  * One loader per page. `ensure(caseId)` fetches a case's parts once, hands the
  * elements added to `onFill` (to wire up tabs, simulators and so on), and
  * resolves whether or not the fetch worked; after a failure the slots say so

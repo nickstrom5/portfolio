@@ -12,7 +12,7 @@
  * The HTML carries the first case in full except its later workflows; the
  * other parts load from /zapier/parts/<case>.json when opened (src/lib/parts.ts).
  */
-import { partsLoader } from '@/lib/parts';
+import { partsLoader, pressWhenStarted } from '@/lib/parts';
 import { loadCase } from './load-case';
 import { isoAt } from '@/lib/n8n/engine';
 import { formatDay, formatTime, previewJson, useWeekOf } from './engine';
@@ -117,6 +117,8 @@ export function initZapierPage() {
     (caseId) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/zapier/parts/${caseId}.json`,
     (caseId, added) => {
       added.forEach(wire);
+      // Parts only load for a case someone has open, so its data is wanted as well.
+      void ensureCase(caseId);
       start(caseId);
     },
   );
@@ -169,7 +171,10 @@ export function initZapierPage() {
   const nearby = new IntersectionObserver(
     (entries) =>
       entries.forEach((e) => {
-        if (!e.isIntersecting) return;
+        // Already above the screen counts as well: a reloaded or restored tab opens mid-page, past
+        // all of them, which a phone does often. (Something hidden has no box and is neither.)
+        const passed = e.boundingClientRect.height > 0 && e.boundingClientRect.bottom <= 0;
+        if (!e.isIntersecting && !passed) return;
         nearby.unobserve(e.target);
         const el = e.target as HTMLElement;
         const caseId = el.closest<HTMLElement>('[data-case-panel]')!.dataset.casePanel!;
@@ -178,7 +183,9 @@ export function initZapierPage() {
       }),
     { rootMargin: '0px 0px 100% 0px' },
   );
-  document.querySelectorAll('[data-case-panel] [data-demo], [data-case-tabs]').forEach((el) => nearby.observe(el));
+  // A simulator loads its case when it comes near the screen too, whatever was scrolled past to reach it.
+  document.querySelectorAll('[data-case-panel] [data-demo], [data-case-tabs], [data-case-panel] [data-sim]').forEach((el) => nearby.observe(el));
+  pressWhenStarted((sim) => sims.has(`${sim.dataset.case}-${sim.dataset.sim}`), ensureCase);
   caseTabs.forEach((t) =>
     t.addEventListener('click', () => {
       const panel = document.getElementById(t.dataset.caseTab!);

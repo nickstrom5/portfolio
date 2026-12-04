@@ -204,7 +204,10 @@ export class Simulator {
     this.editor?.classList.add('is-running');
     this.root.classList.add('is-running');
     if (this.announce) this.announce.textContent = `Running ${this.auto.name}: ${this.scenario.label}.`;
-    if (instant || reduceMotion()) {
+    // Run always steps through, with reduced motion too: lines arriving one at a time are not
+    // movement (the site's CSS already drops every animation and scrolling is instant), and
+    // "Skip to result" is there for anyone who wants it all at once.
+    if (instant) {
       trace.steps.forEach((s) => this.apply(s, trace));
       this.finish(trace);
       return;
