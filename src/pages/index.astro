@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import portrait from '@/assets/nick-soderstrom.jpg';
 import Base from '@/layouts/Base.astro';
 import LiveRun from '@/components/LiveRun.astro';
+import ProofLine from '@/components/ProofLine.astro';
 import Phone from '@/components/showcase/Phone.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import { site } from '@/data/site';
@@ -15,10 +16,10 @@ import { url } from '@/lib/url';
 
 const upworkLive = !site.links.upwork.includes('REPLACE');
 const featuredClients = clients.filter((c) => c.featured).slice(0, 6);
-// One quote, set large. The full set is on the Clients page. A review can name the one
-// sentence to show here (pullQuote, the client's words unchanged); the whole review stays there.
+// One quote, set large. The full set is on the Work page. A review can name the one sentence
+// to show large (pullQuote, the client's words unchanged); the whole review is on its case study.
 const pull = testimonials.find((t) => 'pull' in t && t.pull) ?? testimonials[0];
-const pullText = 'pullQuote' in pull ? pull.pullQuote : pull.quote;
+const pullText = ('pullQuote' in pull && pull.pullQuote) || pull.quote;
 // Client roles that have a case study, newest first: what a recruiter scans for.
 const roleRows = roles.filter((r) => r.slug && !r.staff).slice(0, 5);
 // Three apps, each shown by a real screenshot of its main screen.
@@ -28,13 +29,6 @@ const buildShots: Record<string, { image: string; alt: string }> = {
   cartworth: { image: '/showcase/cartworth-iphone-compare.jpg', alt: 'Cartworth on iPhone: basmati rice at $1.00 a pound, and the cheapest match at each nearby store.' },
 };
 const builds = showcase.flatMap((p) => (buildShots[p.id] ? [{ id: p.id, name: p.name, kicker: p.kicker, line: p.tileBlurb, ...buildShots[p.id] }] : []));
-// The four facts under the buttons, as one line instead of four blocks.
-const proof = [
-  { strong: site.stats[0].value, rest: 'contracts' },
-  { strong: site.stats[1].value, rest: 'hours' },
-  { strong: site.stats[2].value, rest: 'job success' },
-  { strong: 'Top Rated Plus', rest: 'on Upwork' },
-];
 ---
 
 <Base>
@@ -51,9 +45,7 @@ const proof = [
           <a class="btn btn-primary" href={url('/contact')}>Hire me</a>
           <a class="btn btn-secondary" href={url('/resume')}>Resume</a>
         </div>
-        <ul class="proof">
-          {proof.map((p) => <li><strong>{p.strong}</strong> {p.rest}</li>)}
-        </ul>
+        <ProofLine />
       </div>
       <div class="hero-demo">
         <p class="demo-label">Watch a request get handled</p>
@@ -232,23 +224,6 @@ const proof = [
     gap: 0.75rem;
     margin: 1.75rem 0 1.5rem;
   }
-  .proof {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem 1.25rem;
-    font-size: 0.9rem;
-    color: var(--text-muted);
-  }
-  .proof li {
-    white-space: nowrap;
-  }
-  .proof strong {
-    color: var(--text);
-    font-weight: 650;
-  }
   .demo-label {
     margin: 0 0 0.6rem;
     font-size: 0.8rem;
@@ -340,64 +315,7 @@ const proof = [
     white-space: nowrap;
   }
 
-  /* Roles: dated rows, each one a link to its case study. */
-  .rows {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-top: 1px solid var(--border);
-  }
-  .rows a {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 0.15rem 1rem;
-    align-items: baseline;
-    padding: 1rem 0;
-    border-bottom: 1px solid var(--border);
-    color: inherit;
-  }
-  .row-years {
-    grid-column: 1 / -1;
-    font-size: 0.85rem;
-    font-variant-numeric: tabular-nums;
-    color: var(--text-faint);
-  }
-  .row-what {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 0.6rem;
-    align-items: baseline;
-  }
-  .row-what strong {
-    font-size: 1.1rem;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-  }
-  .row-co {
-    color: var(--text-muted);
-  }
-  .row-what strong,
-  .row-co {
-    text-wrap: balance;
-  }
-  .row-go {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--accent);
-    white-space: nowrap;
-  }
-  .rows a:hover strong {
-    color: var(--accent);
-  }
-  @media (min-width: 700px) {
-    .rows a {
-      grid-template-columns: 8rem 1fr auto;
-      padding: 1.1rem 0;
-    }
-    .row-years {
-      grid-column: auto;
-    }
-  }
+  /* Roles are the shared dated rows (.rows in global.css), each one a link to its case study. */
 
   /* Builds: three apps, each a real screen rising out of its tile. */
   .builds {

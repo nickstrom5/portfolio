@@ -1,0 +1,38 @@
+---
+/**
+ * The four headline facts as one line: under the home page's buttons and the Work page's intro.
+ * scripts/make-og.mjs reads this list (ul.proof) from the built home page for the share card.
+ */
+import { site } from '@/data/site';
+
+const proof = [
+  { strong: site.stats[0].value, rest: 'contracts' },
+  { strong: site.stats[1].value, rest: 'hours' },
+  { strong: site.stats[2].value, rest: 'job success' },
+  { strong: 'Top Rated Plus', rest: 'on Upwork' },
+];
+---
+
+<ul class="proof">
+  {proof.map((p) => <li><strong>{p.strong}</strong> {p.rest}</li>)}
+</ul>
+
+<style>
+  .proof {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.25rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+  .proof li {
+    white-space: nowrap;
+  }
+  .proof strong {
+    color: var(--text);
+    font-weight: 650;
+  }
+</style>
