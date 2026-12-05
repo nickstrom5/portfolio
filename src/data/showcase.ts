@@ -151,7 +151,7 @@ export const projects: Project[] = [
         body: 'Of all the apps, the Chicago app is the one that refreshes its data every week, because the City keeps adding inspection results. A Python pipeline scheduled for every Monday refetches the City’s records and publishes only if every check passes: Chicago counts within 5% of the data already published, no more than 10% of grades changed, and a spot check of changed grades against the City’s own data. The app downloads the new data without an app update, and the web version reads the same files.',
         screen: 'image',
         image: '/showcase/eatsranked-chicago-map.jpg',
-        alt: 'Chicago Restaurants: Ranked map of the North Side with restaurant pins colored by the app’s own A–F grade',
+        alt: 'Chicago Restaurants: Ranked on iPhone, the map in the app’s next update, filtered to Ranked scores of 75 or higher: the North Side, where each restaurant’s pin carries the app’s own 0–100 Ranked score',
         flip: true,
       },
     ],
