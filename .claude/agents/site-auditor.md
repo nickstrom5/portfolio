@@ -35,7 +35,7 @@ Judge the site three ways, as the people who decide:
    "GoHighLevel automation", "virtual executive assistant", "Nick
    Soderstrom"), and off-site presence: what a web search for his name shows,
    whether his live projects (eatsranked.com, getgoodwalk.app, cartworth.app,
-   launchneat.com, signalrig.dev, getclam.app) link back, and how answer
+   signalrig.dev, getclam.app) link back, and how answer
    engines would summarize him.
 
 ## How to work

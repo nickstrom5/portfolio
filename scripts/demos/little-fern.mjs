@@ -203,4 +203,4 @@ ${target.bottom}</body>
 `;
 }
 
-export default { slug, pages, layout, heroSvg: art.hero, fontFaces: [['Fraunces', 'fraunces', 400, 'normal'], ['Fraunces', 'fraunces', 500, 'normal'], ['Fraunces', 'fraunces', 400, 'italic'], ['DM Sans', 'dm-sans', 400, 'normal'], ['DM Sans', 'dm-sans', 500, 'normal'], ['DM Sans', 'dm-sans', 700, 'normal']] };
+export default { slug, pages, layout };

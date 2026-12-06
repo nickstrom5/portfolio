@@ -38,7 +38,7 @@ export interface Prompt {
 }
 
 export interface StoryProject {
-  id: 'clam' | 'goodwalk' | 'lume' | 'launchneat' | 'site' | 'signalrig' | 'damp' | 'cartworth' | 'eatsranked' | 'foodtrip' | 'scrounge';
+  id: 'clam' | 'goodwalk' | 'lume' | 'site' | 'signalrig' | 'damp' | 'cartworth' | 'eatsranked' | 'foodtrip' | 'scrounge';
   name: string;
   kicker: string;
   tileBlurb: string;
@@ -303,67 +303,6 @@ export const projects: Project[] = [
     ],
     status: 'Live on the App Store and at cartworth.app',
   },
-  {
-    id: 'launchneat',
-    name: 'LaunchNeat',
-    kicker: 'Small business · websites for local shops',
-    tileBlurb: 'A $99 website business, its fifteen demo sites and its own marketing site, built in one evening.',
-    bg: surface,
-    fg: '#077367',
-    bgDark: surfaceDark,
-    fgDark: '#29cdb9',
-    tone: 'light',
-    hero: {
-      title: 'A real website for your business. $99 the first year.',
-      sub: 'LaunchNeat is a small business I started: clean templated websites for local shops and solo operators, with the domain and a year of care included, then $50 a year after that. The offer, the price points and the niche list are mine. Claude Code built everything you can see.',
-      screen: 'image',
-      image: '/showcase/launchneat-site.jpg',
-      frame: 'laptop',
-    },
-    siteShot: {
-      desktop: '/showcase/launchneat-site.jpg',
-      caption: 'launchneat.com. Five marketing pages and fifteen demo sites, a static Astro build of about 540 KB in total, no backend and no tracking.',
-      url: 'https://launchneat.com',
-    },
-    features: [
-      {
-        eyebrow: 'Fifteen businesses that don’t exist',
-        title: 'Show, don’t describe.',
-        body: 'Instead of a features list, the site shows the thing you would get: fifteen fictional local businesses, from a salon and a food truck to a plumber and a tutor, each with its own copy, hours, prices and photos, all rendered through one template.',
-        screen: 'image',
-        image: '/showcase/launchneat-examples.jpg',
-        frame: 'laptop',
-      },
-      {
-        eyebrow: 'One template, fifteen personalities',
-        title: 'Every demo gets its own palette and type.',
-        body: 'The bakery is warm serif and butter tones; the detailer is dark and sharp. Each demo carries its own colors and font pairing in a single data file, so a new niche is a data entry, not a new design.',
-        screen: 'image',
-        image: '/showcase/launchneat-demo.jpg',
-        frame: 'laptop',
-        flip: true,
-      },
-    ],
-    split: {
-      ai: 96,
-      aiLabel: 'Claude Code',
-      meLabel: 'Nick',
-      aiDid: 'Brand, marketing pages, pricing layout, the fifteen demo sites and their copy, the demo template, photo sourcing script, SEO pass and static deploy setup.',
-      meDid: 'The business idea, the $99 and $50 price points, the list of niches, the domain, and the calls on what to cut.',
-    },
-    steps: [
-      { title: 'Name the offer', ai: 'Wrote the positioning, the two-price model and the scope page in one pass.', me: '“Real websites for local businesses. $99 the first year, $50 after that.”' },
-      { title: 'Generate the examples', ai: 'Created fifteen fictional businesses with copy, hours, prices, palettes and fonts.', me: 'Picked the niches: salon, food truck, contractor, bakery, plumber and ten more.' },
-      { title: 'Rebuild lean', ai: 'Moved the site from an app scaffold to a plain static build with no backend.', me: '“Keep it simple. No logins, no database.”' },
-      { title: 'Launch', ai: 'Hardened the SEO and set up the static deploy.', me: 'Bought launchneat.com and pointed it.' },
-    ],
-    links: [
-      { label: 'Visit launchneat.com', href: 'https://launchneat.com', primary: true },
-      { label: 'See the example sites', href: 'https://launchneat.com/examples/' },
-    ],
-    status: 'Live · launchneat.com',
-    caseStudy: 'launchneat-local-business-websites',
-  },
   // Scrounge and FoodTrip are in development: tiles only, until there is something to walk through.
   {
     id: 'scrounge',
@@ -588,7 +527,6 @@ export const projects: Project[] = [
       { said: 'The resume PDF design needs to be cleaner, less crowded.', did: 'Redesigned the print page with a stats strip, more whitespace and a three-column skills grid, still one page.' },
       { said: 'We will need to update the part of the site with the prompts to be accurate too. If it’s too many we can have them collapse.', did: 'Rewrote this list from the session history, kept five examples up front and put the full list behind a “show all” toggle.' },
       { said: 'Remove the grill brush hanging behind me in the profile pic.', did: 'Masked the brush and its shadow, filled the gap with brick cloned from the wall beside it, and refreshed the social image.' },
-      { said: 'Can we add LaunchNeat to my AI/Apps section? Small business I’ve created.', did: 'Cloned the LaunchNeat repos, rendered its home, examples and a demo site for the laptop frames, and wrote the fourth story.' },
       { said: 'AI/Projects instead of AI/Apps.', did: 'Renamed the tab, the page and every link to it.' },
       { said: 'Can we add the Good Walk app to the AI/Projects tab? Lume can say coming soon and not link out.', did: 'Built two phone mockups for Good Walk, wrote its story from the preview site, and turned Lume into a quiet “coming soon” tile on the second row.' },
       { said: 'SignalRig can get a story and link out now.', did: 'Built the SignalRig app from its folder in this repo, screenshotted the home page, the scoring demo and the prompt lab, and promoted the tile to a full story.' },
