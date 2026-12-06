@@ -226,4 +226,4 @@ ${target.bottom}</body>
 `;
 }
 
-export default { slug, pages, layout, heroSvg: art.hero, fontFaces: [['Fredoka', 'fredoka', 600, 'normal'], ['Nunito', 'nunito', 500, 'normal'], ['Nunito', 'nunito', 700, 'normal'], ['Nunito', 'nunito', 800, 'normal'], ['Nunito', 'nunito', 900, 'normal']] };
+export default { slug, pages, layout };

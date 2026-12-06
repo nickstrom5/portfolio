@@ -16,7 +16,7 @@
     "appStore": "https://apps.apple.com/us/app/chicago-restaurants-ranked/id6816931379",
     "playStore": "",
     "website": "https://eatsranked.com",
-    "status": "Live on the web in all 50 states and DC · Chicago app on the App\u00a0Store, more coming",
+    "status": "Live on the web in all 50 states and DC · Chicago app on the App Store, more coming",
     "icon": "ER",
     "iconImage": "/app-icons/eatsranked.webp",
     "placeholder": false
@@ -110,27 +110,6 @@
     "website": "https://usedamp.app",
     "status": "In development",
     "icon": "D",
-    "placeholder": false
-  },
-  {
-    "name": "LaunchNeat",
-    "tagline": "A small business: real websites for local shops. $99 the first year, $50 after that, domain and a year of care included.",
-    "platforms": [
-      "Web"
-    ],
-    "stack": [
-      "Astro",
-      "Static site",
-      "15 demo sites"
-    ],
-    "client": "Own business",
-    "year": 2026,
-    "appStore": "",
-    "playStore": "",
-    "website": "https://launchneat.com",
-    "status": "Live",
-    "projectSlug": "launchneat-local-business-websites",
-    "icon": "LN",
     "placeholder": false
   },
   {
