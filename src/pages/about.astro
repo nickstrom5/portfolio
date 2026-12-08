@@ -4,6 +4,7 @@ import portrait from '@/assets/nick-soderstrom.jpg';
 import Base from '@/layouts/Base.astro';
 import { site } from '@/data/site';
 import personal from '@/data/personal.json';
+import { credentials, credentialSource } from '@/data/credentials';
 import { url } from '@/lib/url';
 import { noBreak } from '@/lib/keep-whole';
 import { ids } from '@/lib/schema';
@@ -113,6 +114,23 @@ try {
           ))}
           <p class="muted skills-more"><a href={url('/resume')}>Full tool list on the resume →</a></p>
         </div>
+        <div class="card creds">
+          <h2 class="h3">Credentials</h2>
+          <p class="muted creds-from">
+            <span class="seg">{credentialSource.issuer}, {noBreak(credentialSource.issued)}.</span>
+            <span class="seg">Verified on&nbsp;{credentialSource.verifiedOn}.</span>
+          </p>
+          <ul>
+            {credentials.map((c) => (
+              <li>
+                <a href={c.url} target="_blank" rel="noopener">
+                  <span class="cred-name">{c.name}</span>
+                  <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </aside>
     </div>
   </section>
@@ -216,8 +234,47 @@ try {
   .skills-more {
     margin: 0;
   }
-  .skills {
+  .skills,
+  .creds {
     margin-top: 1.25rem;
+  }
+  /* Credentials: a short list of course badges, each row a link to its verification page. */
+  .creds .h3 {
+    margin-bottom: 0.3rem;
+  }
+  .creds-from {
+    margin: 0 0 0.6rem;
+    font-size: 0.85rem;
+  }
+  /* Each sentence stays on its own line unless both fit on one. */
+  .creds-from .seg {
+    display: inline-block;
+  }
+  .creds ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .creds a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.8rem;
+    min-height: 40px;
+    padding: 0.35rem 0;
+    border-top: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.95rem;
+    line-height: 1.3;
+  }
+  .creds a:hover {
+    color: var(--accent);
+  }
+  .cred-name {
+    text-wrap: balance;
+  }
+  .creds .arrow {
+    color: var(--text-faint);
   }
   .gallery {
     list-style: none;
