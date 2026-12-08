@@ -144,7 +144,7 @@ const decoder: [string, string][] = [
 const title = `n8n workflow examples: ${all.length} you can run`;
 const description =
   cases.length === 3
-    ? `${all.length} n8n workflows for a coffee roaster, a bookkeeping firm and a recruiting agency: wholesale inquiries, order routing, onboarding and error handling. Run each one.`
+    ? `${all.length} n8n workflows for a coffee roaster, bookkeeping firm and recruiting agency: wholesale inquiries, order routing, onboarding and error handling. Run each one.`
     : `n8n workflow examples you can run: ${plural(all.length, 'working workflow', 'working workflows')}, test forms and the build notes behind each.`;
 // Contact links carry the topic and this page, as the case-study buttons do (the form reads both).
 const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automation', from: 'n8n' })}`);

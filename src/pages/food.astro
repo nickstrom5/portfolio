@@ -12,6 +12,7 @@ import type { ImageMetadata } from 'astro';
 import { Image, getImage } from 'astro:assets';
 import Base from '@/layouts/Base.astro';
 import food from '@/data/food.json';
+import { tieLast } from '@/lib/keep-whole';
 
 // Per-photo title, one-line note and alt text; photos listed here come first, in this order.
 type Second = { file: string; caption?: string; alt?: string };
@@ -87,7 +88,7 @@ const preview = photos[0]
                   </>
                 )}
               </a>
-              <h2 class="cap-title">{p.title}</h2>
+              <h2 class="cap-title">{tieLast(p.title)}</h2>
               {p.note && <p class="cap-note muted">{p.note}</p>}
             </li>
           ))}

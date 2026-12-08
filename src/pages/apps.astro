@@ -9,6 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { projects, surface, surfaceDark, type StoryProject } from '@/data/showcase';
 import { platforms } from '@/data/caseStudies';
 import { url } from '@/lib/url';
+import { dotParts, tieLast } from '@/lib/keep-whole';
 import { ids } from '@/lib/schema';
 
 // Commits to the site itself (not the separate signalrig/ and yetour/ apps), counted
@@ -55,7 +56,6 @@ const appNodes = projects
     },
   ];
   });
-const kickerParts = (k: string) => k.split(' · ').map((s, i, a) => (i < a.length - 1 ? `${s} ·` : s));
 ---
 
 <Base title="AI-built apps and websites" description="What Nick Soderstrom built by directing AI: Eats Ranked, Good Walk, Cartworth, Clam, SignalRig and this site." jsonLd={appNodes}>
@@ -79,9 +79,9 @@ const kickerParts = (k: string) => k.split(' · ').map((s, i, a) => (i < a.lengt
               data-tone={p.tone ?? 'dark'}
               style={`--tile-bg: ${p.bg}; --tile-fg: ${p.fg}; --tile-bg-dark: ${p.bgDark ?? p.bg}; --tile-fg-dark: ${p.fgDark ?? p.fg}`}
             >
-              <span class="t-kicker">{kickerParts(p.kicker).map((s, j) => <>{j > 0 && ' '}<span class="seg">{s}</span></>)}</span>
+              <span class="t-kicker">{dotParts(p.kicker).map((s, j) => <>{j > 0 && ' '}<span class="seg">{s}</span></>)}</span>
               <span class="t-name">{p.name}</span>
-              <span class="t-blurb">{p.tileBlurb}</span>
+              <span class="t-blurb">{tieLast(p.tileBlurb)}</span>
               <span class="t-cta">Coming soon · Visit site ↗</span>
             </a>
           ) : (
@@ -91,9 +91,9 @@ const kickerParts = (k: string) => k.split(' · ').map((s, i, a) => (i < a.lengt
               data-tone={p.tone ?? 'dark'}
               style={`--tile-bg: ${p.bg}; --tile-fg: ${p.fg}; --tile-bg-dark: ${p.bgDark ?? p.bg}; --tile-fg-dark: ${p.fgDark ?? p.fg}`}
             >
-              <span class="t-kicker">{kickerParts(p.kicker).map((s, j) => <>{j > 0 && ' '}<span class="seg">{s}</span></>)}</span>
+              <span class="t-kicker">{dotParts(p.kicker).map((s, j) => <>{j > 0 && ' '}<span class="seg">{s}</span></>)}</span>
               <span class="t-name">{p.name}</span>
-              <span class="t-blurb">{p.tileBlurb}</span>
+              <span class="t-blurb">{tieLast(p.tileBlurb)}</span>
               <span class="t-cta">Coming soon</span>
             </div>
           )
@@ -108,9 +108,9 @@ const kickerParts = (k: string) => k.split(' · ').map((s, i, a) => (i < a.lengt
             style={`--tile-bg: ${p.bg}; --tile-fg: ${p.fg}; --tile-bg-dark: ${p.bgDark ?? p.bg}; --tile-fg-dark: ${p.fgDark ?? p.fg}`}
             type="button"
           >
-            <span class="t-kicker">{kickerParts(p.kicker).map((s, j) => <>{j > 0 && ' '}<span class="seg">{s}</span></>)}</span>
+            <span class="t-kicker">{dotParts(p.kicker).map((s, j) => <>{j > 0 && ' '}<span class="seg">{s}</span></>)}</span>
             <span class="t-name">{p.name}</span>
-            <span class="t-blurb">{p.tileBlurb}</span>
+            <span class="t-blurb">{tieLast(p.tileBlurb)}</span>
             <span class="t-cta">View story →</span>
           </button>
         ))}
@@ -121,9 +121,9 @@ const kickerParts = (k: string) => k.split(' · ').map((s, i, a) => (i < a.lengt
           data-tone="light"
           style={`--tile-bg: ${surface}; --tile-fg: #6a3fc0; --tile-bg-dark: ${surfaceDark}; --tile-fg-dark: #b79bff`}
         >
-          <span class="t-kicker">{kickerParts('Platform builds · sample businesses').map((s, j) => <>{j > 0 && ' '}<span class="seg">{s}</span></>)}</span>
+          <span class="t-kicker">{dotParts('Platform builds · sample businesses').map((s, j) => <>{j > 0 && ' '}<span class="seg">{s}</span></>)}</span>
           <span class="t-name">Automation examples</span>
-          <span class="t-blurb">{`Sample businesses built end to end in ${platformList}, runnable in your browser.`}</span>
+          <span class="t-blurb">{tieLast(`Sample businesses built end to end in ${platformList}, runnable in your browser.`)}</span>
           <span class="t-cta">See the examples →</span>
         </a>
       </div>
@@ -389,9 +389,15 @@ const kickerParts = (k: string) => k.split(' · ').map((s, i, a) => (i < a.lengt
   }
   .tiles {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 1rem;
     margin-top: 2rem;
+  }
+  /* The last card never sits alone at the start of a row: when it would, it takes the whole row. */
+  @media (min-width: 1001px) {
+    .tile.page:nth-child(3n + 1) {
+      grid-column: 1 / -1;
+    }
   }
   /* Tiles in a row share row tracks (subgrid): kicker, name, blurb and link line up
      across the row however many lines each kicker or blurb takes. */
@@ -485,6 +491,9 @@ const kickerParts = (k: string) => k.split(' · ').map((s, i, a) => (i < a.lengt
   @media (max-width: 1000px) {
     .tiles {
       grid-template-columns: repeat(2, 1fr);
+    }
+    .tile.page:nth-child(odd) {
+      grid-column: 1 / -1;
     }
   }
   @media (max-width: 640px) {
