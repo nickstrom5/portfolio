@@ -13,6 +13,7 @@ import clients from '@/data/clients.json';
 import { projects as showcase } from '@/data/showcase';
 import testimonials from '@/data/testimonials.json';
 import { url } from '@/lib/url';
+import { dotParts } from '@/lib/keep-whole';
 
 const upworkLive = !site.links.upwork.includes('REPLACE');
 const featuredClients = clients.filter((c) => c.featured).slice(0, 6);
@@ -88,7 +89,7 @@ const builds = showcase.flatMap((p) => (buildShots[p.id] ? [{ id: p.id, name: p.
           <li>
             <a href={url(`/work/${r.slug}`)}>
               <span class="row-years">{r.start}–{r.end}</span>
-              <span class="row-what"><strong>{r.title}</strong><span class="row-co">{r.company}</span></span>
+              <span class="row-what"><strong>{r.title}</strong><span class="row-co">{dotParts(r.company).map((s, j) => <>{j > 0 && ' '}<span class="seg">{s}</span></>)}</span></span>
               <span class="row-go">Case study <span aria-hidden="true">→</span></span>
             </a>
           </li>
@@ -315,7 +316,11 @@ const builds = showcase.flatMap((p) => (buildShots[p.id] ? [{ id: p.id, name: p.
     white-space: nowrap;
   }
 
-  /* Roles are the shared dated rows (.rows in global.css), each one a link to its case study. */
+  /* Roles are the shared dated rows (.rows in global.css), each one a link to its case study.
+     A company name in two parts ("OFFX · Office Experience Company") breaks only after its dot. */
+  .row-co .seg {
+    display: inline-block;
+  }
 
   /* Builds: three apps, each a real screen rising out of its tile. */
   .builds {

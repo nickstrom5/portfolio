@@ -5,6 +5,7 @@ import Base from '@/layouts/Base.astro';
 import { site } from '@/data/site';
 import personal from '@/data/personal.json';
 import { url } from '@/lib/url';
+import { noBreak } from '@/lib/keep-whole';
 import { ids } from '@/lib/schema';
 import { execFileSync } from 'node:child_process';
 
@@ -48,7 +49,7 @@ try {
       <div class="prose">
         <Image class="portrait" src={portrait} alt={site.name} width={128} height={128} densities={[1, 2, 3]} format="webp" loading="eager" />
         <span class="eyebrow">About</span>
-        <h1>Hi, I’m {site.name}.</h1>
+        <h1>Hi, I’m {noBreak(site.name)}.</h1>
         <p class="lede">
           I’m a senior project manager and operations lead with more than ten years running projects for federal research institutions, major universities, large corporations, startups and nonprofits.
         </p>

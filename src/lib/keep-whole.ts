@@ -36,5 +36,14 @@ export const displayTitle = (title: string) =>
     title.replace(/\w+(?:-\w+){2,}/g, (w) => w.replaceAll('-', '\u2011')),
   );
 
+/** A short title that wraps keeps its last two words together: "Grilled / chicken souvlaki", not "Grilled chicken / souvlaki". */
+export const tieLast = (s: string) => s.replace(/ (?=\S+$)/, '\u00a0');
+
+/**
+ * "OFFX · Office Experience Company" as parts for inline-block spans: each part wraps inside
+ * itself only when it is wider than its line, and the dot stays at the end of its part.
+ */
+export const dotParts = (s: string) => s.split(' · ').map((part, i, all) => (i < all.length - 1 ? `${part} ·` : part));
+
 /** "Booked → Inspected" may wrap after its arrow but never before it: a line must not start with "→". */
 export const keepArrows = (s: string) => s.replaceAll(' →', '\u00a0→');
