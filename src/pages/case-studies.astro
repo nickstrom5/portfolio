@@ -9,6 +9,7 @@ import Base from '@/layouts/Base.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import { platforms } from '@/data/caseStudies';
 import { url } from '@/lib/url';
+import { tieLast } from '@/lib/keep-whole';
 
 const names = platforms.map((p) => p.name);
 const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
@@ -37,7 +38,7 @@ const howMany = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'e
           >
             <span class="t-kicker">{p.kicker}</span>
             <span class="t-name">{p.name}</span>
-            <span class="t-blurb">{p.tileBlurb}</span>
+            <span class="t-blurb">{tieLast(p.tileBlurb)}</span>
             <span class="t-cta">See the examples →</span>
           </button>
         ))}
@@ -193,7 +194,9 @@ const howMany = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'e
   .panel h2 {
     margin-top: 0.4rem;
     font-size: clamp(1.7rem, 3.6vw, 2.5rem);
-    max-width: 24ch;
+    /* Two even lines over the 70ch paragraph, not three short ones. */
+    max-width: 32ch;
+    text-wrap: balance;
   }
   .panel .lede {
     max-width: 70ch;

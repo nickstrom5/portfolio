@@ -11,6 +11,7 @@
  * so scripts/clickup-check.mjs can fail the build on it.
  */
 import { calendarDate, formatDay as dayOnly, formatDuration } from '@/lib/ghl/engine';
+import { noBreak } from '@/lib/keep-whole';
 import type { Action, Condition, CuAutomation, FieldValue, PersonRef, Process, Scenario, ScenarioEvent, Task, Trigger, Workspace } from './types';
 
 export { formatClock, formatDuration, formatTime, useWeekOf } from '@/lib/ghl/engine';
@@ -44,7 +45,7 @@ const daysText = (d: number[]) => {
 export function describeTrigger(t: Trigger): { title: string; detail?: string } {
   switch (t.type) {
     case 'task_created':
-      return { title: 'Task or subtask created', detail: t.form ? `Created from the Form “${t.form}”` : undefined };
+      return { title: 'Task or subtask created', detail: t.form ? `Created from the Form “${noBreak(t.form)}”` : undefined };
     case 'status_changes':
       return { title: 'Status changes', detail: [t.from && `from ${list(t.from)}`, t.to && `to ${list(t.to)}`].filter(Boolean).join(' ') || 'to any status' };
     case 'custom_field_changes':

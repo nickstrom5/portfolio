@@ -15,7 +15,7 @@ import { hasLoader } from '@/lib/n8n/load-case';
 import { countBranches, countNodes, formatDuration, formatTime, simulate } from '@/lib/n8n/engine';
 import { site, upworkProof } from '@/data/site';
 import { url } from '@/lib/url';
-import { caseStepLabel, keepUnits, noBreak } from '@/lib/keep-whole';
+import { keepWhole, noBreak, tieLast } from '@/lib/keep-whole';
 
 // A case appears once it has workflows, so a half-finished case never ships as an empty tab.
 const cases = allCases.filter((c) => c.automations.length > 0);
@@ -56,7 +56,7 @@ const find = (ref: string) => {
   const [cid, aid] = ref.split('/');
   const c = cases.find((x) => x.business.id === cid);
   const a = c?.automations.find((x) => x.id === aid);
-  return c && a ? { href: `#${cid}-${aid}`, open: `${cid}-${aid}`, label: caseStepLabel(c.business.name, a.number, a.name) } : undefined;
+  return c && a ? { href: `#${cid}-${aid}`, open: `${cid}-${aid}`, step: a.name, from: c.business.name } : undefined;
 };
 
 const reliability = [
@@ -108,7 +108,7 @@ const process = [
   { title: 'Map the data', body: 'The trigger’s real payload, saved from a test event, and the fields each app needs. Credentials created with the least access that works.' },
   { title: 'Build on pinned data', body: 'Real test events pinned on the trigger, so every node can be run and rerun without sending anything. One job per workflow, named so it sorts.' },
   { title: 'Break it on purpose', body: 'Wrong credentials, a slow API, a duplicate event, an empty result: each test event in this page’s simulators is one I would run against a staging copy.' },
-  { title: 'Publish and hand off', body: 'Published at a quiet hour, the site switched to the production URL, the error workflow set. Then a short recorded walkthrough and a one-page how-to: what it does, what to change, what never to touch.' },
+  { title: 'Publish and hand off', body: 'Published at a quiet hour, the site switched to the production URL, the error workflow set. Then a short recorded walkthrough and a one‑page how‑to: what it does, what to change, what never to touch.' },
   { title: 'Watch it', body: 'The Executions list filtered to Error in the first week, then monthly, and the error workflow’s alerts read as they come. Fixes are retried from the failed node, so nothing runs twice.' },
 ];
 
@@ -162,7 +162,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
             {cases.length === 3
               ? `I built ${all.length} of them for three made-up businesses: a coffee roaster on Shopify, a bookkeeping firm and a recruiting agency. Each has a test form you can fill in. Everything runs here in your browser, on test events or on your own answers.`
               : `I built ${all.length} of them for ${caseWord.toLowerCase()} made-up ${cases.length === 1 ? 'business' : 'businesses'}, each with a test form. Everything runs here in your browser, on test events or on your own answers.`}{' '}
-            Need this for your business, or hiring for n8n? <a href={contactHref}>Get in touch</a>.
+            Need this for your business, or hiring for n8n? <a href={contactHref}>Get&nbsp;in&nbsp;touch</a>.
           </p>
           <div class="gx-cta">
             <a class="btn btn-primary" href={`#${cases[0].business.id}-demo`} data-open-auto={`${cases[0].business.id}-demo`}>Try it: fill in a form</a>
@@ -172,7 +172,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
         </div>
         <aside class="gx-peek" aria-labelledby="peek-title">
           <p class="gx-peek-kicker" id="peek-title">What one wholesale inquiry gets</p>
-          <p class="gx-peek-sub">A café fills in {peekCase.business.name}’s wholesale form at {noBreak(formatTime(peekRun.start))}. Workflow {peekAuto.number}{'\u00a0'}· {peekAuto.name} does the rest:</p>
+          <p class="gx-peek-sub">A café fills in the {peekCase.business.name} wholesale form at {noBreak(formatTime(peekRun.start))}. Workflow {peekAuto.number}{'\u00a0'}· {peekAuto.name} does the rest:</p>
           <ol class="gx-peek-list">
             {peek.map((p) => (
               <li>
@@ -217,8 +217,8 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
           >
             <span class="gx-switch-state" aria-hidden="true">Showing</span>
             <span class="gx-switch-kicker" aria-hidden="true">Sample business {i + 1}<span class="gx-switch-sector"> {c.business.industry}</span></span>
-            <span class="gx-switch-name" id={`case-name-${c.business.id}`}>{c.business.name}</span>
-            <span class="gx-switch-blurb" id={`case-blurb-${c.business.id}`}><span class="sr-only">{c.business.industry}.</span> {c.business.blurb} <span class="sr-only">{plural(c.automations.length, 'workflow', 'workflows')} and a test form.</span></span>
+            <span class="gx-switch-name" id={`case-name-${c.business.id}`}>{tieLast(c.business.name)}</span>
+            <span class="gx-switch-blurb" id={`case-blurb-${c.business.id}`}><span class="sr-only">{c.business.industry}.</span> {tieLast(c.business.blurb)} <span class="sr-only">{plural(c.automations.length, 'workflow', 'workflows')} and a test form.</span></span>
             <span class="gx-switch-meta" aria-hidden="true">{plural(c.automations.length, 'workflow', 'workflows')} · a test form</span>
           </button>
         ))}
@@ -268,12 +268,9 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
               <h3>{x.title}</h3>
               <p>{x.body}</p>
               {refs.length > 0 && (
-                <p class="gx-where">
-                  See{' '}
-                  {refs.map((r, j) => (
-                    <><a href={r.href} data-open-auto={r.open}>{r.label}</a>{j < refs.length - 1 ? ', ' : ''}</>
-                  ))}
-                </p>
+                <ul class="gx-where" aria-label="Where to see it">
+                  {refs.map((r) => <li><a href={r.href} data-open-auto={r.open}>{keepWhole(r.step)}</a> <span>{r.from}</span></li>)}
+                </ul>
               )}
             </li>
           );

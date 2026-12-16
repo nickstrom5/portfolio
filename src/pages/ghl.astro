@@ -15,7 +15,7 @@ import { countSteps, formatDuration, formatTime, simulate } from '@/lib/ghl/engi
 import type { Step } from '@/lib/ghl/types';
 import { site, upworkProof } from '@/data/site';
 import { url } from '@/lib/url';
-import { caseStepLabel, keepUnits, noBreak } from '@/lib/keep-whole';
+import { keepUnits, keepWhole, noBreak, tieLast } from '@/lib/keep-whole';
 
 // A case appears once it has workflows, so a half-finished case never ships as an empty tab.
 const cases = allCases.filter((c) => c.automations.length > 0);
@@ -78,7 +78,7 @@ const find = (ref: string) => {
   const [cid, aid] = ref.split('/');
   const c = cases.find((x) => x.business.id === cid);
   const a = c?.automations.find((x) => x.id === aid);
-  return c && a ? { href: `#${cid}-${aid}`, open: `${cid}-${aid}`, label: caseStepLabel(c.business.name, a.number, a.name) } : undefined;
+  return c && a ? { href: `#${cid}-${aid}`, open: `${cid}-${aid}`, step: a.name, from: c.business.name } : undefined;
 };
 
 const compliance = [
@@ -140,7 +140,7 @@ const process = [
   { title: 'Data model', body: 'Custom fields, dropdown values, tags, pipeline stages and custom values first, named so the next person can guess them.' },
   { title: 'Build in draft', body: 'One workflow per job, named NN · Folder · Name, with the settings chosen on purpose rather than left at the defaults.' },
   { title: 'Test with test contacts', body: 'A test contact for every path, checked against Execution Logs and Enrollment History. Real phones and real inboxes for the copy.' },
-  { title: 'Publish and hand off', body: 'Published in a quiet hour, then a short screen-recorded walkthrough (Loom) and a one-page how-to for the team (SOP): what it does, what to change, what never to touch.' },
+  { title: 'Publish and hand off', body: 'Published in a quiet hour, then a short screen-recorded walkthrough (Loom) and a one‑page how‑to for the team (SOP): what it does, what to change, what never to touch.' },
   { title: 'Watch it', body: 'Trigger Statistics and Execution Logs checked in the first week, then monthly. Errors fixed before anyone notices them.' },
 ];
 
@@ -193,7 +193,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
             {cases.length === 3
               ? `I built ${all.length} of them for three made-up businesses: a roofer, a software company and an online coach. Each one also has a working landing page. Everything runs here in your browser, on sample customers or with your own name.`
               : `I built ${all.length} of them for ${caseWord.toLowerCase()} made-up ${cases.length === 1 ? 'business' : 'businesses'}, each with a working landing page. Everything runs here in your browser, on sample customers or with your own name.`}{' '}
-            Need this for your business, or hiring for GoHighLevel? <a href={contactHref}>Get in touch</a>.
+            Need this for your business, or hiring for GoHighLevel? <a href={contactHref}>Get&nbsp;in&nbsp;touch</a>.
           </p>
           <div class="gx-cta">
             <a class="btn btn-primary" href={`#${cases[0].business.id}-demo`} data-open-auto={`${cases[0].business.id}-demo`}>Try it: fill in a form</a>
@@ -226,7 +226,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
         <ol>
           <li><strong>Pick a business.</strong> New to GoHighLevel? Start with the roofer.</li>
           <li><strong>Be the customer.</strong> Fill in its sign-up form with any name, or pick a sample customer such as “Never replies” or “Submits at 11:48 PM”.</li>
-          <li><strong>Press Run.</strong> Watch every email, text and task go out, with the time each would happen. Days of waiting are fast-forwarded.</li>
+          <li><strong>Press Run.</strong> Watch every email, text and task go out, with the time each would happen. Days of waiting are fast‑forwarded.</li>
         </ol>
         <p class="gx-howto-hurry">Short on time? Each workflow opens with <strong>The problem</strong> and <strong>What I built</strong> in plain words. The diagrams and <strong>Build notes</strong> are the detail a GoHighLevel builder would check. <a href="#decoder">Words you may not know</a></p>
       </div>
@@ -279,8 +279,8 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
           >
             <span class="gx-switch-state" aria-hidden="true">Showing</span>
             <span class="gx-switch-kicker" aria-hidden="true">Sample business {i + 1}<span class="gx-switch-sector"> {c.business.industry}</span></span>
-            <span class="gx-switch-name" id={`case-name-${c.business.id}`}>{c.business.name}</span>
-            <span class="gx-switch-blurb" id={`case-blurb-${c.business.id}`}><span class="sr-only">{c.business.industry}.</span> {c.business.blurb} <span class="sr-only">{plural(c.automations.length, 'workflow', 'workflows')} and a working landing page.</span></span>
+            <span class="gx-switch-name" id={`case-name-${c.business.id}`}>{tieLast(c.business.name)}</span>
+            <span class="gx-switch-blurb" id={`case-blurb-${c.business.id}`}><span class="sr-only">{c.business.industry}.</span> {tieLast(c.business.blurb)} <span class="sr-only">{plural(c.automations.length, 'workflow', 'workflows')} and a working landing page.</span></span>
             <span class="gx-switch-meta" aria-hidden="true">{plural(c.automations.length, 'workflow', 'workflows')} · a working landing page</span>
           </button>
         ))}
@@ -305,12 +305,9 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
               <h3>{x.title}</h3>
               <p>{x.body}</p>
               {refs.length > 0 && (
-                <p class="gx-where">
-                  See{' '}
-                  {refs.map((r, j) => (
-                    <><a href={r.href} data-open-auto={r.open}>{r.label}</a>{j < refs.length - 1 ? ', ' : ''}</>
-                  ))}
-                </p>
+                <ul class="gx-where" aria-label="Where to see it">
+                  {refs.map((r) => <li><a href={r.href} data-open-auto={r.open}>{keepWhole(r.step)}</a> <span>{r.from}</span></li>)}
+                </ul>
               )}
             </li>
           );

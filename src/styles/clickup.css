@@ -33,7 +33,7 @@
   flex: none;
 }
 .cu-setup {
-  padding: 0.7rem 1rem 0.2rem;
+  padding: 0.7rem 1rem 0.75rem;
 }
 .cu-setup-label {
   margin: 0 0 0.35rem;
@@ -170,7 +170,7 @@
   margin-top: 1rem;
 }
 
-/* The Workspace map: sidebar tree beside the Dashboard, Goals and Docs. */
+/* The Workspace map: sidebar tree and Docs beside the Dashboard and Goals. */
 .cu-map {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
@@ -260,7 +260,7 @@
   min-width: 0;
 }
 .cu-box-kicker {
-  margin: 0;
+  margin: 0 0 0.15rem;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -290,6 +290,10 @@
 .cu-widgets {
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
 }
+/* An odd last widget takes the whole row rather than half of it. */
+.cu-widgets li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
 .cu-widgets li,
 .cu-docs li {
   display: grid;
@@ -303,6 +307,7 @@
 .cu-widgets li > span:last-child,
 .cu-docs li > span {
   color: var(--text-muted);
+  text-wrap: pretty;
 }
 .cu-goal + .cu-goal {
   margin-top: 0.9rem;

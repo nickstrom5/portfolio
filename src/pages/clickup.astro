@@ -16,7 +16,7 @@ import { hasLoader } from '@/lib/clickup/load-case';
 import { formatDuration, formatTime, simulate } from '@/lib/clickup/engine';
 import { site, upworkProof } from '@/data/site';
 import { url } from '@/lib/url';
-import { caseStepLabel, keepUnits, noBreak } from '@/lib/keep-whole';
+import { keepUnits, keepWhole, noBreak, tieLast } from '@/lib/keep-whole';
 
 // A case appears once it has processes, so a half-finished case never ships as an empty tab.
 const cases = allCases.filter((c) => c.processes.length > 0);
@@ -68,7 +68,7 @@ const find = (ref: string) => {
   const [cid, pid] = ref.split('/');
   const c = cases.find((x) => x.workspace.id === cid);
   const p = c?.processes.find((x) => x.id === pid);
-  return c && p ? { href: `#${cid}-${pid}`, open: `${cid}-${pid}`, label: caseStepLabel(c.workspace.name, p.number, p.name) } : undefined;
+  return c && p ? { href: `#${cid}-${pid}`, open: `${cid}-${pid}`, step: p.name, from: c.workspace.name } : undefined;
 };
 
 const rules = [
@@ -179,7 +179,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'Project manage
             {cases.length === 3
               ? `I set up ${all.length} processes for three made-up teams: a design agency, a property management office and a software product team. Each one has a working Form and a simulator that runs sample tasks through the real Automations, here in your browser.`
               : `I set up ${all.length} processes for ${caseWord.toLowerCase()} made-up ${cases.length === 1 ? 'team' : 'teams'}, each with a working Form and a simulator that runs sample tasks through the real Automations, here in your browser.`}{' '}
-            Need this for your team, or hiring someone who knows ClickUp? <a href={contactHref}>Get in touch</a>.
+            Need this for your team, or hiring someone who knows ClickUp? <a href={contactHref}>Get&nbsp;in&nbsp;touch</a>.
           </p>
           <div class="gx-cta">
             <a class="btn btn-primary" href={`#${cases[0].workspace.id}-demo`} data-open-auto={`${cases[0].workspace.id}-demo`}>Try it: fill in a Form</a>
@@ -208,7 +208,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'Project manage
         <ol>
           <li><strong>Pick a team.</strong> New to ClickUp? Start with the agency.</li>
           <li><strong>Pick a sample task,</strong> such as “Big brand job, late Friday”, or fill in the team’s Form with your own answers.</li>
-          <li><strong>Press Run it.</strong> Watch each Automation fire, or stay quiet because its Conditions aren’t met, with the time it would happen. Days are fast-forwarded.</li>
+          <li><strong>Press Run it.</strong> Watch each Automation fire, or stay quiet because its Conditions aren’t met, with the time it would happen. Days are fast‑forwarded.</li>
         </ol>
         <p class="gx-howto-hurry">Short on time? Each process opens with <strong>The problem</strong> and <strong>What I built</strong> in plain words. The Automation cards and <strong>Build notes</strong> are the detail a ClickUp admin would check. <a href="#decoder">Words you may not know</a></p>
       </div>
@@ -261,8 +261,8 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'Project manage
           >
             <span class="gx-switch-state" aria-hidden="true">Showing</span>
             <span class="gx-switch-kicker" aria-hidden="true">Sample business {i + 1}<span class="gx-switch-sector"> {c.workspace.industry}</span></span>
-            <span class="gx-switch-name" id={`case-name-${c.workspace.id}`}>{c.workspace.name}</span>
-            <span class="gx-switch-blurb" id={`case-blurb-${c.workspace.id}`}><span class="sr-only">{c.workspace.industry}.</span> {c.workspace.blurb} <span class="sr-only">{plural(c.processes.length, 'process', 'processes')} and a working Form.</span></span>
+            <span class="gx-switch-name" id={`case-name-${c.workspace.id}`}>{tieLast(c.workspace.name)}</span>
+            <span class="gx-switch-blurb" id={`case-blurb-${c.workspace.id}`}><span class="sr-only">{c.workspace.industry}.</span> {tieLast(c.workspace.blurb)} <span class="sr-only">{plural(c.processes.length, 'process', 'processes')} and a working Form.</span></span>
             <span class="gx-switch-meta" aria-hidden="true">{plural(c.processes.length, 'process', 'processes')} · {plural(c.processes.reduce((n, p) => n + p.automations.length, 0), 'Automation', 'Automations')} · a working Form</span>
           </button>
         ))}
@@ -287,12 +287,9 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'Project manage
               <h3>{x.title}</h3>
               <p>{x.body}</p>
               {refs.length > 0 && (
-                <p class="gx-where">
-                  See{' '}
-                  {refs.map((r, j) => (
-                    <><a href={r.href} data-open-auto={r.open}>{r.label}</a>{j < refs.length - 1 ? ', ' : ''}</>
-                  ))}
-                </p>
+                <ul class="gx-where" aria-label="Where to see it">
+                  {refs.map((r) => <li><a href={r.href} data-open-auto={r.open}>{keepWhole(r.step)}</a> <span>{r.from}</span></li>)}
+                </ul>
               )}
             </li>
           );

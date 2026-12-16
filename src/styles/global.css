@@ -215,7 +215,8 @@ p {
 .btn-secondary {
   background: transparent;
   color: var(--text);
-  border-color: var(--border);
+  /* Between the hairline and the field border: --border alone all but vanished on cards and grey bands. */
+  border-color: color-mix(in srgb, var(--border-strong) 60%, var(--border));
 }
 .btn-secondary:hover {
   border-color: var(--text-faint);

@@ -467,7 +467,7 @@ export const projects: Project[] = [
     },
     siteShot: {
       desktop: '/showcase/site-home.jpg',
-      caption: 'The home page. Astro, plain CSS, no frameworks, deployed by a GitHub Actions workflow the model also wrote.',
+      caption: 'The home page. Astro and plain CSS with no UI framework, deployed by a GitHub Actions workflow the model also wrote.',
       url: 'https://work-with-nick.com',
     },
     features: [
@@ -482,7 +482,7 @@ export const projects: Project[] = [
       {
         eyebrow: 'Taste, applied',
         title: '“Easier on the eyes.”',
-        body: 'Feedback went in as three words. The dense sidebar resume came out as a clean role list, a downloadable one-page PDF generated from the same data, and a photo cropped from a LinkedIn screenshot.',
+        body: 'Feedback went in as four words. The dense sidebar resume came out as a clean role list, a downloadable one-page PDF generated from the same data, and a photo cropped from a LinkedIn screenshot.',
         screen: 'image',
         image: '/showcase/site-about.jpg',
         frame: 'laptop',

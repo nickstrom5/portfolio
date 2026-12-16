@@ -21,7 +21,7 @@ const categories = ['all', ...order.filter((c) => projects.some((p) => p.data.ca
 const upworkLive = !site.links.upwork.includes('REPLACE');
 ---
 
-<Base title="Project management and ops case studies" description="Case studies from 300+ contracts: project management, operations, executive assistant work, webinars, Zapier/HubSpot/Zoho automation and AI-built apps.">
+<Base title="Project management and ops case studies" description="Case studies from 300+ contracts: project management, operations, executive assistant work, webinars, Zapier and Zoho automation and AI-built apps.">
   <section class="section">
     <div class="container">
       <span class="eyebrow">Case studies</span>
@@ -85,9 +85,9 @@ const upworkLive = !site.links.upwork.includes('REPLACE');
       <span class="eyebrow">Upwork</span>
       <div class="section-head">
         <h2>Recent contracts</h2>
-        {upworkLive && <a href={site.links.upwork} target="_blank" rel="noopener">Full history on Upwork →</a>}
+        {upworkLive && <a href={site.links.upwork} target="_blank" rel="noopener">More on Upwork →</a>}
       </div>
-      <p class="lede">A sample of contract titles since 2024, out of {site.upworkJobs} completed on Upwork and 300+ overall. Client names are kept private.</p>
+      <p class="lede">A sample of contract titles since 2024, current and completed. Client names are kept private.</p>
       <ul class="contracts">
         {contracts.map((c) => (
           <li>

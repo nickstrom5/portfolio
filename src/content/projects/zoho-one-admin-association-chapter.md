@@ -26,4 +26,4 @@ A regional chapter of a national professional speakers association hired me thro
 
 ## Why it matters
 
-Zoho One bundles more than 40 apps, and small organizations usually use six of them badly. Setting them up to talk to each other is the whole value.
+Zoho One bundles more than 40 apps, and a small organization needs only a handful. The value is in getting those few to work together.

@@ -1,15 +1,9 @@
 /**
  * Text that should never break inside itself: spaces become no-break spaces and
- * hyphens no-break hyphens. Used for the "See …" links under the tool pages' cards,
- * where a wrap split names ("Monday slides / chase", "check- / ins").
+ * hyphens no-break hyphens. Used for the links under the tool pages' cards, where a wrap
+ * split names ("Monday slides / chase", "check- / ins").
  */
 export const keepWhole = (s: string) => s.replaceAll(' ', '\u00a0').replaceAll('-', '\u2011');
-
-/**
- * "Case 03 · Step" for a link: the case name, number and dot stay together and so does
- * the step name, so the only break is after the dot and a line never starts with "·".
- */
-export const caseStepLabel = (caseName: string, number: string, step: string) => `${keepWhole(caseName)}\u00a0${number}\u00a0· ${keepWhole(step)}`;
 
 /** A short formatted value that must stay on one line: a time ("2:14 PM"), a duration ("5.5 s"), a count ("3 tasks"). */
 export const noBreak = (s: string) => s.replaceAll(' ', '\u00a0');
@@ -47,3 +41,12 @@ export const dotParts = (s: string) => s.split(' · ').map((part, i, all) => (i 
 
 /** "Booked → Inspected" may wrap after its arrow but never before it: a line must not start with "→". */
 export const keepArrows = (s: string) => s.replaceAll(' →', '\u00a0→');
+
+/**
+ * A list inside one settings value. Pairs ("Studio → $110 to $140 · 2 bedrooms → …") get a line each
+ * (the value's element keeps line breaks); in any other list a line never starts with "·".
+ */
+export const keepPairs = (s: string) => (s.includes(' → ') ? s.replaceAll(' · ', '\n').replaceAll(' to $', '\u00a0to\u00a0$') : s.replaceAll(' ·', '\u00a0·'));
+
+/** A field name ("Trigger › Title") stays on one line; a long one may wrap, but not before its last word. */
+export const keepToken = (s: string) => (s.length < 26 ? noBreak(s) : tieLast(s));

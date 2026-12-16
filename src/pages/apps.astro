@@ -255,7 +255,7 @@ const appNodes = projects
             <div class="section-head">
               <h2>What I actually typed</h2>
             </div>
-            <p class="lede">A few examples, lightly trimmed. Each one is followed by what happened next; the full list is below.</p>
+            <p class="lede">A few examples, lightly trimmed. Each one is followed by what happened next; a longer list is below.</p>
             {p.promptStats && (
               <dl class="prompt-stats">
                 {p.promptStats.map((s) => (
@@ -305,7 +305,7 @@ const appNodes = projects
       )}
     </article>
   ))}
-  <CtaBand title="Want something like this?" text="The same process works for a client site, an internal tool or a product. Start with one sentence." />
+  <CtaBand title="Want something like this?" text="The same process works for a client site, an internal tool or a product. Start with one sentence." />
 </Base>
 
 <script>
@@ -896,8 +896,9 @@ const appNodes = projects
     }
   }
 
+  /* Plain, not grey: the page's own contact band follows right below, and two grey bands read as one. */
   .closing {
-    background: var(--bg-muted);
+    border-top: 1px solid var(--border);
   }
   .closing-inner {
     display: flex;

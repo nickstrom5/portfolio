@@ -42,7 +42,7 @@ const art = {
 
 const programs = [
   { key: 'play', name: 'Open Play', age: 'Birth to 6 years', short: 'Ninety unhurried minutes in the studio, with a new invitation to play set out each week.', long: 'Ninety unhurried minutes in the studio. We set out a new invitation to play each week and then step back, so children can follow whatever catches their eye.', facts: ['90 minutes', 'Up to 12 children', 'Book ahead or drop in'] },
-  { key: 'baby', name: 'Baby & Me', age: 'Birth to 12 months', short: 'A gentle hour of songs, textures and tummy time, and other parents who are in it too.', long: 'A gentle hour of songs, textures and tummy time, led by an early-years teacher. Half of it is for the babies and half is for meeting other parents who are in it too.', facts: ['60 minutes', 'Up to 8 babies', 'Tea included'] },
+  { key: 'baby', name: 'Baby & Me', age: 'Birth to 12 months', short: 'A gentle hour of songs, textures and tummy time, and other parents who are in it too.', long: 'A gentle hour of songs, textures and tummy time, led by an early-⁠years teacher. Half of it is for the babies and half is for meeting other parents who are in it too.', facts: ['60 minutes', 'Up to 8 babies', 'Tea included'] },
   { key: 'makers', name: 'Little Makers', age: '2 to 5 years', short: 'Clay, paint, glue and getting gloriously messy somewhere that is not your kitchen.', long: 'Clay, paint, glue and getting gloriously messy somewhere that is not your kitchen. Each term follows one material, so skills build from week to week.', facts: ['45 minutes', 'Up to 10 children', 'Aprons provided'] },
   { key: 'forest', name: 'Forest Fridays', age: '3 to 6 years', short: 'A morning outdoors in the orchard next door: mud kitchen, bug hunts and a snack by the fire pit.', long: 'A morning outdoors in the orchard next door, in every kind of weather. Mud kitchen, bug hunts, den building and a warm snack by the fire pit.', facts: ['2 hours', 'Up to 10 children', 'Drop-off welcome from age 4'] },
   { key: 'party', name: 'Celebrations', age: 'Any age', short: 'The whole studio to yourselves for two hours, styled simply and set up before you arrive.', long: 'The whole studio to yourselves for two hours on a Saturday afternoon or any Sunday. We style it simply, set it up before you arrive and tidy it after.', facts: ['2 hours', 'Up to 12 children', 'From $350'] },
@@ -64,8 +64,8 @@ const events = [
   ['workshop', 3, 0, 'Clay Morning', 'Pinch pots and tiny creatures with ceramicist Ana Ruiz. Pieces are fired and ready a week later.', '9:30am · Ages 3 to 6 · $24'],
   ['grownups', 4, 1, 'New Parent Circle', 'An easy evening for parents of babies under one. Bring your questions, or just bring yourself.', '7:00pm · Free · Babies in arms welcome'],
   ['workshop', 6, 2, 'Wreath Making', 'Foraged greenery, dried flowers and ribbon. One wreath per family to take home.', '1:30pm · All ages · $30 per family'],
-  ['family', 5, 3, 'Bedtime Story Evening', 'Pyjamas on, lights low, three stories and a cup of warm milk before bed.', '5:30pm · Ages 2 to 6 · $8'],
-  ['grownups', 4, 4, 'First Aid for Little Ones', 'A two-hour practical session on choking, bumps and fevers with a paediatric nurse.', '6:30pm · Adults only · $40'],
+  ['family', 5, 3, 'Bedtime Story Evening', 'Pajamas on, lights low, three stories and a cup of warm milk before bed.', '5:30pm · Ages 2 to 6 · $8'],
+  ['grownups', 4, 4, 'First Aid for Little Ones', 'A two-hour practical session on choking, bumps and fevers with a pediatric nurse.', '6:30pm · Adults only · $40'],
 ]
   .map((e) => ({ e, when: eventDate(e[1], e[2]) }))
   .sort((a, b) => a.when.ahead - b.when.ahead);
@@ -88,7 +88,7 @@ const pages = [
 <section class="values" aria-label="What makes us different"><div class="wrap">
 <div><h2>Twelve children, at most</h2><p>Every session is capped, so it never tips over into chaos.</p></div>
 <div><h2>Wood, wool and clay</h2><p>Simple, natural materials that leave room for imagination.</p></div>
-<div><h2>Screens stay in bags</h2><p>For the children and, gently, for the grown-ups too.</p></div></div></section>
+<div><h2>Screens stay in bags</h2><p>For the children and, gently, for the grown-⁠ups too.</p></div></div></section>
 <section class="sec"><div class="wrap"><div class="sec-head"><p class="eyebrow">Programs</p><h2>A week with room to <em>wander</em></h2><p>Come for open play, stay for a class, or let us host the birthday.</p></div>
 <div class="grid g3">${programs.slice(0, 3).map((p) => `<article class="program"><div class="arch">${art[p.key]}</div><span class="tag" style="align-self:flex-start">${p.age}</span><h3>${p.name}</h3><p>${p.short}</p></article>`).join('')}</div>
 <div class="btns"><a class="btn btn-line" href="${base}programs/">All programs and the timetable</a></div></div></section>
@@ -96,14 +96,14 @@ const pages = [
 <section class="sec"><div class="wrap"><div class="sec-head"><p class="eyebrow">Coming up</p><h2>Next at the playhouse</h2></div>
 <ul class="events">${events.slice(0, 3).map(eventRow).join('')}</ul>
 <div class="btns"><a class="btn btn-line" href="${base}events/">See every event</a></div></div></section>
-<section class="sec bg-sage"><div class="wrap grid g2" style="align-items:center"><div><p class="eyebrow">Membership</p><h2>Make it part of your week</h2><p class="lead">Members book a week ahead of everyone else and pay from $14.75 a session. Pause or cancel whenever you need to.</p><div class="btns"><a class="btn" href="${base}pricing/">See pricing</a></div></div>
+<section class="sec bg-sage"><div class="wrap grid g2" style="align-items:center"><div><p class="eyebrow">Membership</p><h2>Make it part of your week</h2><p class="lead">Members book a week ahead of everyone else and pay as little as $11.88 a session. Pause or cancel whenever you need to.</p><div class="btns"><a class="btn" href="${base}pricing/">See pricing</a></div></div>
 <ul class="ticks" style="font-size:1.1rem"><li>Four, eight or unlimited sessions a month</li><li>Early booking for classes and events</li><li>Guest passes for grandparents and friends</li><li>No joining fee and no contract</li></ul></div></section>`,
   },
   {
     path: 'programs/',
     title: 'Programs and timetable | Little Fern Playhouse',
     desc: 'Open Play, Baby & Me, Little Makers, Forest Fridays and private celebrations, with the weekly timetable for each day.',
-    hero: ['Programs', 'Five ways to spend a morning', 'Every session is small, led by an early-years teacher and built around what children choose to do.'],
+    hero: ['Programs', 'Five ways to spend a morning', 'Every session is small, led by an early-⁠years teacher and built around what children choose to do.'],
     body: `<section class="sec"><div class="wrap">
 ${programs.map((p) => `<article class="feature"><div class="arch">${art[p.key]}</div><div><span class="tag">${p.age}</span><h2>${p.name}</h2><p>${p.long}</p><p class="facts">${p.facts.map((f) => `<span class="tag" style="background:var(--blush)">${f}</span>`).join('')}</p></div></article>`).join('')}
 </div></section>
@@ -131,7 +131,7 @@ ${cta('Not sure where to start?', 'Your first Open Play session is on us. Come a
 <article class="plan"><span class="tag" style="align-self:flex-start">Classes</span><h3>Class, per session</h3><p class="price">$22</p><p>Baby & Me, Little Makers or Forest Fridays, booked one at a time.</p><ul class="ticks"><li>Materials included</li><li>Term of 8 weeks for $150</li></ul><a class="btn btn-line" href="${base}programs/">See the timetable</a></article></div>
 </div></section>
 <section class="sec bg-blush"><div class="wrap grid g2" style="align-items:center"><div><p class="eyebrow">Celebrations</p><h2>Birthdays, from $350</h2><p class="lead">Two hours with the whole studio to yourselves, for up to twelve children. Styled, set up and tidied by us.</p></div>
-<ul class="ticks" style="font-size:1.1rem"><li>A play host for the whole party</li><li>Table styling with seasonal flowers</li><li>Fruit, juice and tea for the grown-ups</li><li>Add a craft activity for $60</li></ul></div></section>
+<ul class="ticks" style="font-size:1.1rem"><li>A play host for the whole party</li><li>Table styling with seasonal flowers</li><li>Fruit, juice and tea for the grown-⁠ups</li><li>Add a craft activity for $60</li></ul></div></section>
 <section class="sec"><div class="wrap"><div class="sec-head center"><h2>Before you ask</h2></div>
 <div class="faq">
 <details><summary>Can I try it before joining?</summary><p>Yes. Your first Open Play session is free. Book a first visit from the Contact page and we will find a quiet time to show you round.</p></details>
@@ -145,14 +145,14 @@ ${cta('Start with a free session', 'Tell us your child’s age and a day that su
     path: 'events/',
     title: 'Events and workshops | Little Fern Playhouse',
     desc: 'Seasonal workshops, family evenings and sessions for parents at Little Fern Playhouse. Filter by type and save a place.',
-    hero: ['Events', 'Small gatherings, worth leaving the house for', 'Workshops, family evenings and a few things just for the grown-ups. Places are limited, so each one is booked ahead.'],
+    hero: ['Events', 'Small gatherings, worth leaving the house for', 'Workshops, family evenings and a few things just for the grown-⁠ups. Places are limited, so each one is booked ahead.'],
     body: `<section class="sec" data-scope><div class="wrap">
 <div class="sec-head"><h2>What’s coming up</h2></div>
-<div class="tabs" data-tabs role="group" aria-label="Filter events"><button type="button" data-tab="all" aria-pressed="true">All events</button><button type="button" data-tab="workshop" aria-pressed="false">Workshops</button><button type="button" data-tab="family" aria-pressed="false">Family</button><button type="button" data-tab="grownups" aria-pressed="false">For grown-ups</button></div>
+<div class="tabs" data-tabs role="group" aria-label="Filter events"><button type="button" data-tab="all" aria-pressed="true">All events</button><button type="button" data-tab="workshop" aria-pressed="false">Workshops</button><button type="button" data-tab="family" aria-pressed="false">Family</button><button type="button" data-tab="grownups" aria-pressed="false">For grown-⁠ups</button></div>
 <ul class="events">${events.map(eventRow).join('')}</ul>
 <p class="count" aria-live="polite">Showing <span data-count>${events.length}</span> events over the next five weeks.</p></div></section>
 <section class="sec bg-sage"><div class="wrap grid g2" style="align-items:center"><div><p class="eyebrow">Host your own</p><h2>Borrow the studio</h2><p class="lead">Baby showers, playgroup meetups, a class of your own. The studio is free on Sundays and most evenings.</p><div class="btns"><a class="btn" href="${base}contact/">Ask about hiring</a></div></div>
-<ul class="ticks" style="font-size:1.1rem"><li>Room for 30 adults, or 12 children with their grown-ups</li><li>Kitchenette, sound system and a projector</li><li>Step-free, with stroller parking inside</li></ul></div></section>`,
+<ul class="ticks" style="font-size:1.1rem"><li>Room for 30 adults, or 12 children with their grown-⁠ups</li><li>Kitchenette, sound system and a projector</li><li>Step-free, with stroller parking inside</li></ul></div></section>`,
   },
   {
     path: 'contact/',
