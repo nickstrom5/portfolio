@@ -45,6 +45,72 @@ export function pressWhenStarted(isStarted: (sim: HTMLElement) => boolean, ensur
 }
 
 /**
+ * The same for a case's test form. Sent before the form has started, it keeps its answers, looks
+ * busy while the case loads, and is sent again once the form is up. If the case can't be loaded,
+ * the form says so. Sending moves the page and the focus to the result, so a visitor who has
+ * since changed an answer, followed a link or scrolled on is left alone: the form is ready, and
+ * they press again.
+ * `isStarted` says whether a form's demo ([data-demo] or [data-form-demo]) is up.
+ * Every such form also needs method="dialog": without a method, a press before this script has
+ * run reloads the page with the visitor's answers in its address.
+ */
+export function submitWhenStarted(isStarted: (demo: HTMLElement) => boolean, ensureCase: (caseId: string) => Promise<void>) {
+  document.addEventListener('submit', (e) => {
+    const form = e.target instanceof HTMLFormElement ? e.target : null;
+    const demo = form?.closest<HTMLElement>('[data-demo], [data-form-demo]');
+    const caseId = demo?.dataset.demo ?? demo?.dataset.formDemo;
+    if (!form || !demo || !caseId || isStarted(demo)) return;
+    e.preventDefault();
+    if (form.getAttribute('aria-busy') === 'true') return; // already waiting to be sent
+    const pressed = { address: location.href, y: window.scrollY };
+    const stillHere = () => {
+      if (location.href !== pressed.address) return false; // a link, a tab or another business
+      if (Math.abs(window.scrollY - pressed.y) < 50) return true;
+      // Scrolling within the demo, down to where the result will show, is not leaving it.
+      const { top, bottom } = demo.getBoundingClientRect();
+      const middle = window.innerHeight / 2;
+      return top < middle && bottom > middle;
+    };
+    const stopWaiting = () => form.removeAttribute('aria-busy');
+    form.setAttribute('aria-busy', 'true');
+    form.addEventListener('input', stopWaiting, { once: true });
+    const done = () => {
+      form.removeEventListener('input', stopWaiting);
+      if (form.getAttribute('aria-busy') !== 'true') return;
+      stopWaiting();
+      if (isStarted(demo)) {
+        if (stillHere()) form.querySelector<HTMLButtonElement>('button[type="submit"]')?.click();
+        return;
+      }
+      const error = form.querySelector<HTMLElement>('[role="alert"]');
+      if (!error) return;
+      error.textContent = 'This form didn’t load. Check your connection, then reload the page.';
+      error.hidden = false;
+    };
+    void ensureCase(caseId).then(done, done);
+  });
+}
+
+/**
+ * Puts the page back at a saved scroll position, for Back and Forward. Back can come while the
+ * jump it undoes is still scrolling, and the last of that movement lands after the first call
+ * here, up to about 100px out; so it is set again over the next two frames, for as long as
+ * `isCurrent` says no newer jump has come (a quick Forward). Leave `isCurrent` out on page load:
+ * the browser then puts the reader back where they had read on to, and setting it again over the
+ * next frames would undo that every time.
+ */
+export function restoreScroll(y: number, isCurrent?: () => boolean) {
+  const put = () => window.scrollTo({ top: y, behavior: 'instant' }); // html has scroll-behavior: smooth
+  put();
+  if (!isCurrent) return;
+  requestAnimationFrame(() => {
+    if (!isCurrent()) return;
+    put();
+    requestAnimationFrame(() => isCurrent() && put());
+  });
+}
+
+/**
  * One loader per page. `ensure(caseId)` fetches a case's parts once, hands the
  * elements added to `onFill` (to wire up tabs, simulators and so on), and
  * resolves whether or not the fetch worked; after a failure the slots say so

@@ -153,7 +153,7 @@ ${band('Planning a birthday?', 'Party packages start at $289 and members save 10
     desc: 'Birthday party packages with a private room, host and pizza, plus weekly events like Glow Night and Sensory Hour.',
     hero: ['bg-pink', 'Parties & events', 'Parties they talk about until the next one', 'You bring the cake and the kids. We do the setting up, the hosting and all of the cleaning.'],
     body: `<section class="sec"><div class="wrap"><div class="sec-head"><h2>Build your party</h2><p>Pick a package and a headcount to see a price right away. No forms, no waiting for a quote.</p></div>
-<form class="estimator" data-estimator>
+<form class="estimator" data-estimator method="dialog">
 <div>
 <fieldset><legend>1. Choose a package</legend><div class="options">
 <label class="option"><input type="radio" name="package" data-base="289" data-included="10" data-extra="15"><span>Mini Wiggle<br><small>90 minutes, Monday to Thursday, shared party table</small></span><span>$289</span></label>
@@ -180,7 +180,7 @@ ${band('Got a date in mind?', 'Saturdays book up about six weeks out. Send us a 
     hero: ['bg-mint', 'Visit', 'Come and say hi', 'We are on Juniper Street next to Fountain Park, with free parking right&nbsp;outside.'],
     body: `<section class="sec"><div class="wrap grid g2">
 <div><h2>Send us a message</h2><p class="lead" style="margin-bottom:24px">Party dates, memberships, lost shoes. We answer within one working day.</p>
-<form class="form" data-demo-form>
+<form class="form" data-demo-form method="dialog">
 <label>Your name<input type="text" name="name" autocomplete="name" required></label>
 <label>Email<input type="email" name="email" autocomplete="email" required></label>
 <label>What’s it about?<select name="topic"><option>Booking a party</option><option>Memberships and passes</option><option>Group or school visit</option><option>Something else</option></select></label>

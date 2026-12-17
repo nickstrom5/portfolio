@@ -160,7 +160,7 @@ ${cta('Start with a free session', 'Tell us your child’s age and a day that su
     desc: 'Book a free first visit to Little Fern Playhouse at 18 Orchard Lane, Alder Bay. Opening hours, directions and contact details.',
     hero: ['Contact', 'Come and see it for yourself', 'Your first Open Play session is free. Tell us a little about your child and we will suggest a good time.'],
     body: `<section class="sec"><div class="wrap grid g2">
-<div><form class="form" data-demo-form>
+<div><form class="form" data-demo-form method="dialog">
 <div class="pair"><label>Your name<input type="text" name="name" autocomplete="name" required></label><label>Email<input type="email" name="email" autocomplete="email" required></label></div>
 <div class="pair"><label>Child’s age<select name="age"><option>Under 1</option><option>1 to 2</option><option>3 to 4</option><option>5 to 6</option></select></label><label>A day that suits<select name="day"><option>Any weekday</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select></label></div>
 <label>Anything we should know? <textarea name="message" rows="5" placeholder="Allergies, nap times, what they love"></textarea></label>

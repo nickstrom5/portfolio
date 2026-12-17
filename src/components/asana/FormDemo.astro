@@ -18,7 +18,7 @@ const autos = study.automations.filter((a) => a.automation.project === f.project
 
 <div class="gx-demo a-demo" data-form-demo={id}>
   <div class="a-form-wrap">
-    <form class="a-form" data-form novalidate aria-labelledby={`form-title-${id}`}>
+    <form class="a-form" data-form method="dialog" novalidate aria-labelledby={`form-title-${id}`}>
       <div class="a-form-band" aria-hidden="true"></div>
       <div class="a-form-body">
         <h4 class="a-form-title" id={`form-title-${id}`}>{f.title}</h4>

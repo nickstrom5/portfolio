@@ -1569,6 +1569,11 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* Sent before its case has loaded: the form waits, then sends itself (submitWhenStarted in src/lib/parts.ts). */
+.gx-demo form[aria-busy='true'] [type='submit'] {
+  opacity: 0.6;
+  cursor: progress;
+}
 .gx-demo-side h4 {
   font-size: 1.2rem;
 }
