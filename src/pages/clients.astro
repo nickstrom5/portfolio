@@ -7,19 +7,18 @@ import testimonials from '@/data/testimonials.json';
 import { site } from '@/data/site';
 import { url } from '@/lib/url';
 import { displayTitle } from '@/lib/keep-whole';
+import { categoryRank } from '@/lib/categories';
 
 const featured = clients.filter((c) => c.featured);
 // The newest client case studies that are not one of the featured clients above, so this list
 // stays current whenever a case study is added. Within a year, operations and project work
 // lead and the newest write-up comes first.
 const featuredSlugs = new Set(featured.map((c) => c.slug));
-const lead = ['operations', 'consulting', 'automation', 'video', 'admin'];
-const rank = (category: string) => (lead.includes(category) ? lead.indexOf(category) : lead.length);
 const recent = (await getCollection('projects', ({ data, id }) => !data.hidden && data.source !== 'personal' && !featuredSlugs.has(id)))
   .sort(
     (a, b) =>
       b.data.year - a.data.year ||
-      rank(a.data.category) - rank(b.data.category) ||
+      categoryRank(a.data.category) - categoryRank(b.data.category) ||
       +(b.data.updated ?? b.data.published ?? 0) - +(a.data.updated ?? a.data.published ?? 0),
   )
   .slice(0, 6);

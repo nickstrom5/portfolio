@@ -45,6 +45,11 @@ const browser = await chromium.launch();
 const page = await browser.newPage();
 await page.goto(`http://127.0.0.1:${port}/resume/`, { waitUntil: 'networkidle' });
 await page.emulateMedia({ media: 'print' });
+// The print-only Inter files start loading here; a PDF made before they arrive falls back to the variable font.
+await page.evaluate(async () => {
+  document.body.offsetHeight;
+  await document.fonts.ready;
+});
 await page.pdf({ path: out, format: 'Letter', printBackground: true, preferCSSPageSize: true });
 await browser.close();
 server.close();

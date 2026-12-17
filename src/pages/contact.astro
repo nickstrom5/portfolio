@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import ProofLine from '@/components/ProofLine.astro';
 import { site } from '@/data/site';
 import { url } from '@/lib/url';
 
@@ -17,6 +18,7 @@ const linkedinLive = !site.links.linkedin.includes('REPLACE');
         <p class="lede">
           Open to a variety of full-time and freelance roles, from project management and operations to executive support, CRM automation and webinars, remote anywhere in the US or onsite in Chicago. Send a few lines about the role or project. I reply within one business day. Prefer to talk? <a href={site.links.calendly} target="_blank" rel="me noopener">Book&nbsp;a&nbsp;call</a>.
         </p>
+        <ProofLine />
       </div>
 
       <form
@@ -48,7 +50,7 @@ const linkedinLive = !site.links.linkedin.includes('REPLACE');
             <option>Not sure yet</option>
           </select>
         </label>
-        <label>
+        <label data-budget>
           <span>Project budget (optional)</span>
           <select name="budget">
             <option value="" selected>Not sure yet</option>
@@ -67,7 +69,7 @@ const linkedinLive = !site.links.linkedin.includes('REPLACE');
         <input type="hidden" name="from" data-from />
         {hasEndpoint && (
           <>
-            <input type="hidden" name="_subject" value="New project inquiry from work-with-nick.com" />
+            <input type="hidden" name="_subject" data-subject value="New project inquiry from work-with-nick.com" />
             <input type="hidden" name="_next" value={new URL(url('/thanks'), Astro.site).href} />
           </>
         )}
@@ -121,6 +123,23 @@ const linkedinLive = !site.links.linkedin.includes('REPLACE');
   const from = params.get('from');
   const fromField = document.querySelector<HTMLInputElement>('[data-from]');
   if (from && fromField && /^[a-z0-9-]{1,80}$/.test(from)) fromField.value = from;
+
+  // A full-time role has no project budget: take the question away (a disabled field isn't sent)
+  // and say "role" in the email's subject. Any other topic brings both back as they were.
+  const budget = document.querySelector<HTMLElement>('[data-budget]');
+  const budgetSelect = budget?.querySelector('select');
+  const subject = document.querySelector<HTMLInputElement>('[data-subject]');
+  const projectSubject = subject?.value ?? '';
+  function fitToTopic() {
+    const role = select?.value === 'Full-time role';
+    if (budget) budget.hidden = role;
+    if (budgetSelect) budgetSelect.disabled = role;
+    if (subject) subject.value = role ? projectSubject.replace('project', 'full-time role') : projectSubject;
+  }
+  select?.addEventListener('change', fitToTopic);
+  fitToTopic();
+  // Coming back to this page, the browser refills the topic without saying so.
+  addEventListener('pageshow', fitToTopic);
 </script>
 
 <style>
@@ -182,6 +201,13 @@ const linkedinLive = !site.links.linkedin.includes('REPLACE');
     gap: 0.35rem;
     font-size: 0.9rem;
     font-weight: 600;
+  }
+  label[hidden] {
+    display: none;
+  }
+  /* With the budget question gone, the topic takes the whole row. */
+  label:has(+ [data-budget][hidden]) {
+    grid-column: 1 / -1;
   }
   input,
   select,

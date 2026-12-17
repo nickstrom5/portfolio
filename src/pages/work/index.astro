@@ -5,16 +5,19 @@ import ProjectCard from '@/components/ProjectCard.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import contracts from '@/data/contracts.json';
 import { site } from '@/data/site';
-import { roles, staffJob, education } from '@/data/experience';
+import { roles, operationsLead, staffJob, education, years } from '@/data/experience';
 import { url } from '@/lib/url';
-import { categoryLabel } from '@/lib/categories';
+import { categoryLabel, categoryRank } from '@/lib/categories';
 
-// Featured client work first, solo builds last, newest first within each.
+// The operations lead role, then featured client work, then the rest newest first with senior work
+// leading each year; solo builds last.
 const projects = (await getCollection('projects', ({ data }) => !data.hidden)).sort(
   (a, b) =>
+    Number(b.id === operationsLead.slug) - Number(a.id === operationsLead.slug) ||
     Number(b.data.featured) - Number(a.data.featured) ||
     Number(a.data.source === 'personal') - Number(b.data.source === 'personal') ||
-    b.data.year - a.data.year,
+    b.data.year - a.data.year ||
+    categoryRank(a.data.category) - categoryRank(b.data.category),
 );
 const order = ['consulting', 'operations', 'admin', 'automation', 'video', 'development', 'mobile', 'web', 'backend', 'other'];
 const categories = ['all', ...order.filter((c) => projects.some((p) => p.data.category === c))];
@@ -63,9 +66,9 @@ const upworkLive = !site.links.upwork.includes('REPLACE');
         Freelancing since 2015, with 300+ contracts lasting from a few days to several years, {site.upworkJobs} of them on Upwork. Below are key client roles{staffJob && `, plus a staff job at ${staffJob.company}`}.
       </p>
       <ol class="roles">
-        {roles.map((r) => (
+        {[operationsLead, ...roles].map((r) => (
           <li>
-            <span class="years">{r.start}–{r.end}</span>
+            <span class="years">{years(r)}</span>
             <span class="what">
               <strong>{r.title}</strong>
               <span class="company">{r.company}</span>

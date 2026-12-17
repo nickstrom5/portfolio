@@ -125,6 +125,15 @@ for (const p of pages) {
 for (const asset of ['/robots.txt', '/sitemap-index.xml', '/og.png', '/favicon.svg', '/favicon-96x96.png', '/apple-touch-icon.png', '/nick-soderstrom.jpg', '/Nick-Soderstrom-Resume.pdf', '/CNAME']) {
   if (!existsSync(join(dist, asset))) findings.push(`asset missing: ${asset}`);
 }
+// The résumé PDF has to be text that applicant-tracking software can read. A variable font is written as
+// Type 3 drawings, which broke the email and most employer names; see the print fonts in resume.astro.
+const resumePdf = join(dist, 'Nick-Soderstrom-Resume.pdf');
+if (existsSync(resumePdf)) {
+  const pdf = readFileSync(resumePdf, 'latin1');
+  if (pdf.includes('/Type3') || !pdf.includes('/ToUnicode')) findings.push('résumé PDF: text is stored as drawings (Type 3 font), so software cannot read it');
+  const pages = pdf.match(/\/Type \/Page\b/g)?.length;
+  if (pages !== 1) findings.push(`résumé PDF: ${pages} pages, expected 1`);
+}
 // Unlisted pages: no other built file may reference them (links, JSON-LD, robots.txt, 404 page).
 const textFiles = [];
 (function all(dir) {
@@ -228,6 +237,7 @@ const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, ha
 const page = await ctx.newPage();
 page.on('pageerror', (e) => findings.push('phone interaction error: ' + e.message));
 await page.goto(base + '/', { waitUntil: 'load' });
+if (!(await page.isVisible('header.nav .nav-inner > a[href="/contact/"]'))) findings.push('phone: no Hire me button in the header');
 await page.tap('[data-menu-toggle]');
 if (!(await page.evaluate(() => getComputedStyle(document.getElementById('site-menu')).display !== 'none'))) findings.push('phone: menu does not open');
 await page.tap('[data-theme-toggle]');
@@ -254,6 +264,19 @@ await page.goto(base + '/contact/', { waitUntil: 'load' });
 const form = await page.evaluate(() => ({ action: document.querySelector('form').action, fields: [...document.querySelectorAll('form [name]')].map((e) => e.name) }));
 if (!/formspree|mailto:/.test(form.action)) findings.push('contact form action unexpected: ' + form.action);
 for (const f of ['name', 'email', 'type', 'budget', 'message', '_gotcha']) if (!form.fields.includes(f)) findings.push('form missing field ' + f);
+// A full-time role has no project budget; any other topic gets the question, and the answer, back.
+const budgetState = () => page.evaluate(() => {
+  const f = document.querySelector('form');
+  return { shown: f.budget.checkVisibility(), sent: new FormData(f).get('budget'), subject: f._subject?.value };
+});
+await page.selectOption('select[name=budget]', '$5k – $15k');
+await page.selectOption('select[name=type]', 'Full-time role');
+const asRole = await budgetState();
+if (asRole.shown || asRole.sent !== null) findings.push('contact: a full-time role still asks for, or sends, a project budget');
+if (asRole.subject && !/full-time role/.test(asRole.subject)) findings.push('contact: subject for a full-time role: ' + asRole.subject);
+await page.selectOption('select[name=type]', 'Project management');
+const asProject = await budgetState();
+if (!asProject.shown || asProject.sent !== '$5k – $15k' || /full-time/.test(asProject.subject ?? '')) findings.push('contact: changing the topic back from a full-time role lost the budget');
 // If Formspree fails, the visitor stays on the page with their message.
 await page.route('https://formspree.io/**', (r) => r.fulfill({ status: 503, body: 'down' }));
 await page.fill('input[name=name]', 'QA');

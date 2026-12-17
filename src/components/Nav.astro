@@ -2,10 +2,12 @@
 import { site, nav } from '@/data/site';
 import { url } from '@/lib/url';
 
-const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+// url() ends every path in a slash, and so does this, so a section holds its own page and everything under it.
+const current = Astro.url.pathname.replace(/\/?$/, '/');
+const within = (href: string) => current.startsWith(url(href));
 // The contract history at /work/ and the case studies under it belong to the Work item, which points at /clients/.
-const inWork = current === url('/work') || current.startsWith(url('/work') + '/');
-const isActive = (href: string) => (href === '/clients' && inWork) || current === url(href).replace(/\/$/, '') || current.startsWith(url(href) + '/');
+const isActive = (href: string) => within(href) || (href === '/clients' && within('/work'));
+const onContact = within('/contact');
 ---
 
 <header class="nav">
@@ -14,6 +16,9 @@ const isActive = (href: string) => (href === '/clients' && inWork) || current ==
       <span class="brand-mark" aria-hidden="true"></span>
       <span class="brand-name">{site.name}</span>
     </a>
+
+    {/* Phones only, where the menu hides the other one. Not on the Contact page: there it would reload a half-filled form. */}
+    {!onContact && <a class="btn btn-primary hire hire-phone" href={url('/contact')}>Hire me</a>}
 
     <button class="menu-btn" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
       <span class="sr-only">Toggle menu</span>
@@ -162,6 +167,9 @@ const isActive = (href: string) => (href === '/clients' && inWork) || current ==
     padding: 0.4rem 0.9rem;
     font-size: 0.9rem;
   }
+  .hire-phone {
+    display: none;
+  }
   .theme-btn {
     display: grid;
     place-items: center;
@@ -195,8 +203,26 @@ const isActive = (href: string) => (href === '/clients' && inWork) || current ==
   }
 
   @media (max-width: 760px) {
+    .nav-inner {
+      gap: 0.75rem;
+    }
+    .hire-phone {
+      display: inline-flex;
+      min-height: 44px;
+      margin-left: auto;
+      white-space: nowrap;
+    }
     .menu-btn {
       display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+    }
+    .menu .hire {
+      display: none;
     }
     .brand-name {
       white-space: nowrap;
@@ -225,8 +251,11 @@ const isActive = (href: string) => (href === '/clients' && inWork) || current ==
       padding: 0.6rem 0;
       font-size: 1.05rem;
     }
-    .menu-actions {
-      justify-content: space-between;
+  }
+  /* The narrowest phones: the name, Hire me and the menu fit once the dot goes. */
+  @media (max-width: 359px) {
+    .brand:has(~ .hire-phone) .brand-mark {
+      display: none;
     }
   }
 </style>

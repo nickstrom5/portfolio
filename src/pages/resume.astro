@@ -105,6 +105,33 @@ const contacts = [
       } catch {}
     </script>
     <style>
+      /* Print only. Chrome writes a variable font into a PDF as drawings, one letter at a time, so
+         applicant-tracking software could not read the email or half the employers. These four
+         fixed weights are the same Inter (4.001, SIL OFL) and stay real text. */
+      @font-face {
+        font-family: 'Inter Print';
+        src: url('../assets/fonts/inter-latin-400.woff2') format('woff2');
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Inter Print';
+        src: url('../assets/fonts/inter-latin-500.woff2') format('woff2');
+        font-weight: 500;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Inter Print';
+        src: url('../assets/fonts/inter-latin-600.woff2') format('woff2');
+        font-weight: 600;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Inter Print';
+        src: url('../assets/fonts/inter-latin-700.woff2') format('woff2');
+        font-weight: 700;
+        font-display: swap;
+      }
       /* The résumé is a sheet of paper in both themes, matching the PDF. Dark mode only
          darkens the backdrop and the two controls above the sheet. */
       :root {
@@ -559,6 +586,7 @@ const contacts = [
         body {
           background: #fff;
           color: #17181a;
+          font-family: 'Inter Print', var(--font-inter);
           font-size: 9.4pt;
           line-height: 1.38;
         }
@@ -634,6 +662,11 @@ const contacts = [
           font-size: 7.6pt;
           margin-bottom: 0.25rem;
           padding-bottom: 0.14rem;
+        }
+        /* From 0.12em up, PDF readers see "E X P E R I E N C E" and miss the section. */
+        h2,
+        .foot .edu-label {
+          letter-spacing: 0.07em;
         }
         .summary {
           font-size: 9.2pt;
