@@ -110,6 +110,23 @@ export const roles: Role[] = experience
     return endB - endA || Number(b.start) - Number(a.start);
   });
 
+/**
+ * The 2026 full-time contract. The home and Work pages lead with it, from its case study.
+ * Not in the list above, so it is not on the résumé or its PDF.
+ */
+export const operationsLead: Role = {
+  title: 'Operations Lead',
+  company: 'Production company',
+  start: '2026',
+  end: '2026',
+  location: 'Remote',
+  summary: 'Full-time operations lead, May to September 2026: owning the work between marketing, tech and the other departments.',
+  slug: 'production-company-operations-lead',
+};
+
+/** "2022–2026", or one year for a role that started and ended in it. */
+export const years = (r: Role) => (r.start === r.end ? r.start : `${r.start}–${r.end}`);
+
 /** The staff job among the roles, named apart from the freelance contracts. */
 export const staffJob = roles.find((r) => r.staff);
 

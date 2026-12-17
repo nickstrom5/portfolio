@@ -7,7 +7,7 @@ import ProofLine from '@/components/ProofLine.astro';
 import Phone from '@/components/showcase/Phone.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import { site } from '@/data/site';
-import { roles } from '@/data/experience';
+import { roles, operationsLead, years } from '@/data/experience';
 import { platforms } from '@/data/caseStudies';
 import clients from '@/data/clients.json';
 import { projects as showcase } from '@/data/showcase';
@@ -21,8 +21,9 @@ const featuredClients = clients.filter((c) => c.featured).slice(0, 6);
 // to show large (pullQuote, the client's words unchanged); the whole review is on its case study.
 const pull = testimonials.find((t) => 'pull' in t && t.pull) ?? testimonials[0];
 const pullText = ('pullQuote' in pull && pull.pullQuote) || pull.quote;
-// Client roles that have a case study, newest first: what a recruiter scans for.
-const roleRows = roles.filter((r) => r.slug && !r.staff).slice(0, 5);
+// The roles that show the most responsibility, newest first: what a recruiter scans for. Work lists the rest.
+const keyRoles = ['sparc-portal-digital-coordinator', 'barbri-video-production', 'symplicity-design-projects'];
+const roleRows = [operationsLead, ...roles.filter((r) => r.slug && keyRoles.includes(r.slug))];
 // Three apps, each shown by a real screenshot of its main screen.
 const buildShots: Record<string, { image: string; alt: string }> = {
   eatsranked: { image: '/showcase/eatsranked-chicago-home.jpg', alt: 'Chicago Restaurants: Ranked on iPhone: the home screen, with a search field and boards for Top Ranked, Cleanest Kitchens, Hot Dogs & Beef and Michelin & Beard.' },
@@ -81,14 +82,14 @@ const builds = showcase.flatMap((p) => (buildShots[p.id] ? [{ id: p.id, name: p.
   <section class="section" id="work">
     <div class="container">
       <div class="section-head">
-        <h2>Recent roles</h2>
+        <h2>Key roles</h2>
         <a href={url('/work')}>All client work →</a>
       </div>
       <ol class="rows">
         {roleRows.map((r) => (
           <li>
             <a href={url(`/work/${r.slug}`)}>
-              <span class="row-years">{r.start}–{r.end}</span>
+              <span class="row-years">{years(r)}</span>
               <span class="row-what"><strong>{r.title}</strong><span class="row-co">{dotParts(r.company).map((s, j) => <>{j > 0 && ' '}<span class="seg">{s}</span></>)}</span></span>
               <span class="row-go">Case study <span aria-hidden="true">→</span></span>
             </a>
