@@ -6,6 +6,8 @@ import { url } from '@/lib/url';
 
 const hasEndpoint = Boolean(site.contactEndpoint);
 const upworkLive = !site.links.upwork.includes('REPLACE');
+// Formspree uses this as the email's subject; the script below swaps it for a full-time role.
+const subject = 'New project inquiry from work-with-nick.com';
 const linkedinLive = !site.links.linkedin.includes('REPLACE');
 ---
 
@@ -69,7 +71,7 @@ const linkedinLive = !site.links.linkedin.includes('REPLACE');
         <input type="hidden" name="from" data-from />
         {hasEndpoint && (
           <>
-            <input type="hidden" name="_subject" data-subject value="New project inquiry from work-with-nick.com" />
+            <input type="hidden" name="_subject" data-subject={subject} value={subject} />
             <input type="hidden" name="_next" value={new URL(url('/thanks'), Astro.site).href} />
           </>
         )}
@@ -129,7 +131,8 @@ const linkedinLive = !site.links.linkedin.includes('REPLACE');
   const budget = document.querySelector<HTMLElement>('[data-budget]');
   const budgetSelect = budget?.querySelector('select');
   const subject = document.querySelector<HTMLInputElement>('[data-subject]');
-  const projectSubject = subject?.value ?? '';
+  // From the attribute, not the value: on a reload Firefox puts the last subject back in the field.
+  const projectSubject = subject?.dataset.subject ?? '';
   function fitToTopic() {
     const role = select?.value === 'Full-time role';
     if (budget) budget.hidden = role;

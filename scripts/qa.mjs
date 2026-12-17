@@ -238,6 +238,13 @@ const page = await ctx.newPage();
 page.on('pageerror', (e) => findings.push('phone interaction error: ' + e.message));
 await page.goto(base + '/', { waitUntil: 'load' });
 if (!(await page.isVisible('header.nav .nav-inner > a[href="/contact/"]'))) findings.push('phone: no Hire me button in the header');
+const menuRight = await page.evaluate(() => {
+  document.documentElement.style.fontSize = '32px';
+  const right = document.querySelector('[data-menu-toggle]').getBoundingClientRect().right;
+  document.documentElement.style.fontSize = '';
+  return right;
+});
+if (menuRight > 390) findings.push(`phone: at 200% text the menu button ends at ${Math.round(menuRight)}px on a 390px screen`);
 await page.tap('[data-menu-toggle]');
 if (!(await page.evaluate(() => getComputedStyle(document.getElementById('site-menu')).display !== 'none'))) findings.push('phone: menu does not open');
 await page.tap('[data-theme-toggle]');

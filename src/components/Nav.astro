@@ -224,7 +224,18 @@ const onContact = within('/contact');
     .menu .hire {
       display: none;
     }
+    /* With large text the name shortens before the menu button can leave the screen. */
+    .brand,
     .brand-name {
+      min-width: 0;
+    }
+    .brand-mark,
+    .hire-phone {
+      flex: none;
+    }
+    .brand-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
       white-space: nowrap;
     }
     .menu {
@@ -256,6 +267,15 @@ const onContact = within('/contact');
   @media (max-width: 359px) {
     .brand:has(~ .hire-phone) .brand-mark {
       display: none;
+    }
+  }
+  /* Zoomed in, or with very large text, there is no room beside the name: back into the menu. */
+  @media (max-width: 19.5em) {
+    .hire-phone {
+      display: none;
+    }
+    .nav-inner:has(.hire-phone) .menu .hire {
+      display: inline-flex;
     }
   }
 </style>
