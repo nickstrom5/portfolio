@@ -111,6 +111,13 @@
   border-color: var(--case-use);
   box-shadow: inset 0 -3px 0 var(--case-use);
 }
+@media (max-width: 639px) {
+  .a-proj-tabs {
+    scroll-padding-inline: var(--gutter);
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+  }
+}
 .a-proj-tab-name {
   display: block;
   font-weight: 700;

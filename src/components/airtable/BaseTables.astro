@@ -42,10 +42,10 @@ const SAMPLE_MINUTES = 540;
 ---
 
 <div class="a-tables">
-  {base.tables.map((t, i) => {
+  {base.tables.map((t) => {
     const rows = gridRows(base, t.name, SAMPLE_MINUTES);
     return (
-      <details class="a-table" open={i === 0}>
+      <details class="a-table">
         <summary>
           <Icon name="table" />
           <span class="a-table-name">{t.name}</span>

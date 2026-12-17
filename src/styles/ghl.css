@@ -187,6 +187,10 @@
   max-height: none;
   overflow: visible;
 }
+/* Collapsed: the last lines fade out, so the cut reads as "more below" rather than a sliced line. */
+.g-canvas:not(.is-expanded):has(> .g-canvas-more:not([hidden])) .g-canvas-body:not(:focus-visible) {
+  mask-image: linear-gradient(#000 calc(100% - 3rem), transparent);
+}
 .g-canvas-body:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
@@ -396,7 +400,7 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  border: 1.5px solid var(--border);
+  border: 1.5px solid color-mix(in srgb, var(--border-strong) 55%, var(--border));
   display: grid;
   place-items: center;
   margin-top: 0.3rem;
@@ -508,45 +512,116 @@
   background: var(--bg-elev);
 }
 
-/* Stack branches when the canvas (or the parent branch) is too narrow. */
+/* Stack branches when the canvas (or the parent branch) is too narrow. The crossbar then runs from
+   under the check to a rail on the left, and a tick joins the rail to each branch's label. The
+   indent is the same on both sides, so the steps stay in line with the ones above. */
+/* --g-tick switches the ticks on: the label's own container is its branch, so it cannot ask how wide the canvas is. */
+.g-branches {
+  --g-indent: 0.875rem;
+  --g-indent-end: var(--g-indent);
+  --g-tick: none;
+}
+/* Branches inside a branch are narrow already: no indent on the right, so their text keeps its width. */
+.g-branch .g-branches {
+  --g-indent-end: 0px;
+}
+.g-branch-head {
+  position: relative;
+}
+.g-branch-head::before,
+.g-branch-head::after {
+  --tick: calc(var(--g-indent) + max(0px, 50cqw - 210px));
+  position: absolute;
+  right: calc(100% + 1.5px);
+  width: var(--tick);
+  background: var(--g-line);
+}
+.g-branch-head::before {
+  content: var(--g-tick);
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+}
+/* The last branch has no rail of its own below its tick. */
+.g-branch:last-child > .g-branch-head::after {
+  content: var(--g-tick);
+  bottom: 50%;
+  width: 2px;
+  height: calc(50% + 18px + 1.5px);
+  margin-right: calc(var(--tick) - 2px);
+}
 @container (max-width: 479px) {
-  .g-branches[data-n='2'],
-  .g-branches[data-n='3'],
-  .g-branches[data-n='4'] {
+  .g-branches[data-n] {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.75rem;
+    gap: 0;
+    --g-tick: '';
+  }
+  .g-branches[data-n]::before {
+    left: 0;
+    right: 50%;
+  }
+  .g-branches[data-n] > .g-branch {
+    padding-inline: var(--g-indent) var(--g-indent-end);
+  }
+  .g-branches[data-n] > .g-branch:not(:last-child) {
+    padding-bottom: 0.75rem;
+    background: linear-gradient(var(--g-line), var(--g-line)) left / 2px 100% no-repeat;
+  }
+  .g-branches[data-n] > .g-branch::before {
+    display: none;
   }
 }
 @container (max-width: 679px) {
   .g-branches[data-n='3'],
   .g-branches[data-n='4'] {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.75rem;
+    gap: 0;
+    --g-tick: '';
+  }
+  .g-branches[data-n='3']::before,
+  .g-branches[data-n='4']::before {
+    left: 0;
+    right: 50%;
+  }
+  .g-branches[data-n='3'] > .g-branch,
+  .g-branches[data-n='4'] > .g-branch {
+    padding-inline: var(--g-indent) var(--g-indent-end);
+  }
+  .g-branches[data-n='3'] > .g-branch:not(:last-child),
+  .g-branches[data-n='4'] > .g-branch:not(:last-child) {
+    padding-bottom: 0.75rem;
+    background: linear-gradient(var(--g-line), var(--g-line)) left / 2px 100% no-repeat;
+  }
+  .g-branches[data-n='3'] > .g-branch::before,
+  .g-branches[data-n='4'] > .g-branch::before {
+    display: none;
   }
 }
 @container (max-width: 879px) {
   .g-branches[data-n='4'] {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.75rem;
+    gap: 0;
+    --g-tick: '';
   }
-}
-@container (max-width: 879px) {
-  .g-branches[data-n='3'] > .g-branch,
+  .g-branches[data-n='4']::before {
+    left: 0;
+    right: 50%;
+  }
   .g-branches[data-n='4'] > .g-branch {
-    border-left: 2px solid var(--g-line);
-    padding-left: 0.75rem;
+    padding-inline: var(--g-indent) var(--g-indent-end);
+  }
+  .g-branches[data-n='4'] > .g-branch:not(:last-child) {
+    padding-bottom: 0.75rem;
+    background: linear-gradient(var(--g-line), var(--g-line)) left / 2px 100% no-repeat;
+  }
+  .g-branches[data-n='4'] > .g-branch::before {
+    display: none;
   }
 }
-@container (max-width: 479px) {
-  .g-branches > .g-branch {
-    border-left: 2px solid var(--g-line);
-    padding-left: 0.75rem;
-  }
-  .g-branches > .g-branch::before {
-    display: none;
-  }
-  .g-branches::before {
-    display: none;
+/* Phones: the indent on the left only, so nested steps keep their width. */
+@media (max-width: 639px) {
+  .g-branches {
+    --g-indent: 0.6rem;
   }
 }
 
@@ -685,7 +760,8 @@
   box-shadow: 0 0 0 1px var(--accent);
 }
 .g-scen-opt input {
-  margin: 0.3rem 0 0;
+  /* (line 1.35 x 0.92rem - 16px) / 2: the dot is level with the label's first line. */
+  margin: 1px 0 0;
   width: 16px;
   height: 16px;
   accent-color: var(--accent);
@@ -1493,6 +1569,11 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* Sent before its case has loaded: the form waits, then sends itself (submitWhenStarted in src/lib/parts.ts). */
+.gx-demo form[aria-busy='true'] [type='submit'] {
+  opacity: 0.6;
+  cursor: progress;
+}
 .gx-demo-side h4 {
   font-size: 1.2rem;
 }
@@ -2258,6 +2339,8 @@ a[href='#decoder'] {
   background: var(--bg-elev);
 }
 .gx-edge-list strong {
+  margin-bottom: 0.2rem;
+  line-height: 1.3;
   text-wrap: balance;
 }
 .gx-edge-list span {
@@ -2322,8 +2405,28 @@ a[href='#decoder'] {
   font-size: 0.95rem;
 }
 .gx-cards .gx-where {
+  display: grid;
+  gap: 0.15rem;
   margin: 0;
+  padding: 0;
+  list-style: none;
   font-size: 0.85rem;
+  line-height: 1.4;
+}
+/* Room to tap: each link is its own line, not a word in a sentence. */
+.gx-cards .gx-where a {
+  display: inline-block;
+  padding-block: 0.2rem;
+}
+@media (pointer: coarse), (max-width: 639px) {
+  .gx-cards .gx-where a {
+    padding-block: 0.45rem;
+  }
+}
+/* The business name drops to the next line whole when it does not fit. */
+.gx-where span {
+  color: var(--text-muted);
+  white-space: nowrap;
 }
 .gx-split {
   display: grid;
@@ -2482,6 +2585,19 @@ a[href='#decoder'] {
 .gx-closing .gx-cta {
   margin-top: 0;
 }
+/* Wide screens: the buttons sit beside the text on every tool page, however long its heading is. */
+@media (min-width: 1000px) {
+  .gx-closing-inner {
+    flex-wrap: nowrap;
+    gap: 3rem;
+  }
+  .gx-closing .gx-cta {
+    flex: none;
+  }
+  .gx-closing h2 {
+    text-wrap: balance;
+  }
+}
 /* The buttons are a flex item here, so on phones they need telling to stack full width like the hero's. */
 @media (max-width: 480px) {
   .gx-closing .gx-cta {
@@ -2632,19 +2748,22 @@ a[href='#decoder'] {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
-/* Value above label, held at the top (flex-end, in column-reverse) so the values in a row line up
-   when a long Where wraps. */
+/* Value above label on shared rows (subgrid), so the labels in a row stay level when a long Where wraps. */
 .gx-case-facts div {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  align-items: end;
   min-width: 0;
 }
 .gx-case-facts dt {
+  grid-row: 2;
   font-size: 0.82rem;
   color: var(--text-muted);
 }
 .gx-case-facts dd {
+  grid-row: 1;
   margin: 0;
   font-size: 1.6rem;
   font-weight: 600;
@@ -2656,8 +2775,8 @@ a[href='#decoder'] {
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.35;
-  /* 1.92rem (a numeral: 1.6rem x 1.2) minus 1.35rem, so a one-line value is as tall as a number. */
-  padding-top: 0.57rem;
+  /* Sits on the numerals' baseline. */
+  padding-bottom: 0.12rem;
   text-wrap: balance;
 }
 @media (max-width: 640px) {

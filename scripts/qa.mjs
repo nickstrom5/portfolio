@@ -13,7 +13,11 @@
  * (including its failure path) and key assets, and opens every case and
  * workflow on the platform pages so the parts they load get checked too.
  * On each platform page it follows a link into another case and checks that
- * Back returns to the earlier case and scroll, and Forward to the jump.
+ * Back returns to the earlier case and scroll, and Forward to the jump; Back
+ * pressed while the jump is still scrolling must land in the same place, and a
+ * quick Forward must still reach the jump. Test forms are also sent before
+ * their case has loaded, and with the case failing to load. No form may lack a method: the browser's default puts what
+ * the visitor typed in the page's address.
  *
  * Exits 1 with a findings list if anything fails. Needs Playwright with
  * Chromium (`npm i -D playwright && npx playwright install chromium`) or
@@ -130,6 +134,10 @@ const textFiles = [];
     else if (/\.(html|xml|txt|json|js|webmanifest)$/.test(e.name)) textFiles.push(f);
   }
 })(dist);
+for (const f of textFiles) {
+  if (!/\.(html|json)$/.test(f)) continue;
+  for (const m of readFileSync(f, 'utf8').matchAll(/<form(?![^>]*\smethod=)[^>]*>/gi)) findings.push(`${f.slice(dist.length - 1)}: a form with no method would put its answers in the page address: ${m[0].slice(0, 80)}`);
+}
 for (const u of unlisted) {
   const re = new RegExp(`(?:^|["'\\s(=]|//[^/"'\\s]+)${u.replace(/\//g, '\\/')}(?=["'#?<\\s)]|$)`, 'm');
   for (const f of textFiles) if (f !== join(dist, u, 'index.html') && re.test(readFileSync(f, 'utf8'))) findings.push(`${f.slice(dist.length - 1)}: references the unlisted page ${u}`);
@@ -266,12 +274,12 @@ await ctx.close();
 // anything that makes the page wider than the screen is cut off where nobody can reach it.
 const demoCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 const demoPage = await demoCtx.newPage();
-demoPage.on('pageerror', (e) => findings.push('try-it form error: ' + e.message));
+const demoError = (e) => findings.push('try-it form error: ' + e.message);
+demoPage.on('pageerror', demoError);
 const demoAnswers = { email: 'jennifer.martinez@example.com', tel: '(312) 555-0142', number: '12', url: 'https://example.com', date: '2030-01-15', time: '10:30', 'datetime-local': '2030-01-15T10:30', month: '2030-01', textarea: 'Looking for a quote on a weekly service starting next month.' };
-for (const p of ['ghl', 'zapier', 'n8n', 'clickup', 'asana', 'airtable']) {
-  await demoPage.goto(`${base}/${p}/`, { waitUntil: 'networkidle' });
+const sendDemoForm = async (p) => {
   const demoForm = demoPage.locator('form:visible').first();
-  if (!(await demoForm.count())) { findings.push(`/${p}/ try-it form: no form is shown on a phone`); continue; }
+  if (!(await demoForm.count())) { findings.push(`/${p}/ try-it form: no form is shown on a phone`); return false; }
   for (const f of await demoForm.locator('input:visible, textarea:visible, select:visible').all()) {
     const kind = await f.evaluate((e) => (e.tagName === 'INPUT' ? e.type : e.tagName.toLowerCase()));
     if (kind === 'select') await f.selectOption({ index: 1 });
@@ -279,9 +287,40 @@ for (const p of ['ghl', 'zapier', 'n8n', 'clickup', 'asana', 'airtable']) {
     else await f.fill(demoAnswers[kind] ?? 'Jennifer Martinez');
   }
   await demoForm.locator('button[type=submit]').first().click();
-  const captured = demoPage.locator('.gx-demo [data-captured]').first();
-  if (await captured.count()) await captured.waitFor({ state: 'visible', timeout: 5000 }).catch(() => findings.push(`/${p}/ try-it form: sending it on a phone did not show what was captured`));
-  else await demoPage.waitForTimeout(1200);
+  return true;
+};
+const captured = demoPage.locator('.gx-demo [data-captured], .gx-demo [data-form-result]').first();
+for (const p of ['ghl', 'zapier', 'n8n', 'clickup', 'asana', 'airtable']) {
+  // A case's data loads as its form comes near the screen. Hold it back, so Send is pressed before the form
+  // has started: the answers must stay out of the address and come through once the data is in. Then let
+  // it fail: the form has to say so.
+  for (const held of ['slow', 'failed']) {
+    await demoPage.goto(`${base}/${p}/`, { waitUntil: 'networkidle' });
+    const address = demoPage.url();
+    let release;
+    const released = new Promise((ok) => (release = ok));
+    await demoPage.route('**/*', async (r) => {
+      if (held === 'failed') return r.abort().catch(() => {});
+      // A form that reloads the page is a finding below, not something to wait for.
+      if (!r.request().isNavigationRequest()) await released;
+      return r.continue().catch(() => {});
+    });
+    if (held === 'failed') demoPage.off('pageerror', demoError);
+    if (await sendDemoForm(p)) {
+      if (held === 'slow' && !(await demoPage.locator('.gx-demo form[aria-busy=true]').count())) findings.push(`/${p}/ try-it form: sent before its data had loaded, it does not look busy while it waits`);
+      release();
+      const shown = held === 'slow' ? captured : demoPage.locator('.gx-demo form:visible [role=alert]').first();
+      await shown.waitFor({ state: 'visible', timeout: 6000 }).catch(() => findings.push(`/${p}/ try-it form: sent before its data had loaded (${held}), it ${held === 'slow' ? 'showed nothing once the data was in' : 'did not say it could not load'}`));
+      if (demoPage.url() !== address) findings.push(`/${p}/ try-it form: sent before its data had loaded, the page address became ${demoPage.url().slice(0, 120)}`);
+    }
+    release();
+    await demoPage.unroute('**/*');
+    await demoPage.waitForTimeout(50);
+    if (held === 'failed') demoPage.on('pageerror', demoError);
+  }
+  await demoPage.goto(`${base}/${p}/`, { waitUntil: 'networkidle' });
+  if (!(await sendDemoForm(p))) continue;
+  await captured.waitFor({ state: 'visible', timeout: 5000 }).catch(() => findings.push(`/${p}/ try-it form: sending it on a phone did not show what was captured`));
   const wide = await demoPage.evaluate(() => {
     const w = document.documentElement.clientWidth;
     if (document.documentElement.scrollWidth <= w) return null;
@@ -365,6 +404,25 @@ for (const p of ['ghl', 'zapier', 'n8n', 'clickup', 'asana', 'airtable']) {
   if (jumped === start) findings.push(`/${p}/ back/forward: the link from ${start} did not open another case`);
   else if (back !== start || Math.abs(after - before) > 8) findings.push(`/${p}/ back/forward: Back showed ${back} at ${after}px, expected ${start} at ${before}px`);
   else if (forward !== jumped) findings.push(`/${p}/ back/forward: Forward showed ${forward}, expected ${jumped}`);
+  // A quick change of mind: Back while the jump is still scrolling.
+  await deskPage.goBack();
+  await deskPage.waitForTimeout(300);
+  const from = await settled();
+  await link.click();
+  await deskPage.waitForFunction((y) => Math.abs(scrollY - y) > 1, from, { timeout: 5000, polling: 'raf' }).catch(() => {});
+  await deskPage.waitForTimeout(150);
+  await deskPage.goBack();
+  await deskPage.waitForTimeout(300);
+  const quick = await settled();
+  if (Math.abs(quick - from) > 8) findings.push(`/${p}/ back/forward: Back pressed while the jump was still scrolling landed at ${quick}px, expected ${from}px`);
+  // Back and Forward in quick succession end at the jump, not at the place Back was restoring.
+  await deskPage.goForward();
+  await deskPage.waitForTimeout(300);
+  const landing = await settled();
+  await deskPage.evaluate(() => { history.back(); window.addEventListener('popstate', () => setTimeout(() => history.forward(), 10), { once: true }); });
+  await deskPage.waitForTimeout(600);
+  const again = await settled();
+  if (Math.abs(again - landing) > 8) findings.push(`/${p}/ back/forward: Forward pressed right after Back ended at ${again}px, expected the jump at ${landing}px`);
 }
 await desk.close();
 await browser.close();

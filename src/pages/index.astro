@@ -149,7 +149,7 @@ const builds = showcase.flatMap((p) => (buildShots[p.id] ? [{ id: p.id, name: p.
           </div>
         </li>
       </ul>
-      {upworkLive && <p class="history muted">Selected from 300+ contracts since 2015. <a href={site.links.upwork} target="_blank" rel="noopener">Full history on Upwork</a></p>}
+      {upworkLive && <p class="history muted">Selected from 300+ contracts since 2015. <a href={site.links.upwork} target="_blank" rel="noopener">More on Upwork</a></p>}
     </div>
   </section>
 
@@ -399,6 +399,8 @@ const builds = showcase.flatMap((p) => (buildShots[p.id] ? [{ id: p.id, name: p.
     display: flex;
     justify-content: center;
     align-items: flex-start;
+    /* Sits on the card's bottom edge, so a shorter blurb never leaves a strip under the cut phone. */
+    align-self: end;
     height: 290px;
     margin-top: 1.25rem;
     overflow: hidden;

@@ -84,31 +84,39 @@ const inList = (name: string) => processes.filter((p) => p.location.list === nam
       </ol>
 
       <div class="cu-map">
-        <div class="cu-tree" role="group" aria-label={`${w.name} Workspace sidebar`}>
-          <p class="cu-tree-ws">{w.name} Workspace</p>
-          <ul>
-            {w.hierarchy.map((s) => (
-              <li class="cu-space">
-                <span class="cu-space-name">{s.space}</span>
-                <span class="cu-tree-note">{s.note}</span>
-                <ul>
-                  {s.folders.map((f) => (
-                    <li class="cu-folder">
-                      <span class="cu-folder-name">{f.name}</span>
-                      <ul>
-                        {f.lists.map((l) => (
-                          <li class="cu-list">{l}{inList(l).filter((p) => p.location.folder === f.name).map((p) => <a class="cu-tree-proc" href={`#${w.id}-${p.id}`} data-open-auto={`${w.id}-${p.id}`}>{p.number}</a>)}</li>
-                        ))}
-                      </ul>
-                    </li>
-                  ))}
-                  {s.lists.map((l) => (
-                    <li class="cu-list">{l}{inList(l).filter((p) => !p.location.folder && p.location.space === s.space).map((p) => <a class="cu-tree-proc" href={`#${w.id}-${p.id}`} data-open-auto={`${w.id}-${p.id}`}>{p.number}</a>)}</li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ul>
+        <div class="cu-side">
+          <div class="cu-tree" role="group" aria-label={`${w.name} Workspace sidebar`}>
+            <p class="cu-tree-ws">{w.name} Workspace</p>
+            <ul>
+              {w.hierarchy.map((s) => (
+                <li class="cu-space">
+                  <span class="cu-space-name">{s.space}</span>
+                  <span class="cu-tree-note">{s.note}</span>
+                  <ul>
+                    {s.folders.map((f) => (
+                      <li class="cu-folder">
+                        <span class="cu-folder-name">{f.name}</span>
+                        <ul>
+                          {f.lists.map((l) => (
+                            <li class="cu-list">{l}{inList(l).filter((p) => p.location.folder === f.name).map((p) => <a class="cu-tree-proc" href={`#${w.id}-${p.id}`} data-open-auto={`${w.id}-${p.id}`}>{p.number}</a>)}</li>
+                          ))}
+                        </ul>
+                      </li>
+                    ))}
+                    {s.lists.map((l) => (
+                      <li class="cu-list">{l}{inList(l).filter((p) => !p.location.folder && p.location.space === s.space).map((p) => <a class="cu-tree-proc" href={`#${w.id}-${p.id}`} data-open-auto={`${w.id}-${p.id}`}>{p.number}</a>)}</li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="cu-box">
+            <p class="cu-box-kicker">Docs</p>
+            <ul class="cu-docs">
+              {w.docs.map((d) => <li><strong>{d.name}</strong><span>{d.note}</span></li>)}
+            </ul>
+          </div>
         </div>
         <div class="cu-side">
           <div class="cu-box">
@@ -130,12 +138,6 @@ const inList = (name: string) => processes.filter((p) => p.location.list === nam
                 </ul>
               </div>
             ))}
-          </div>
-          <div class="cu-box">
-            <p class="cu-box-kicker">Docs</p>
-            <ul class="cu-docs">
-              {w.docs.map((d) => <li><strong>{d.name}</strong><span>{d.note}</span></li>)}
-            </ul>
           </div>
         </div>
       </div>

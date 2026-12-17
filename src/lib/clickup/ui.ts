@@ -130,7 +130,7 @@ export class Simulator {
 
   reset() {
     this.stop();
-    this.log.replaceChildren(el('li', 'g-log-empty', 'Pick a sample task above, then press Run it. Each line is one change, with the time it would happen: what people do, which Automation fires, and each Action it takes. Days are fast-forwarded.'));
+    this.log.replaceChildren(el('li', 'g-log-empty', 'Pick a sample task above, then press Run it. Each line is one change, with the time it would happen: what people do, which Automation fires, and each Action it takes. Days are fast‑forwarded.'));
     const s = this.scenario;
     this.clock.textContent = formatClock(s.start);
     this.elapsed.textContent = 'Not started';

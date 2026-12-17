@@ -8,7 +8,7 @@ export interface Service {
 
 export const services: Service[] = [
   {
-    title: 'Project & operations management',
+    title: 'Projects & operations',
     description:
       'Planning, tracking, delegation and reporting across teams of any size, from a single executive to a full department.',
     bullets: ['Scoping, timelines and milestones', 'Weekly reporting and async updates', 'Process design and documentation'],

@@ -9,6 +9,7 @@
 import type { IconName, Step } from '@/lib/zapier/types';
 import { stepLabel, usesTask } from '@/lib/zapier/engine';
 import Icon from './Icon.astro';
+import { keepPairs, keepToken } from '@/lib/keep-whole';
 
 interface Props {
   steps: Step[];
@@ -66,7 +67,7 @@ const end = inside === 'path' ? 'End of path' : inside === 'loop' ? 'End of loop
       <summary>{s.kind === 'action' && s.code ? 'Settings and code' : 'Settings'}</summary>
       <dl class="n-params">
         {s.params.map((p) => (
-          <div><dt>{p.k}</dt><dd>{segments(p.v).map((seg) => (/^\{.*›.*\}$/.test(seg) ? <code class="g-merge z-token">{pill(seg)}</code> : seg))}</dd></div>
+          <div><dt>{p.k}</dt><dd class:list={{ 'n-lines': p.v.includes(' → ') }}>{segments(p.v).map((seg) => (/^\{.*›.*\}$/.test(seg) ? <code class="g-merge z-token">{keepToken(pill(seg))}</code> : keepPairs(seg)))}</dd></div>
         ))}
       </dl>
       {s.kind === 'action' && s.code && <pre><code>{s.code.source}</code></pre>}

@@ -6,7 +6,7 @@ summary: 'Operations and admin for the founder of an AI document-tools startup f
 category: 'admin'
 platforms: ['Remote']
 stack: ['Ghost', 'Email', 'Proofreading', 'Research', 'Recurring admin']
-year: 2024
+year: 2026
 featured: false
 source: 'upwork'
 links: {}
@@ -17,7 +17,7 @@ updated: 2026-10-09
 
 ## The engagement
 
-The founder of a Bay Area startup that builds AI-powered document and productivity tools reached out on Upwork in October 2024 looking for someone with "integrity and a self-starter mentality" to take operations and admin work off his plate. The contract ran until September 2026, with the agreed rate increase applied every six months, and closed with client feedback and a bonus.
+The founder of a Bay Area startup that builds AI-powered document and productivity tools reached out on Upwork in October 2024 looking for someone with "integrity and a self‑starter mentality" to take operations and admin work off his plate. The contract ran until September 2026, with the agreed rate increase applied every six months, and closed with client feedback and a bonus.
 
 ## What I did
 

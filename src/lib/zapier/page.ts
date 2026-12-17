@@ -12,7 +12,7 @@
  * The HTML carries the first case in full except its later workflows; the
  * other parts load from /zapier/parts/<case>.json when opened (src/lib/parts.ts).
  */
-import { partsLoader, pressWhenStarted } from '@/lib/parts';
+import { partsLoader, pressWhenStarted, restoreScroll, submitWhenStarted } from '@/lib/parts';
 import { loadCase } from './load-case';
 import { isoAt } from '@/lib/n8n/engine';
 import { formatDay, formatTime, previewJson, useWeekOf } from './engine';
@@ -186,6 +186,7 @@ export function initZapierPage() {
   // A simulator loads its case when it comes near the screen too, whatever was scrolled past to reach it.
   document.querySelectorAll('[data-case-panel] [data-demo], [data-case-tabs], [data-case-panel] [data-sim]').forEach((el) => nearby.observe(el));
   pressWhenStarted((sim) => sims.has(`${sim.dataset.case}-${sim.dataset.sim}`), ensureCase);
+  submitWhenStarted((demo) => demos.has(demo), ensureCase);
   caseTabs.forEach((t) =>
     t.addEventListener('click', () => {
       const panel = document.getElementById(t.dataset.caseTab!);
@@ -291,7 +292,7 @@ export function initZapierPage() {
   type Saved = { gxCase: string; y: number };
   const shownCase = () => casePanels.find((p) => !p.hidden)?.dataset.casePanel ?? caseIds[0];
   wire(document);
-  const fromHash = () => {
+  const fromHash = (change?: HashChangeEvent) => {
     let target = location.hash.slice(1);
     try {
       target = decodeURIComponent(target);
@@ -303,7 +304,10 @@ export function initZapierPage() {
       // Back or Forward onto a spot this page saved: show the same case and put the scroll back.
       if (!go(target, false)) selectCase(saved.gxCase, false, false);
       history.replaceState(saved, ''); // go() may have cleared it
-      whenReady(shownCase(), () => window.scrollTo({ top: saved.y, behavior: 'instant' })); // html has scroll-behavior: smooth
+      whenReady(shownCase(), () => {
+        const n = latest;
+        restoreScroll(saved.y, change && (() => n === latest));
+      });
       return;
     }
     go(target, true);

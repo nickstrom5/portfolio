@@ -54,15 +54,15 @@ const map = `<svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" role=
 <g stroke="${INK}" stroke-width="3"><path d="M300 176c-30-36-44-52-44-74a44 44 0 0 1 88 0c0 22-14 38-44 74Z" fill="#e8452f"/><circle cx="300" cy="102" r="15" fill="#fff"/></g></svg>`;
 
 const zones = [
-  { key: 'tiny', bg: 'pink', age: 'Ages 0 to 3', name: 'Tiny Town', text: 'A gated soft-play world for crawlers and new walkers, away from the big-kid traffic.', label: 'Soft play blocks and a small arch', ticks: ['Padded floor, low climbers and a baby ball pit', 'Sensory wall with lights, textures and sounds', 'Nursing nook and changing room right beside it'] },
-  { key: 'climb', bg: 'sky', age: 'Ages 4 to 10', name: 'The Big Climb', text: 'Three levels of nets, bridges and tunnels that end in a pair of racing slides.', label: 'Climbing frame with a net and a slide', ticks: ['Twin 20-foot racing slides', 'Spider net, rope bridge and lookout tower', 'Grown-ups fit too, and yes, you are allowed'] },
-  { key: 'makers', bg: 'mint', age: 'All ages', name: 'Makers Corner', text: 'A calmer table for building, drawing and the craft of the day, included with entry.', label: 'Crayons and a drawing', ticks: ['A new craft every day at 11am and 3pm', 'Giant foam blocks and magnetic tiles', 'Take your masterpiece home'] },
+  { key: 'tiny', bg: 'pink', age: 'Ages 0 to 3', name: 'Tiny Town', text: 'A gated soft-play world for crawlers and new walkers, away from the big-⁠kid traffic.', label: 'Soft play blocks and a small arch', ticks: ['Padded floor, low climbers and a baby ball pit', 'Sensory wall with lights, textures and sounds', 'Nursing nook and changing room right beside it'] },
+  { key: 'climb', bg: 'sky', age: 'Ages 4 to 10', name: 'The Big Climb', text: 'Three levels of nets, bridges and tunnels that end in a pair of racing slides.', label: 'Climbing frame with a net and a slide', ticks: ['Twin 20-foot racing slides', 'Spider net, rope bridge and lookout tower', 'Grown-ups fit too, and yes, you are allowed'] },
+  { key: 'makers', bg: 'mint', age: 'All ages', name: 'Makers Corner', text: 'A calmer table for building, drawing and the craft of the day, included with entry.', label: 'Crayons and a drawing', ticks: ['A new craft every day at 11am and 3pm', 'Giant foam blocks and magnetic tiles', 'Take your masterpiece home'] },
 ];
 
 const reviews = [
-  ['We came for an hour and stayed for three. My four-year-old slept the whole drive home.', 'Priya, mum of two'],
+  ['We came for an hour and stayed for three. My four-year-old slept the whole drive home.', 'Priya, mom of two'],
   ['Best party we have thrown. We showed up with a cake and they handled everything else.', 'Marcus, dad of a new six-year-old'],
-  ['Clean, bright and the coffee is actually good. Tiny Town is perfect for my one-year-old.', 'Elena, mum of one'],
+  ['Clean, bright and the coffee is actually good. Tiny Town is perfect for my one-year-old.', 'Elena, mom of one'],
 ];
 
 // [weekday (0 = Sunday), weeks ahead, name, text, tag], soonest first on the day the pages are
@@ -87,9 +87,9 @@ const pages = [
     body: `<section class="hero"><div class="wrap">
 <div><p class="eyebrow">Indoor play · Café · Parties</p>
 <h1>Big play for <em>little legs.</em></h1>
-<p class="lead">Three floors of slides, climbers and soft play for ages 0 to 10, with good coffee for the grown-ups. Walk in any day, no booking&nbsp;needed.</p>
+<p class="lead">Three floors of slides, climbers and soft play for ages 0 to 10, with good coffee for the grown-⁠ups. Walk in any day, no booking&nbsp;needed.</p>
 <div class="btns"><a class="btn btn-sun" href="${base}pricing/">See prices</a><a class="btn" href="${base}parties/">Plan a party</a></div>
-<p class="meta"><span class="pill" data-hours="${hours}">Open daily from 9am</span><span>240 Juniper Street, Brightwater</span></p></div>
+<p class="meta"><span class="pill" data-hours="${hours}">Open every day</span><span>240 Juniper Street, Brightwater</span></p></div>
 ${art.hero}</div>
 ${wave(INK)}</section>
 <section class="stats" aria-label="At a glance"><div class="wrap">
@@ -100,9 +100,9 @@ ${wave(INK)}</section>
 <section class="sec bg-sky"><div class="wrap"><div class="sec-head"><p class="eyebrow">Your first visit</p><h2>In the door in two minutes</h2></div>
 <ol class="grid g3 steps"><li><strong>Sign the waiver online</strong>Do it once from your phone and it covers the whole family for a year.</li><li><strong>Check in, socks on</strong>Everyone plays in socks. Forgot yours? Grip socks are $3 at the desk.</li><li><strong>Play as long as you like</strong>Entry is good all day, so pop out for lunch and come back.</li></ol></div></section>
 <section class="sec"><div class="wrap"><div class="sec-head"><p class="eyebrow">Prices</p><h2>Simple prices, no surprises</h2></div>
-<div class="grid g3"><article class="card"><span class="tag bg-mint" style="align-self:flex-start">Walk in</span><h3>Day pass</h3><p class="price">$10 <small>from, per child</small></p><p>All-day play. Babies under one and grown-ups are free.</p></article>
-<article class="card pop"><span class="tag bg-white" style="align-self:flex-start">Most popular</span><h3>Monthly membership</h3><p class="price">$45 <small>a month</small></p><p>Unlimited weekday play and 10% off parties and the café.</p></article>
-<article class="card"><span class="tag bg-pink" style="align-self:flex-start">Save 20%</span><h3>10-visit pass</h3><p class="price">$110</p><p>Ten visits to share between siblings. Never expires.</p></article></div>
+<div class="grid g3"><article class="card"><span class="tag bg-mint" style="align-self:flex-start">Walk in</span><h3>Day pass</h3><p class="price">$10 <small>and up, per child</small></p><p>All-day play. Babies under one and grown-⁠ups are free.</p></article>
+<article class="card pop"><span class="tag bg-white" style="align-self:flex-start">Most popular</span><h3>Monthly membership</h3><p class="price">$45 <small>a month</small></p><p>Unlimited play, Monday to Thursday and 10% off parties and the café.</p></article>
+<article class="card"><span class="tag bg-pink" style="align-self:flex-start">Save up to 35%</span><h3>10-visit pass</h3><p class="price">$110</p><p>Ten visits to share between siblings. Never expires.</p></article></div>
 <div class="btns"><a class="btn btn-sun" href="${base}pricing/">See all prices</a></div></div></section>
 ${band('Birthdays without the cleanup', 'A private room, a party host, pizza and two hours of play. You bring the cake.', 'See party packages', 'parties/')}
 <section class="sec bg-mint"><div class="wrap"><div class="sec-head"><p class="eyebrow">Parents say</p><h2>Loved by small people and their tall people</h2></div>
@@ -112,13 +112,13 @@ ${band('Birthdays without the cleanup', 'A private room, a party host, pizza and
     path: 'play/',
     title: 'Play zones | Wiggle Room',
     desc: 'Tiny Town for babies and toddlers, The Big Climb for ages 4 to 10, Makers Corner for everyone and a café for grown-ups.',
-    hero: ['bg-sky', 'Play zones', 'Four ways to wear them out', 'Every zone is included with entry. Move between them as often as you like.'],
+    hero: ['bg-sky', 'Play zones', 'Four ways to wear them out', 'Every zone for your child’s age is included with entry. Move between them as often as you like.'],
     body: `<section class="sec"><div class="wrap">
 ${zones.map((z) => `<article class="feature"><div class="feature-art">${zoneArt(z.key, z.label)}</div><div><span class="tag bg-${z.bg}">${z.age}</span><h2>${z.name}</h2><p>${z.text}</p><ul class="ticks">${z.ticks.map((t) => `<li>${t}</li>`).join('')}</ul></div></article>`).join('')}
-<article class="feature"><div class="feature-art">${zoneArt('cafe', 'A cup of coffee and a cookie')}</div><div><span class="tag bg-sun">For the grown-ups</span><h2>The Perch Café</h2><p>Proper espresso and a seat with a clear view of the whole play floor.</p><ul class="ticks"><li>Local roast coffee, tea and fresh pastries</li><li>Kids' lunch boxes, fruit pots and toasties</li><li>Nut-free kitchen, with gluten-free options every day</li></ul></div></article>
+<article class="feature"><div class="feature-art">${zoneArt('cafe', 'A cup of coffee and a cookie')}</div><div><span class="tag bg-sun">For the grown-⁠ups</span><h2>The Perch Café</h2><p>Proper espresso and a seat with a clear view of the whole play floor.</p><ul class="ticks"><li>Local roast coffee, tea and fresh pastries</li><li>Kids’ lunch boxes, fruit pots and grilled cheese</li><li>Nut-free kitchen, with gluten-⁠free options every day</li></ul></div></article>
 </div></section>
 <section class="sec bg-pink"><div class="wrap"><div class="sec-head"><p class="eyebrow">Good to know</p><h2>House rules, the short version</h2></div>
-<div class="grid g4"><div class="quote"><h3>Socks on</h3><p>Kids and grown-ups. Grip socks are $3 at the desk.</p></div><div class="quote"><h3>Stay close</h3><p>A grown-up stays with their children for the whole visit.</p></div><div class="quote"><h3>Step-free</h3><p>Ramp entry, a lift to every floor and an accessible restroom.</p></div><div class="quote"><h3>Feeling ill?</h3><p>Stay home and we'll move your booking for free.</p></div></div></div></section>
+<div class="grid g4"><div class="quote"><h3>Socks on</h3><p>Kids and grown-⁠ups. Grip socks are $3 at the desk.</p></div><div class="quote"><h3>Stay close</h3><p>A grown-up stays with their children for the whole visit.</p></div><div class="quote"><h3>Step-free</h3><p>Ramp entry, an elevator to every floor and an accessible restroom.</p></div><div class="quote"><h3>Feeling ill?</h3><p>Stay home and we’ll move your booking for free.</p></div></div></div></section>
 ${band('Ready to play?', 'Walk in any day. Sign the waiver ahead of time and skip the line.', 'Check prices', 'pricing/')}`,
   },
   {
@@ -132,7 +132,7 @@ ${band('Ready to play?', 'Walk in any day. Sign the waiver ahead of time and ski
 <div class="grid g3" style="margin-top:28px">
 <article class="card"><span class="tag bg-pink" style="align-self:flex-start">Under 1</span><h3>Crawlers</h3><p class="price">Free</p><p>With a paying sibling or on their own. Tiny Town is all theirs.</p></article>
 <article class="card"><span class="tag bg-mint" style="align-self:flex-start">Ages 1 to 3</span><h3>Toddlers</h3><p class="price" data-v-weekday="$10" data-v-weekend="$13">$10</p><p>All-day play in Tiny Town and Makers&nbsp;Corner.</p></article>
-<article class="card"><span class="tag bg-sky" style="align-self:flex-start">Ages 4 to 10</span><h3>Big kids</h3><p class="price" data-v-weekday="$14" data-v-weekend="$17">$14</p><p>All-day play in every zone, The Big Climb included.</p></article></div></div></section>
+<article class="card"><span class="tag bg-sky" style="align-self:flex-start">Ages 4 to 10</span><h3>Big kids</h3><p class="price" data-v-weekday="$14" data-v-weekend="$17">$14</p><p>All-day play in every zone, including The Big Climb.</p></article></div></div></section>
 <section class="sec bg-sky"><div class="wrap"><div class="sec-head"><p class="eyebrow">Come often?</p><h2>Passes and memberships</h2></div>
 <div class="grid g3">
 <article class="card"><h3>10-visit pass</h3><p class="price">$110</p><ul class="ticks"><li>Ten visits, any day of the week</li><li>Share it between siblings</li><li>Never expires</li></ul><a class="btn" href="${base}visit/">Buy at the desk</a></article>
@@ -153,7 +153,7 @@ ${band('Planning a birthday?', 'Party packages start at $289 and members save 10
     desc: 'Birthday party packages with a private room, host and pizza, plus weekly events like Glow Night and Sensory Hour.',
     hero: ['bg-pink', 'Parties & events', 'Parties they talk about until the next one', 'You bring the cake and the kids. We do the setting up, the hosting and all of the cleaning.'],
     body: `<section class="sec"><div class="wrap"><div class="sec-head"><h2>Build your party</h2><p>Pick a package and a headcount to see a price right away. No forms, no waiting for a quote.</p></div>
-<form class="estimator" data-estimator>
+<form class="estimator" data-estimator method="dialog">
 <div>
 <fieldset><legend>1. Choose a package</legend><div class="options">
 <label class="option"><input type="radio" name="package" data-base="289" data-included="10" data-extra="15"><span>Mini Wiggle<br><small>90 minutes, Monday to Thursday, shared party table</small></span><span>$289</span></label>
@@ -163,12 +163,12 @@ ${band('Planning a birthday?', 'Party packages start at $289 and members save 10
 <fieldset><legend>3. Add extras</legend><div class="options">
 <label class="option"><input type="checkbox" data-flat="60"><span>Balloon arch in your colors</span><span>$60</span></label>
 <label class="option"><input type="checkbox" data-per="6"><span>Goodie bags</span><span>$6 each</span></label>
-<label class="option"><input type="checkbox" data-flat="45"><span>Coffee and pastries for the grown-ups</span><span>$45</span></label></div></fieldset>
+<label class="option"><input type="checkbox" data-flat="45"><span>Coffee and pastries for the grown-⁠ups</span><span>$45</span></label></div></fieldset>
 </div>
 <aside class="card bg-sun total" aria-live="polite"><p class="eyebrow" style="color:${INK}">Your estimate</p><p class="price" data-total>$429</p><p data-note>Up to 16 children are included in this package.</p><a class="btn" href="${base}visit/">Check a date</a></aside>
 </form></div></section>
 <section class="sec bg-mint"><div class="wrap"><div class="sec-head"><p class="eyebrow">Every party includes</p><h2>The boring parts, handled</h2></div>
-<div class="grid g4"><div class="quote"><h3>Setup</h3><p>Table dressed, plates out and candles ready before you arrive.</p></div><div class="quote"><h3>A host</h3><p>One of our team runs the day so you can be in the photos.</p></div><div class="quote"><h3>Invites</h3><p>A printable and a text-ready invite with the waiver link built in.</p></div><div class="quote"><h3>Cleanup</h3><p>Walk out with the presents. We deal with the rest.</p></div></div></div></section>
+<div class="grid g4"><div class="quote"><h3>Setup</h3><p>Table dressed, plates out and candles ready before you arrive.</p></div><div class="quote"><h3>A host</h3><p>One of our team runs the day so you can be in the photos.</p></div><div class="quote"><h3>Invites</h3><p>A printable and a text-⁠ready invite with the waiver link built in.</p></div><div class="quote"><h3>Cleanup</h3><p>Walk out with the presents. We deal with the rest.</p></div></div></div></section>
 <section class="sec"><div class="wrap"><div class="sec-head"><p class="eyebrow">What’s on</p><h2>Upcoming events</h2><p>Events are included with entry unless we say otherwise.</p></div>
 <ul class="events">${events.map(({ e: [weekday, weeks, name, text, tag], when }) => `<li data-when="${weekday},${weeks}"><p class="date"><small>${when.weekday}</small> <span data-month>${when.month}</span> <span data-day>${when.day}</span></p><div><h3>${name}</h3><p>${text}</p></div><span class="tag bg-sun">${tag}</span></li>`).join('')}</ul></div></section>
 ${band('Got a date in mind?', 'Saturdays book up about six weeks out. Send us a message and we will hold your slot for 48 hours.', 'Ask about a date', 'visit/')}`,
@@ -180,20 +180,20 @@ ${band('Got a date in mind?', 'Saturdays book up about six weeks out. Send us a 
     hero: ['bg-mint', 'Visit', 'Come and say hi', 'We are on Juniper Street next to Fountain Park, with free parking right&nbsp;outside.'],
     body: `<section class="sec"><div class="wrap grid g2">
 <div><h2>Send us a message</h2><p class="lead" style="margin-bottom:24px">Party dates, memberships, lost shoes. We answer within one working day.</p>
-<form class="form" data-demo-form>
+<form class="form" data-demo-form method="dialog">
 <label>Your name<input type="text" name="name" autocomplete="name" required></label>
 <label>Email<input type="email" name="email" autocomplete="email" required></label>
 <label>What’s it about?<select name="topic"><option>Booking a party</option><option>Memberships and passes</option><option>Group or school visit</option><option>Something else</option></select></label>
 <label>Message<textarea name="message" rows="5" required></textarea></label>
 <button class="btn btn-sun" type="submit">Send message</button></form>
 <div class="thanks" data-thanks hidden tabindex="-1"><h2>Thanks, got it!</h2><p>On a live site this would land in the front desk inbox and you would get a confirmation email. This is a concept site, so nothing was sent.</p></div></div>
-<div><div class="card"><p><span class="pill" data-hours="${hours}">Open daily from 9am</span></p><h2 style="font-size:1.6rem;margin:16px 0 10px">Opening hours</h2>
+<div><div class="card"><p><span class="pill" data-hours="${hours}">Open every day</span></p><h2 style="font-size:1.6rem;margin:16px 0 10px">Opening hours</h2>
 <table class="hours"><tbody><tr><td>Monday to Thursday</td><td>9am to 6pm</td></tr><tr><td>Friday and Saturday</td><td>9am to 8pm</td></tr><tr><td>Sunday</td><td>10am to 6pm</td></tr></tbody></table>
 <h2 style="font-size:1.6rem;margin:26px 0 10px">Find us</h2><p>240 Juniper Street, Brightwater<br><a href="tel:+15550142200">(555) 014-2200</a><br><a href="mailto:hello@wiggleroom.example">hello@wiggleroom.example</a></p></div>
 <div class="map" style="margin-top:24px">${map}</div></div>
 </div></section>
 <section class="sec bg-sky"><div class="wrap"><div class="sec-head"><h2>Getting here</h2></div>
-<div class="grid g3"><div class="quote"><h3>By car</h3><p>Free parking for 60 cars beside the building, with six wide family bays by the door.</p></div><div class="quote"><h3>By bus</h3><p>Routes 12 and 40 stop at Fountain Park, a two-minute walk away.</p></div><div class="quote"><h3>With a stroller</h3><p>Step-free from the car park to every floor, with indoor stroller parking at the entrance.</p></div></div></div></section>`,
+<div class="grid g3"><div class="quote"><h3>By car</h3><p>Free parking for 60 cars beside the building, with six wide family bays by the door.</p></div><div class="quote"><h3>By bus</h3><p>Routes 12 and 40 stop at Fountain Park, a two-minute walk away.</p></div><div class="quote"><h3>With a stroller</h3><p>Step-free from the parking lot to every floor, with indoor stroller parking at the entrance.</p></div></div></div></section>`,
   },
 ];
 

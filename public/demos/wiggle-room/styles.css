@@ -53,7 +53,9 @@ nav .btn:hover { background: var(--coral); }
 .btn-sun { background: var(--sun); }
 .btn-coral { background: var(--coral); color: #fff; }
 .btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
-.eyebrow { margin-bottom: 12px; color: var(--coral); font-size: 0.84rem; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; }
+.eyebrow { margin-bottom: 12px; color: #c1331f; font-size: 0.84rem; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; }
+/* Coral on the coloured bands is too faint at this size. */
+[class*='bg-'] .eyebrow { color: var(--ink); }
 .lead { max-width: 34em; margin-top: 18px; color: var(--ink-soft); font-size: 1.2rem; }
 .pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font-size: 0.92rem; font-weight: 800; }
 .pill::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--coral); }
@@ -137,10 +139,10 @@ nav .btn:hover { background: var(--coral); }
 .switch { display: inline-flex; gap: 4px; padding: 5px; border: 2.5px solid var(--ink); border-radius: 999px; background: #fff; }
 .switch button, .chips button { min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: transparent; color: var(--ink); font: 800 1rem Nunito, sans-serif; cursor: pointer; }
 .switch button[aria-pressed='true'] { background: var(--ink); color: #fff; }
-.price { margin: 6px 0 2px; font: 600 3.2rem/1 Fredoka, sans-serif; }
+.price { margin: 6px 0 8px; font: 600 3.2rem/1 Fredoka, sans-serif; }
 .price small { font: 800 1rem Nunito, sans-serif; color: var(--ink-soft); }
 .card.pop { background: var(--sun); transform: rotate(-1deg); }
-.card.pop > p { color: var(--ink); }
+.card.pop > p, .card > .price { color: var(--ink); }
 .faq details { border-bottom: 2px solid var(--line); }
 .faq summary { display: flex; justify-content: space-between; gap: 16px; padding: 20px 0; font: 600 1.2rem Fredoka, sans-serif; cursor: pointer; list-style: none; }
 .faq summary::-webkit-details-marker { display: none; }
@@ -182,6 +184,7 @@ input[type='range'] { width: 100%; height: 32px; accent-color: var(--coral); }
 /* Reviews */
 .quote { padding: 28px; border-radius: 28px; background: #fff; }
 .quote p { font-size: 1.1rem; }
+.quote h3 + p { margin-top: 6px; }
 .quote footer { margin-top: 16px; color: var(--ink-soft); font-weight: 800; }
 .stars { margin-bottom: 10px; color: #f5a400; font-size: 1.2rem; letter-spacing: 2px; }
 

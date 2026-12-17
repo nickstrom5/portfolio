@@ -10,7 +10,7 @@ interface Props {
 }
 const { automation: a, caseId } = Astro.props;
 const uid = `${caseId}-${a.id}`;
-const empty = 'Pick a test event above, then press Execute workflow. Each line is one node, with the time it ran and how many items it passed on; open Output to see them. Messages a person would read (Slack, email, tasks, HTTP responses) are shown as they would arrive. Waits of days are fast-forwarded.';
+const empty = 'Pick a test event above, then press Execute workflow. Each line is one node, with the time it ran and how many items it passed on; open Output to see them. Messages a person would read (Slack, email, tasks, HTTP responses) are shown as they would arrive. Waits of days are fast‑forwarded.';
 ---
 
 <div class="g-sim" data-sim={a.id} data-case={caseId} data-empty={empty}>

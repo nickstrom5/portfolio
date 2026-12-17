@@ -3,7 +3,9 @@ import { site, nav } from '@/data/site';
 import { url } from '@/lib/url';
 
 const current = Astro.url.pathname.replace(/\/$/, '') || '/';
-const isActive = (href: string) => current === url(href).replace(/\/$/, '') || current.startsWith(url(href) + '/');
+// The contract history at /work/ and the case studies under it belong to the Work item, which points at /clients/.
+const inWork = current === url('/work') || current.startsWith(url('/work') + '/');
+const isActive = (href: string) => (href === '/clients' && inWork) || current === url(href).replace(/\/$/, '') || current.startsWith(url(href) + '/');
 ---
 
 <header class="nav">

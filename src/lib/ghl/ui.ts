@@ -156,7 +156,7 @@ export class Simulator {
 
   reset() {
     this.stop();
-    this.log.replaceChildren(el('li', 'g-log-empty', 'Pick a sample customer above, then press Run workflow. Each line is one step, with the time it would happen: blue bubbles are texts, boxes are emails, and notes marked To: or Slack go to the team. Days of waiting are fast-forwarded.'));
+    this.log.replaceChildren(el('li', 'g-log-empty', 'Pick a sample customer above, then press Run workflow. Each line is one step, with the time it would happen: blue bubbles are texts, boxes are emails, and notes marked To: or Slack go to the team. Days of waiting are fast‑forwarded.'));
     const s = this.scenario;
     this.clock.textContent = formatClock(s.start);
     this.elapsed.textContent = 'Not started';

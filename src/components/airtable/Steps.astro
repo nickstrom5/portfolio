@@ -9,6 +9,7 @@
  */
 import type { Action, IconName, Step } from '@/lib/airtable/types';
 import Icon from './Icon.astro';
+import { keepPairs, keepToken } from '@/lib/keep-whole';
 
 interface Props {
   steps: Step[];
@@ -52,7 +53,7 @@ const label = (i: number, when?: string) => (!when ? 'Otherwise' : i === 0 ? 'If
               <summary>{s.script ? 'Settings and script' : 'Settings'}</summary>
               <dl class="n-params">
                 {s.params.map((p) => (
-                  <div><dt>{p.k}</dt><dd>{segments(p.v).map((seg) => (/^\{.*›.*\}$/.test(seg) ? <code class="g-merge a-token">{seg.slice(1, -1)}</code> : seg))}</dd></div>
+                  <div><dt>{p.k}</dt><dd class:list={{ 'n-lines': p.v.includes(' → ') }}>{segments(p.v).map((seg) => (/^\{.*›.*\}$/.test(seg) ? <code class="g-merge a-token">{keepToken(seg.slice(1, -1))}</code> : keepPairs(seg)))}</dd></div>
                 ))}
               </dl>
               {s.script && <pre><code>{s.script.source}</code></pre>}

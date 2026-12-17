@@ -13,7 +13,7 @@ import { url } from '@/lib/url';
 import { shareCard } from '@/lib/share-card';
 import { showcaseAsset } from '@/lib/showcase-images';
 import { categoryLabel } from '@/lib/categories';
-import { displayTitle, keepParens } from '@/lib/keep-whole';
+import { displayTitle, keepParens, tieLast } from '@/lib/keep-whole';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects', ({ data }) => !data.hidden);
@@ -77,7 +77,8 @@ const ctaHref = url(`/contact?${new URLSearchParams({ ...(topic ? { about: topic
 // "Remote" alone says nothing a case study doesn't already.
 const platforms = d.platforms.filter((p) => p !== 'Remote').length > 0 ? d.platforms : [];
 const links = [
-  d.links.live && { label: d.source === 'personal' ? 'Live site' : 'Client website', href: d.links.live },
+  // A client's own site is already the link on the client's name above.
+  d.links.live && d.source === 'personal' && { label: 'Live site', href: d.links.live },
   d.links.appStore && { label: 'App Store', href: d.links.appStore },
   d.links.playStore && { label: 'Google Play', href: d.links.playStore },
   d.links.repo && { label: 'Source', href: d.links.repo },
@@ -117,7 +118,7 @@ const links = [
       <a class="back" href={url('/work')}>← All work</a>
       <span class="eyebrow">{categoryLabel(d.category)} · {d.year}</span>
       <h1>{heading}</h1>
-      <p class="lede">{d.summary}</p>
+      <p class="lede">{tieLast(d.summary)}</p>
 
       <div class="layout">
         <div class="prose">
@@ -147,7 +148,7 @@ const links = [
                 <dd>{platforms.join(', ')}</dd>
               </>
             )}
-            <dt>Stack</dt>
+            <dt>Tools &amp; skills</dt>
             <dd>
               <ul class="tags">
                 {d.stack.map((s) => <li class="tag">{s}</li>)}
@@ -163,8 +164,8 @@ const links = [
             )}
             {d.published && (
               <>
-                <dt>Published</dt>
-                <dd><time datetime={iso(d.published)}>{shortDate(d.published)}</time></dd>
+                <dt>{d.updated ? 'Page updated' : 'Page published'}</dt>
+                <dd><time datetime={iso(d.updated ?? d.published)}>{shortDate(d.updated ?? d.published)}</time></dd>
               </>
             )}
           </dl>

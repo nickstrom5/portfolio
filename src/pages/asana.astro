@@ -17,7 +17,7 @@ import { hasLoader } from '@/lib/asana/load-case';
 import { countActions, describeAction, formatTime, simulate } from '@/lib/asana/engine';
 import { site, upworkProof } from '@/data/site';
 import { url } from '@/lib/url';
-import { caseStepLabel, keepUnits, noBreak } from '@/lib/keep-whole';
+import { keepWhole, noBreak, tieLast } from '@/lib/keep-whole';
 
 const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five'];
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -56,7 +56,7 @@ const find = (ref: string) => {
   const [cid, aid] = ref.split('/');
   const c = cases.find((x) => x.org.id === cid);
   const a = c?.automations.find((x) => x.id === aid);
-  return c && a ? { href: `#${cid}-${aid}`, open: `${cid}-${aid}`, label: caseStepLabel(c.org.name, a.number, a.name) } : undefined;
+  return c && a ? { href: `#${cid}-${aid}`, open: `${cid}-${aid}`, step: a.name, from: c.org.name } : undefined;
 };
 
 const principles = [
@@ -103,7 +103,7 @@ const principles = [
 ];
 
 const audit = [
-  { title: 'Automations nobody owns', body: 'When the creator leaves, automations that post to Slack or email stop being editable. Asana flags orphaned ones; I claim and re-authorize them first.' },
+  { title: 'Automations nobody owns', body: 'When the creator leaves, automations that post to Slack or email stop being editable. Asana flags orphaned ones; I claim and re‑authorize them first.' },
   { title: 'Routing that reads free text', body: 'Paths that depend on a task name or description break the first time someone phrases it differently. Move the fact into a single-select field and route on that.' },
   { title: 'Duplicate fields', body: '“Priority”, “priority” and “Pri” across twelve projects. Merge into one library field so portfolios and dashboards can report across projects.' },
   { title: 'Sections used as statuses and labels at once', body: 'A task can only be in one section per project. If a section is doing two jobs, one of them belongs in a field.' },
@@ -119,7 +119,7 @@ const process = [
   { title: 'Forms, then automations', body: 'One form per front door, mapped to fields. Then one automation per job, each with its paths written so no two match the same task.' },
   { title: 'Test with sample tasks', body: 'A sample task for every path, checked against the automation’s run history, then a real request from a teammate.' },
   { title: 'Templates and reporting', body: 'Save the project as a template, add it to the portfolio, link it to a goal, and set up the weekly status update.' },
-  { title: 'Hand off and watch', body: 'A short screen-recorded walkthrough (Loom) and a one-page how-to (SOP). Run history checked in the first week, then monthly.' },
+  { title: 'Hand off and watch', body: 'A short screen-recorded walkthrough (Loom) and a one‑page how‑to (SOP). Run history checked in the first week, then monthly.' },
 ];
 
 /** Plain-English meanings for the Asana words the page uses; the decoder in the hero. */
@@ -160,7 +160,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'Project manage
           <p class="lede">Asana is where many teams keep their work: every task with an owner and a due date, grouped into projects, rolled up into portfolios and goals for leadership. An automation (Asana used to call them rules) does the routine moving: when a request comes in, it can assign the right person, set the deadline, add the checklist and tell the lead, before anyone opens it.</p>
           <p class="gx-hero-sub">
             I set up three made-up organizations the way I would a real one: {listOf(cases.map((c) => `a ${c.org.industry.toLowerCase()}`))}. Each has a working intake form, its projects in every view, the portfolio and goals leadership reads, and the automations that move the work. Everything runs here in your browser, on sample tasks or on a request you submit.{' '}
-            Need this for your team, or hiring a project manager who knows Asana? <a href={contactHref}>Get in touch</a>.
+            Need this for your team, or hiring a project manager who knows Asana? <a href={contactHref}>Get&nbsp;in&nbsp;touch</a>.
           </p>
           <div class="gx-cta">
             <a class="btn btn-primary" href={`#${cases[0].org.id}-form`} data-open-auto={`${cases[0].org.id}-form`}>Try it: submit a request</a>
@@ -238,8 +238,8 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'Project manage
           >
             <span class="gx-switch-state" aria-hidden="true">Showing</span>
             <span class="gx-switch-kicker" aria-hidden="true">Sample business {i + 1}<span class="gx-switch-sector"> {c.org.industry}</span></span>
-            <span class="gx-switch-name" id={`case-name-${c.org.id}`}>{c.org.name}</span>
-            <span class="gx-switch-blurb" id={`case-blurb-${c.org.id}`}><span class="sr-only">{c.org.industry}.</span> {c.org.blurb} <span class="sr-only">{plural(c.automations.length, 'automation', 'automations')}, an intake form and a portfolio.</span></span>
+            <span class="gx-switch-name" id={`case-name-${c.org.id}`}>{tieLast(c.org.name)}</span>
+            <span class="gx-switch-blurb" id={`case-blurb-${c.org.id}`}><span class="sr-only">{c.org.industry}.</span> {tieLast(c.org.blurb)} <span class="sr-only">{plural(c.automations.length, 'automation', 'automations')}, an intake form and a portfolio.</span></span>
             <span class="gx-switch-meta" aria-hidden="true">{plural(c.automations.length, 'automation', 'automations')} · {plural(c.projects.length, 'project', 'projects')} · a working form</span>
           </button>
         ))}
@@ -264,10 +264,9 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'Project manage
               <h3>{x.title}</h3>
               <p>{x.body}</p>
               {refs.length > 0 && (
-                <p class="gx-where">
-                  See{' '}
-                  {refs.map((r, j) => <><a href={r.href} data-open-auto={r.open}>{r.label}</a>{j < refs.length - 1 ? ', ' : ''}</>)}
-                </p>
+                <ul class="gx-where" aria-label="Where to see it">
+                  {refs.map((r) => <li><a href={r.href} data-open-auto={r.open}>{keepWhole(r.step)}</a> <span>{r.from}</span></li>)}
+                </ul>
               )}
             </li>
           );

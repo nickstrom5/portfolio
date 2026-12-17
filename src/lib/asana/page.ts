@@ -12,7 +12,7 @@
  * first case in full except its later automations; the other parts load from
  * /asana/parts/<case>.json when opened (src/lib/parts.ts).
  */
-import { partsLoader, pressWhenStarted } from '@/lib/parts';
+import { partsLoader, pressWhenStarted, restoreScroll, submitWhenStarted } from '@/lib/parts';
 import { loadCase } from './load-case';
 import { DAY, formatDay, simulate } from './engine';
 import type { CaseStudy, Scenario } from './types';
@@ -168,6 +168,7 @@ export function initAsanaPage() {
   // A simulator loads its case when it comes near the screen too, whatever was scrolled past to reach it.
   document.querySelectorAll('[data-case-panel] [data-form-demo], [data-case-tabs], [data-case-panel] [data-sim]').forEach((el) => nearby.observe(el));
   pressWhenStarted((sim) => started.has(sim), ensureCase);
+  submitWhenStarted((demo) => started.has(demo), ensureCase);
   caseTabs.forEach((t) =>
     t.addEventListener('click', () => {
       const panel = document.getElementById(t.dataset.caseTab!);
@@ -206,6 +207,12 @@ export function initAsanaPage() {
 
   /** Wires up the tabs, builder cards, galleries and decoder links in the page or in a part that just loaded. */
   function wire(root: ParentNode) {
+    // Follow-up questions work from the HTML alone, so they don't wait for the case's data.
+    root.querySelectorAll<HTMLFormElement>('[data-form]').forEach((form) => {
+      form.addEventListener('change', () => branch(form));
+      branch(form);
+    });
+
     // Build-note tabs.
     root.querySelectorAll<HTMLElement>('[data-note-tabs]').forEach((list) => {
       group(list, '[data-note-tab]', 'noteTab', [...(list.parentElement?.querySelectorAll<HTMLElement>(':scope > [data-note-panel]') ?? [])], 'notePanel');
@@ -281,7 +288,7 @@ export function initAsanaPage() {
     if (location.hash !== `#${target}`) history.pushState(null, '', `#${target}`);
     go(target, true, true);
   });
-  const fromHash = () => {
+  const fromHash = (change?: HashChangeEvent) => {
     let target = location.hash.slice(1);
     try {
       target = decodeURIComponent(target);
@@ -293,13 +300,25 @@ export function initAsanaPage() {
       // Back or Forward onto a spot this page saved: show the same case and put the scroll back.
       if (!go(target, false)) selectCase(saved.gxCase, false, false);
       history.replaceState(saved, ''); // kept for the next Back or Forward onto this entry
-      whenReady(shownCase(), () => window.scrollTo({ top: saved.y, behavior: 'instant' })); // html has scroll-behavior: smooth
+      whenReady(shownCase(), () => {
+        const n = latest;
+        restoreScroll(saved.y, change && (() => n === latest));
+      });
       return;
     }
     go(target, true);
   };
   window.addEventListener('hashchange', fromHash);
   fromHash();
+}
+
+/** Form branching: a follow-up question shows only for the answers it belongs to. */
+function branch(form: HTMLFormElement) {
+  form.querySelectorAll<HTMLElement>('[data-q][data-show-if]').forEach((q) => {
+    const rule = JSON.parse(q.dataset.showIf!) as { question: string; is: string[] };
+    const v = (form.elements.namedItem(rule.question) as HTMLSelectElement | null)?.value ?? '';
+    q.hidden = !rule.is.includes(v);
+  });
 }
 
 function initFormDemo(demo: HTMLElement, study: CaseStudy) {
@@ -310,17 +329,7 @@ function initFormDemo(demo: HTMLElement, study: CaseStudy) {
   const result = demo.querySelector<HTMLElement>('[data-form-result]')!;
   const announce = demo.querySelector<HTMLElement>('[data-form-announce]');
   const questions = [...form.querySelectorAll<HTMLElement>('[data-q]')];
-
-  // Form branching: a follow-up question shows only for the answers it belongs to.
-  const branch = () =>
-    questions.forEach((q) => {
-      if (!q.dataset.showIf) return;
-      const rule = JSON.parse(q.dataset.showIf) as { question: string; is: string[] };
-      const v = (form.elements.namedItem(rule.question) as HTMLSelectElement | null)?.value ?? '';
-      q.hidden = !rule.is.includes(v);
-    });
-  form.addEventListener('change', branch);
-  branch();
+  branch(form); // a reloaded tab can have its answers put back after the page was wired
 
   form.addEventListener('input', (e) => {
     const input = e.target as HTMLElement;
@@ -403,7 +412,7 @@ function initFormDemo(demo: HTMLElement, study: CaseStudy) {
 
   demo.querySelector('[data-form-again]')?.addEventListener('click', () => {
     form.reset();
-    branch();
+    branch(form);
     form.hidden = false;
     thanks.hidden = true;
     result.hidden = true;

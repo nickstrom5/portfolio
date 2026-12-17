@@ -17,7 +17,7 @@ import { hasLoader } from '@/lib/airtable/load-case';
 import { allActions, allGroups, formatDuration, formatTime, simulate } from '@/lib/airtable/engine';
 import { site, upworkProof } from '@/data/site';
 import { url } from '@/lib/url';
-import { caseStepLabel, keepUnits, noBreak } from '@/lib/keep-whole';
+import { keepWhole, noBreak, tieLast } from '@/lib/keep-whole';
 
 // A case appears once it has automations, so a half-finished case never ships as an empty tab.
 const cases = allCases.filter((c) => c.automations.length > 0);
@@ -62,7 +62,7 @@ const find = (ref: string) => {
   const [cid, aid] = ref.split('/');
   const c = cases.find((x) => x.business.id === cid);
   const a = c?.automations.find((x) => x.id === aid);
-  return c && a ? { href: `#${cid}-${aid}`, open: `${cid}-${aid}`, label: caseStepLabel(c.business.name, a.number, a.name) } : undefined;
+  return c && a ? { href: `#${cid}-${aid}`, open: `${cid}-${aid}`, step: a.name, from: c.business.name } : undefined;
 };
 
 const reliability = [
@@ -175,9 +175,9 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
           <p class="lede">Airtable is a database that looks like a spreadsheet. Its tables link to each other, so a pitch knows its speaker and a client knows its fees, and its formulas keep every total up to date. On top sit forms, interfaces for the people who use it, and automations that act when a form is sent, a record changes or a schedule fires.</p>
           <p class="gx-hero-sub">
             {cases.length === 3
-              ? `I built a base and ${all.length} automations for three made-up businesses: a conference team, a film-equipment rental house and a small recruiting firm. Each has a form you can fill in. Everything runs here in your browser, on test events or on your own answers.`
+              ? `I built three bases and ${all.length} automations for three made-up businesses: a conference team, a film-equipment rental house and a small recruiting firm. Each has a form you can fill in. Everything runs here in your browser, on test events or on your own answers.`
               : `I built ${all.length} of them for ${caseWord.toLowerCase()} made-up ${cases.length === 1 ? 'business' : 'businesses'}, each with a form. Everything runs here in your browser.`}{' '}
-            Need this for your business, or hiring for Airtable? <a href={contactHref}>Get in touch</a>.
+            Need this for your business, or hiring for Airtable? <a href={contactHref}>Get&nbsp;in&nbsp;touch</a>.
           </p>
           <div class="gx-cta">
             <a class="btn btn-primary" href={`#${cases[0].business.id}-demo`} data-open-auto={`${cases[0].business.id}-demo`}>Try it: fill in a form</a>
@@ -209,7 +209,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
         <h2 class="gx-howto-title">How to use this page</h2>
         <ol>
           <li><strong>Pick a business.</strong> New to Airtable? Start with the conference team, and open The base to see how the tables link.</li>
-          <li><strong>Fill in its form, or pick a test event.</strong> Ready-made ones include “the Slack connection has expired” and “an item with no vendor”.</li>
+          <li><strong>Fill in its form, or pick a test event.</strong> Ready‑made ones include “the Slack connection has expired” and “an item with no vendor”.</li>
           <li><strong>Press Run automation.</strong> Watch every step run, with every field it writes, every rollup and formula that changes with it, and every email and Slack message it sends.</li>
         </ol>
         <p class="gx-howto-hurry">Short on time? Each automation opens with <strong>The problem</strong> and <strong>What I built</strong> in plain words. The editor, the base and the <strong>Build notes</strong> are the detail an Airtable builder would check. <a href="#decoder">Words you may not know</a></p>
@@ -263,8 +263,8 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
           >
             <span class="gx-switch-state" aria-hidden="true">Showing</span>
             <span class="gx-switch-kicker" aria-hidden="true">Sample business {i + 1}<span class="gx-switch-sector"> {c.business.industry}</span></span>
-            <span class="gx-switch-name" id={`case-name-${c.business.id}`}>{c.business.name}</span>
-            <span class="gx-switch-blurb" id={`case-blurb-${c.business.id}`}><span class="sr-only">{c.business.industry}.</span> {c.business.blurb} <span class="sr-only">{plural(c.base.tables.length, 'table', 'tables')}, {plural(c.automations.length, 'automation', 'automations')} and a form.</span></span>
+            <span class="gx-switch-name" id={`case-name-${c.business.id}`}>{tieLast(c.business.name)}</span>
+            <span class="gx-switch-blurb" id={`case-blurb-${c.business.id}`}><span class="sr-only">{c.business.industry}.</span> {tieLast(c.business.blurb)} <span class="sr-only">{plural(c.base.tables.length, 'table', 'tables')}, {plural(c.automations.length, 'automation', 'automations')} and a form.</span></span>
             <span class="gx-switch-meta" aria-hidden="true">{plural(c.base.tables.length, 'table', 'tables')} · {plural(c.automations.length, 'automation', 'automations')} · a form</span>
           </button>
         ))}
@@ -289,12 +289,9 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
               <h3>{x.title}</h3>
               <p>{x.body}</p>
               {refs.length > 0 && (
-                <p class="gx-where">
-                  See{' '}
-                  {refs.map((r, j) => (
-                    <><a href={r.href} data-open-auto={r.open}>{r.label}</a>{j < refs.length - 1 ? ', ' : ''}</>
-                  ))}
-                </p>
+                <ul class="gx-where" aria-label="Where to see it">
+                  {refs.map((r) => <li><a href={r.href} data-open-auto={r.open}>{keepWhole(r.step)}</a> <span>{r.from}</span></li>)}
+                </ul>
               )}
             </li>
           );
