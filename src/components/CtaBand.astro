@@ -1,6 +1,7 @@
 ---
 /** The closing "get in touch" band: a heading, one line, a button to Contact and one to the résumé. */
 import { url } from '@/lib/url';
+import { tieLast } from '@/lib/keep-whole';
 
 interface Props {
   title?: string;
@@ -21,7 +22,7 @@ const {
   <div class="container cta-inner">
     <div>
       <h2>{title}</h2>
-      <p class="muted">{text}</p>
+      <p class="muted">{tieLast(text)}</p>
     </div>
     <div class="cta-actions">
       <a class="btn btn-primary" href={url(href)}>{label}</a>

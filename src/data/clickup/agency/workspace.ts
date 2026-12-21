@@ -73,7 +73,7 @@ export const workspace: Workspace = {
   ],
   handoff: {
     intake: 'Form → routed, answered in a day',
-    review: 'Draft → client approval',
+    review: 'Draft → client\u00a0approval',
     launch: 'Blockers cleared → live',
     retainer: 'Small request → done this week',
   },

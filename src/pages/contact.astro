@@ -3,6 +3,7 @@ import Base from '@/layouts/Base.astro';
 import ProofLine from '@/components/ProofLine.astro';
 import { site } from '@/data/site';
 import { url } from '@/lib/url';
+import { dotParts } from '@/lib/keep-whole';
 
 const hasEndpoint = Boolean(site.contactEndpoint);
 const upworkLive = !site.links.upwork.includes('REPLACE');
@@ -16,7 +17,7 @@ const linkedinLive = !site.links.linkedin.includes('REPLACE');
     <div class="container contact">
       <div class="intro">
         <span class="eyebrow">Contact</span>
-        <h1>Let’s work together</h1>
+        <h1>Let’s work&nbsp;together</h1>
         <p class="lede">
           Open to a variety of full-time and freelance roles, from project management and operations to executive support, CRM automation and webinars, remote anywhere in the US or onsite in Chicago. Send a few lines about the role or project. I reply within one business day. Prefer to talk? <a href={site.links.calendly} target="_blank" rel="me noopener">Book&nbsp;a&nbsp;call</a>.
         </p>
@@ -108,7 +109,7 @@ const linkedinLive = !site.links.linkedin.includes('REPLACE');
         )}
         <li>
           <span class="label">Location</span>
-          <span>{site.location}</span>
+          <span>{dotParts(site.location).map((s, j) => <>{j > 0 && ' '}<span class="seg">{s}</span></>)}</span>
         </li>
       </ul>
     </div>
@@ -188,6 +189,10 @@ const linkedinLive = !site.links.linkedin.includes('REPLACE');
   }
   .small {
     font-size: 0.85rem;
+  }
+  /* The location breaks only after its dot: "Chicago, IL · / Remote (US) or onsite Chicago". */
+  .channels .seg {
+    display: inline-block;
   }
   .form {
     position: relative;

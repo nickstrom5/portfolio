@@ -190,7 +190,7 @@ export const pqlAlert: Automation = {
   id: 'pql-alert',
   number: '03',
   name: 'PQL alert',
-  kicker: 'Product-qualified leads',
+  kicker: 'Product\u2011qualified leads',
   tagline:
     'Once a day the app reports how each trial is being used. When a trial starts to look like a buyer, the right AE hears about it once, with the numbers, and a trial nobody at Crewlo is talking to yet gets one plain email from them. Trials that are close get one useful tip instead.',
   problem:

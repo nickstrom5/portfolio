@@ -2,7 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { url } from '@/lib/url';
 import { categoryLabel } from '@/lib/categories';
-import { displayTitle, keepParens } from '@/lib/keep-whole';
+import { displayTitle, keepParens, noBreak, tieLast } from '@/lib/keep-whole';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -25,8 +25,8 @@ const tags = stack.slice(0, 3);
     <span class="muted">{year}</span>
   </div>
   <Heading class="title"><a href={url(`/work/${project.id}`)}>{shownTitle}</a></Heading>
-  <p class="muted client">{keepParens(client)}{platforms.length ? ` · ${platforms.join(' / ')}` : ''}</p>
-  <p class="summary">{summary}</p>
+  <p class="muted client">{keepParens(client).replaceAll(' ·', '\u00a0·')}{platforms.length ? `\u00a0· ${platforms.map(noBreak).join('\u00a0/ ')}` : ''}</p>
+  <p class="summary">{tieLast(summary)}</p>
   <p class="stack muted">{tags.map((s, i) => <><span>{s}{i < tags.length - 1 && ' ·'}</span>{' '}</>)}</p>
 </article>
 
@@ -61,9 +61,12 @@ const tags = stack.slice(0, 3);
   .title a:hover {
     color: var(--accent);
   }
+  /* A line never starts with "·" or "/", a platform ("iPhone Duo") stays whole, and two lines
+     share the words so none sits alone. */
   .client {
     font-size: 0.9rem;
     margin: 0;
+    text-wrap: balance;
   }
   .summary {
     margin: 0.25rem 0 0.5rem;

@@ -6,7 +6,7 @@
  * leaves out (src/lib/parts.ts) are slots, filled when the case is opened.
  */
 import type { CaseStudy } from '@/lib/ghl/types';
-import { keepArrows } from '@/lib/keep-whole';
+import { keepArrows, tieLast } from '@/lib/keep-whole';
 import { countSteps } from '@/lib/ghl/engine';
 import { inFull } from '@/lib/parts';
 import { feedsName as fedName } from '@/lib/ghl/parts';
@@ -38,7 +38,7 @@ const steps = automations.reduce((n, a) => n + countSteps(a.workflow.steps), 0);
   <header class="gx-case-head">
     <div class="container">
       <span class="eyebrow gx-case-eyebrow">Sample business {index + 1} · {b.industry}</span>
-      <h2>{b.name}</h2>
+      <h2>{tieLast(b.name)}</h2>
       <p class="lede">{b.intro}</p>
       <dl class="gx-case-facts">
         <div><dt>Workflows</dt><dd>{automations.length}</dd></div>
@@ -120,7 +120,7 @@ const steps = automations.reduce((n, a) => n + countSteps(a.workflow.steps), 0);
           >
             <span class="gx-tab-num">{a.number}</span>
             <span class="gx-tab-name">{a.name}</span>
-            <span class="gx-tab-kicker">{a.kicker}</span>
+            <span class="gx-tab-kicker">{keepArrows(a.kicker)}</span>
           </button>
         ))}
       </div>

@@ -148,7 +148,7 @@ export const newPitch: Automation = {
       summary: 'Rafael has never pitched before: a speaker record is created and linked.',
       start: 1440 + 642,
       form: {
-        Title: 'Cold-chain routes on half the fuel',
+        Title: 'Cold\u2011chain routes on half the fuel',
         'Speaker name': 'Rafael Mendes',
         'Speaker email': 'rafael@coldline.example',
         Company: 'Coldline Freight',

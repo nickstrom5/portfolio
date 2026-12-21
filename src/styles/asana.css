@@ -631,10 +631,15 @@
   margin: 0 0 0.35rem;
   font-size: 1.05rem;
 }
+/* A status title in parts ("Onboarding · Larkspur Bakery · status") breaks only after a dot. */
+.a-h4 .seg {
+  display: inline-block;
+}
 .a-report-note {
   margin: 0 0 0.85rem;
   font-size: 0.875rem;
   color: var(--text-muted);
+  text-wrap: pretty;
 }
 .a-port {
   min-width: 600px;

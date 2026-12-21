@@ -75,9 +75,9 @@ const notes = [
       </div>
     )}
     {dm.tags && dm.tags.length > 0 && (
-      <dl class="gx-kv">
+      <dl class="gx-kv gx-tags">
         {dm.tags.map((t) => (
-          <div><dt><span class="gx-tag">{t.name}</span></dt><dd>{t.note}</dd></div>
+          <div><dt><span class="gx-tag">{t.name.replaceAll('-', '\u2011').replaceAll(' ·', '\u00a0·').replaceAll(' /', '\u00a0/')}</span></dt><dd>{t.note.replaceAll(' ·', '\u00a0·')}</dd></div>
         ))}
       </dl>
     )}

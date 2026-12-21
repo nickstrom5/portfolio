@@ -16,7 +16,7 @@ published: 2026-09-18
 
 ## The engagement
 
-An author and small business owner hired me through Upwork in early 2026 for a milestone-based contract that closed in February with client feedback.
+An author and small business owner hired me through Upwork in early 2026 for a milestone‑based contract that closed in February with client feedback.
 
 ## What I did
 

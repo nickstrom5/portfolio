@@ -12,7 +12,7 @@ import type { CaseStudy } from './types';
 /** How the page names the Zap a case's form feeds, and that Zap's trigger. */
 export function fedBy({ zaps, demo }: CaseStudy) {
   const fed = zaps.find((z) => z.id === demo.feeds);
-  return { feedsName: fed ? `Zap ${fed.number} · ${fed.name}` : 'the first Zap', triggerName: fed ? `${fed.trigger.app} · ${fed.trigger.event}` : 'form' };
+  return { feedsName: fed ? `Zap ${fed.number}\u00a0· ${fed.name}` : 'the first Zap', triggerName: fed ? `${fed.trigger.app} · ${fed.trigger.event}` : 'form' };
 }
 
 /** The parts of the case at `index` on the page that its HTML leaves out. */

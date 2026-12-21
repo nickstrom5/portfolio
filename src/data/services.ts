@@ -21,7 +21,7 @@ export const services: Service[] = [
     title: 'Systems & tools',
     description:
       'I have worked in almost every major platform. Whatever your stack is, I already know it or will master it fast.',
-    bullets: ['Asana, ClickUp, Monday, Jira, Trello', 'Notion, Airtable, Confluence', 'Microsoft 365: Planner, Teams, SharePoint'],
+    bullets: ['Asana, ClickUp, Monday, Jira, Trello', 'Notion, Airtable, Confluence', 'Microsoft\u00a0365: Planner, Teams, SharePoint'],
     links: [
       { href: '/work/zoho-one-admin-association-chapter', label: 'Zoho One administration case study' },
       { href: '/clickup', label: 'ClickUp automation examples' },
@@ -51,7 +51,7 @@ export const services: Service[] = [
     title: 'Webinars, events & video',
     description:
       'Zoom webinars for 200+ attendees, livestream production and the video and design work that goes with them.',
-    bullets: ['Zoom, OBS and livestream production', 'Premiere Pro, After Effects, Final Cut', 'Photoshop, Illustrator, InDesign'],
+    bullets: ['Zoom, OBS and livestream production', 'Premiere\u00a0Pro, After\u00a0Effects, Final\u00a0Cut', 'Photoshop, Illustrator, InDesign'],
     links: [{ href: '/work/association-president-webinars-support', label: 'Webinar production case study' }],
   },
   {

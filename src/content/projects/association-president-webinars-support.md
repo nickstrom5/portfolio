@@ -20,8 +20,8 @@ The president of a professional association hired me through Upwork in April 202
 
 ## What I do
 
-- Set up each webinar end to end: registration, speaker logistics, reminders, run-of-show and the live host seat.
-- Handle the president's scheduling, member correspondence and event follow-through between webinars.
+- Set up each webinar end to end: registration, speaker logistics, reminders, run‑of‑show and the live host seat.
+- Handle the president's scheduling, member correspondence and event follow‑through between webinars.
 - Keep a simple tracker so every event has an owner, a date and a status.
 
 ## Why it matters

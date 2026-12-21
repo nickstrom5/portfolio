@@ -68,7 +68,7 @@ const preview = photos[0]
   <section class="section">
     <div class="container">
       <span class="eyebrow">{food.eyebrow}</span>
-      <h1>{food.title}</h1>
+      <h1>{tieLast(food.title)}</h1>
       <p class="lede">{food.intro}</p>
 
       {photos.length === 0 ? (

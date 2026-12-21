@@ -2,6 +2,7 @@
 /** What leadership reads: the portfolio, the goals it rolls up to, Workload and the latest status update. */
 import type { CaseStudy, Goal } from '@/lib/asana/types';
 import { weekday } from '@/lib/asana/engine';
+import { dotParts } from '@/lib/keep-whole';
 
 interface Props {
   study: CaseStudy;
@@ -87,7 +88,7 @@ const max = Math.max(...Object.entries(study.workload.load).flatMap(([k, v]) => 
 
   <article class="a-report-block a-status">
     <p class="a-status-kicker">Status update · {study.status.date}</p>
-    <h4 class="a-h4">{study.status.title}</h4>
+    <h4 class="a-h4">{dotParts(study.status.title).map((s, j) => <>{j > 0 && ' '}<span class="seg">{s}</span></>)}</h4>
     <p class="a-status-by"><span class={`a-pill a-pill-${slug(study.status.status)}`}>{study.status.status}</span> Posted by {people[study.status.author]?.name}</p>
     <p class="a-status-sum">{study.status.summary}</p>
     <div class="a-status-grid">

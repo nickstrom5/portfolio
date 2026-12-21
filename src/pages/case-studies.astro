@@ -9,7 +9,7 @@ import Base from '@/layouts/Base.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import { platforms } from '@/data/caseStudies';
 import { url } from '@/lib/url';
-import { tieLast } from '@/lib/keep-whole';
+import { keepArrows, tieLast } from '@/lib/keep-whole';
 
 const names = platforms.map((p) => p.name);
 const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
@@ -71,11 +71,11 @@ const howMany = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'e
               <ul class="flows" aria-label={`${c.name} ${p.unit}`}>
                 {c.workflows.map((w) => <li class="tag">{w}</li>)}
               </ul>
-              <a class="open" href={url(`${p.href}#${c.id}`)}>Open {c.name} →</a>
+              <a class="open" href={url(`${p.href}#${c.id}`)}>{keepArrows(`Open ${c.name} →`)}</a>
             </li>
           ))}
         </ul>
-        <a class="btn btn-primary all" href={url(p.href)}>{p.cta}</a>
+        <a class="btn btn-primary all" href={url(p.href)}>{keepArrows(p.cta)}</a>
       </div>
     </section>
   ))}

@@ -5,6 +5,7 @@
  * by the same engine the simulator uses. BaseView renders it inline for the
  * case shown first; the other cases' tables load from /airtable/parts/<case>.json.
  */
+import { noBreak } from '@/lib/keep-whole';
 import type { BaseSchema, Field, IconName, ViewType } from '@/lib/airtable/types';
 import { gridRows } from '@/lib/airtable/engine';
 import Icon from './Icon.astro';
@@ -30,7 +31,7 @@ const setting = (f: Field): { text?: string; code?: string } => {
       return { code: f.formula!.text };
     case 'Single select':
     case 'Multiple select':
-      return { text: f.options!.join(' · ') };
+      return { text: f.options!.map(noBreak).join('\u00a0· ') };
     case 'Last modified time':
       return { text: `Watches ${f.watch!.join(', ')}` };
     default:

@@ -14,7 +14,7 @@ import type { CaseStudy } from './types';
 /** How the page names the automation a case's form feeds, and that automation's trigger type. */
 export function fedBy({ automations, demo }: CaseStudy) {
   const fed = automations.find((a) => a.id === demo.feeds);
-  return { feedsName: fed ? `automation ${fed.number} · ${fed.name}` : 'the first automation', triggerType: fed?.trigger.type ?? 'form' };
+  return { feedsName: fed ? `automation ${fed.number}\u00a0· ${fed.name}` : 'the first automation', triggerType: fed?.trigger.type ?? 'form' };
 }
 
 /** The parts of the case at `index` on the page that its HTML leaves out. */

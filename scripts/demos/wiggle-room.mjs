@@ -54,7 +54,7 @@ const map = `<svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" role=
 <g stroke="${INK}" stroke-width="3"><path d="M300 176c-30-36-44-52-44-74a44 44 0 0 1 88 0c0 22-14 38-44 74Z" fill="#e8452f"/><circle cx="300" cy="102" r="15" fill="#fff"/></g></svg>`;
 
 const zones = [
-  { key: 'tiny', bg: 'pink', age: 'Ages 0 to 3', name: 'Tiny Town', text: 'A gated soft-play world for crawlers and new walkers, away from the big-⁠kid traffic.', label: 'Soft play blocks and a small arch', ticks: ['Padded floor, low climbers and a baby ball pit', 'Sensory wall with lights, textures and sounds', 'Nursing nook and changing room right beside it'] },
+  { key: 'tiny', bg: 'pink', age: 'Ages 0 to 3', name: 'Tiny Town', text: 'A gated soft-play world for crawlers and new walkers, away from the big-⁠kid traffic.', label: 'Soft play blocks and a small arch', ticks: ['Padded floor, low climbers and a baby ball pit', 'Sensory wall with lights, textures and sounds', 'Nursing nook and changing&nbsp;room right beside it'] },
   { key: 'climb', bg: 'sky', age: 'Ages 4 to 10', name: 'The Big Climb', text: 'Three levels of nets, bridges and tunnels that end in a pair of racing slides.', label: 'Climbing frame with a net and a slide', ticks: ['Twin 20-foot racing slides', 'Spider net, rope bridge and lookout tower', 'Grown-ups fit too, and yes, you are allowed'] },
   { key: 'makers', bg: 'mint', age: 'All ages', name: 'Makers Corner', text: 'A calmer table for building, drawing and the craft of the day, included with entry.', label: 'Crayons and a drawing', ticks: ['A new craft every day at 11am and 3pm', 'Giant foam blocks and magnetic tiles', 'Take your masterpiece home'] },
 ];
@@ -114,7 +114,7 @@ ${band('Birthdays without the cleanup', 'A private room, a party host, pizza and
     hero: ['bg-sky', 'Play zones', 'Four ways to wear them out', 'Every zone for your child’s age is included with entry. Move between them as often as you like.'],
     body: `<section class="sec"><div class="wrap">
 ${zones.map((z) => `<article class="feature"><div class="feature-art">${zoneArt(z.key, z.label)}</div><div><span class="tag bg-${z.bg}">${z.age}</span><h2>${z.name}</h2><p>${z.text}</p><ul class="ticks">${z.ticks.map((t) => `<li>${t}</li>`).join('')}</ul></div></article>`).join('')}
-<article class="feature"><div class="feature-art">${zoneArt('cafe', 'A cup of coffee and a cookie')}</div><div><span class="tag bg-sun">For the grown-⁠ups</span><h2>The Perch Café</h2><p>Proper espresso and a seat with a clear view of the whole play floor.</p><ul class="ticks"><li>Local roast coffee, tea and fresh pastries</li><li>Kids’ lunch boxes, fruit pots and grilled cheese</li><li>Nut-free kitchen, with gluten-⁠free options every day</li></ul></div></article>
+<article class="feature"><div class="feature-art">${zoneArt('cafe', 'A cup of coffee and a cookie')}</div><div><span class="tag bg-sun">For the grown-⁠ups</span><h2>The Perch Café</h2><p>Proper espresso and a seat with a clear view of the whole play floor.</p><ul class="ticks"><li>Local roast coffee, tea and fresh pastries</li><li>Kids’ lunch boxes, fruit&nbsp;pots and grilled cheese</li><li>Nut-free kitchen, with gluten-⁠free options every day</li></ul></div></article>
 </div></section>
 <section class="sec bg-pink"><div class="wrap"><div class="sec-head"><p class="eyebrow">Good to know</p><h2>House rules, the short version</h2></div>
 <div class="grid g4"><div class="quote"><h3>Socks on</h3><p>Kids and grown-⁠ups. Grip socks are $3 at the desk.</p></div><div class="quote"><h3>Stay close</h3><p>A grown-up stays with their children for the whole visit.</p></div><div class="quote"><h3>Step-free</h3><p>Ramp entry, an elevator to every floor and an accessible restroom.</p></div><div class="quote"><h3>Feeling ill?</h3><p>Stay home and we’ll move your booking for free.</p></div></div></div></section>
@@ -124,7 +124,7 @@ ${band('Ready to play?', 'Walk in any day. Sign the waiver ahead of time and ski
     path: 'pricing/',
     title: 'Prices and memberships | Wiggle Room',
     desc: 'Day passes from $10, a 10-visit pass and monthly memberships. Grown-ups and babies under one always play free.',
-    hero: ['bg-sun', 'Prices', 'Simple prices, no surprises', 'Entry is good all day. Grown-ups and babies under one are always free.'],
+    hero: ['bg-sun', 'Prices', 'Simple prices, no surprises', 'Entry is good all day. Grown-⁠ups and babies under one are always free.'],
     body: `<section class="sec" data-scope><div class="wrap">
 <div class="sec-head"><h2>Day passes</h2><p>Pick a day to see the price.</p></div>
 <div class="switch" data-tabs role="group" aria-label="Day of the week"><button type="button" data-tab="weekday" aria-pressed="true">Mon to Thu</button><button type="button" data-tab="weekend" aria-pressed="false">Fri to Sun</button></div>
@@ -132,7 +132,7 @@ ${band('Ready to play?', 'Walk in any day. Sign the waiver ahead of time and ski
 <article class="card"><span class="tag bg-pink" style="align-self:flex-start">Under 1</span><h3>Crawlers</h3><p class="price">Free</p><p>With a paying sibling or on their own. Tiny Town is all theirs.</p></article>
 <article class="card"><span class="tag bg-mint" style="align-self:flex-start">Ages 1 to 3</span><h3>Toddlers</h3><p class="price" data-v-weekday="$10" data-v-weekend="$13">$10</p><p>All-day play in Tiny Town and Makers&nbsp;Corner.</p></article>
 <article class="card"><span class="tag bg-sky" style="align-self:flex-start">Ages 4 to 10</span><h3>Big kids</h3><p class="price" data-v-weekday="$14" data-v-weekend="$17">$14</p><p>All-day play in every zone, including The Big Climb.</p></article></div></div></section>
-<section class="sec bg-sky"><div class="wrap"><div class="sec-head"><p class="eyebrow">Come often?</p><h2>Passes and memberships</h2></div>
+<section class="sec bg-sky"><div class="wrap"><div class="sec-head"><p class="eyebrow">Come often?</p><h2>Passes and&nbsp;memberships</h2></div>
 <div class="grid g3">
 <article class="card"><h3>10-visit pass</h3><p class="price">$110</p><ul class="ticks"><li>Ten visits, any day of the week</li><li>Share it between siblings</li><li>Never expires</li></ul><a class="btn" href="${base}visit/">Buy at the desk</a></article>
 <article class="card pop"><span class="tag bg-white" style="align-self:flex-start">Most popular</span><h3>Monthly membership</h3><p class="price">$45 <small>a month</small></p><ul class="ticks"><li>Unlimited play, Monday to Thursday</li><li>Half-price entry Friday to Sunday</li><li>10% off parties and the café</li><li>Add a sibling for $20</li></ul><a class="btn" href="${base}visit/">Join today</a></article>
@@ -142,7 +142,7 @@ ${band('Ready to play?', 'Walk in any day. Sign the waiver ahead of time and ski
 <details><summary>Do I need to book ahead?</summary><p>No. Walk in any time we’re open. On rainy weekends we can fill up, so it’s worth a quick call before you set off.</p></details>
 <details><summary>Can I bring my own food?</summary><p>Baby food and birthday cake for a booked party, yes. Otherwise please use the café. Our kitchen is nut-free, so we ask that outside snacks stay in the bag.</p></details>
 <details><summary>Can I leave and come back?</summary><p>Yes. Your wristband is good until we close, so nap time and lunch runs are no problem.</p></details>
-<details><summary>Can I pause a membership?</summary><p>Any time, for up to three months a year. Tell us at the desk or send a message from the Visit page.</p></details>
+<details><summary>Can I pause a membership?</summary><p>Any time, for up to three months a year. Tell us at the desk or send a message from the Visit&nbsp;page.</p></details>
 </div></div></section>
 ${band('Planning a birthday?', 'Party packages start at $289 and members save 10%.', 'See party packages', 'parties/')}`,
   },
@@ -192,7 +192,7 @@ ${band('Got a date in mind?', 'Saturdays book up about six weeks out. Send us a 
 <div class="map" style="margin-top:24px">${map}</div></div>
 </div></section>
 <section class="sec bg-sky"><div class="wrap"><div class="sec-head"><h2>Getting here</h2></div>
-<div class="grid g3"><div class="quote"><h3>By car</h3><p>Free parking for 60 cars beside the building, with six wide family bays by the door.</p></div><div class="quote"><h3>By bus</h3><p>Routes 12 and 40 stop at Fountain Park, a two-minute walk away.</p></div><div class="quote"><h3>With a stroller</h3><p>Step-free from the parking lot to every floor, with indoor stroller parking at the entrance.</p></div></div></div></section>`,
+<div class="grid g3"><div class="quote"><h3>By car</h3><p>Free parking for 60 cars beside the building, with six wide family bays by the door.</p></div><div class="quote"><h3>By bus</h3><p>Routes 12 and 40 stop at Fountain Park, a two-⁠minute walk away.</p></div><div class="quote"><h3>With a stroller</h3><p>Step-free from the parking lot to every floor, with indoor stroller parking at the entrance.</p></div></div></div></section>`,
   },
 ];
 
@@ -215,7 +215,7 @@ ${p.hero ? `<section class="page-hero ${p.hero[0]}"><div class="wrap"><p class="
 ${p.body}
 </main>
 <footer class="foot"><div class="wrap">
-<div class="grid"><div><a class="logo" href="${base}">${logo}Wiggle Room</a><p>Indoor play, café and parties for ages 0 to 10.</p></div>
+<div class="grid"><div><a class="logo" href="${base}">${logo}Wiggle Room</a><p>Indoor play, café and parties for ages 0&nbsp;to&nbsp;10.</p></div>
 <div><p class="title">Visit</p><ul><li>240 Juniper Street, Brightwater</li><li>Mon to Thu, 9am to 6pm</li><li>Fri and Sat, 9am to 8pm</li><li>Sunday, 10am to 6pm</li></ul></div>
 <div><p class="title">Explore</p><ul>${nav.map(([label, path]) => `<li><a href="${base}${path}">${label}</a></li>`).join('')}</ul></div></div>
 <p class="note">${conceptNote('Wiggle Room')}</p>

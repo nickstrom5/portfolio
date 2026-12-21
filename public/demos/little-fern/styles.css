@@ -208,6 +208,9 @@ nav .btn:hover { background: var(--clay); }
 .hours { width: 100%; border-collapse: collapse; }
 .hours td { padding: 8px 0; border-bottom: 1px solid var(--line); }
 .hours td:last-child { text-align: right; }
+/* Each day and time range stays on one line from 350px; just below 375px the table is a touch smaller so it still fits its card. */
+@media (min-width: 350px) { .hours td { white-space: nowrap; } }
+@media (max-width: 374px) { .hours { font-size: 0.9em; } }
 
 /* Footer */
 .foot { padding: 64px 0 32px; border-top: 1px solid var(--line); }

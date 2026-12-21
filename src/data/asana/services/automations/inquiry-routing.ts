@@ -48,7 +48,7 @@ export const inquiryRouting: Automation = {
         when: [],
         actions: [
           { type: 'assign', user: 'owen' },
-          { type: 'comment', body: '@Owen Carter this prospect isn’t sure what they need. Reply from this task to book a 15-minute call, find out whether it’s bookkeeping, tax or CFO work, set Service, and move it to Discovery call.' },
+          { type: 'comment', body: '@Owen Carter this prospect isn’t sure what they need. Reply from this task to book a 15\u2011minute call, find out whether it’s bookkeeping, tax or CFO work, set Service, and move it to Discovery call.' },
         ],
       },
     ],

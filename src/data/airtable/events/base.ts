@@ -130,7 +130,7 @@ export const base: BaseSchema = {
       records: [
         { id: 'recEvtSea', f: { Name: 'Workshop day · Seattle', Starts: '2026-03-12', Ends: '2026-03-12', City: 'Seattle', Status: 'Program locked', Producer: 'Dev Castillo' } },
         { id: 'recEvtPdx', f: { Name: 'Workshop day · Portland', Starts: '2026-04-16', Ends: '2026-04-16', City: 'Portland', Status: 'Open for pitches', Producer: 'Dev Castillo' } },
-        { id: 'recEvtSum', f: { Name: 'Brightwater Summit 2026', Starts: '2026-05-20', Ends: '2026-05-21', City: 'Portland', Status: 'Open for pitches', Producer: 'Dev Castillo' } },
+        { id: 'recEvtSum', f: { Name: 'Brightwater Summit', Starts: '2026-05-20', Ends: '2026-05-21', City: 'Portland', Status: 'Open for pitches', Producer: 'Dev Castillo' } },
       ],
       views: [
         { name: 'Season', type: 'Timeline', purpose: 'The year at a glance; the view the marketing base syncs.', setup: ['Start: Starts', 'End: Ends', 'Group: City'] },

@@ -598,23 +598,23 @@
   }
 }
 @container (max-width: 879px) {
-  .g-branches[data-n='4'] {
+  .g-branches:is([data-n='4'], [data-n='5'], [data-n='6']) {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
     --g-tick: '';
   }
-  .g-branches[data-n='4']::before {
+  .g-branches:is([data-n='4'], [data-n='5'], [data-n='6'])::before {
     left: 0;
     right: 50%;
   }
-  .g-branches[data-n='4'] > .g-branch {
+  .g-branches:is([data-n='4'], [data-n='5'], [data-n='6']) > .g-branch {
     padding-inline: var(--g-indent) var(--g-indent-end);
   }
-  .g-branches[data-n='4'] > .g-branch:not(:last-child) {
+  .g-branches:is([data-n='4'], [data-n='5'], [data-n='6']) > .g-branch:not(:last-child) {
     padding-bottom: 0.75rem;
     background: linear-gradient(var(--g-line), var(--g-line)) left / 2px 100% no-repeat;
   }
-  .g-branches[data-n='4'] > .g-branch::before {
+  .g-branches:is([data-n='4'], [data-n='5'], [data-n='6']) > .g-branch::before {
     display: none;
   }
 }
@@ -1147,6 +1147,7 @@
   margin: 0.4rem 0 0;
   font-size: 0.88rem;
   color: var(--text-muted);
+  overflow-wrap: anywhere;
 }
 
 .g-override {
@@ -1234,6 +1235,7 @@
   font-size: 0.88rem;
   color: var(--text-muted);
   max-width: 75ch;
+  text-wrap: pretty;
 }
 @media (max-width: 760px) {
   .gx-stats {
@@ -1580,6 +1582,7 @@
 .gx-demo-feeds {
   font-size: 0.95rem;
   margin-bottom: 1rem;
+  text-wrap: pretty;
 }
 .gx-demo-steps {
   margin: 0 0 1.25rem;
@@ -1957,6 +1960,7 @@
 .gx-note-grid span {
   color: var(--text-muted);
   font-size: 0.95rem;
+  overflow-wrap: anywhere;
 }
 
 /* Workflow tabs */
@@ -2229,6 +2233,7 @@ a[href='#decoder'] {
 }
 .gx-table td:nth-child(3) {
   color: var(--text-muted);
+  text-wrap: pretty;
 }
 @media (max-width: 560px) {
   /* Field and type on one line, the note full width under them. */
@@ -2241,7 +2246,7 @@ a[href='#decoder'] {
   }
   .gx-table tr {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(min-content, 1fr) auto;
     border-bottom: 1px solid var(--border);
   }
   .gx-table tr:last-child {
@@ -2273,6 +2278,25 @@ a[href='#decoder'] {
 .gx-kv dd {
   margin: 0;
   color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+/* A GHL tag stays whole ("reactivation‑no‑response"): a wider tag column, and on the
+   narrowest phones the note goes under its tag. */
+.gx-tags div {
+  grid-template-columns: fit-content(60%) minmax(0, 1fr);
+}
+/* A list of several tags wraps at its separators, and the column is only as wide as it needs. */
+.gx-tags dt {
+  width: min-content;
+}
+.gx-tags dt .gx-tag {
+  overflow-wrap: normal;
+}
+@media (max-width: 359px) {
+  .gx-tags div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
 }
 .gx-tag {
   font-family: var(--font-mono);
@@ -2287,6 +2311,8 @@ a[href='#decoder'] {
 .gx-kv .gx-tag {
   white-space: normal;
   overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 .gx-pipe {
   display: flex;
@@ -2522,6 +2548,7 @@ a[href='#decoder'] {
 .gx-conventions dd {
   margin: 0;
   color: var(--text-muted);
+  text-wrap: pretty;
 }
 .gx-conventions code {
   font-family: var(--font-mono);

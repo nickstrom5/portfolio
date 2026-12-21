@@ -9,6 +9,7 @@ import { site } from '@/data/site';
 import { roles, education } from '@/data/experience';
 import { services } from '@/data/services';
 import { url } from '@/lib/url';
+import { dotParts } from '@/lib/keep-whole';
 import { ids, personNode, websiteNode } from '@/lib/schema';
 import { shareCard } from '@/lib/share-card';
 
@@ -20,6 +21,12 @@ const resumeExtras: Record<string, string[]> = {
   'CRM & automation': ['n8n and Keap'],
 };
 const skillGroups = services.map((s) => ({ label: s.title, items: [...s.bullets, ...(resumeExtras[s.title] ?? [])] }));
+// A role's company and location as parts that break only after a dot ("OFFX · / Office Experience
+// Company · / California · Remote"); the location's parts keep their fainter colour.
+const coParts = (r: (typeof roles)[number]) => {
+  const co = dotParts(r.company).length;
+  return dotParts(r.location ? `${r.company} · ${r.location}` : r.company).map((text, i) => ({ text, loc: i >= co }));
+};
 const domain = site.url.replace(/^https?:\/\//, '');
 // One quiet line of facts under the masthead, not a band of big numbers. Upwork's own metrics
 // keep the Upwork name; an employer outside Upwork wouldn't know them.
@@ -312,6 +319,10 @@ const contacts = [
         flex-basis: 100%;
         white-space: normal;
       }
+      /* The location breaks only after its dot: "Chicago, IL · / Remote (US) or onsite Chicago". */
+      .contact .where .seg {
+        display: inline-block;
+      }
       .contact a {
         color: var(--ink);
         font-weight: 500;
@@ -394,6 +405,9 @@ const contacts = [
       .job .loc {
         color: var(--faint);
         font-weight: 400;
+      }
+      .job .co .seg {
+        display: inline-block;
       }
       .job .when {
         color: var(--faint);
@@ -493,6 +507,7 @@ const contacts = [
       /* On screen the degree and the school each get a line, so neither breaks mid-name. */
       .foot .edu-degree {
         display: block;
+        text-wrap: balance;
       }
       .foot .note {
         text-align: right;
@@ -767,7 +782,7 @@ const contacts = [
           <p class="role">{site.role}</p>
           <ul class="contact" aria-label="Contact">
             {contacts.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
-            <li class="where">{site.location}</li>
+            <li class="where">{dotParts(site.location).map((s, j) => <>{j > 0 && ' '}<span class="seg">{s}</span></>)}</li>
           </ul>
         </header>
 
@@ -803,15 +818,7 @@ const contacts = [
                   ) : (
                     <span class="title">{r.title}</span>
                   )}
-                  <span class="co">
-                    {r.company}
-                    {r.location && (
-                      <>
-                        <span aria-hidden="true"> · </span>
-                        <span class="loc">{r.location}</span>
-                      </>
-                    )}
-                  </span>
+                  <span class="co">{coParts(r).map((p, j) => <>{j > 0 && ' '}<span class:list={['seg', { loc: p.loc }]}>{p.text}</span></>)}</span>
                 </div>
                 <div class="when">{r.start} – {r.end}</div>
                 <p class="sum">{r.summary}</p>

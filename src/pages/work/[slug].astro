@@ -205,6 +205,12 @@ const links = [
   h1 {
     text-wrap: balance;
   }
+  /* At 2.1rem a long last word cannot pair up on a narrow phone ("…digital advertising / agency"). */
+  @media (max-width: 380px) {
+    h1 {
+      font-size: 1.8rem;
+    }
+  }
   .back {
     display: block;
     width: fit-content;
@@ -242,15 +248,21 @@ const links = [
     margin: 0.2rem 0 0;
     text-wrap: pretty;
   }
+  /* The client: "Regional chapter / of a professional / speakers association", not "… / association". */
+  dt:first-child + dd {
+    text-wrap: balance;
+  }
   .links {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
   }
+  /* On a 320 px phone: "Talk about a / project like this", not "… like / this". */
   .full {
     width: 100%;
     justify-content: center;
     text-align: center;
+    text-wrap: balance;
   }
   .full + .full {
     margin-top: 0.6rem;

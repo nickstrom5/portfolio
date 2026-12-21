@@ -153,7 +153,7 @@ export const nonprofitOrg: Org = {
     ],
   },
   workload: {
-    note: 'Points per week across field, data and reporting. Hana is over in week 2 because QA and report metrics land together; the metrics pull moves to Mei.',
+    note: 'Points per week across field, data and reporting. Hana is over in week\u00a02 because QA and report metrics land together; the metrics pull moves to Mei.',
     weeks: ['Week 1', 'Week 2', 'Week 3'],
     load: { ben: [9, 12, 10], mei: [13, 14, 12], hana: [12, 20, 11], luis: [15, 13, 9], grace: [10, 13, 15] },
   },

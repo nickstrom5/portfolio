@@ -4,6 +4,7 @@
  * the build notes. ZapPanel renders it inline for the first Zap a visitor
  * sees; every other one loads from /zapier/parts/<case>.json.
  */
+import { noBreak } from '@/lib/keep-whole';
 import type { AppStep, Zap } from '@/lib/zapier/types';
 import { allSteps, stepNumbers } from '@/lib/zapier/engine';
 import Editor from './Editor.astro';
@@ -69,7 +70,7 @@ const notes = [
         <thead><tr><th scope="col">App</th><th scope="col">Field</th><th scope="col">How it is used</th></tr></thead>
         <tbody>
           {z.fields.map((f) => (
-            <tr><td>{f.app}</td><td><code>{f.field}</code></td><td>{f.use}</td></tr>
+            <tr><td>{f.app}</td><td><code>{f.field.split(', ').map(noBreak).join(', ')}</code></td><td>{f.use}</td></tr>
           ))}
         </tbody>
       </table>

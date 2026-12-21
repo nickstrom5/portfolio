@@ -129,7 +129,7 @@ const fields = base.tables.reduce((n, t) => n + t.fields.length, 0);
           >
             <span class="gx-tab-num">{a.number}</span>
             <span class="gx-tab-name">{a.name}</span>
-            <span class="gx-tab-kicker">{a.kicker}</span>
+            <span class="gx-tab-kicker">{keepArrows(a.kicker)}</span>
           </button>
         ))}
       </div>

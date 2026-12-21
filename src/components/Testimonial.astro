@@ -81,8 +81,10 @@ const hoursLabel = hours && hours > 1 ? `${hours.toLocaleString()} hours` : '';
     row-gap: 0.5rem;
     align-content: start;
   }
+  /* "Operations Lead for a / production company", not "… production / company". */
   figcaption strong {
     color: var(--text);
+    text-wrap: balance;
   }
   /* Rows are as tall as the tallest card's; keep each part (and a lone pill) at its natural height. */
   figcaption > * {

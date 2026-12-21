@@ -13,7 +13,7 @@ import type { CaseStudy } from './types';
 /** How the page names the process a case's Form feeds, and where that process lives. */
 export function fedBy({ processes, form }: CaseStudy) {
   const fed = processes.find((p) => p.id === form.feeds);
-  return { feedsName: fed ? `${fed.number} · ${fed.name}` : 'the first process', where: fed ? `${fed.location.space} › ${fed.location.list}` : 'a List' };
+  return { feedsName: fed ? `${fed.number}\u00a0· ${fed.name}` : 'the first process', where: fed ? `${fed.location.space} › ${fed.location.list}` : 'a List' };
 }
 
 /** The parts of the case at `index` on the page that its HTML leaves out. */

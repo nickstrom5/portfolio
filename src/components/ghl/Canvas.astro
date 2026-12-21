@@ -66,7 +66,7 @@ const noteCount = (s.notes?.length ?? 0) + (s.exits?.length ?? 0);
       <span class="g-kind">{wf.triggers.length > 1 ? 'Workflow triggers' : 'Workflow trigger'}</span>
       <ul>
         {wf.triggers.map((t) => (
-          <li><Icon name="bolt" size={16} /><strong>{t.title}</strong>{t.filters.length > 0 && <span>{t.filters.join(' · ')}</span>}</li>
+          <li><Icon name="bolt" size={16} /><strong>{t.title}</strong>{t.filters.length > 0 && <span>{t.filters.join('\u00a0· ')}</span>}</li>
         ))}
       </ul>
     </div>

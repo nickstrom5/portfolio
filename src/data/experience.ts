@@ -55,7 +55,7 @@ export const experience: Role[] = [
     slug: 'blackdove-client-journey',
   },
   {
-    title: 'Project Manager · Video Production',
+    title: 'Project Manager\u00a0· Video\u00a0Production',
     company: 'BARBRI',
     start: '2023',
     end: '2024',
