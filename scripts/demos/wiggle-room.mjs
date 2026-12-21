@@ -1,5 +1,5 @@
 // Wiggle Room: concept site for an indoor play center. Bright, chunky, built for a parent on a phone.
-import { head, conceptNote, target, eventDate } from './shared.mjs';
+import { head, conceptNote, target, eventDate, upcoming } from './shared.mjs';
 
 const slug = 'wiggle-room';
 const base = `/demos/${slug}/`;
@@ -74,8 +74,7 @@ const events = [
   [5, 1, 'Parents’ Night Out', 'Drop the kids for pizza, play and a movie. 5pm to 8pm, $35 per child, booking needed.', 'Ages 4 to 10'],
   [6, 2, 'Big Wiggle Party', 'Bubble machine, face painting and cookie decorating all afternoon.', 'All ages'],
 ]
-  .map((e) => ({ e, when: eventDate(e[0], e[1]) }))
-  .sort((a, b) => a.when.ahead - b.when.ahead);
+  .map((e) => ({ e, when: eventDate(e[0], e[1]) }));
 
 const band = (title, text, cta, href) => `<section class="band"><div class="wrap"><div><h2>${title}</h2><p>${text}</p></div><a class="btn btn-sun" href="${base}${href}">${cta}</a></div></section>`;
 
@@ -170,7 +169,7 @@ ${band('Planning a birthday?', 'Party packages start at $289 and members save 10
 <section class="sec bg-mint"><div class="wrap"><div class="sec-head"><p class="eyebrow">Every party includes</p><h2>The boring parts, handled</h2></div>
 <div class="grid g4"><div class="quote"><h3>Setup</h3><p>Table dressed, plates out and candles ready before you arrive.</p></div><div class="quote"><h3>A host</h3><p>One of our team runs the day so you can be in the photos.</p></div><div class="quote"><h3>Invites</h3><p>A printable and a text-⁠ready invite with the waiver link built in.</p></div><div class="quote"><h3>Cleanup</h3><p>Walk out with the presents. We deal with the rest.</p></div></div></div></section>
 <section class="sec"><div class="wrap"><div class="sec-head"><p class="eyebrow">What’s on</p><h2>Upcoming events</h2><p>Events are included with entry unless we say otherwise.</p></div>
-<ul class="events">${events.map(({ e: [weekday, weeks, name, text, tag], when }) => `<li data-when="${weekday},${weeks}"><p class="date"><small>${when.weekday}</small> <span data-month>${when.month}</span> <span data-day>${when.day}</span></p><div><h3>${name}</h3><p>${text}</p></div><span class="tag bg-sun">${tag}</span></li>`).join('')}</ul></div></section>
+<ul class="events">${upcoming(events).map(({ e: [weekday, weeks, name, text, tag], when, off }) => `<li data-when="${weekday},${weeks}"${off ? ' data-off' : ''}><p class="date"><small>${when.weekday}</small> <span data-month>${when.month}</span> <span data-day>${when.day}</span></p><div><h3>${name}</h3><p>${text}</p></div><span class="tag bg-sun">${tag}</span></li>`).join('')}</ul></div></section>
 ${band('Got a date in mind?', 'Saturdays book up about six weeks out. Send us a message and we will hold your slot for 48 hours.', 'Ask about a date', 'visit/')}`,
   },
   {

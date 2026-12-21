@@ -1,5 +1,5 @@
 // Little Fern Playhouse: concept site for a small play studio. Calm and editorial, the opposite of Wiggle Room.
-import { head, conceptNote, target, eventDate } from './shared.mjs';
+import { head, conceptNote, target, eventDate, upcoming } from './shared.mjs';
 
 const slug = 'little-fern';
 const base = `/demos/${slug}/`;
@@ -67,9 +67,8 @@ const events = [
   ['family', 5, 3, 'Bedtime Story Evening', 'Pajamas on, lights low, three stories and a cup of warm milk before bed.', '5:30pm · Ages 2 to 6 · $8'],
   ['grownups', 4, 4, 'First Aid for Little Ones', 'A two-hour practical session on choking, bumps and fevers with a pediatric nurse.', '6:30pm · Adults only · $40'],
 ]
-  .map((e) => ({ e, when: eventDate(e[1], e[2]) }))
-  .sort((a, b) => a.when.ahead - b.when.ahead);
-const eventRow = ({ e: [cat, weekday, weeks, name, text, info], when }) => `<li data-cat="${cat}" data-when="${weekday},${weeks}"><p class="date"><small>${when.weekday}</small><span data-day>${when.day}</span><small data-month style="margin:4px 0 0">${when.month}</small></p><div><h3>${name}</h3><p>${text}</p><p class="info">${info}</p></div><a class="btn btn-line" href="${base}contact/">Save a place</a></li>`;
+  .map((e) => ({ e, when: eventDate(e[1], e[2]) }));
+const eventRow = ({ e: [cat, weekday, weeks, name, text, info], when, off }) => `<li data-cat="${cat}" data-when="${weekday},${weeks}"${off ? ' data-off' : ''}><p class="date"><small>${when.weekday}</small><span data-day>${when.day}</span><small data-month style="margin:4px 0 0">${when.month}</small></p><div><h3>${name}</h3><p>${text}</p><p class="info">${info}</p></div><a class="btn btn-line" href="${base}contact/">Save a place</a></li>`;
 
 const cta = (title, text, label = 'Book a first visit') => `<section class="sec bg-forest cta"><div class="wrap"><div><h2>${title}</h2><p>${text}</p></div><a class="btn" href="${base}contact/">${label}</a></div></section>`;
 
@@ -94,7 +93,7 @@ const pages = [
 <div class="btns"><a class="btn btn-line" href="${base}programs/">All programs and the timetable</a></div></div></section>
 <section class="sec bg-forest"><div class="wrap"><blockquote class="pull"><p>“It is the one place my daughter slows down. She spent forty minutes pouring water between two jugs and came out glowing.”</p><footer>Hannah, parent of a three-year-old</footer></blockquote></div></section>
 <section class="sec"><div class="wrap"><div class="sec-head"><p class="eyebrow">Coming up</p><h2>Next at the playhouse</h2></div>
-<ul class="events">${events.slice(0, 3).map(eventRow).join('')}</ul>
+<ul class="events" data-limit="3">${upcoming(events, 3).map(eventRow).join('')}</ul>
 <div class="btns"><a class="btn btn-line" href="${base}events/">See every event</a></div></div></section>
 <section class="sec bg-sage"><div class="wrap grid g2" style="align-items:center"><div><p class="eyebrow">Membership</p><h2>Make it part of your week</h2><p class="lead">Members book a week ahead of everyone else and pay as little as $11.88 a session. Pause or cancel whenever you need to.</p><div class="btns"><a class="btn" href="${base}pricing/">See pricing</a></div></div>
 <ul class="ticks" style="font-size:1.1rem"><li>Four, eight or unlimited sessions a month</li><li>Early booking for classes and events</li><li>Guest passes for grandparents and friends</li><li>No joining fee and no contract</li></ul></div></section>`,
@@ -149,8 +148,8 @@ ${cta('Start with a free session', 'Tell us your child’s age and a day that su
     body: `<section class="sec" data-scope><div class="wrap">
 <div class="sec-head"><h2>What’s coming up</h2></div>
 <div class="tabs" data-tabs role="group" aria-label="Filter events"><button type="button" data-tab="all" aria-pressed="true">All events</button><button type="button" data-tab="workshop" aria-pressed="false">Workshops</button><button type="button" data-tab="family" aria-pressed="false">Family</button><button type="button" data-tab="grownups" aria-pressed="false">For grown-⁠ups</button></div>
-<ul class="events">${events.map(eventRow).join('')}</ul>
-<p class="count" aria-live="polite">Showing <span data-count>${events.length}</span> events over the next five weeks.</p></div></section>
+<ul class="events">${upcoming(events).map(eventRow).join('')}</ul>
+<p class="count" aria-live="polite">Showing <span data-count>${upcoming(events).filter((x) => !x.off).length}</span> events over the next five weeks.</p></div></section>
 <section class="sec bg-sage"><div class="wrap grid g2" style="align-items:center"><div><p class="eyebrow">Host your own</p><h2>Borrow the studio</h2><p class="lead">Baby showers, playgroup meetups, a class of your own. The studio is free on Sundays and most evenings.</p><div class="btns"><a class="btn" href="${base}contact/">Ask about hiring</a></div></div>
 <ul class="ticks" style="font-size:1.1rem"><li>Room for 30 adults, or 12 children with their grown-⁠ups</li><li>Kitchenette, sound system and a projector</li><li>Step-free, with stroller parking inside</li></ul></div></section>`,
   },
