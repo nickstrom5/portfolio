@@ -39,7 +39,14 @@
   // Event dates. A row with data-when="weekday,weeks" (0 = Sunday) happens on the next such weekday
   // after today, plus that many weeks, so a list never shows a date that has passed. The HTML carries
   // the dates from the day the pages were generated (eventDate in scripts/demos/shared.mjs, the same
-  // sum); this replaces them and puts each list back in date order.
+  // sum); this replaces them and puts each list back in date order. The venue is shut on the big
+  // holidays, so an event that falls on one is off that week (data-off hides it), and a list with
+  // data-limit shows only that many of the events that are on. `closed` matches shared.mjs.
+  const closed = (d) => {
+    const m = d.getMonth();
+    const n = d.getDate();
+    return (m === 11 && (n === 24 || n === 25 || n === 31)) || (m === 0 && n === 1) || (m === 6 && n === 4) || (m === 10 && d.getDay() === 4 && n >= 22 && n <= 28);
+  };
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const lists = new Set();
   $$('[data-when]').forEach((row) => {
@@ -50,9 +57,24 @@
     row.querySelector('[data-day]').textContent = String(d.getDate());
     row.querySelector('[data-month]').textContent = months[d.getMonth()];
     row.dataset.ahead = String(ahead);
+    row.toggleAttribute('data-off', closed(d));
     lists.add(row.parentElement);
   });
-  lists.forEach((list) => [...list.children].sort((a, b) => a.dataset.ahead - b.dataset.ahead).forEach((row) => list.append(row)));
+  const isOff = (row) => row.hasAttribute('data-off');
+  lists.forEach((list) => {
+    // Events that are off go last, so the first row (which draws the list's top rule) is always shown.
+    const rows = [...list.children].sort((a, b) => isOff(a) - isOff(b) || a.dataset.ahead - b.dataset.ahead);
+    const limit = Number(list.dataset.limit) || rows.length;
+    rows.forEach((row, i) => {
+      if (i >= limit) row.setAttribute('data-off', '');
+      list.append(row);
+    });
+  });
+  const countShown = (count) => {
+    const scope = count.closest('[data-scope]') || document;
+    count.textContent = String($$('[data-cat]', scope).filter((p) => !p.hidden && !isOff(p)).length);
+  };
+  $$('[data-count]').forEach(countShown);
 
   // Tabs and filters. A [data-tabs] group holds buttons with data-tab; picking one shows the
   // [data-panel] that matches, shows [data-cat] items in that category ("all" shows every one),
@@ -66,7 +88,7 @@
       $$('[data-cat]', scope).forEach((p) => { p.hidden = v !== 'all' && p.dataset.cat !== v; });
       $$(`[data-v-${v}]`, scope).forEach((p) => { p.textContent = p.getAttribute(`data-v-${v}`); });
       const count = scope.querySelector('[data-count]');
-      if (count) count.textContent = String($$('[data-cat]', scope).filter((p) => !p.hidden).length);
+      if (count) countShown(count);
     };
     buttons.forEach((b) => b.addEventListener('click', () => pick(b.dataset.tab)));
   });

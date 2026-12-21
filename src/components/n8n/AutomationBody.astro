@@ -8,6 +8,7 @@
 import type { Automation } from '@/lib/n8n/types';
 import Canvas from './Canvas.astro';
 import { url } from '@/lib/url';
+import { tieLast } from '@/lib/keep-whole';
 import Simulator from './Simulator.astro';
 import Icon from './Icon.astro';
 import { Image } from 'astro:assets';
@@ -26,6 +27,8 @@ const uid = `${caseId}-${a.id}`;
 const shots = import.meta.glob<{ default: ImageMetadata }>('/src/assets/n8n/*.png', { eager: true });
 const shot = shots[`/src/assets/n8n/${uid}.png`]?.default;
 const jsonHref = url(`/n8n/workflows/${uid}.json`);
+/** A link-like value ("calendly.example/harrowfinch/screen") may wrap after a slash, not mid-word. */
+const slashParts = (s: string) => s.split(/(?<=[^/\s]\/)(?=[^/\s])/);
 // "What if…" leads: the unusual cases in plain words are what most readers want first.
 const notes = [
   { key: 'edges', label: `What if… (${a.edgeCases.length})` },
@@ -96,7 +99,7 @@ const notes = [
           <thead><tr><th scope="col">Credential</th><th scope="col">Type</th><th scope="col">Notes</th></tr></thead>
           <tbody>
             {dm.credentials.map((c) => (
-              <tr><td><strong>{c.name}</strong></td><td>{c.type}</td><td>{c.note}</td></tr>
+              <tr><td><strong>{c.name}</strong></td><td>{tieLast(c.type)}</td><td>{c.note}</td></tr>
             ))}
           </tbody>
         </table>
@@ -118,7 +121,7 @@ const notes = [
     {dm.variables && dm.variables.length > 0 && (
       <dl class="gx-kv">
         {dm.variables.map((v) => (
-          <div><dt><code>{v.key}</code></dt><dd>{v.value}{v.note ? ` (${v.note})` : ''}</dd></div>
+          <div><dt><code>{v.key}</code></dt><dd>{slashParts(v.value).map((s, i) => <>{i > 0 && <wbr />}{s}</>)}{v.note ? ` (${v.note})` : ''}</dd></div>
         ))}
       </dl>
     )}

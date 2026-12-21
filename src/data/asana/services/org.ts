@@ -28,7 +28,7 @@ export const servicesOrg: Org = {
       'inquiry-routing': 'Each inquiry goes to the partner who sells that service, with a call to book by tomorrow.',
       'conflict-check': 'Nobody sends a proposal until the conflict check is clear; a possible conflict goes to the managing partner.',
       'engaged': 'A signed engagement starts onboarding: the request list by service, and a task to spin up the project.',
-      'client-reminders': 'Two days before a client to-do is due, the coordinator sends a friendly nudge.',
+      'client-reminders': 'Two days before a client to\u2011do is due, the coordinator sends a friendly nudge.',
       'overdue-escalation': 'Overdue work is labelled by who is holding it up, and the right person is pulled in.',
     },
   },
@@ -158,7 +158,7 @@ export const servicesOrg: Org = {
     ],
   },
   workload: {
-    note: 'Effort across every onboarding and the intake board. Tess is over capacity in week 2 because two catch-ups overlap; Jordan takes the second one.',
+    note: 'Effort across every onboarding and the intake board. Tess is over capacity in week\u00a02 because two catch-ups overlap; Jordan takes the second one.',
     weeks: ['Week 1', 'Week 2', 'Week 3'],
     load: { sam: [13, 12, 10], jordan: [11, 14, 15], tess: [12, 21, 13], owen: [15, 16, 12] },
   },

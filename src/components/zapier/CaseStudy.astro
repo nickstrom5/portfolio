@@ -158,7 +158,7 @@ const kind = { instant: 'Instant', polling: `Polling, every ${b.pollMinutes} min
           >
             <span class="gx-tab-num">{z.number}</span>
             <span class="gx-tab-name">{z.name}</span>
-            <span class="gx-tab-kicker">{z.kicker}</span>
+            <span class="gx-tab-kicker">{keepArrows(z.kicker)}</span>
           </button>
         ))}
       </div>

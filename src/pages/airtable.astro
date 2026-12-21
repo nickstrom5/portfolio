@@ -194,7 +194,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
                 <span class="gx-peek-when">{p.when}</span>
                 <div class={p.cls}>
                   {p.label && <span class="g-note-to">{p.label}</span>}
-                  {p.subject && <span class="g-mail-subj">{p.subject}</span>}
+                  {p.subject && <span class="g-mail-subj">{tieLast(p.subject)}</span>}
                   {p.body}
                 </div>
               </li>

@@ -155,7 +155,7 @@ export const closedWon: Automation = {
         title: 'Custom Webhook',
         label: 'Provision the workspace',
         summary:
-          'Premium. Event CUSTOM, Method POST to {{custom_values.api_base}}/workspaces/provision, Authorization Bearer Token with the masked key "Crewlo API (workflows)", Content-Type application/json. Sends the plan, the seats and the admin\'s email. The endpoint sets rather than adds, so a retry, a repeat or an expansion never doubles seats.',
+          'Premium. Event CUSTOM, Method POST to {{custom_values.api_base}}\u200b/workspaces/provision, Authorization Bearer Token with the masked key "Crewlo API (workflows)", Content\u2011Type application/json. Sends the plan, the seats and the admin\'s email. The endpoint sets rather than adds, so a retry, a repeat or an expansion never doubles seats.',
         run: ({ contact }) => {
           const ws = String(contact.fields.workspace_id ?? '');
           return {
@@ -171,7 +171,7 @@ export const closedWon: Automation = {
         title: 'Custom Webhook',
         label: 'Post to #wins',
         summary:
-          'Premium. Event CUSTOM, Method POST, Content-Type application/json, to the Slack incoming webhook for #wins, the same pattern as #demo-requests and #pql. It runs after the upgrade, so #wins never celebrates a workspace still on a trial, and before the reassignment, so {{user.name}} is the AE who closed it. No email or phone in a company-wide channel.',
+          'Premium. Event CUSTOM, Method POST, Content\u2011Type application/json, to the Slack incoming webhook for #wins, the same pattern as #demo-requests and #pql. It runs after the upgrade, so #wins never celebrates a workspace still on a trial, and before the reassignment, so {{user.name}} is the AE who closed it. No email or phone in a company-wide channel.',
         message: {
           channel: 'slack',
           to: '#wins',
@@ -779,13 +779,13 @@ export const closedWon: Automation = {
       title: 'Provisioning request (Custom Webhook, Raw Body)',
       language: 'json',
       code: provisionBody,
-      note: 'Event CUSTOM, Method POST, URL {{custom_values.api_base}}/workspaces/provision, Authorization Bearer Token with the masked key "Crewlo API (workflows)", Content-Type application/json. Seats goes in as a number, so an empty field fails loudly instead of provisioning zero seats.',
+      note: 'Event CUSTOM, Method POST, URL {{custom_values.api_base}}\u200b/workspaces/provision, Authorization Bearer Token with the masked key "Crewlo API (workflows)", Content\u2011Type application/json. Seats goes in as a number, so an empty field fails loudly instead of provisioning zero seats.',
     },
     {
       title: '#wins Slack post (Custom Webhook, Raw Body)',
       language: 'json',
       code: slackBody,
-      note: 'Event CUSTOM, Method POST, Content-Type application/json, to the Slack incoming webhook for #wins. The incoming-webhook URL is a secret in itself, so it lives only in this action. The text line is what shows in notifications; the blocks are what the channel sees.',
+      note: 'Event CUSTOM, Method POST, Content\u2011Type application/json, to the Slack incoming webhook for #wins. The incoming-webhook URL is a secret in itself, so it lives only in this action. The text line is what shows in notifications; the blocks are what the channel sees.',
     },
     {
       title: '05a · Sales · Kickoff Booked (helper workflow)',

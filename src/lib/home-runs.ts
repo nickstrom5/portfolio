@@ -115,7 +115,8 @@ function asanaRun(): HomeRun {
   const requester = scenario.task.requester ? people[scenario.task.requester]?.name.split(' ')[0] : 'Someone';
   const steps = (path?.actions ?? auto.automation.actions).slice(0, MAX_STEPS).map((x): RunStep => {
     const d = describeAction(x, people);
-    return { when: 'Same minute', who: 'Automation', kind: 'change', title: d.kind, body: d.summary };
+    const body = x.type === 'subtasks' ? x.items.map((s) => noBreak(s.name).replaceAll('-', '\u2011')).join('\u00a0· ') : d.summary;
+    return { when: 'Same minute', who: 'Automation', kind: 'change', title: d.kind, body };
   });
   return {
     id: 'asana',

@@ -13,7 +13,7 @@ import clients from '@/data/clients.json';
 import { projects as showcase } from '@/data/showcase';
 import testimonials from '@/data/testimonials.json';
 import { url } from '@/lib/url';
-import { dotParts } from '@/lib/keep-whole';
+import { dotParts, noBreak, tieLast } from '@/lib/keep-whole';
 
 const upworkLive = !site.links.upwork.includes('REPLACE');
 const featuredClients = clients.filter((c) => c.featured).slice(0, 6);
@@ -39,7 +39,7 @@ const builds = showcase.flatMap((p) => (buildShots[p.id] ? [{ id: p.id, name: p.
       <div class="hero-copy">
         <div class="who">
           <Image class="portrait" src={portrait} alt={site.name} width={44} height={44} densities={[1, 2, 3]} format="webp" loading="eager" />
-          <p class="avail"><span class="dot" aria-hidden="true"></span>{site.availability}</p>
+          <p class="avail"><span class="dot" aria-hidden="true"></span>{tieLast(site.availability)}</p>
         </div>
         <h1>{site.role}{' '}<span class="soft">for teams that need things to actually move.</span></h1>
         <p class="lede">I’m <a href={url('/about')}>{site.name}</a>, based in Chicago and available remote across the US or onsite. Ten-plus years running projects for federal research institutions, universities, corporations, startups and nonprofits.</p>
@@ -109,9 +109,9 @@ const builds = showcase.flatMap((p) => (buildShots[p.id] ? [{ id: p.id, name: p.
         {builds.map((b) => (
           <article class="build">
             <div class="build-text">
-              <span class="build-kicker">{b.kicker}</span>
+              <span class="build-kicker">{dotParts(b.kicker).map((s, j) => <>{j > 0 && ' '}<span class="seg">{s}</span></>)}</span>
               <h3><a href={url(`/apps#${b.id}`)}>{b.name}</a></h3>
-              <p>{b.line}</p>
+              <p>{b.line.replaceAll(b.name, noBreak(b.name))}</p>
             </div>
             <div class="build-shot">
               <Phone screen="image" image={url(b.image)} alt={b.alt} size="sm" />
@@ -374,6 +374,10 @@ const builds = showcase.flatMap((p) => (buildShots[p.id] ? [{ id: p.id, name: p.
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--text-faint);
+  }
+  /* A kicker part wraps inside itself only when it is wider than the tile, as on AI Projects. */
+  .build-kicker .seg {
+    display: inline-block;
   }
   .build h3 {
     margin: 0.3rem 0 0.35rem;

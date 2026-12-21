@@ -19,6 +19,8 @@ svg { display: block; max-width: 100%; }
 a { color: inherit; text-underline-offset: 3px; }
 ul, ol { padding: 0; list-style: none; }
 [hidden] { display: none !important; }
+/* An event the venue is not running (a holiday) or past a short list's limit; see site.js. */
+[data-off] { display: none !important; }
 h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 400; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; }
 h1 { font-size: clamp(2.7rem, 7vw, 4.6rem); }
 h2 { font-size: clamp(1.9rem, 4.2vw, 2.8rem); }
@@ -206,6 +208,9 @@ nav .btn:hover { background: var(--clay); }
 .hours { width: 100%; border-collapse: collapse; }
 .hours td { padding: 8px 0; border-bottom: 1px solid var(--line); }
 .hours td:last-child { text-align: right; }
+/* Each day and time range stays on one line from 350px; just below 375px the table is a touch smaller so it still fits its card. */
+@media (min-width: 350px) { .hours td { white-space: nowrap; } }
+@media (max-width: 374px) { .hours { font-size: 0.9em; } }
 
 /* Footer */
 .foot { padding: 64px 0 32px; border-top: 1px solid var(--line); }

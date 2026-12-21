@@ -12,7 +12,7 @@ import type { CaseStudy } from './types';
 /** "workflow 01 · Speed to Lead": the workflow a case's landing page feeds. */
 export function feedsName({ automations, landing }: CaseStudy) {
   const fed = automations.find((a) => a.id === landing.feeds);
-  return fed ? `workflow ${fed.number} · ${fed.name}` : 'the first workflow';
+  return fed ? `workflow ${fed.number}\u00a0· ${fed.name}` : 'the first workflow';
 }
 
 /** The parts of the case at `index` on the page that its HTML leaves out. */

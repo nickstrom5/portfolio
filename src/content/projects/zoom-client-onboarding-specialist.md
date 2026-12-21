@@ -21,9 +21,9 @@ A service business hired me through Upwork in April 2026 as a client onboarding 
 
 ## What I did
 
-- Hosted each onboarding call, walked new clients through the program and answered the first-week questions.
+- Hosted each onboarding call, walked new clients through the program and answered the first‑week questions.
 - Logged outcomes and next steps in the CRM so account managers could pick up with full context.
-- Kept the onboarding calendar full and the no-shows rescheduled.
+- Kept the onboarding calendar full and the no‑shows rescheduled.
 
 ## Why it matters
 

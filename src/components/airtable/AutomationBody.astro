@@ -5,6 +5,7 @@
  * automation a visitor sees; every other one loads from
  * /airtable/parts/<case>.json.
  */
+import { noBreak } from '@/lib/keep-whole';
 import type { Automation } from '@/lib/airtable/types';
 import { allActions } from '@/lib/airtable/engine';
 import Editor from './Editor.astro';
@@ -69,7 +70,7 @@ const notes = [
         <thead><tr><th scope="col">Table</th><th scope="col">Field</th><th scope="col">How it is used</th></tr></thead>
         <tbody>
           {a.fields.map((f) => (
-            <tr><td>{f.table}</td><td><code>{f.field}</code></td><td>{f.use}</td></tr>
+            <tr><td>{f.table}</td><td><code>{f.field.split(', ').map(noBreak).join(', ')}</code></td><td>{f.use}</td></tr>
           ))}
         </tbody>
       </table>

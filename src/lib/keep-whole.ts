@@ -8,15 +8,21 @@ export const keepWhole = (s: string) => s.replaceAll(' ', '\u00a0').replaceAll('
 /** A short formatted value that must stay on one line: a time ("2:14 PM"), a duration ("5.5 s"), a count ("3 tasks"). */
 export const noBreak = (s: string) => s.replaceAll(' ', '\u00a0');
 
-/** In running text, a number stays with the unit after it ("3 bedrooms", "24 hours"), and a range stays whole ("6–12 weeks"). */
+/**
+ * In running text, a number stays with the unit after it ("3 bedrooms", "24 hours"), a range stays
+ * whole ("6–12 weeks"), and so does a phone number ("(312) 555-0199", "614-555-0100").
+ */
 export const keepUnits = (s: string) =>
-  s.replace(/(\S)–(?=\S)/g, '$1–\u2060').replace(/(\d\+?) (?=(?:bedrooms?|weeks?|days?|hours?|hrs?|minutes?|min|seconds?|AM|PM)\b)/g, '$1\u00a0');
+  s
+    .replace(/(\S)–(?=\S)/g, '$1–\u2060')
+    .replace(/(\d\+?) (?=(?:bedrooms?|weeks?|days?|hours?|hrs?|minutes?|min|seconds?|months?|years?|AM|PM)\b)/g, '$1\u00a0')
+    .replace(/(\(\d{3}\)|\b\d{3})([ -])(\d{3})-(\d{4})\b/g, (_, a, sep, b, c) => `${a}${sep === ' ' ? '\u00a0' : '\u2011'}${b}\u2011${c}`);
 
 /** A parenthetical stays whole when its line wraps: "… startup / (San Francisco Bay Area)", not "(San / Francisco Bay Area)". */
 export const keepParens = (s: string) => s.replace(/\([^)]*\)/g, (m) => m.replaceAll(' ', '\u00a0'));
 
-// Phrases a balanced title must not split ("a dog / walk tracker", "$99 / websites").
-const KEEP_TOGETHER = ['a dog walk tracker', '$99 websites'];
+// Phrases a balanced title must not split ("a dog / walk tracker", "$99 / websites", "Video / Production").
+const KEEP_TOGETHER = ['a dog walk tracker', '$99 websites', 'Video Production'];
 
 /**
  * A case-study title as shown in a heading or on a card. A phrase compound stays whole when the

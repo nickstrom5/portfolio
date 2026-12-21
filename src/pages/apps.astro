@@ -142,7 +142,7 @@ const appNodes = projects
       <section class="hero">
         <div class:list={['container', 'hero-inner', { wide: p.hero.frame === 'laptop' }]}>
           <div class="hero-copy" data-reveal>
-            <span class="kicker">{p.kicker}</span>
+            <span class="kicker">{dotParts(p.kicker).map((s, j) => <>{j > 0 && ' '}<span class="seg">{s}</span></>)}</span>
             <h2>{p.hero.title}</h2>
             <p>{p.hero.sub}</p>
             <div class="actions">
@@ -151,7 +151,7 @@ const appNodes = projects
               ))}
               {p.caseStudy && <a class="btn btn-secondary" href={url(`/work/${p.caseStudy}`)}>{p.name} case study</a>}
             </div>
-            <p class="status muted">{p.status}</p>
+            <p class="status muted">{tieLast(p.status)}</p>
           </div>
           <div class="hero-art" data-reveal>
             {p.hero.frame === 'laptop' && p.hero.image ? (
@@ -238,8 +238,8 @@ const appNodes = projects
                 <div class="body">
                   <h3>{s.title}</h3>
                   <div class="cols">
-                    <div><span class="label ai-label">AI</span><p>{s.ai}</p></div>
-                    <div><span class="label me-label">Me</span><p>{s.me}</p></div>
+                    <div><span class="label ai-label">AI</span><p>{tieLast(s.ai)}</p></div>
+                    <div><span class="label me-label">Me</span><p>{tieLast(s.me)}</p></div>
                   </div>
                 </div>
               </li>
@@ -267,8 +267,8 @@ const appNodes = projects
             <ol class="prompts">
               {p.prompts.filter((pr) => pr.pick).map((pr) => (
                 <li data-reveal>
-                  <div class="said"><span class="who">Nick</span><p>“{pr.said}”</p></div>
-                  <div class="did"><span class="who ai">Claude Code</span><p>{pr.did}</p></div>
+                  <div class="said"><span class="who">Nick</span><p>“{tieLast(pr.said)}”</p></div>
+                  <div class="did"><span class="who ai">Claude Code</span><p>{tieLast(pr.did)}</p></div>
                 </li>
               ))}
             </ol>
@@ -277,8 +277,8 @@ const appNodes = projects
               <ol class="prompts" tabindex="-1" aria-label={`All ${p.prompts.length} prompts`}>
                 {p.prompts.map((pr) => (
                   <li>
-                    <div class="said"><span class="who">Nick</span><p>“{pr.said}”</p></div>
-                    <div class="did"><span class="who ai">Claude Code</span><p>{pr.did}</p></div>
+                    <div class="said"><span class="who">Nick</span><p>“{tieLast(pr.said)}”</p></div>
+                    <div class="did"><span class="who ai">Claude Code</span><p>{tieLast(pr.did)}</p></div>
                   </li>
                 ))}
               </ol>
@@ -293,7 +293,7 @@ const appNodes = projects
           <div class="container closing-inner">
             <div>
               <h2>{`Follow ${p.name}`}</h2>
-              <p class="muted">{p.status}</p>
+              <p class="muted">{tieLast(p.status)}</p>
             </div>
             <div class="actions">
               {p.links.map((l) => (
@@ -533,6 +533,10 @@ const appNodes = projects
     color: var(--story-fg-use);
     margin-bottom: 0.9rem;
   }
+  /* As on the tiles: the kicker breaks between its parts, so a line never starts with "·". */
+  .kicker .seg {
+    display: inline-block;
+  }
   .hero h2 {
     font-size: clamp(2rem, 4vw, 2.8rem);
     letter-spacing: -0.03em;
@@ -552,6 +556,7 @@ const appNodes = projects
     margin-top: 1rem;
     color: inherit;
     opacity: 0.65;
+    text-wrap: pretty;
   }
   :global(:root[data-theme='dark']) .story[data-tone='light'] .hero {
     background: var(--story-bg-use);
@@ -656,6 +661,7 @@ const appNodes = projects
     margin: 1rem 0 0;
     font-size: 0.92rem;
     max-width: 70ch;
+    text-wrap: pretty;
   }
 
   .feature-inner {
@@ -726,6 +732,9 @@ const appNodes = projects
     flex-direction: column;
     gap: 0.15rem;
   }
+  .legend span {
+    text-wrap: pretty;
+  }
   @media (max-width: 760px) {
     .legend {
       grid-template-columns: 1fr;
@@ -761,9 +770,11 @@ const appNodes = projects
     grid-template-columns: 1fr 1fr;
     gap: 1.5rem;
   }
+  /* Short blurbs: no word alone on the last line (the last two words are also tied in the markup). */
   .cols p {
     margin: 0.4rem 0 0;
     color: var(--text-muted);
+    text-wrap: pretty;
   }
   .label {
     display: inline-block;
@@ -886,6 +897,7 @@ const appNodes = projects
   .did p {
     margin: 0;
     font-size: 0.97rem;
+    text-wrap: pretty;
   }
   .said p {
     font-style: italic;

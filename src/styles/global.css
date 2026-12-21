@@ -395,6 +395,10 @@ p {
 .prose li {
   margin-bottom: 0.4rem;
 }
+/* No paragraph or bullet ends on one word ("…where every lead / stood."). */
+.prose :is(p, li) {
+  text-wrap: pretty;
+}
 
 .sr-only {
   position: absolute;

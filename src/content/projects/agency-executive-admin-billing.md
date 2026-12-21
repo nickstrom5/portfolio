@@ -22,7 +22,7 @@ An advertising agency running geofencing and connected-TV campaigns across dozen
 
 - Route the monthly wave of vendor invoices, one per market, into QuickBooks so the books reconcile without the founders touching receipts.
 - Handle client service notices end to end: confirm the cancellation terms, tell the project manager when to shut the campaign off, and make sure the final invoice matches.
-- Keep the team's weekly meeting notes, follow-ups and cross-team requests moving in Slack and email.
+- Keep the team's weekly meeting notes, follow-ups and cross‑team requests moving in Slack and email.
 
 ## Why it matters
 

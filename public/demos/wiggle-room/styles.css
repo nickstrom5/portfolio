@@ -19,10 +19,14 @@ svg { display: block; max-width: 100%; }
 a { color: inherit; }
 ul, ol { padding: 0; list-style: none; }
 [hidden] { display: none !important; }
+/* An event the venue is not running (a holiday) or past a short list's limit; see site.js. */
+[data-off] { display: none !important; }
 h1, h2, h3 { font-family: Fredoka, system-ui, sans-serif; font-weight: 600; line-height: 1.08; text-wrap: balance; }
 h1 { font-size: clamp(2.7rem, 7.2vw, 4.75rem); letter-spacing: -0.02em; text-wrap: pretty; }
 h2 { font-size: clamp(1.9rem, 4.4vw, 2.9rem); }
 h3 { font-size: 1.4rem; }
+/* Body copy avoids a lone last word; headings already balance. */
+p, li { text-wrap: pretty; }
 .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 12px; top: 12px; z-index: 99; padding: 10px 14px; border-radius: 10px; background: #fff; }
@@ -104,7 +108,8 @@ nav .btn:hover { background: var(--coral); }
 .stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding-block: 26px; }
 .stats strong { display: block; font: 600 1.7rem Fredoka, sans-serif; color: var(--sun); }
 .stats span { display: block; font-size: 0.98rem; text-wrap: balance; }
-@media (max-width: 700px) {
+/* Two columns up to 860px: four columns squeeze "Grown-ups free" onto two lines on a tablet. */
+@media (max-width: 860px) {
   .stats .wrap { grid-template-columns: repeat(2, 1fr); }
   /* Each stat stays on one line, so the captions in a row line up. 5.5vw fits "Grown-ups free" down to 320px. */
   .stats strong { font-size: min(1.7rem, 5.5vw); white-space: nowrap; }
@@ -197,6 +202,9 @@ input[type='range'] { width: 100%; height: 32px; accent-color: var(--coral); }
 .hours { width: 100%; border-collapse: collapse; }
 .hours td { padding: 8px 0; border-bottom: 2px solid var(--line); }
 .hours td:last-child { text-align: right; font-weight: 800; }
+/* Each day and time range stays on one line from 350px; just below 375px the table is a touch smaller so it still fits its card. */
+@media (min-width: 350px) { .hours td { white-space: nowrap; } }
+@media (max-width: 374px) { .hours { font-size: 0.9em; } }
 .map { border: 2.5px solid var(--ink); border-radius: 28px; overflow: hidden; }
 .map svg { width: 100%; height: auto; }
 /* The map scales down with the screen, so its labels need bigger type on phones to stay readable. */

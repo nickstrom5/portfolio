@@ -1,7 +1,7 @@
 /** The Call for speakers form, rebuilt as a working demo that feeds 01 · New pitch. */
 import type { DemoForm } from '@/lib/airtable/types';
 
-const events: Record<string, string> = { 'Workshop day · Portland': 'recEvtPdx', 'Brightwater Summit 2026': 'recEvtSum' };
+const events: Record<string, string> = { 'Workshop day · Portland': 'recEvtPdx', 'Brightwater Summit': 'recEvtSum' };
 
 export const demo: DemoForm = {
   url: 'airtable.com/appBrightwater/shrCallForSpeakers',
@@ -46,6 +46,6 @@ export const demo: DemoForm = {
     { title: 'A form view on Sessions', body: 'Each answer goes straight into a field of a new Sessions record. Fields the public should not see, like Status and Score, are simply not on the form.' },
     { title: 'Linked-record picker, limited to a view', body: 'Event is a link field. On the form its picker is limited to the Events view “Open for pitches”, so locked events cannot be chosen.' },
     { title: 'Required fields and help text', body: 'Required fields are set on the form, not the table, so the team can still add a half-finished pitch by hand. Field descriptions show under each question.' },
-    { title: 'Prefilled links', body: 'The website’s “Pitch for Portland” button opens the form with ?prefill_Event=Workshop%20day%20%C2%B7%20Portland, so the event is chosen already.' },
+    { title: 'Prefilled links', body: 'The website’s “Pitch for Portland” button opens the form with ?\u2060prefill_Event=Workshop%20\u200bday%20\u200b%C2%B7%20\u200bPortland, so the event is chosen already.' },
   ],
 };

@@ -12,7 +12,7 @@ import type { CaseStudy } from './types';
 /** How the page names the workflow a case's test form feeds, and that workflow's trigger type. */
 export function fedBy({ automations, demo }: CaseStudy) {
   const fed = automations.find((a) => a.id === demo.feeds);
-  return { feedsName: fed ? `workflow ${fed.number} · ${fed.name}` : 'the first workflow', triggerType: fed?.workflow.trigger.type ?? 'trigger' };
+  return { feedsName: fed ? `workflow ${fed.number}\u00a0· ${fed.name}` : 'the first workflow', triggerType: fed?.workflow.trigger.type ?? 'trigger' };
 }
 
 /** Each workflow's n8n name by id, for the canvases. */

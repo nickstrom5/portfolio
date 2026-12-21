@@ -2,7 +2,7 @@
 title: 'Founder, Clam: a fold-to-focus app blocker for iPhone'
 shortTitle: 'Clam: fold-to-focus app blocker'
 client: 'Solo build · getclam.app'
-summary: "One-tap screen-time blocker built on Apple’s Screen Time API, with a Live Activity countdown, a branded block screen and streaks. No account, no backend."
+summary: "One-tap screen-time blocker built on Apple’s Screen Time API, with a Live Activity countdown, a branded block screen and streaks. No account, no backend."
 category: 'development'
 platforms: ['iOS', 'iPhone Duo']
 stack: ['SwiftUI', 'FamilyControls', 'ManagedSettings', 'DeviceActivity', 'ActivityKit', 'StoreKit 2', 'App Intents']
@@ -23,7 +23,7 @@ Clam is one of several apps I'm building to test how far AI can carry a real pro
 
 ## The idea
 
-Most app blockers make you set up schedules and then let you skip them. Clam has one button. Pick the apps that steal your time once, tap "Clam up", choose 25, 50 or 90 minutes, and close your phone. Open Instagram before the timer ends and you get a block screen instead of a feed. Quitting early takes a ten-second hold and resets your streak.
+Most app blockers make you set up schedules and then let you skip them. Clam has one button. Pick the apps that steal your time once, tap "Clam up", choose 25, 50 or 90 minutes, and close your phone. Open Instagram before the timer ends and you get a block screen instead of a feed. Quitting early takes a ten‑second hold and resets your streak.
 
 It's designed around the iPhone Duo, where the countdown sits on the outer display while the phone is folded, but it works identically on every iPhone through the lock screen and Dynamic Island.
 

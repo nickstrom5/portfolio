@@ -178,7 +178,7 @@ const inList = (name: string) => processes.filter((p) => p.location.list === nam
           <button class="gx-tab" role="tab" type="button" id={`tab-${w.id}-${p.id}`} aria-controls={`${w.id}-${p.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={p.id}>
             <span class="gx-tab-num">{p.number}</span>
             <span class="gx-tab-name">{p.name}</span>
-            <span class="gx-tab-kicker">{p.kicker}</span>
+            <span class="gx-tab-kicker">{keepArrows(p.kicker)}</span>
           </button>
         ))}
       </div>

@@ -7,7 +7,7 @@
  * (src/lib/parts.ts) are slots, filled when the case is opened.
  */
 import type { CaseStudy } from '@/lib/asana/types';
-import { keepArrows } from '@/lib/keep-whole';
+import { keepArrows, noBreak } from '@/lib/keep-whole';
 import { countActions, describeTrigger } from '@/lib/asana/engine';
 import { bodyProps } from '@/lib/asana/parts';
 import { inFull } from '@/lib/parts';
@@ -77,7 +77,7 @@ const shots = screenshots[o.id] ?? [];
       <ol class="a-stack" aria-label="How the pieces connect">
         <li><span class="a-stack-k">Goal</span><strong>{study.goals[0].name}</strong></li>
         <li><span class="a-stack-k">Portfolio</span><strong>{study.portfolio.name}</strong></li>
-        <li><span class="a-stack-k">Projects</span><strong>{study.projects.map((p) => p.name).join(' · ')}</strong></li>
+        <li><span class="a-stack-k">Projects</span><strong>{study.projects.map((p) => p.name.split(' · ').map(noBreak).join('\u00a0· ')).join('\u00a0· ')}</strong></li>
         <li><span class="a-stack-k">Intake</span><strong>Form: {study.form.title}</strong></li>
       </ol>
       <ol class="gx-journey" data-count={automations.length}>
@@ -153,7 +153,7 @@ const shots = screenshots[o.id] ?? [];
           <button class="gx-tab" role="tab" type="button" id={`tab-${o.id}-${a.id}`} aria-controls={`${o.id}-${a.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={a.id}>
             <span class="gx-tab-num">{a.number}</span>
             <span class="gx-tab-name">{a.name}</span>
-            <span class="gx-tab-kicker">{a.kicker}</span>
+            <span class="gx-tab-kicker">{keepArrows(a.kicker)}</span>
           </button>
         ))}
       </div>

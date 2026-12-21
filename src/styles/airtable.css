@@ -134,6 +134,17 @@
   font-size: 0.8rem;
   white-space: nowrap;
 }
+/* Phones, where ghl.css stacks the rows: the note needs no minimum width and a long type chip
+   may wrap, so a field name and its type fit side by side at 320 px. */
+@media (max-width: 560px) {
+  .a-fields td:nth-child(3) {
+    min-width: 0;
+  }
+  .a-fields .a-type {
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
 .a-formula {
   margin: 0.15rem 0;
   white-space: pre-wrap;
@@ -198,6 +209,23 @@
   overflow: hidden;
   text-overflow: ellipsis;
   font-size: 0.82rem;
+}
+/* Sample records stay a real grid that scrolls sideways on phones too, not the stacked rows
+   ghl.css gives other tables there (their one-line cells cannot share a stacked row). */
+@media (max-width: 560px) {
+  .a-grid-wrap .gx-table thead {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+  }
+  .a-grid-wrap .gx-table tr {
+    display: table-row;
+  }
+  .a-grid-wrap .gx-table td:nth-child(3) {
+    padding-top: 0.5rem;
+  }
 }
 .a-interfaces {
   display: grid;

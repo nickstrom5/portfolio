@@ -455,6 +455,28 @@ for (const p of ['ghl', 'zapier', 'n8n', 'clickup', 'asana', 'airtable']) {
   if (Math.abs(again - landing) > 8) findings.push(`/${p}/ back/forward: Forward pressed right after Back ended at ${again}px, expected the jump at ${landing}px`);
 }
 await desk.close();
+// Demo event dates on days around the holidays: every date ahead of today and within the five weeks the
+// pages promise, in order, and never on a day the venue is shut (see `closed` in public/demos/site.js); the
+// home page lists three, and the events page's count matches what it shows.
+const shut = /^(24|25|31) Dec$|^1 Jan$|^4 Jul$/;
+for (const today of ['2026-12-21T09:00:00', '2026-12-25T09:00:00', '2027-06-27T09:00:00', '2027-11-11T09:00:00', '2027-12-04T09:00:00']) {
+  for (const path of ['/demos/little-fern/', '/demos/little-fern/events/', '/demos/wiggle-room/parties/']) {
+    const p = await (await browser.newContext()).newPage();
+    await p.clock.setFixedTime(new Date(today));
+    await p.goto(base + path, { waitUntil: 'load' });
+    const rows = await p.evaluate(() => [...document.querySelectorAll('[data-when]')].filter((li) => li.checkVisibility()).map((li) => ({ ahead: +li.dataset.ahead, day: li.querySelector('[data-day]').textContent + ' ' + li.querySelector('[data-month]').textContent.trim(), weekday: li.querySelector('.date small').textContent.trim() })));
+    const thanksgiving = (r) => r.weekday === 'Thu' && /^2[2-8] Nov$/.test(r.day);
+    rows.forEach((r, i) => {
+      if (!(r.ahead >= 1 && r.ahead <= 35) || (i && r.ahead < rows[i - 1].ahead) || shut.test(r.day) || thanksgiving(r)) findings.push(`demo dates on ${today.slice(0, 10)}: ${path} shows ${r.weekday} ${r.day} (${r.ahead} days ahead)`);
+    });
+    if (!rows.length) findings.push(`demo dates: ${path} has no events`);
+    if (path === '/demos/little-fern/' && rows.length !== 3) findings.push(`demo dates on ${today.slice(0, 10)}: the Little Fern home page lists ${rows.length} events, not 3`);
+    const count = await p.evaluate(() => document.querySelector('[data-count]')?.textContent);
+    if (count && +count !== rows.length) findings.push(`demo dates on ${today.slice(0, 10)}: ${path} says ${count} events and shows ${rows.length}`);
+    await p.context().close();
+  }
+}
+
 await browser.close();
 server.close();
 

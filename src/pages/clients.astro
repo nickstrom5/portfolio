@@ -6,7 +6,7 @@ import clients from '@/data/clients.json';
 import testimonials from '@/data/testimonials.json';
 import { site } from '@/data/site';
 import { url } from '@/lib/url';
-import { displayTitle } from '@/lib/keep-whole';
+import { displayTitle, dotParts } from '@/lib/keep-whole';
 import { categoryRank } from '@/lib/categories';
 
 const featured = clients.filter((c) => c.featured);
@@ -39,7 +39,7 @@ const others = testimonials.filter((t) => t.rating !== 5).map((t) => t.rating.to
   <section class="section intro">
     <div class="container">
       <span class="eyebrow">Work</span>
-      <h1>Who I’ve worked with</h1>
+      <h1>Who I’ve worked&nbsp;with</h1>
       <p class="lede">
         The clients I’ve worked with longest, my newest contracts and what clients said about the work, since 2015. For everything else, see <a href={url('/work')}>all case studies</a>.
       </p>
@@ -59,7 +59,7 @@ const others = testimonials.filter((t) => t.rating !== 5).map((t) => t.rating.to
               <span class="row-years">{c.period}<span class="row-sub">{c.scale}</span></span>
               <span class="row-what">
                 <strong>{c.name}</strong>
-                <span class="row-co">{c.role}&nbsp;· {c.industry}</span>
+                <span class="row-co">{dotParts(`${c.role} · ${c.industry}`).map((s, j) => <>{j > 0 && ' '}<span class="seg">{s}</span></>)}</span>
                 <span class="row-note">{c.blurb}</span>
               </span>
               <span class="row-go">Case study <span aria-hidden="true">→</span></span>
@@ -192,6 +192,10 @@ const others = testimonials.filter((t) => t.rating !== 5).map((t) => t.rating.to
     .facts::before {
       content: '\00a0· ';
     }
+  }
+  /* Role and industry break only after their dot, as on the home page's role rows. */
+  .row-co .seg {
+    display: inline-block;
   }
   /* Each tool in an engagement row stays whole, with its dot: a wrap never splits one or starts
      a line with "·", and two lines share the tools evenly so none sits alone. */

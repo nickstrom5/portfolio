@@ -5,7 +5,7 @@ const D = 1440;
 export const clientReminders: Automation = {
   id: 'client-reminders',
   number: '04',
-  name: 'Client to-do reminders',
+  name: 'Client to\u2011do reminders',
   kicker: 'Two days out → a nudge',
   tagline: 'Two days before a client to-do is due, the coordinator is told to send a friendly nudge.',
   problem:
