@@ -8,6 +8,8 @@ const within = (href: string) => current.startsWith(url(href));
 // The contract history at /work/ and the case studies under it belong to the Work item, which points at /clients/.
 const isActive = (href: string) => within(href) || (href === '/clients' && within('/work'));
 const onContact = within('/contact');
+// Someone who has just sent a message has no use for a button that asks them to.
+const justSent = within('/thanks');
 ---
 
 <header class="nav">
@@ -18,7 +20,7 @@ const onContact = within('/contact');
     </a>
 
     {/* Phones only, where the menu hides the other one. Not on the Contact page: there it would reload a half-filled form. */}
-    {!onContact && <a class="btn btn-primary hire hire-phone" href={url('/contact')}>Hire me</a>}
+    {!onContact && !justSent && <a class="btn btn-primary hire hire-phone" href={url('/contact')}>Hire me</a>}
 
     <button class="menu-btn" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
       <span class="sr-only">Toggle menu</span>
@@ -37,7 +39,7 @@ const onContact = within('/contact');
         ))}
       </ul>
       <div class="menu-actions">
-        <a class="btn btn-primary hire" href={url('/contact')}>Hire me</a>
+        {!justSent && <a class="btn btn-primary hire" href={url('/contact')}>Hire me</a>}
         <button class="theme-btn" data-theme-toggle aria-label="Toggle color theme" title="Toggle theme">
           <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />

@@ -63,7 +63,6 @@ export const experience: Role[] = [
     summary: 'Tracked post-production on hundreds of video courses, managing timelines with professors and creatives.',
     bullets: [
       '1,000+ hours with the team from late 2020; project manager for video production from March 2023.',
-      'Managed production timelines and flagged slippage early enough to fix it.',
     ],
     slug: 'barbri-video-production',
   },
@@ -76,7 +75,6 @@ export const experience: Role[] = [
     summary: 'Coordinated with many colleges and internal groups to keep design projects on track for nearly four years.',
     bullets: [
       'Gathered requirements, chased approvals and managed revisions with college clients.',
-      'Kept the tracking that let the team see every active project at a glance.',
     ],
     slug: 'symplicity-design-projects',
   },
@@ -112,7 +110,7 @@ export const roles: Role[] = experience
 
 /**
  * The 2026 full-time contract. The home and Work pages lead with it, from its case study.
- * Not in the list above, so it is not on the résumé or its PDF.
+ * Not in the list above (which mirrors LinkedIn); the résumé adds it at the top of its roles.
  */
 export const operationsLead: Role = {
   title: 'Operations Lead',

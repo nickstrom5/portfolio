@@ -6,7 +6,7 @@
 import { Font } from 'astro:assets';
 import Analytics from '@/components/Analytics.astro';
 import { site } from '@/data/site';
-import { roles, education } from '@/data/experience';
+import { roles, operationsLead, education, years } from '@/data/experience';
 import { services } from '@/data/services';
 import { url } from '@/lib/url';
 import { dotParts } from '@/lib/keep-whole';
@@ -27,6 +27,8 @@ const coParts = (r: (typeof roles)[number]) => {
   const co = dotParts(r.company).length;
   return dotParts(r.location ? `${r.company} · ${r.location}` : r.company).map((text, i) => ({ text, loc: i >= co }));
 };
+// The 2026 full-time contract leads the roles here, as it does on the home and Work pages.
+const resumeRoles = [operationsLead, ...roles];
 const domain = site.url.replace(/^https?:\/\//, '');
 // One quiet line of facts under the masthead, not a band of big numbers. Upwork's own metrics
 // keep the Upwork name; an employer outside Upwork wouldn't know them.
@@ -38,7 +40,7 @@ const freelance = {
   start: '2015',
   end: 'Present',
   summary:
-    '300+ contracts in project management, operations, CRM, executive support, events and web work. Key client roles below; many ran concurrently.',
+    '300+ contracts in project management, operations, CRM, executive support and events. Key roles below; many overlapped.',
 };
 const pageTitle = `${site.name} resume · Senior project manager, Chicago`;
 const pageDesc = `Resume of ${site.name}, senior project manager and operations lead in Chicago: 300+ contracts since 2015, including SPARC, Symplicity and BARBRI.`;
@@ -810,7 +812,7 @@ const contacts = [
               <div class="when">{freelance.start} – {freelance.end}</div>
               <p class="sum">{freelance.summary}</p>
             </div>
-            {roles.map((r) => (
+            {resumeRoles.map((r) => (
               <div class="job">
                 <div>
                   {r.slug ? (
@@ -820,7 +822,7 @@ const contacts = [
                   )}
                   <span class="co">{coParts(r).map((p, j) => <>{j > 0 && ' '}<span class:list={['seg', { loc: p.loc }]}>{p.text}</span></>)}</span>
                 </div>
-                <div class="when">{r.start} – {r.end}</div>
+                <div class="when">{r.start === r.end ? years(r) : `${r.start} – ${r.end}`}</div>
                 <p class="sum">{r.summary}</p>
                 {r.bullets && (
                   <ul class="bullets">
