@@ -141,22 +141,26 @@ const runs = homeRuns();
 </script>
 
 <style>
-  /* Always a dark surface, in both themes: it stages the run the way a product screen would. */
+  /* The box follows the theme: a white card on the light page, a dark surface on the dark one.
+     Its colours are its own set (--r-*): the light ones come from the site's tokens, the dark
+     ones are a touch bluer than the page so the box still reads as a product screen. */
   .run {
-    --r-bg: #10131a;
-    --r-elev: #1a1f29;
-    --r-line: #2a303c;
-    --r-text: #eef0f4;
-    --r-muted: #a0a8b6;
-    --r-accent: #8fb0ff;
-    --r-accent-bg: #1c2a4a;
-    --r-ok: #5ad29a;
-    --r-ok-bg: #16352a;
+    --r-bg: var(--bg-elev);
+    --r-elev: var(--bg-muted);
+    --r-line: var(--border);
+    --r-text: var(--text);
+    --r-muted: var(--text-muted);
+    --r-accent: var(--accent);
+    --r-accent-bg: var(--accent-soft);
+    --r-ok: var(--success);
+    --r-ok-bg: #e1f2e8;
     background: var(--r-bg);
     color: var(--r-text);
     border: 1px solid var(--r-line);
     border-radius: 18px;
-    box-shadow: 0 30px 60px -32px rgb(15 30 70 / 0.5);
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.04),
+      0 30px 60px -32px rgb(15 30 70 / 0.3);
     overflow: hidden;
     font-size: 0.9rem;
     line-height: 1.45;
@@ -166,13 +170,27 @@ const runs = homeRuns();
   }
   :global(:root[data-theme='dark']) .run {
     --r-bg: #151920;
+    --r-elev: #1a1f29;
     --r-line: #2e3542;
+    --r-text: #eef0f4;
+    --r-muted: #a0a8b6;
+    --r-accent: #8fb0ff;
+    --r-accent-bg: #1c2a4a;
+    --r-ok: #5ad29a;
+    --r-ok-bg: #16352a;
     box-shadow: 0 30px 60px -32px rgb(0 0 0 / 0.8);
   }
   @media (prefers-color-scheme: dark) {
     :global(:root:not([data-theme='light'])) .run {
       --r-bg: #151920;
+      --r-elev: #1a1f29;
       --r-line: #2e3542;
+      --r-text: #eef0f4;
+      --r-muted: #a0a8b6;
+      --r-accent: #8fb0ff;
+      --r-accent-bg: #1c2a4a;
+      --r-ok: #5ad29a;
+      --r-ok-bg: #16352a;
       box-shadow: 0 30px 60px -32px rgb(0 0 0 / 0.8);
     }
   }
