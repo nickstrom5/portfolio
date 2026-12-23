@@ -8,20 +8,23 @@
 # The root package.json and yetour/package.json each override css-what to
 # ^8.1.0: astro -> svgo 4.1.0 still asks for ^7.0.0, which carries three
 # advisories. Dependabot does not manage overrides, so remove both by hand once
-# svgo's own range admits 8.1.0, which is when `npm explain css-what`, run in
-# each folder, no longer prints "overridden". Keep each as a plain
-# name-to-range entry until then.
+# svgo's own range admits 8.1.0. To check, run `npm explain css-what` in each
+# folder and read the svgo line only: svgo's own range is the one in its
+# `(was "...")`, and a line with no "overridden" means svgo already asks for
+# ^8.1.0 itself. "overridden" alone does not mean the override is still
+# needed: npm prints it whenever the two ranges are written differently, and
+# the css-select line keeps it for as long as this override exists, because
+# css-select 7 asks for ^8.0.0. Keep each as a plain name-to-range entry until
+# then.
 #
-# The root package.json also overrides css-select to ^7.0.0: svgo 4.1.0 asks
-# for ^6.0.0, whose domutils 3 carries six advisories with no patched 3.x.
-# css-select 7 brings domutils 4.1 with it. svgo has the same dependency bump
-# open as svg/svgo#2357; remove the override once a release with it is in the
-# lockfile, which is when `npm explain css-select` no longer prints
-# "overridden". css-select 7 asks for css-what ^8.0.0, so `npm explain css-what`
-# keeps printing "overridden" on its css-select line while the css-what
-# override exists: judge that override by the svgo line alone. Do not override
-# domutils on its own: css-select 6's default adapter breaks on domutils 4
-# (svgo is unaffected only because it passes its own adapter).
+# Both files also override css-select to ^7.0.0: svgo 4.1.0 asks for ^6.0.0,
+# whose domutils 3 carries six advisories with no patched 3.x. css-select 7
+# brings domutils 4.1 with it. svgo has the same dependency bump open as
+# svg/svgo#2357; remove both overrides once a release with it is in the
+# lockfiles, which is when the svgo line of `npm explain css-select` shows a
+# `(was "...")` range that admits 7.0.0, or no "overridden" at all. Do not
+# override domutils on its own: css-select 6's default adapter breaks on
+# domutils 4 (svgo is unaffected only because it passes its own adapter).
 version: 2
 updates:
   - package-ecosystem: npm
