@@ -5,10 +5,11 @@
 # The cooldown holds back versions published in the last week, the window in
 # which compromised npm releases are usually caught; security updates skip it.
 #
-# The root package.json overrides css-what to ^8.1.0: astro -> svgo 4.1.0 still
-# asks for ^7.0.0, which carries three advisories. Dependabot does not manage
-# overrides, so remove it by hand once svgo's own range admits 8.1.0, which is
-# when `npm explain css-what` no longer prints "overridden". Keep it as a plain
+# The root package.json and yetour/package.json each override css-what to
+# ^8.1.0: astro -> svgo 4.1.0 still asks for ^7.0.0, which carries three
+# advisories. Dependabot does not manage overrides, so remove both by hand once
+# svgo's own range admits 8.1.0, which is when `npm explain css-what`, run in
+# each folder, no longer prints "overridden". Keep each as a plain
 # name-to-range entry until then.
 #
 # The root package.json also overrides css-select to ^7.0.0: svgo 4.1.0 asks
