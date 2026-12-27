@@ -49,12 +49,25 @@ export function upcoming(events, limit = Infinity) {
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
-/** <head> for a concept-site page. Concept sites are noindex and use their own fonts and CSS. */
+// Content-Security-Policy for the concept sites, as a <meta> tag (GitHub Pages cannot send headers).
+// Nothing on these pages takes outside input, but they share the main site's address, so they get a
+// policy too. The pages run one script (site.js) and load their own stylesheet and Google Fonts.
+// style-src-attr allows the style attributes in the markup; img-src data: allows the data: favicon
+// and the small drawings inside the stylesheets. The forms send nothing (method="dialog").
+// If the fonts are ever served from this site, change the two Google sources to 'self' with them.
+// `npm run qa` checks that every concept page has the policy ahead of any script or stylesheet.
+const csp = "default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'";
+
+/**
+ * <head> for a concept-site page. Concept sites are noindex and use their own fonts and CSS.
+ * The policy comes straight after the charset: a <meta> policy only governs what follows it.
+ */
 export function head({ slug, title, desc, path, fonts, css, theme, icon }) {
   const fontLinks = `<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${fonts}">`;
   return `<meta charset="utf-8">
+<meta http-equiv="content-security-policy" content="${csp}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${esc(desc)}">

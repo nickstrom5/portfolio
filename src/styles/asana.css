@@ -348,6 +348,35 @@
 .a-list td:first-child {
   padding-left: 1.1rem;
 }
+/* Project lists only (not the portfolio table, which shares .a-list). A wrapped task name
+   lines up under the name, not under the check circle (0.95rem wide plus 0.45rem margin,
+   hence the hanging indent). */
+.a-list:not(.a-port) td:first-child {
+  padding-left: 2.5rem;
+  text-indent: -1.4rem;
+}
+/* Up to 673px the table is wider than its box and scrolls sideways (its 640px floor plus
+   the gutters). There the name column keeps a floor instead of being squeezed, and the
+   assignee and due date stay on one line, so a name never drops under its avatar. */
+@media (max-width: 673px) {
+  .a-list:not(.a-port) td:first-child {
+    min-width: 14.5rem;
+  }
+  .a-list:not(.a-port) td:nth-child(2),
+  .a-list:not(.a-port) td:nth-child(3) {
+    white-space: nowrap;
+  }
+}
+/* From 674px to 815px the lists fit their box with nothing to spare, and the two widest still
+   scroll sideways a little up to about 694px. The 22px the hanging indent adds to the name
+   column would push their last column further out and wrap other rows onto more lines, so the
+   name cell has its plain padding there. */
+@media (min-width: 674px) and (max-width: 815px) {
+  .a-list:not(.a-port) td:first-child {
+    padding-left: 1.1rem;
+    text-indent: 0;
+  }
+}
 .a-list-sec th {
   padding-top: 0.9rem;
   font-weight: 700;
@@ -456,12 +485,13 @@
   min-height: 2.1rem;
   border-bottom: 1px solid var(--border);
 }
+/* A long task name wraps onto a second line rather than being cut with an ellipsis. */
 .a-tl-name {
   padding-right: 0.75rem;
+  padding-block: 0.15rem;
   font-weight: 600;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.25;
+  text-wrap: balance;
 }
 .a-tl-track {
   position: relative;
@@ -557,6 +587,14 @@
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 0.5rem;
   counter-reset: none;
+}
+/* Seven or eight cards go four across on desktop (four and three, four and four)
+   instead of six and one or two left over, and the wider cards keep each automation
+   chip on one line. */
+@media (min-width: 900px) {
+  .a-flow:has(> li:nth-child(7)):not(:has(> li:nth-child(9))) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 .a-flow li {
   padding: 0.65rem 0.75rem;
@@ -727,8 +765,10 @@
 .a-load-n {
   font-weight: 700;
 }
+/* Full text color: the muted one fell under 4.5:1 on the tinted part of the bar. The
+   bold number beside it still makes the week label read as secondary. */
 .a-load-wk {
-  color: var(--text-muted);
+  color: var(--text);
 }
 .a-status-kicker {
   margin: 0 0 0.3rem;
@@ -903,9 +943,9 @@
 .g-li.a-other .g-li-title {
   color: var(--text-muted);
 }
+/* The line through marks a done subtask; fading it as well dropped the text under 4.5:1. */
 .a-subs li.is-done {
   text-decoration: line-through;
-  opacity: 0.75;
 }
 .g-triggers.is-done {
   box-shadow: 0 0 0 2px var(--g-ok);
@@ -929,6 +969,19 @@
   .a-tl {
     --name: 9.5rem;
     --day: 1.8rem;
+  }
+  /* In the narrow phone column a wrapped name also uses the height of the "after ..."
+     line under the bar, so the row grows less. */
+  .a-tl-name {
+    grid-row: span 2;
+    align-self: start;
+    padding-block: 0.3rem;
+  }
+  /* The name starts at the top of the row, so the bar starts there too, set down a little to
+     sit level with the name's first line and clear of the row line above. */
+  .a-tl-track {
+    align-self: start;
+    margin-block: 0.25rem 0.1rem;
   }
   .a-form-body {
     padding: 1rem;

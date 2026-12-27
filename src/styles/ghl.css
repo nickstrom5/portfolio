@@ -792,8 +792,33 @@
 .g-controls .btn {
   min-height: 40px;
 }
+/* Narrower than the site's 1.15rem so all three buttons fit one row in the simulator
+   column from 1100px up. With the wider padding the longest labels (n8n, Asana, Airtable)
+   pushed Reset onto a second row alone. 0.9rem is not enough at 1100px. From 961px, where
+   the two-column layout starts, the column is narrower than the longer labels need, so
+   Reset still wraps on four of the pages: to about 1026px on GoHighLevel, 1064px on Asana
+   and Airtable, and 1093px on n8n. */
+.g-controls .btn {
+  padding-inline: 0.85rem;
+}
 .g-controls .btn svg {
   flex: none;
+}
+/* Phones: the main button takes the whole row and the other two share the next, the
+   same on every tool page, instead of wrapping two and one (or one and two). The
+   0.5rem keeps "Skip to result" on one line inside its button at 320px. */
+@media (max-width: 480px) {
+  .g-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .g-controls .btn {
+    justify-content: center;
+    padding-inline: 0.5rem;
+  }
+  .g-controls .btn-primary {
+    grid-column: 1 / -1;
+  }
 }
 .g-screen {
   border: 1px solid var(--border);
@@ -820,6 +845,8 @@
   font-size: 0.84rem;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
+  /* Its usual values are one line. The "did not load" message is two: split them evenly. */
+  text-wrap: balance;
 }
 .g-views {
   display: flex;
@@ -2430,9 +2457,11 @@ a[href='#decoder'] {
   color: var(--text-muted);
   font-size: 0.95rem;
 }
+/* The gap is wide enough that a business name wrapped under its link stays closer to
+   that link than to the next one, so each entry reads as a pair. */
 .gx-cards .gx-where {
   display: grid;
-  gap: 0.15rem;
+  gap: 0.6rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -2814,6 +2843,20 @@ a[href='#decoder'] {
   .gx-case-facts > div:last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
+  /* Four facts: the three numbers share one row and the long last fact (Where or Plan)
+     takes its own full row, instead of wrapping to three or four bold lines in a half
+     width cell. Auto columns (not equal thirds) keep each label on one line from 360px
+     up. Labels start at the top of their row, so if one does wrap the others stay
+     right under their numbers. */
+  .gx-case-facts:has(> div:nth-child(4):last-child) {
+    grid-template-columns: repeat(3, auto);
+  }
+  .gx-case-facts > div:nth-child(4):last-child {
+    grid-column: 1 / -1;
+  }
+  .gx-case-facts:has(> div:nth-child(4):last-child) dt {
+    align-self: start;
+  }
 }
 .gx-h3 {
   font-size: clamp(1.6rem, 3.5vw, 2.25rem);
@@ -2829,6 +2872,11 @@ a[href='#decoder'] {
 .gx-case .gx-j-num,
 .gx-case .gx-tab-num {
   color: var(--case-use);
+}
+/* The selected tab has a tinted background, so its number is mixed toward the text
+   color to keep 4.5:1 (the Zapier cleaning case measured 4.41 without this). */
+.gx-case .gx-tab[aria-selected='true'] .gx-tab-num {
+  color: color-mix(in srgb, var(--case-use) 85%, var(--text));
 }
 .gx-case .gx-tab[aria-selected='true'] {
   border-color: var(--case-use);

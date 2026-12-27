@@ -80,6 +80,15 @@
   color: var(--text-muted);
   font-size: 0.85rem;
 }
+/* Phones: the counts always take their own line, so every table card is the same
+   height instead of one or two lines depending on a few pixels of text. The order
+   moves them after the Synced badge, which stays beside the name. */
+@media (max-width: 480px) {
+  .a-table-meta {
+    flex-basis: 100%;
+    order: 1;
+  }
+}
 .a-badge {
   display: inline-flex;
   align-items: center;
@@ -286,8 +295,12 @@
   font-weight: 600;
   margin-bottom: 0.2rem;
 }
-.a-change-rec.is-new {
-  color: var(--success);
+/* A new record's name stays green. The class is is-created, not is-new, because the
+   bare .is-new rule in ghl.css (the short "just changed" flash) would give this label
+   a tinted box and ring that never clear. Mixed toward the text color for contrast
+   margin on the muted row. */
+.a-change-rec.is-created {
+  color: color-mix(in srgb, var(--success) 85%, var(--text));
 }
 .a-change-list dl {
   margin: 0;

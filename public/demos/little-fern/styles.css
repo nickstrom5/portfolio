@@ -132,6 +132,11 @@ nav .btn:hover { background: var(--clay); }
 .tabs button { min-height: 44px; padding: 0 20px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--forest); font: 500 1rem 'DM Sans', sans-serif; cursor: pointer; }
 .tabs button:hover { border-color: var(--forest); }
 .tabs button[aria-pressed='true'] { background: var(--forest); border-color: var(--forest); color: var(--cream); }
+/* Phones: the six day buttons share one row. Wrapped, they left Fri and Sat (or Sat alone) on a second row. Only the day picker: the pricing toggle and the events filter keep the layout above. */
+@media (max-width: 520px) {
+  .tabs.days { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .tabs.days button { padding: 0; }
+}
 .rows li { display: grid; grid-template-columns: 150px 1fr auto; gap: 16px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); }
 .rows li:first-child { border-top: 1px solid var(--line); }
 .rows .time { font: 400 1.25rem Fraunces, serif; }
@@ -172,7 +177,9 @@ nav .btn:hover { background: var(--clay); }
 .events .info { font-size: 0.95rem; color: var(--forest); }
 .count { margin-top: 20px; color: var(--soft); }
 @media (max-width: 640px) {
-  .events li { grid-template-columns: 64px 1fr; gap: 16px; }
+  /* The date starts level with the event name. Centered, it sat beside the description, at a different height in each row. */
+  .events li { grid-template-columns: 64px 1fr; gap: 16px; align-items: start; }
+  .events .date { padding-top: 4px; }
   .events .btn { grid-column: 2; justify-self: start; min-height: 44px; }
 }
 
@@ -205,6 +212,12 @@ nav .btn:hover { background: var(--clay); }
 .info-card { padding: 32px; border-radius: 24px; background: var(--paper); border: 1px solid var(--line); }
 .info-card h2 { margin: 24px 0 10px; font-size: 1.4rem; }
 .info-card h2:first-of-type { margin-top: 14px; }
+/* Phones and tablets: the phone number and the email sit on consecutive lines, so each gets some height of its own and is easier to tap. The two margins keep the steps from the address to the number to the email even, and the block no taller. */
+@media (max-width: 860px) {
+  main a[href^='tel:'], main a[href^='mailto:'] { display: inline-block; padding-block: 6px; }
+  main a[href^='tel:'] { margin-top: 6px; }
+  main a[href^='mailto:'] { margin-bottom: -6px; }
+}
 .hours { width: 100%; border-collapse: collapse; }
 .hours td { padding: 8px 0; border-bottom: 1px solid var(--line); }
 .hours td:last-child { text-align: right; }

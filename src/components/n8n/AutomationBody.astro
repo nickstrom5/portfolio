@@ -11,7 +11,7 @@ import { url } from '@/lib/url';
 import { tieLast } from '@/lib/keep-whole';
 import Simulator from './Simulator.astro';
 import Icon from './Icon.astro';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 
 interface Props {
   automation: Automation;
@@ -26,6 +26,9 @@ const uid = `${caseId}-${a.id}`;
 // The same workflow imported into a real n8n and captured from its editor (scripts in README, n8n section).
 const shots = import.meta.glob<{ default: ImageMetadata }>('/src/assets/n8n/*.png', { eager: true });
 const shot = shots[`/src/assets/n8n/${uid}.png`]?.default;
+// "Open full size" goes to the full-size WebP the build already makes as the <img> fallback,
+// about half the bytes of the PNG, so the original PNG is not published as well.
+const full = shot && (await getImage({ src: shot, format: 'webp' })).src;
 const jsonHref = url(`/n8n/workflows/${uid}.json`);
 /** A link-like value ("calendly.example/harrowfinch/screen") may wrap after a slash, not mid-word. */
 const slashParts = (s: string) => s.split(/(?<=[^/\s]\/)(?=[^/\s])/);
@@ -60,7 +63,7 @@ const notes = [
     </div>
   </div>
   {shot && (
-    <a class="n-real-shot" href={shot.src} target="_blank" rel="noopener" aria-label={`Open the n8n screenshot of ${a.workflow.name} full size`}>
+    <a class="n-real-shot" href={full} target="_blank" rel="noopener" aria-label={`Open the n8n screenshot of ${a.workflow.name} full size`}>
       <Image src={shot} alt={`${a.workflow.name} on the n8n canvas: every node from the diagram above, connected left to right.`} widths={[800, 1400, 2000]} sizes="(max-width: 1200px) 100vw, 1150px" loading="lazy" />
     </a>
   )}

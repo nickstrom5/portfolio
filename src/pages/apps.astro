@@ -135,6 +135,7 @@ const appNodes = projects
       class="story"
       id={p.id}
       data-story={p.id}
+      aria-label={p.name}
       data-tone={p.tone ?? 'dark'}
       hidden={i !== 0}
       style={`--story-bg: ${p.bg}; --story-fg: ${p.fg}; --story-bg-dark: ${p.bgDark ?? p.bg}; --story-fg-dark: ${p.fgDark ?? p.fg}`}
@@ -151,7 +152,7 @@ const appNodes = projects
               ))}
               {p.caseStudy && <a class="btn btn-secondary" href={url(`/work/${p.caseStudy}`)}>{p.name} case study</a>}
             </div>
-            <p class="status muted">{tieLast(p.status)}</p>
+            <p class="status muted">{dotParts(p.status).map((s, j, all) => <>{j > 0 && ' '}<span class="seg">{j === all.length - 1 ? tieLast(s) : s}</span></>)}</p>
           </div>
           <div class="hero-art" data-reveal>
             {p.hero.frame === 'laptop' && p.hero.image ? (
@@ -360,6 +361,18 @@ const appNodes = projects
       const id = t.dataset.project!;
       history.replaceState(null, '', `#${id}`);
       show(id, true);
+      // Focus follows the page down to the story, so the next Tab goes into it, not back up to
+      // the tiles. Only on a press of a tile, not when the page opens at a hash.
+      const s = document.getElementById(id);
+      if (s) {
+        s.tabIndex = -1;
+        s.focus({ preventScroll: true });
+        // Focusable only until focus leaves it or it is pressed: left focusable, a click on its
+        // text would focus the story again and the next Tab would jump back up to its first link.
+        const release = () => s.removeAttribute('tabindex');
+        s.addEventListener('blur', release, { once: true });
+        s.addEventListener('pointerdown', release, { once: true });
+      }
     });
   });
 
@@ -509,6 +522,11 @@ const appNodes = projects
     /* html scroll-padding-top is 80px; this lands story heroes flush under the 64px nav. */
     scroll-margin-top: -16px;
   }
+  /* A tile press moves focus here so the keyboard carries on from the story; a ring around the
+     whole story would say nothing. */
+  .story:focus {
+    outline: none;
+  }
   .hero {
     background: var(--story-bg-use);
     color: #fff;
@@ -533,8 +551,10 @@ const appNodes = projects
     color: var(--story-fg-use);
     margin-bottom: 0.9rem;
   }
-  /* As on the tiles: the kicker breaks between its parts, so a line never starts with "·". */
-  .kicker .seg {
+  /* As on the tiles: the kicker breaks between its parts, so a line never starts with "·". The
+     status line under the buttons does the same, so it breaks at its dot, not mid-phrase. */
+  .kicker .seg,
+  .status .seg {
     display: inline-block;
   }
   .hero h2 {
@@ -716,6 +736,16 @@ const appNodes = projects
     font-weight: 700;
     font-size: 0.9rem;
     white-space: nowrap;
+  }
+  /* Dark theme: the accent blues are light there and the white label on them was 2.6:1. The
+     button blues, darker end under the text, give it about 5.6:1. The light bar stays as it is. */
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .bar .ai {
+      background: linear-gradient(90deg, var(--accent-btn-hover), var(--accent-btn));
+    }
+  }
+  :global(:root[data-theme='dark']) .bar .ai {
+    background: linear-gradient(90deg, var(--accent-btn-hover), var(--accent-btn));
   }
   .bar .me {
     background: var(--text);
@@ -919,11 +949,23 @@ const appNodes = projects
     gap: 1.5rem;
     flex-wrap: wrap;
   }
+  /* From tablet width up the text gives way (its status line wraps) down to 20rem, so a long
+     status alone cannot drop the buttons to a second row; they still go under it where 20rem of
+     text and the buttons do not fit side by side. Below 720px the rule would do the opposite and
+     push SignalRig's buttons under its text, so phones keep the plain wrap. */
+  @media (min-width: 720px) {
+    .closing-inner > div:first-child {
+      flex: 1 1 20rem;
+      min-width: 0;
+    }
+  }
   .closing h2 {
     margin-bottom: 0.25rem;
   }
+  /* A status on two lines shares its words between them, so the second is never a short leftover. */
   .closing p {
     margin: 0;
+    text-wrap: balance;
   }
   .closing .actions {
     margin-top: 0;

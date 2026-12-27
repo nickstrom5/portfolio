@@ -82,7 +82,7 @@ const reliability = [
     where: ['events/new-pitch', 'recruiting/new-application', 'rentals/damage-report'],
   },
   {
-    title: 'The important step first, the fragile one last',
+    title: 'The important step\u00a0first, the fragile one last',
     body: 'An action that fails stops the run but does not undo earlier steps. So the step that protects the business goes first (pull the damaged light), and the one that depends on an outside connection (Slack) goes last.',
     where: ['rentals/damage-report', 'events/new-pitch'],
   },
@@ -229,7 +229,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
         <div>
           <h2 class="gx-real-title">Who built this</h2>
           <p>I’m {site.name}, a freelance senior project manager and operations lead ({upworkProof}) who builds the systems teams run on. My client automation work so far has been in GoHighLevel and Zapier (<a href={`${url('/work')}#contracts`}>see recent contracts</a>), and there are <a href={url('/ghl')}>GoHighLevel</a>, <a href={url('/zapier')}>Zapier</a> and <a href={url('/n8n')}>n8n</a> versions of this page. These Airtable cases are not client work: I built them to show how I design, test and hand off an Airtable base. This page and its simulator were built by directing AI, like the projects on my <a href={url('/apps')}>AI Projects page</a>.</p>
-          <p class="gx-real-links"><a href={url('/resume')}>View resume</a> · <a href={url('/case-studies')}>All examples</a> · <a href="#process">How I work</a> · <a href={contactHref}>Get in touch</a></p>
+          <p class="gx-real-links"><a href={url('/resume')}>View resume</a> · <a href="#process">How I work</a> · <a href={contactHref}>Get in touch</a></p>
         </div>
       </div>
 

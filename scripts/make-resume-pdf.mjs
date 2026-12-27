@@ -50,7 +50,8 @@ await page.evaluate(async () => {
   document.body.offsetHeight;
   await document.fonts.ready;
 });
-await page.pdf({ path: out, format: 'Letter', printBackground: true, preferCSSPageSize: true });
+// Tagged, so a screen reader gets the headings, lists and links in order and the file names its language.
+await page.pdf({ path: out, format: 'Letter', printBackground: true, preferCSSPageSize: true, tagged: true });
 await browser.close();
 server.close();
 console.log(`Wrote ${out}`);

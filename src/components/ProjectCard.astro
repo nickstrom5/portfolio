@@ -79,9 +79,13 @@ const tags = stack.slice(0, 3);
     text-transform: uppercase;
     color: var(--text-faint);
   }
+  /* Two lines share the tags as evenly as they can, so a short tag is not left alone on the last
+     line ("Account management · / Order tracking · Invoicing", not "… · Order tracking · /
+     Invoicing"). A long last tag can still have a line to itself. */
   .stack {
     font-size: 0.85rem;
     margin: 0;
+    text-wrap: balance;
   }
   /* Each tag stays whole, with its dot: a wrap never splits a tag or starts a line with "·". */
   .stack span {

@@ -98,9 +98,8 @@ const fields = base.tables.reduce((n, t) => n + t.fields.length, 0);
       <p class="lede">This is the base’s form view. Fill it in and press {demo.submitLabel}. Use any name and a made-up email: nothing is sent or stored. Then press Watch the automation run, which appears once you submit, to see every step {feedsName} takes on your record, what it writes to the base and what each person would receive.</p>
       {inFull(index) ? <DemoForm caseId={b.id} demo={demo} feedsName={feedsName} triggerType={triggerType} /> : <Part id={`${b.id}/demo`} what="the form" />}
       <div class="gx-landing-notes">
-        <p class="gx-notes-plain">How the form is set up in Airtable, and the settings that matter.</p>
         <details class="gx-notes-more">
-          <summary>How it is set up <span class="g-count">({demo.notes.length} notes for builders)</span></summary>
+          <summary>How the form is set up in Airtable <span class="g-count">({demo.notes.length} notes for builders)</span></summary>
           <ul class="gx-note-grid">
             {demo.notes.map((n) => <li><strong>{n.title}</strong><span>{n.body}</span></li>)}
           </ul>

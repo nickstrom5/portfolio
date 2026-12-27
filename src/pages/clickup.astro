@@ -48,12 +48,14 @@ const stats = [
 ];
 
 // The hero's preview is one real run of the first case's first process and first sample task.
+// Five steps (the four that happen right away and the first a person takes) keep the card about
+// as tall as the text beside it; the simulator shows the rest.
 const peekCase = cases[0];
 const peekProc = peekCase.processes[0];
 const peekRun = simulate(peekProc, peekProc.scenarios[0], peekCase.workspace);
 const peek = peekRun.steps
   .filter((s) => s.kind === 'action' || (s.kind === 'event' && s !== peekRun.steps[0]))
-  .slice(0, 9)
+  .slice(0, 5)
   .map((s) => {
     const when = s.t === peekRun.start ? 'Right away' : `${noBreak(formatDuration(s.t - peekRun.start))} later`;
     if (s.kind === 'event') return { when: `${when} · a person`, cls: 'g-note cu-peek-person', body: s.title };

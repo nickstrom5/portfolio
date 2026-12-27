@@ -17,6 +17,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # Each job has a time limit, so a stalled step ends in minutes, not at GitHub's six-hour default.
+    timeout-minutes: 15
     steps:
       # Actions are pinned to commit SHAs; Dependabot keeps them current.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -31,9 +33,8 @@ jobs:
           check-latest: true
           cache: npm
       - run: npm ci
-      # Until the custom domain is live, Pages serves from
-      # https://<user>.github.io/<repo>/ and needs a base path. Once
-      # public/CNAME exists these two variables can be removed.
+      # SITE_URL and BASE_PATH are only for previewing a fork at
+      # https://<user>.github.io/<repo>/ (see README, Deploying). Unset on this repository.
       - run: npm run build
         env:
           SITE_URL: ${{ vars.SITE_URL }}
@@ -47,6 +48,8 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    # deploy-pages gives up by itself after 10 minutes; this leaves it room to report.
+    timeout-minutes: 15
     permissions:
       pages: write
       id-token: write
@@ -64,6 +67,7 @@ jobs:
     needs: deploy
     runs-on: ubuntu-latest
     continue-on-error: true
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -74,7 +78,7 @@ jobs:
       - name: Submit changed pages
         run: |
           sleep 60 # let Pages serve the new sitemap
-          urls=$(curl -fsS "https://$(cat public/CNAME)/sitemap-0.xml" | python3 -c '
+          urls=$(curl -fsS --max-time 20 "https://$(cat public/CNAME)/sitemap-0.xml" | python3 -c '
           import re, sys
           from datetime import datetime, timedelta, timezone
           cutoff = datetime.now(timezone.utc) - timedelta(hours=6)

@@ -42,7 +42,9 @@ export function renderChanges(changes: Change[]): HTMLDetailsElement {
   const ul = el('ul', 'a-change-list');
   for (const c of changes) {
     const li = el('li');
-    li.append(el('span', `a-change-rec${c.created ? ' is-new' : ''}`, `${c.created ? 'New in' : 'Updated in'} ${c.table} · ${c.record}`));
+    // Not is-new: that is the shared 900 ms "just changed" flash in ghl.css, and this label
+    // keeps its class for good, so the flash box and ring would never clear.
+    li.append(el('span', `a-change-rec${c.created ? ' is-created' : ''}`, `${c.created ? 'New in' : 'Updated in'} ${c.table} · ${c.record}`));
     const dl = el('dl');
     for (const f of c.fields) {
       const row = el('div');

@@ -80,6 +80,8 @@ nav .btn:hover { background: var(--coral); }
   .g2, .g3 { grid-template-columns: 1fr; }
   .g4 { grid-template-columns: repeat(2, 1fr); }
 }
+/* Narrow desktop windows: four columns leave each card's text about 150px wide, so the cards stay two by two up to 1000px. */
+@media (min-width: 861px) and (max-width: 1000px) { .g4 { grid-template-columns: repeat(2, 1fr); } }
 /* Phones: four short cards read better stacked than as two cramped columns. */
 @media (max-width: 520px) { .g4 { grid-template-columns: 1fr; } }
 .card { display: flex; flex-direction: column; padding: 28px; border: 2.5px solid var(--ink); border-radius: 28px; background: #fff; box-shadow: var(--shadow); }
@@ -115,9 +117,20 @@ nav .btn:hover { background: var(--coral); }
   .stats strong { font-size: min(1.7rem, 5.5vw); white-space: nowrap; }
 }
 
-/* Zones */
-.zone-art { height: 150px; margin: -28px -28px 6px; border-radius: 25px 25px 0 0; border-bottom: 2.5px solid var(--ink); overflow: hidden; }
-.zone-art svg { width: 100%; height: 100%; }
+/* Zones. The art box takes the drawing's own 8:5 shape: a fixed height would cut off the tops and bottoms of the drawings. */
+.zone-art { margin: -28px -28px 6px; border-radius: 25px 25px 0 0; border-bottom: 2.5px solid var(--ink); overflow: hidden; }
+.zone-art svg { width: 100%; height: auto; }
+/* Wider than a phone, the zone cards do not go to one column: each drawing would be 300 to 500px tall. A little tighter, three side by side. */
+@media (min-width: 521px) and (max-width: 860px) {
+  .g3:has(.zone-art) { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .g3:has(.zone-art) .card { padding: 22px; }
+  .g3:has(.zone-art) .zone-art { margin: -22px -22px 6px; }
+}
+/* Too narrow for three (small tablets, a phone on its side; under 747px a card's text would run to five short lines): two side by side and the third centered under them at the same width. The row gap is 6px more than the column gap because each card's solid shadow reaches 6px below it. */
+@media (min-width: 521px) and (max-width: 746px) {
+  .g3:has(.zone-art) { grid-template-columns: repeat(2, 1fr); row-gap: 22px; }
+  .g3:has(.zone-art) .card:last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 8px); }
+}
 .steps { counter-reset: step; }
 .steps li { counter-increment: step; position: relative; padding: 76px 24px 24px; border-radius: 28px; background: #fff; }
 .steps li::before { content: counter(step); position: absolute; top: 20px; left: 24px; display: grid; place-items: center; width: 44px; height: 44px; border: 2.5px solid var(--ink); border-radius: 50%; background: var(--sun); font: 600 1.3rem Fredoka, sans-serif; }
@@ -159,13 +172,16 @@ nav .btn:hover { background: var(--coral); }
 .estimator { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: start; }
 .estimator fieldset { border: 0; padding: 0; margin-bottom: 26px; }
 .estimator legend, .estimator .label { margin-bottom: 10px; font: 600 1.15rem Fredoka, sans-serif; }
+/* Browsers give a legend 2px of side padding, which set steps 1 and 3 that far right of step 2 and of the boxes under them. */
+.estimator legend { padding: 0; }
 .options { display: grid; gap: 10px; }
 .option { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 2.5px solid var(--ink); border-radius: 18px; background: #fff; font-weight: 700; cursor: pointer; }
 .option:has(input:checked) { background: var(--mint); }
 .option input { flex: none; width: 20px; height: 20px; accent-color: var(--ink); }
 /* A long extra ("Coffee and pastries for the grown-ups") wraps in two even lines, not one word alone. */
 .option > span { text-wrap: balance; }
-.option small { color: var(--ink-soft); font-size: 0.9rem; font-weight: 600; }
+/* A package's description is its own block with a tighter line height: on the body's 1.6 its two lines sat as far apart as the name and the description, so a box read as three separate rows. */
+.option small { display: block; margin-top: 2px; line-height: 1.35; text-wrap: balance; color: var(--ink-soft); font-size: 0.9rem; font-weight: 600; }
 .option span:last-child { margin-left: auto; font-weight: 900; white-space: nowrap; }
 input[type='range'] { width: 100%; height: 32px; accent-color: var(--coral); }
 .total { position: sticky; top: 96px; text-align: center; }
@@ -209,6 +225,12 @@ input[type='range'] { width: 100%; height: 32px; accent-color: var(--coral); }
 .map svg { width: 100%; height: auto; }
 /* The map scales down with the screen, so its labels need bigger type on phones to stay readable. */
 @media (max-width: 520px) { .map text { font-size: 20px; } }
+/* Phones and tablets: the phone number and the email sit on consecutive lines, so each gets some height of its own and is easier to tap. The two margins keep the steps from the address to the number to the email even, and the block no taller. */
+@media (max-width: 860px) {
+  main a[href^='tel:'], main a[href^='mailto:'] { display: inline-block; padding-block: 6px; }
+  main a[href^='tel:'] { margin-top: 6px; }
+  main a[href^='mailto:'] { margin-bottom: -6px; }
+}
 .form { display: grid; gap: 16px; }
 .form label { display: grid; gap: 6px; font-weight: 800; }
 .form input, .form select, .form textarea { width: 100%; padding: 13px 16px; border: 2.5px solid var(--ink); border-radius: 16px; background: #fff; color: var(--ink); font: 500 1rem/1.375 Nunito, sans-serif; }

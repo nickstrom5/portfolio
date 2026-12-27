@@ -34,7 +34,7 @@ export function personNode() {
     '@type': 'Person',
     '@id': ids.person,
     name: site.name,
-    alternateName: ['Nicholas Soderstrom', 'Nick S.'],
+    alternateName: ['Nicholas Soderstrom', 'Nicholas D. Soderstrom', 'Nick S.'],
     givenName: 'Nick',
     familyName: 'Soderstrom',
     jobTitle: site.role,

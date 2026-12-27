@@ -156,7 +156,7 @@ ${band('Planning a birthday?', 'Party packages start at $289 and members save 10
 <div>
 <fieldset><legend>1. Choose a package</legend><div class="options">
 <label class="option"><input type="radio" name="package" data-base="289" data-included="10" data-extra="15"><span>Mini Wiggle<br><small>90 minutes, Monday to Thursday, shared party table</small></span><span>$289</span></label>
-<label class="option"><input type="radio" name="package" data-base="429" data-included="16" data-extra="15" checked><span>Big Wiggle<br><small>2 hours, private room, party host, pizza and juice</small></span><span>$429</span></label>
+<label class="option"><input type="radio" name="package" data-base="429" data-included="16" data-extra="15" checked><span>Big Wiggle<br><small>2 hours, private&nbsp;room, pizza and&nbsp;juice</small></span><span>$429</span></label>
 <label class="option"><input type="radio" name="package" data-base="899" data-included="30" data-extra="12"><span>The Whole Place<br><small>2.5 hours after closing, the entire play floor to yourselves</small></span><span>$899</span></label></div></fieldset>
 <div style="margin-bottom:26px"><label class="label" for="kids">2. How many children? <strong data-kids>16</strong></label><input type="range" id="kids" name="kids" min="6" max="40" value="16"></div>
 <fieldset><legend>3. Add extras</legend><div class="options">

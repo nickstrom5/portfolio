@@ -1,8 +1,9 @@
 ---
 /**
  * A showcase screenshot. Files in src/assets/showcase/ render as a responsive
- * <picture> (AVIF and WebP at the given widths, JPEG fallback); any other path
- * renders as a plain <img>. `src` is the public-style path the data uses
+ * <picture> (AVIF at the given widths, with a WebP <img> behind it); any other path
+ * renders as a plain <img>. No JPEG copies are written: every browser that can
+ * show this site reads WebP. `src` is the public-style path the data uses
  * ('/showcase/x.jpg', with or without the base), matched by file name.
  * Extra attributes (class, the caller's scoped-style attribute) go on the <img>.
  */
@@ -25,7 +26,7 @@ const asset = showcaseAsset(src);
 ---
 
 {asset ? (
-  <Picture src={asset} alt={alt} widths={widths} sizes={sizes} formats={['avif', 'webp']} loading={loading} decoding="async" pictureAttributes={{ class: 'shot-pic' }} {...attrs} />
+  <Picture src={asset} alt={alt} widths={widths} sizes={sizes} formats={['avif']} fallbackFormat="webp" loading={loading} decoding="async" pictureAttributes={{ class: 'shot-pic' }} {...attrs} />
 ) : (
   <img src={src} alt={alt} width={width} height={height} loading={loading} decoding="async" {...attrs} />
 )}

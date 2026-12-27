@@ -13,12 +13,12 @@ const base = process.env.BASE_PATH || '/';
 // last commit that changed that page's content. Needs full git history in CI.
 /** @type {Record<string, string[]>} */
 const pageSources = {
-  '/': ['src/pages/index.astro', 'src/data/services.ts', 'src/data/apps.json', 'src/data/testimonials.json', 'src/data/site.ts', 'src/data/clients.json', 'src/data/caseStudies.ts', 'src/data/showcase.ts', 'src/content/projects'],
-  '/about/': ['src/pages/about.astro', 'src/data/personal.json', 'src/data/site.ts'],
-  '/apps/': ['src/pages/apps.astro', 'src/data/showcase.ts'],
+  '/': ['src/pages/index.astro', 'src/components/LiveRun.astro', 'src/lib/home-runs.ts', 'src/data/experience.ts', 'src/data/testimonials.json', 'src/data/site.ts', 'src/data/clients.json', 'src/data/caseStudies.ts', 'src/data/showcase.ts'],
+  '/about/': ['src/pages/about.astro', 'src/data/personal.json', 'src/data/credentials.ts', 'src/data/site.ts'],
+  '/apps/': ['src/pages/apps.astro', 'src/data/showcase.ts', 'src/data/caseStudies.ts'],
   '/case-studies/': ['src/pages/case-studies.astro', 'src/data/caseStudies.ts', 'src/data/ghl', 'src/data/zapier', 'src/data/n8n', 'src/data/clickup', 'src/data/asana', 'src/data/airtable'],
   '/clickup/': ['src/pages/clickup.astro', 'src/components/clickup', 'src/data/clickup', 'src/assets/clickup'],
-  '/clients/': ['src/pages/clients.astro', 'src/data/clients.json', 'src/data/testimonials.json', 'src/data/site.ts'],
+  '/clients/': ['src/pages/clients.astro', 'src/data/clients.json', 'src/data/testimonials.json', 'src/data/site.ts', 'src/content/projects'],
   '/contact/': ['src/pages/contact.astro', 'src/data/site.ts'],
   '/asana/': ['src/pages/asana.astro', 'src/components/asana', 'src/data/asana'],
   '/ghl/': ['src/pages/ghl.astro', 'src/components/ghl', 'src/data/ghl'],
@@ -84,8 +84,8 @@ export default defineConfig({
   // on purpose: moved below it (into <body>) a slow connection could paint the
   // light theme first. They are static first-party code, so being outside a meta
   // policy costs nothing; QA allows exactly these two and fails on any other
-  // script before the policy. If either is edited, recompute its hash: the
-  // browser then logs a CSP console error, which `npm run qa` reports.
+  // script before the policy. If either is edited, recompute its hash;
+  // `npm run qa` compares them, the browser does not.
   security: {
     csp: {
       directives: [

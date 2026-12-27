@@ -70,9 +70,13 @@
       list.append(row);
     });
   });
+  // The count under a filtered list. The noun beside it follows the number, so one event is not "1 events".
   const countShown = (count) => {
     const scope = count.closest('[data-scope]') || document;
-    count.textContent = String($$('[data-cat]', scope).filter((p) => !p.hidden && !isOff(p)).length);
+    const n = $$('[data-cat]', scope).filter((p) => !p.hidden && !isOff(p)).length;
+    count.textContent = String(n);
+    const noun = count.parentElement.querySelector('[data-count-noun]');
+    if (noun) noun.textContent = n === 1 ? 'event' : 'events';
   };
   $$('[data-count]').forEach(countShown);
 

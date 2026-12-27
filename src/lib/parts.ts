@@ -32,6 +32,8 @@ async function fillParts(href: string): Promise<Element[]> {
 /**
  * A press on a simulator's button before that simulator has started (its case's data still on
  * the way) is not lost: the case loads, and the press is made again once the simulator is up.
+ * If the case can't be loaded, the simulator says so where its clock is, and to screen readers;
+ * the browser keeps a failed script import, so only a reload can fix it.
  * `isStarted` says whether a [data-sim] element has its simulator yet.
  */
 export function pressWhenStarted(isStarted: (sim: HTMLElement) => boolean, ensureCase: (caseId: string) => Promise<void>) {
@@ -40,7 +42,15 @@ export function pressWhenStarted(isStarted: (sim: HTMLElement) => boolean, ensur
     const sim = btn?.closest<HTMLElement>('[data-sim]');
     const caseId = sim?.dataset.case;
     if (!btn || !sim || !caseId || isStarted(sim)) return;
-    void ensureCase(caseId).then(() => isStarted(sim) && btn.click());
+    const fail = () => {
+      if (isStarted(sim)) return;
+      const msg = 'This demo didn’t load. Check your connection, then reload the page.';
+      const a = sim.querySelector('[data-announce]');
+      if (a) a.textContent = msg;
+      const el = sim.querySelector('[data-elapsed]');
+      if (el) el.textContent = msg;
+    };
+    void ensureCase(caseId).then(() => (isStarted(sim) ? btn.click() : fail()), fail);
   });
 }
 

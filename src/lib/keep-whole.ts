@@ -28,13 +28,14 @@ const KEEP_TOGETHER = ['a dog walk tracker', '$99 websites', 'Video Production']
  * A case-study title as shown in a heading or on a card. A phrase compound stays whole when the
  * title wraps ("fold-to-focus", not "fold-to- / focus"); a two-part one like "community-space" may
  * still break at its hyphen, which keeps long titles narrow on phones. The phrases above keep
- * their spaces too.
+ * their spaces too, and an article after a colon stays with the word after it ("Clam: / a
+ * fold-to-focus app", not "Clam: a / fold-to-focus app").
  */
 export const displayTitle = (title: string) =>
   KEEP_TOGETHER.reduce(
     (t, phrase) => t.replace(phrase, phrase.replaceAll(' ', '\u00a0')),
     title.replace(/\w+(?:-\w+){2,}/g, (w) => w.replaceAll('-', '\u2011')),
-  );
+  ).replace(/: (an?|the) /g, ': $1\u00a0');
 
 /** A short title that wraps keeps its last two words together: "Grilled / chicken souvlaki", not "Grilled chicken / souvlaki". */
 export const tieLast = (s: string) => s.replace(/ (?=\S+$)/, '\u00a0');

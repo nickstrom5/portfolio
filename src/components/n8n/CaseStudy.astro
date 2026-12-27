@@ -74,9 +74,8 @@ const names = workflowNames(study);
       <p class="lede">Fill it in as a customer would, press {demo.submitLabel}, then watch {feedsName} run on your answers. Nothing is sent or stored.</p>
       {inFull(index) ? <DemoForm caseId={b.id} demo={demo} feedsName={feedsName} triggerType={triggerType} /> : <Part id={`${b.id}/demo`} what="the form" />}
       <div class="gx-landing-notes">
-        <p class="gx-notes-plain">How the form reaches n8n, and the settings that matter.</p>
         <details class="gx-notes-more">
-          <summary>How it is set up <span class="g-count">({demo.notes.length} notes for builders)</span></summary>
+          <summary>How the form reaches n8n <span class="g-count">({demo.notes.length} notes for builders)</span></summary>
           <ul class="gx-note-grid">
             {demo.notes.map((n) => <li><strong>{n.title}</strong><span>{n.body}</span></li>)}
           </ul>

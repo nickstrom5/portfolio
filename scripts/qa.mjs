@@ -24,6 +24,7 @@
  * PLAYWRIGHT_MODULE pointing at an existing install.
  */
 import http from 'node:http';
+import { createHash } from 'node:crypto';
 import { createReadStream, existsSync, readFileSync, statSync, readdirSync } from 'node:fs';
 import { join, extname } from 'node:path';
 import sharp from 'sharp';
@@ -75,10 +76,35 @@ const browser = await chromium.launch();
 
 // SEO checks from the HTML (fast, no browser).
 const sitemap = readFileSync(join(dist, 'sitemap-0.xml'), 'utf8');
+// The hashes of the two theme scripts, read from astro.config.mjs so they are kept in one place.
+const themeHashes = new Set([...readFileSync(new URL('../astro.config.mjs', import.meta.url), 'utf8').matchAll(/'(sha256-[A-Za-z0-9+\/=]+)'/g)].map((m) => m[1]));
 for (const p of pages) {
   // Concept sites (public/demos/, built by `npm run demos`) are fictional client sites, not
-  // portfolio pages: noindex, own fonts, no CSP or Person JSON-LD. They still get every browser check.
-  if (p.startsWith('/demos/')) continue;
+  // portfolio pages: noindex, own fonts, no Person JSON-LD. They carry their own policy (head() in
+  // scripts/demos/shared.mjs), which has to come before any script or stylesheet to govern it.
+  // They still get every browser check.
+  if (p.startsWith('/demos/')) {
+    const h = readFileSync(join(dist, p, 'index.html'), 'utf8');
+    const at = h.indexOf('http-equiv="content-security-policy"');
+    if (at < 0) findings.push(`${p}: no Content-Security-Policy meta`);
+    else {
+      if (/<script|<style|<link[^>]+stylesheet/.test(h.slice(0, at))) findings.push(`${p}: a script or stylesheet comes before the CSP meta`);
+      // A policy that is present but emptied or loosened would pass the two checks above, so the
+      // two directives that make it worth having are read back: nothing by default, scripts from
+      // this site only.
+      // Read as a browser reads it: names in any case, split on ASCII white space only (a
+      // no-break space is not a separator), the first of a repeated name wins. script-src-elem
+      // and script-src-attr would override script-src, so neither may appear.
+      const policy = (h.slice(at).match(/content="([^"]*)"/) || [])[1] || '';
+      const directives = new Map();
+      for (const [name, ...values] of policy.split(';').map((d) => d.split(/[ \t\n\f\r]+/).filter(Boolean))) {
+        if (name && !directives.has(name.toLowerCase())) directives.set(name.toLowerCase(), values.join(' '));
+      }
+      if (directives.get('default-src') !== "'none'" || directives.get('script-src') !== "'self'" || directives.has('script-src-elem') || directives.has('script-src-attr'))
+        findings.push(`${p}: the CSP meta must keep default-src 'none' and script-src 'self', with no script-src-elem or script-src-attr`);
+    }
+    continue;
+  }
   const html = readFileSync(join(dist, p, 'index.html'), 'utf8');
   const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || '';
   const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
@@ -115,11 +141,14 @@ for (const p of pages) {
   if (!noindex && !/"@id":"[^"]*\/#person"/.test(html)) findings.push(`${p}: indexable page without Person JSON-LD`);
   // A <meta> CSP only governs what comes after it. The theme script runs earlier on
   // purpose (no flash of the wrong theme); any other script before the policy fails.
+  // The browser does not check a script that comes before the policy, so an edited theme
+  // script would run without a word. This is the guard: each early script has to hash to
+  // one of the two theme-script hashes in astro.config.mjs.
   const cspAt = html.indexOf('http-equiv="content-security-policy"');
   if (cspAt < 0) findings.push(`${p}: no Content-Security-Policy meta`);
   else {
     const early = [...html.slice(0, cspAt).matchAll(/<script(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g)];
-    if (early.some((m) => !/localStorage\.getItem\('theme'\)/.test(m[1]))) findings.push(`${p}: executable <script> before the CSP meta`);
+    if (early.some((m) => !themeHashes.has('sha256-' + createHash('sha256').update(m[1]).digest('base64')))) findings.push(`${p}: a <script> before the CSP meta is not one of the two theme scripts hashed in astro.config.mjs (if you edited a theme script, recompute its hash there)`);
   }
 }
 for (const asset of ['/robots.txt', '/sitemap-index.xml', '/og.png', '/favicon.svg', '/favicon-96x96.png', '/apple-touch-icon.png', '/nick-soderstrom.jpg', '/Nick-Soderstrom-Resume.pdf', '/CNAME']) {
@@ -153,7 +182,7 @@ for (const u of unlisted) {
 }
 
 // No image in the repo may keep EXIF/XMP/IPTC metadata (phone photos carry GPS); same
-// check as the prebuild step and the pre-commit hook.
+// check as the prebuild step. The pre-commit hook runs it on the staged copies.
 const { findPhotoMetadata } = await import('./check-photo-metadata.mjs');
 findings.push(...(await findPhotoMetadata()));
 
@@ -189,7 +218,10 @@ for (const [vpName, width, height] of viewports) {
     const page = await ctx.newPage();
     const errs = [];
     page.on('pageerror', (e) => errs.push('pageerror: ' + e.message));
-    page.on('console', (m) => { if (m.type() === 'error' && !/CERT|fonts\.g|ERR_NAME_NOT_RESOLVED|ERR_INTERNET/.test(m.text())) errs.push('console: ' + m.text()); });
+    // Network trouble reaching the font hosts is not a finding (QA may run offline). A refusal by the
+    // Content-Security-Policy always is, even one that names a font host: a wrong font source in a
+    // policy would otherwise leave a page in fallback fonts while QA stays clean.
+    page.on('console', (m) => { const t = m.text(); if (m.type() === 'error' && (/Content Security Policy/i.test(t) || !/CERT|fonts\.g|ERR_NAME_NOT_RESOLVED|ERR_INTERNET/.test(t))) errs.push('console: ' + t); });
     for (const p of pages) {
       errs.length = 0;
       const resp = await page.goto(base + p, { waitUntil: 'load' });
