@@ -31,9 +31,14 @@ export default function OpenGraphImage() {
           <div style={{ fontSize: 22, color: "#737a87", marginLeft: 8 }}>GTM engineering</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <div style={{ display: "flex", gap: 22, fontSize: 92, fontWeight: 700, letterSpacing: -4, lineHeight: 1 }}>
-            <span>GTM systems that</span>
-            <span style={{ color: "#ff8a4d" }}>compound.</span>
+          <div style={{ display: "flex", flexDirection: "column", fontSize: 92, fontWeight: 700, letterSpacing: -4, lineHeight: 1 }}>
+            <span>GTM systems</span>
+            {/* Two lines, like the site's hero: on one line the headline needs more than the
+                1056 px inside the padding. white-space: pre keeps the space after "that". */}
+            <div style={{ display: "flex" }}>
+              <span style={{ whiteSpace: "pre" }}>that </span>
+              <span style={{ color: "#ff8a4d" }}>compound.</span>
+            </div>
           </div>
           <div style={{ fontSize: 30, color: "#aab0bb", maxWidth: 980, lineHeight: 1.3 }}>
             Enrichment → scoring → routing → signals → reporting. Working demos, not decks.
