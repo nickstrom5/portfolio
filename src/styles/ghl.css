@@ -340,6 +340,9 @@
   font-size: 0.86rem;
   line-height: 1.45;
   color: var(--text-muted);
+  /* A merge field such as {{contact.service_needed}} is one long word: on a 320px phone it is
+     wider than the step card, so let it break rather than run past the card's edge. */
+  overflow-wrap: break-word;
 }
 .g-msg {
   margin: 0.5rem 0 0;
