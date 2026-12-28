@@ -22,7 +22,7 @@ const full = await Promise.all(shots.map((s) => getImage({ src: s.image, format:
       <li>
         <figure class="a-shot">
           <button type="button" class="a-shot-open" data-shot={full[i].src} data-shot-alt={s.alt} data-shot-caption={s.caption} aria-label={`Enlarge: ${s.caption}`}>
-            <Picture src={s.image} alt={s.alt} widths={[400, 640, 960]} sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 960px) 45vw, 360px" formats={['avif', 'webp']} loading="lazy" decoding="async" />
+            <Picture src={s.image} alt={s.alt} widths={[400, 640, 960]} sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 960px) 45vw, 360px" formats={['avif']} fallbackFormat="webp" loading="lazy" decoding="async" />
           </button>
           <figcaption>{s.caption}</figcaption>
         </figure>

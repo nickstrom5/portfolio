@@ -7,6 +7,8 @@
  * still arrive in turn, without the movement.
  * All three panels share one grid cell, so the box is as tall as the tallest from the start
  * and nothing below it moves while a run plays or a tab changes.
+ * The box is marked data-nosnippet: the runs are sample requests, and a search result should
+ * not quote one as what the page is about.
  */
 import { homeRuns } from '@/lib/home-runs';
 import { url } from '@/lib/url';
@@ -14,14 +16,14 @@ import { url } from '@/lib/url';
 const runs = homeRuns();
 ---
 
-<div class="run" data-run>
+<div class="run" data-run data-nosnippet>
   <div class="run-bar">
     <div class="run-tabs" role="tablist" aria-label="What arrives">
       {runs.map((r, i) => (
         <button type="button" role="tab" id={`run-tab-${r.id}`} aria-controls={`run-panel-${r.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-run-tab={r.id} aria-label={r.tab}><span class="tab-long">{r.tab}</span><span class="tab-short">{r.tabShort}</span></button>
       ))}
     </div>
-    <button type="button" class="run-replay" data-run-replay aria-label="Play it again">
+    <button type="button" class="run-replay" data-run-replay>
       <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2v3h-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
       <span>Replay</span>
     </button>
@@ -100,7 +102,10 @@ const runs = homeRuns();
             stop();
             next();
           },
-          { rootMargin: `0px 0px -${EDGE}px 0px` },
+          // The tall top margin counts a step that is already above the screen as reached, as
+          // onScreen() does. A jump past it (keyboard focus with reduced motion) would otherwise
+          // never fire this, and the box would stay empty.
+          { rootMargin: `100000px 0px -${EDGE}px 0px` },
         );
         waiting.observe(el);
       };

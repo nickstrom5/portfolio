@@ -22,7 +22,7 @@ const howMany = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'e
       <span class="eyebrow">Automation examples</span>
       <h1>Built in the tools you already use.</h1>
       <p class="lede">
-        Sample businesses set up end to end in {list}, the tools many teams run on, with the automations a real client asks for: new leads answered, requests sent to the right person, follow‑ups done on time. The companies are made up; the setups are real and work the way they would for a client. Pick a tool to see what I built. My client work is on <a href={url('/clients')}>Work</a>.
+        Sample businesses set up end to end in {list}, the tools many teams run on, with the automations a real client asks for: new leads answered, requests sent to the right person, follow‑ups done on time. The companies are made up; the setups are real and work the way they would for a client. Pick a tool to see what I built. For client projects, see <a href={url('/clients')}>Work</a>.
       </p>
 
       <div class="tiles" role="group" aria-label="Platforms">
@@ -102,6 +102,18 @@ const howMany = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'e
       const id = t.dataset.platform!;
       history.replaceState(null, '', `#${id}`);
       show(id, true);
+      // Focus follows the page down to the panel, so the next Tab goes into it, not back up to
+      // the tiles. Only on a press of a tile, not when the page opens at a hash.
+      const s = document.getElementById(id);
+      if (s) {
+        s.tabIndex = -1;
+        s.focus({ preventScroll: true });
+        // Focusable only until focus leaves it or it is pressed: left focusable, a click on its
+        // text would focus the panel again and the next Tab would jump back up to its first link.
+        const release = () => s.removeAttribute('tabindex');
+        s.addEventListener('blur', release, { once: true });
+        s.addEventListener('pointerdown', release, { once: true });
+      }
     }),
   );
 
@@ -190,6 +202,15 @@ const howMany = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'e
   .panel {
     /* html scroll-padding-top clears the sticky nav. */
     scroll-margin-top: 0;
+  }
+  /* A tile press moves focus here so the keyboard carries on from the panel; a ring around the
+     whole section would say nothing. */
+  .panel:focus {
+    outline: none;
+  }
+  /* A link half below the window when Tab reaches it: keep its focus ring clear of the edge. */
+  .panel a {
+    scroll-margin-block: 1rem;
   }
   .panel h2 {
     margin-top: 0.4rem;

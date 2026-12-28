@@ -10,7 +10,7 @@ interface Props {
 }
 const { zap: z, caseId } = Astro.props;
 const uid = `${caseId}-${z.id}`;
-const empty = 'Pick a test event above, then press Run Zap. Each line is one step, with the time it ran and whether it used a task; open In your apps to see what it created or changed. Emails, Slack messages and texts are shown as they would arrive.';
+const empty = 'Pick a test event above, then press Run Zap. Each line is one step, with the time it ran and whether it used a task; open “In your apps” to see what it created or changed. Emails, Slack messages and texts are shown as they would arrive.';
 ---
 
 <div class="g-sim" data-sim={z.id} data-case={caseId} data-empty={empty}>

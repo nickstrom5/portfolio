@@ -34,7 +34,7 @@ const primaryImageOfPage = `${site.url}${site.photo}`;
 // Last change to the profile, from git (same sources as the sitemap's lastmod for /about/).
 let dateModified: string | undefined;
 try {
-  dateModified = execFileSync('git', ['log', '-1', '--format=%cI', '--', 'src/pages/about.astro', 'src/data/site.ts', 'src/data/personal.json'], { encoding: 'utf8' }).trim() || undefined;
+  dateModified = execFileSync('git', ['log', '-1', '--format=%cI', '--', 'src/pages/about.astro', 'src/data/site.ts', 'src/data/personal.json', 'src/data/credentials.ts'], { encoding: 'utf8' }).trim() || undefined;
 } catch {}
 ---
 

@@ -27,7 +27,7 @@ export const business: Business = {
   ],
   handoff: {
     'quote-request': 'Form sent → priced reply, lead logged, office told',
-    'job-done': 'Job marked Done → invoice sent, review asked two days later',
+    'job-done': 'Marked Done → invoice\u00a0sent, review asked two days later',
     'visit-reminder': 'Day before a visit → a reminder text to the client',
   },
   tint: { light: '#b4541a', dark: '#ffb27a' },

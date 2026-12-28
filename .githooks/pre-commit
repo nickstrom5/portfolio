@@ -1,5 +1,7 @@
 #!/bin/sh
-# Blocks a commit while any image in the repo still carries photo metadata
-# (EXIF/XMP/IPTC, which can include GPS). Turned on by `npm install`/`npm ci`
-# (the "prepare" script sets core.hooksPath to .githooks).
-exec node scripts/check-photo-metadata.mjs
+# Blocks a commit while any image staged for it still carries photo metadata
+# (EXIF/XMP/IPTC, which can include GPS). It reads the staged copies, which are
+# what git commits, not the files on disk. The whole repo is checked before
+# every build (npm "prebuild"). Turned on by `npm install`/`npm ci` (the
+# "prepare" script sets core.hooksPath to .githooks).
+exec node scripts/check-photo-metadata.mjs --staged

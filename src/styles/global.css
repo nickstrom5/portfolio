@@ -313,6 +313,13 @@ p {
 .row-co {
   color: var(--text-muted);
 }
+/* On phones the company always goes under the role, so a short pair ("Project Manager  Symplicity")
+   does not sit on one line while the longer rows stack. */
+@media (max-width: 519px) {
+  .row-co {
+    flex-basis: 100%;
+  }
+}
 .row-what strong,
 .row-co {
   text-wrap: balance;

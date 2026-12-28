@@ -194,6 +194,16 @@ const linkedinLive = !site.links.linkedin.includes('REPLACE');
   .channels .seg {
     display: inline-block;
   }
+  /* Beside the form the intro column is too narrow for the four facts on one line, and they
+     wrapped three and one. Two rows of two instead, in aligned columns. Auto columns, not
+     max-content, so the facts can still wrap inside a narrow column. Phones keep the flex row. */
+  @media (min-width: 801px) {
+    .intro :global(.proof) {
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: start;
+    }
+  }
   .form {
     position: relative;
     display: grid;

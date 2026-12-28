@@ -13,7 +13,7 @@ import { url } from '@/lib/url';
 import { shareCard } from '@/lib/share-card';
 import { showcaseAsset } from '@/lib/showcase-images';
 import { categoryLabel } from '@/lib/categories';
-import { displayTitle, keepParens, tieLast } from '@/lib/keep-whole';
+import { displayTitle, dotParts, tieLast } from '@/lib/keep-whole';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects', ({ data }) => !data.hidden);
@@ -28,8 +28,9 @@ const { Content } = await render(project);
 const d = project.data;
 const quotes = testimonials.filter((t) => 'slug' in t && t.slug === project.id);
 const coverAlt = `Screenshot of ${d.shortTitle ?? d.title}`;
-// Link previews want 1200×630: the top of the cover screenshot, cropped to fit. Never read .src or
-// .width on the asset itself, or Astro also publishes the untouched original (.clone is safe).
+// Link previews want 1200×630: the top of the cover screenshot, cropped to fit. Never read .src on
+// the asset itself, or Astro also publishes the untouched original. Reading its size is safe
+// (.clone was the untracked copy in older Astro versions).
 const coverAsset = d.cover ? showcaseAsset(d.cover) : undefined;
 if (d.cover && !coverAsset) throw new Error(`${project.id}: cover ${d.cover} is not in src/assets/showcase/`);
 const coverSize = coverAsset && ((coverAsset as ImageMetadata & { clone?: ImageMetadata }).clone ?? coverAsset);
@@ -49,6 +50,9 @@ const i = peers.findIndex((p) => p.id === project.id);
 const related = [...peers.slice(i + 1), ...peers.slice(0, i)].slice(0, 2);
 const relatedHeading = d.featured ? 'Other long-term roles' : alone ? 'More client work' : `More ${categoryLabel(d.category).toLowerCase()} work`;
 const heading = displayTitle(d.title);
+// The summary uses non-breaking hyphens and spaces to control line breaks. A JSON value never
+// wraps, so the structured data gets the plain characters a parser expects (as in Base.astro).
+const plain = (s: string) => s.replaceAll('\u2011', '-').replaceAll('\u00a0', ' ');
 
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const iso = (dt: Date) => dt.toISOString().slice(0, 10);
@@ -98,7 +102,7 @@ const links = [
       '@type': 'Article',
       '@id': `${pageUrl}#article`,
       headline: d.title,
-      description: d.summary,
+      description: plain(d.summary),
       url: pageUrl,
       image: [new URL(shareImage ?? shareCard(Astro.url.pathname), Astro.site).href],
       inLanguage: 'en-US',
@@ -131,7 +135,7 @@ const links = [
               {d.links.live && d.source !== 'personal' ? (
                 <a class="client-link" href={d.links.live} target="_blank" rel="noopener">{d.client} <span aria-hidden="true">↗</span></a>
               ) : (
-                keepParens(d.client)
+                d.client.split(/ (?=\()/).map((part, i) => <>{i > 0 && ' '}<span class="part">{part}</span></>)
               )}
             </dd>
             <dt>Engagement</dt>
@@ -139,7 +143,7 @@ const links = [
             {d.dates && (
               <>
                 <dt>Dates</dt>
-                <dd>{d.dates}</dd>
+                <dd>{dotParts(d.dates).map((part, i) => <>{i > 0 && ' '}<span class="part">{part}</span></>)}</dd>
               </>
             )}
             {platforms.length > 0 && (
@@ -243,7 +247,7 @@ const links = [
   dt:first-child {
     margin-top: 0;
   }
-  /* "PM from / Mar 2023", not "PM from Mar / 2023". */
+  /* No word alone on a value's last line. */
   dd {
     margin: 0.2rem 0 0;
     text-wrap: pretty;
@@ -252,10 +256,27 @@ const links = [
   dt:first-child + dd {
     text-wrap: balance;
   }
+  /* A value in parts breaks between them, not inside one: "AI productivity startup / (San Francisco
+     Bay Area)", not "AI productivity / startup (…)"; "Late 2020 – 2024 · / PM from Mar 2023", not
+     "… · PM from / Mar 2023". A part wraps inside itself only when it is wider than its line. */
+  .part {
+    display: inline-block;
+  }
+  /* Two links sit side by side, each with a touch-size target that adds no height to the row. The
+     larger area is a pseudo-element, not padding, so the keyboard focus ring stays on the text and
+     does not run through the "Links" label above. */
   .links {
     display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.75rem;
+  }
+  .links a {
+    position: relative;
+  }
+  .links a::after {
+    content: '';
+    position: absolute;
+    inset: -0.6rem 0;
   }
   /* On a 320 px phone: "Talk about a / project like this", not "… like / this". */
   .full {

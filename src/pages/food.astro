@@ -9,7 +9,7 @@
  * the full-size view steps through both, which is how a phone reaches it.
  */
 import type { ImageMetadata } from 'astro';
-import { Image, getImage } from 'astro:assets';
+import { Picture, getImage } from 'astro:assets';
 import Base from '@/layouts/Base.astro';
 import food from '@/data/food.json';
 import { tieLast } from '@/lib/keep-whole';
@@ -33,7 +33,14 @@ for (const [file, e] of Object.entries(entries)) {
   seconds.add(e.hover.file);
 }
 
-const large = async (img: ImageMetadata) => (await getImage({ src: img, width: 1600, format: 'webp' })).src;
+// The full-size file is the photo's own width, 1600px at most. A file's name is a hash of the size
+// asked for and Astro never enlarges, so asking for 1600px of a 1440px photo wrote the same bytes
+// a second time under another name. The tile's fallback src asks for this width too (below), so
+// both name one file. Reading the size does not publish the original; only reading .src does.
+// (.clone was the untracked copy in older Astro versions; here it is absent and the image is used.)
+const size = (img: ImageMetadata) => (img as ImageMetadata & { clone?: ImageMetadata }).clone ?? img;
+const fullWidth = (img: ImageMetadata) => Math.min(size(img).width, 1600);
+const large = async (img: ImageMetadata) => (await getImage({ src: img, width: fullWidth(img), format: 'webp' })).src;
 
 const photos = await Promise.all(
   [...byFile].filter(([file]) => !seconds.has(file)).map(async ([file, img]) => {
@@ -44,9 +51,9 @@ const photos = await Promise.all(
     const words = (m ? m[2] : file.replace(/\.[a-z]+$/i, '')).replace(/-\d+$/, '').replace(/-/g, ' ');
     const e = entries[file] ?? {};
     const title = e.title ?? words.charAt(0).toUpperCase() + words.slice(1);
-    // Never read .width/.src etc. on the imported image here: any property read makes Astro
-    // also publish the untouched original (with whatever metadata it has). getImage does not
-    // enlarge, so a fixed width is safe for small photos.
+    // Never read .src on the imported image here: that makes Astro also publish the untouched
+    // original (with whatever metadata it has). Reading its size is safe, which is all fullWidth
+    // does; getImage does not enlarge, so a small photo keeps its own width.
     const h = e.hover;
     const second = h && { img: byFile.get(h.file)!, full: await large(byFile.get(h.file)!), alt: h.alt ?? `${title}, second photo`, caption: h.caption ?? title };
     return { file, date, title, note: e.note ?? '', alt: e.alt ?? title, img, full: await large(img), second, crop: e.crop };
@@ -78,10 +85,16 @@ const preview = photos[0]
           {photos.map((p, i) => (
             <li>
               <a href={p.full} class:list={[p.crop && `crop-${p.crop}`]} data-full data-caption={p.note ? `${p.title}. ${p.note}` : p.title} data-second={p.second?.full} data-second-caption={p.second?.caption}>
-                <Image src={p.img} alt={p.alt} widths={[320, 640]} sizes="(max-width: 640px) 50vw, 300px" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
+                {/* Tiles are AVIF at two widths with a WebP img behind it. No JPEG is written, and the img's
+                    src is the same file the link opens full size. Two widths, not three: a 480 file is
+                    what a 2x phone would pick, and it shows softer crumb and texture than the 640 file.
+                    The sizes hint: under 368px the grid is one column, so a tile is the screen less its
+                    margins. Above that it asks for half the screen up to 640px and 300px beyond, which is
+                    at least what a tile shows at every wider width. */}
+                <Picture src={p.img} alt={p.alt} formats={['avif']} fallbackFormat="webp" widths={[320, 640]} width={fullWidth(p.img)} sizes="(max-width: 367px) calc(100vw - 2rem), (max-width: 640px) 50vw, 300px" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" />
                 {p.second && (
                   <>
-                    <Image class="second" src={p.second.img} alt={p.second.alt} widths={[320, 640]} sizes="(max-width: 640px) 50vw, 300px" loading="lazy" decoding="async" />
+                    <Picture class="second" src={p.second.img} alt={p.second.alt} formats={['avif']} fallbackFormat="webp" widths={[320, 640]} width={fullWidth(p.second.img)} sizes="(max-width: 367px) calc(100vw - 2rem), (max-width: 640px) 50vw, 300px" loading="lazy" decoding="async" />
                     <span class="pair" aria-hidden="true">
                       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2.5" /><path d="M16 4.5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h.5" /></svg>
                     </span>
@@ -128,11 +141,24 @@ const preview = photos[0]
     current = (i + slides.length) % slides.length;
     const { href, caption, thumb } = slides[current];
     img.removeAttribute('src'); // never paint the previous photo under the new caption
+    img.removeAttribute('style'); // nor its tile, when this slide's own tile has not loaded yet
     if (thumb) {
-      // Reserve the photo's box while it loads.
-      img.setAttribute('width', thumb.getAttribute('width') ?? '');
-      img.setAttribute('height', thumb.getAttribute('height') ?? '');
+      // Hold the photo's box while it loads. The width and height attributes alone cannot (the CSS
+      // sizes are auto and a photo that has not arrived has no size), so the box is set here: the
+      // photo's shape, at the size the CSS below will give it (the same limits as .lightbox and
+      // .lightbox img), with the tile's photo showing in it until the full one arrives.
+      const w = thumb.getAttribute('width') ?? '';
+      const h = thumb.getAttribute('height') ?? '';
+      img.setAttribute('width', w);
+      img.setAttribute('height', h);
+      if (w && h) {
+        img.style.aspectRatio = `${w} / ${h}`;
+        img.style.width = `min(${w}px, 96vw, 1100px, calc((94vh - 3.5rem) * ${w} / ${h}))`;
+        if (thumb.currentSrc) img.style.background = `center / cover url("${thumb.currentSrc}")`;
+      }
     }
+    // Once the photo is in, the stylesheet sizes it again.
+    img.onload = () => img.removeAttribute('style');
     img.src = href;
     img.alt = thumb?.alt ?? '';
     cap.textContent = caption;
@@ -277,7 +303,8 @@ const preview = photos[0]
     border-radius: inherit;
     overflow: hidden;
   }
-  /* Natural size, never enlarged: a small photo stays sharp, centered on the dark dialog. */
+  /* Natural size, never enlarged: a small photo stays sharp, centered on the dark dialog.
+     show() in the script repeats these limits for the box it holds while a photo loads. */
   .lightbox img {
     display: block;
     width: auto;

@@ -44,6 +44,10 @@ const {
   breadcrumbs,
 } = Astro.props;
 
+// Page text uses non-breaking hyphens and spaces to control line breaks. A meta tag or a JSON
+// value never wraps, so there they are swapped for the plain characters a parser expects.
+const plain = (s: string) => s.replaceAll('\u2011', '-').replaceAll('\u00a0', ' ');
+
 // A page may pass a full title that already names Nick; otherwise the name is appended.
 const fullTitle = title ? (title.includes(site.name) ? title : `${title} · ${site.name}`) : `${site.name} · ${site.role}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -63,7 +67,7 @@ const graph = [
     '@id': `${canonical.href}#webpage`,
     url: canonical.href,
     name: fullTitle,
-    description,
+    description: plain(description),
     isPartOf: { '@id': ids.website },
     about: { '@id': ids.person },
     inLanguage: 'en-US',
@@ -95,7 +99,7 @@ const graph = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={plain(description)} />
     <meta name="author" content={site.name} />
     <link rel="canonical" href={canonical} />
     {noindex ? <meta name="robots" content="noindex, nofollow, noimageindex" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
@@ -111,7 +115,7 @@ const graph = [
     <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={plain(description)} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     {ogSize && <meta property="og:image:width" content={String(ogSize.width)} />}
@@ -119,7 +123,7 @@ const graph = [
     <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={plain(description)} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={ogAlt} />
 

@@ -72,7 +72,7 @@ const builds = showcase.flatMap((p) => (buildShots[p.id] ? [{ id: p.id, name: p.
       <figure class="pull">
         <blockquote>“{pullText}”</blockquote>
         <figcaption>
-          <span><strong>{pull.contract}</strong> · {pull.hours && `${pull.hours.toLocaleString()} hours`} · {pull.period} · via {pull.source}</span>
+          <span><strong>{pull.contract}</strong><span class="sep">&nbsp;·&nbsp;</span><span class="facts">{pull.hours && <>{pull.hours.toLocaleString()}&nbsp;hours · </>}{pull.period} · via {pull.source}</span></span>
           <a href={url('/clients')}>More clients and reviews →</a>
         </figcaption>
       </figure>
@@ -307,10 +307,28 @@ const builds = showcase.flatMap((p) => (buildShots[p.id] ? [{ id: p.id, name: p.
     margin-top: 1.1rem;
     font-size: 0.9rem;
     color: var(--text-muted);
+    /* A contract name too long for a narrow phone splits evenly, not with one word left over. */
+    text-wrap: balance;
   }
   .pull figcaption strong {
     color: var(--text);
     font-weight: 600;
+  }
+  /* The contract name, then hours, year and source: one line where they fit, the facts on their
+     own line on a phone so no line ends or starts with a separator dot. 544px is where the line
+     first fits; below it the dot is hidden and the link stays under the caption. The dot is text,
+     not CSS content, so the line copies and reads as "company · 791 hours". */
+  .pull .sep {
+    display: none;
+  }
+  .pull .facts {
+    display: block;
+  }
+  @media (min-width: 544px) {
+    .pull .sep,
+    .pull .facts {
+      display: inline;
+    }
   }
   .pull figcaption a {
     font-weight: 600;

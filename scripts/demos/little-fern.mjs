@@ -48,13 +48,14 @@ const programs = [
   { key: 'party', name: 'Celebrations', age: 'Any age', short: 'The whole studio to yourselves for two hours, styled simply and set up before you arrive.', long: 'The whole studio to yourselves for two hours on a Saturday afternoon or any Sunday. We style it simply, set it up before you arrive and tidy it after.', facts: ['2 hours', 'Up to 12 children', 'From $350'] },
 ];
 
+// [time, program, ages] for each day. The ages are worded as on the program cards (`programs` above), so the two do not disagree.
 const timetable = {
-  Mon: [['9:00am', 'Open Play', 'All ages'], ['11:00am', 'Baby & Me', '0 to 12 months'], ['3:00pm', 'Open Play', 'All ages']],
-  Tue: [['9:00am', 'Little Makers', '2 to 5 years'], ['10:30am', 'Open Play', 'All ages'], ['3:00pm', 'Open Play', 'All ages']],
-  Wed: [['9:00am', 'Open Play', 'All ages'], ['11:00am', 'Baby & Me', '0 to 12 months'], ['3:30pm', 'Little Makers', '2 to 5 years']],
-  Thu: [['9:00am', 'Open Play', 'All ages'], ['10:45am', 'Little Makers', '2 to 5 years'], ['3:00pm', 'Open Play', 'All ages']],
-  Fri: [['9:00am', 'Forest Fridays', '3 to 6 years'], ['9:30am', 'Open Play', 'All ages'], ['2:00pm', 'Open Play', 'All ages']],
-  Sat: [['9:00am', 'Open Play', 'All ages'], ['10:45am', 'Open Play', 'All ages'], ['1:00pm', 'Celebrations', 'Private bookings']],
+  Mon: [['9:00am', 'Open Play', 'Birth to 6 years'], ['11:00am', 'Baby & Me', 'Birth to 12 months'], ['3:00pm', 'Open Play', 'Birth to 6 years']],
+  Tue: [['9:00am', 'Little Makers', '2 to 5 years'], ['10:30am', 'Open Play', 'Birth to 6 years'], ['3:00pm', 'Open Play', 'Birth to 6 years']],
+  Wed: [['9:00am', 'Open Play', 'Birth to 6 years'], ['11:00am', 'Baby & Me', 'Birth to 12 months'], ['3:30pm', 'Little Makers', '2 to 5 years']],
+  Thu: [['9:00am', 'Open Play', 'Birth to 6 years'], ['10:45am', 'Little Makers', '2 to 5 years'], ['3:00pm', 'Open Play', 'Birth to 6 years']],
+  Fri: [['9:00am', 'Forest Fridays', '3 to 6 years'], ['9:30am', 'Open Play', 'Birth to 6 years'], ['2:00pm', 'Open Play', 'Birth to 6 years']],
+  Sat: [['9:00am', 'Open Play', 'Birth to 6 years'], ['10:45am', 'Open Play', 'Birth to 6 years'], ['1:00pm', 'Celebrations', 'Private bookings']],
 };
 
 // [category, weekday (0 = Sunday), weeks ahead, name, text, details], soonest first on the day the
@@ -69,6 +70,9 @@ const events = [
 ]
   .map((e) => ({ e, when: eventDate(e[1], e[2]) }));
 const eventRow = ({ e: [cat, weekday, weeks, name, text, info], when, off }) => `<li data-cat="${cat}" data-when="${weekday},${weeks}"${off ? ' data-off' : ''}><p class="date"><small>${when.weekday}</small><span data-day>${when.day}</span><small data-month style="margin:4px 0 0">${when.month}</small></p><div><h3>${name}</h3><p>${text}</p><p class="info">${info}</p></div><a class="btn btn-line" href="${base}contact/">Save a place</a></li>`;
+// How many events are on, for the line under the events list. site.js counts again whenever a filter is picked,
+// and picks "event" or "events" the same way.
+const on = upcoming(events).filter((x) => !x.off).length;
 
 const cta = (title, text, label = 'Book a first visit') => `<section class="sec bg-forest cta"><div class="wrap"><div><h2>${title}</h2><p>${text}</p></div><a class="btn" href="${base}contact/">${label}</a></div></section>`;
 
@@ -107,7 +111,7 @@ const pages = [
 ${programs.map((p) => `<article class="feature"><div class="arch">${art[p.key]}</div><div><span class="tag">${p.age}</span><h2>${p.name}</h2><p>${p.long}</p><p class="facts">${p.facts.map((f) => `<span class="tag" style="background:var(--blush)">${f}</span>`).join('')}</p></div></article>`).join('')}
 </div></section>
 <section class="sec bg-paper" data-scope><div class="wrap"><div class="sec-head"><p class="eyebrow">Timetable</p><h2>This week at the playhouse</h2><p>Pick a day. Sessions open for booking seven days ahead, or fourteen for members.</p></div>
-<div class="tabs" data-tabs role="group" aria-label="Day of the week">${Object.keys(timetable).map((d, i) => `<button type="button" data-tab="${d}" aria-pressed="${i === 0}">${d}</button>`).join('')}</div>
+<div class="tabs days" data-tabs role="group" aria-label="Day of the week">${Object.keys(timetable).map((d, i) => `<button type="button" data-tab="${d}" aria-pressed="${i === 0}">${d}</button>`).join('')}</div>
 ${Object.entries(timetable).map(([d, rows], i) => `<ul class="rows" data-panel="${d}"${i ? ' hidden' : ''}>${rows.map(([t, n, a]) => `<li><span class="time">${t}</span><strong>${n}</strong><span>${a}</span></li>`).join('')}</ul>`).join('')}
 </div></section>
 ${cta('Not sure where to start?', 'Your first Open Play session is on us. Come and see how it feels.')}`,
@@ -149,8 +153,8 @@ ${cta('Start with a free session', 'Tell us your child’s age and a day that su
 <div class="sec-head"><h2>What’s coming up</h2></div>
 <div class="tabs" data-tabs role="group" aria-label="Filter events"><button type="button" data-tab="all" aria-pressed="true">All events</button><button type="button" data-tab="workshop" aria-pressed="false">Workshops</button><button type="button" data-tab="family" aria-pressed="false">Family</button><button type="button" data-tab="grownups" aria-pressed="false">For grown-⁠ups</button></div>
 <ul class="events">${upcoming(events).map(eventRow).join('')}</ul>
-<p class="count" aria-live="polite">Showing <span data-count>${upcoming(events).filter((x) => !x.off).length}</span> events over the next five weeks.</p></div></section>
-<section class="sec bg-sage"><div class="wrap grid g2" style="align-items:center"><div><p class="eyebrow">Host your own</p><h2>Borrow the studio</h2><p class="lead">Baby showers, playgroup meetups, a class of your own. The studio is free on Sundays and most evenings.</p><div class="btns"><a class="btn" href="${base}contact/">Ask about hiring</a></div></div>
+<p class="count" aria-live="polite">Showing <span data-count>${on}</span> <span data-count-noun>${on === 1 ? 'event' : 'events'}</span> over the next five weeks.</p></div></section>
+<section class="sec bg-sage"><div class="wrap grid g2" style="align-items:center"><div><p class="eyebrow">Host your own</p><h2>Borrow the studio</h2><p class="lead">Baby showers, playgroup meetups, a class of your own. The studio is for hire on Sundays and most evenings.</p><div class="btns"><a class="btn" href="${base}contact/">Ask about hiring</a></div></div>
 <ul class="ticks" style="font-size:1.1rem"><li>Room for 30 adults, or 12 children with their grown-⁠ups</li><li>Kitchenette, sound system and a projector</li><li>Step-free, with stroller parking inside</li></ul></div></section>`,
   },
   {

@@ -5,8 +5,8 @@ const shots = import.meta.glob<{ default: ImageMetadata }>('/src/assets/showcase
 /**
  * The screenshot in src/assets/showcase/ for a public-style path the data uses
  * ('/showcase/x.jpg', with or without the base), matched by file name.
- * Pass it to <Picture> or getImage; reading its .src or .width makes Astro
- * publish the untouched original as well.
+ * Pass it to <Picture> or getImage; reading its .src makes Astro publish the
+ * untouched original as well (reading its size does not).
  */
 export function showcaseAsset(path: string): ImageMetadata | undefined {
   return shots[`/src/assets/showcase/${path.split('/').pop()}`]?.default;

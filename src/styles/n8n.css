@@ -63,6 +63,47 @@
   color: var(--text-muted);
   background: var(--bg);
 }
+/* The workflow bar holds a folder, a name, two or three tags and the Published badge.
+   Left to wrap on their own they broke differently in every workflow (the badge alone
+   on a second line, or one tag stranded beside it). So every bar gets the same shape:
+   folder and name on line one, then an empty full-width item forces a break, and the
+   tags sit on line two with the badge at the right. :has(.n-tag) keeps this to the n8n
+   bar; the other tool pages have no tags and keep their single line. */
+.g-canvas-bar:has(.n-tag)::after {
+  content: '';
+  flex-basis: 100%;
+  height: 0;
+  order: 1;
+}
+.g-canvas-bar .n-tag {
+  order: 2;
+}
+.g-canvas-bar:has(.n-tag) .g-pub {
+  order: 3;
+}
+/* Phones (the two-line shape fits from 540px): folder and badge on line one, the name on
+   its own line, then the tags. Under 360px the folder and the badge do not both fit, so the
+   folder shortens with an ellipsis and the badge stays beside it; the name line below still
+   says which workflow it is. */
+@media (max-width: 539px) {
+  .g-canvas-bar:has(.n-tag)::after {
+    content: none;
+  }
+  .g-canvas-bar:has(.n-tag) .g-folder {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .g-canvas-bar:has(.n-tag) .g-pub {
+    order: 0;
+  }
+  .g-canvas-bar:has(.n-tag) .g-wfname {
+    order: 1;
+    flex-basis: 100%;
+  }
+}
 .n-chips {
   display: flex;
   flex-wrap: wrap;

@@ -87,8 +87,10 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
+/* Mixed toward the text color: the plain trigger color was just under 4.5:1 at this
+   size on a step that has not run. */
 .cu-when dt {
-  color: var(--g-trigger);
+  color: color-mix(in srgb, var(--g-trigger) 85%, var(--text));
 }
 .cu-if dt {
   color: var(--g-logic);
@@ -168,6 +170,13 @@
 }
 .cu-views {
   margin-top: 1rem;
+}
+
+/* Hand-off cards: the List name takes its own line under "N Automations" in every
+   card. Left inline, it wrapped in some cards and not in others, so rows came out
+   different heights. */
+.cu-j-list {
+  display: block;
 }
 
 /* The Workspace map: sidebar tree and Docs beside the Dashboard and Goals. */
@@ -250,8 +259,10 @@
   font-weight: 800;
   text-decoration: none;
 }
+/* The button blue, not --accent: in the dark theme --accent is pale and white text on
+   it was 2.67:1. */
 .cu-tree-proc:hover {
-  background: var(--accent);
+  background: var(--accent-btn);
   color: #fff;
 }
 .cu-side {
