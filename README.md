@@ -12,10 +12,8 @@ GitHub Actions on every push to `main`.
 | Path | What it is |
 | --- | --- |
 | `src/`, `public/` | The portfolio site |
-| `src/data/ghl/`, `src/lib/ghl/` | The [GoHighLevel case studies](#gohighlevel-case-studies-ghl): workflows with an in-browser simulator |
-| `src/data/n8n/`, `src/lib/n8n/` | The [n8n case studies](#n8n-case-studies-n8n): the same idea for n8n, with its own simulator |
-| `src/data/asana/`, `src/lib/asana/` | The [Asana case studies](#asana-case-studies-asana): projects, forms and automations with an in-browser simulator |
-| `scripts/` | Build-time checks and tools: QA audit, photo-metadata guard, résumé PDF, GHL, n8n and Asana scenario runners |
+| `src/data/<tool>/`, `src/lib/<tool>/` | The six tool pages (`ghl`, `zapier`, `n8n`, `clickup`, `asana`, `airtable`): sample businesses with an in-browser simulator. Notes below on [GoHighLevel](#gohighlevel-case-studies-ghl), [n8n](#n8n-case-studies-n8n) and [Asana](#asana-case-studies-asana) |
+| `scripts/` | Checks and tools: QA audit, photo-metadata guard, one check per tool page, share cards, résumé PDF, food photos, IndexNow, and `scripts/demos/`, which writes the concept sites in `public/demos/` |
 | `.githooks/` | Pre-commit hook that blocks photos still carrying metadata |
 | `.claude/agents/` | The read-only `site-auditor` agent ([below](#qa-and-seo-audit)) |
 | `signalrig/` | A separate Next.js app: the [SignalRig GTM showcase](#signalrig-gtm-engineering-showcase), deployed to Vercel |
@@ -35,14 +33,16 @@ npm run preview  # serves ./dist
 
 ## Where the content lives
 
-Everything visible is data. Nothing is hard-coded in the pages.
+Facts that repeat or change live in data files. The rest of each page's copy is in
+its own file in `src/pages/`.
 
 | What                     | File                              |
 | ------------------------ | --------------------------------- |
 | Name, tagline, links, hero stats, email | `src/data/site.ts`      |
-| Services                 | `src/data/services.ts`            |
+| Roles, dates, education  | `src/data/experience.ts` (home, Work, resume) |
+| Resume skill groups      | `src/data/services.ts`            |
 | Case studies             | `src/content/projects/*.md`       |
-| Mobile apps              | `src/data/apps.json`              |
+| Apps and AI projects     | `src/data/showcase.ts`            |
 | Client list              | `src/data/clients.json`           |
 | Testimonials             | `src/data/testimonials.json`      |
 | Skills list              | `src/pages/about.astro` (top of file) |
@@ -53,14 +53,15 @@ Everything visible is data. Nothing is hard-coded in the pages.
 1. **Case studies**: copy any file in `src/content/projects/` and rename it
    (the file name becomes the URL). The schema in `src/content.config.ts`
    validates the frontmatter, and a bad field fails the build with a clear
-   message. `featured: true` puts a case study on the home page.
-2. **Apps**: one object per app in `src/data/apps.json`. The App Store and Play
-   Store buttons appear once `appStore` / `playStore` are set. `projectSlug`
-   links an app to its case study.
+   message. `featured: true` moves a case study up on `/work/`, and its related
+   links then point to the other featured ones.
+2. **Apps and AI projects**: one entry per project in `src/data/showcase.ts`,
+   which lists every field. Screenshots go in `src/assets/showcase/`.
 3. **Testimonials**: `src/data/testimonials.json`, with `source` saying where
    each one came from.
-4. **Clients**: names and industries in `src/data/clients.json`. Logos are
-   optional.
+4. **Clients**: names, roles and industries in `src/data/clients.json`.
+   `featured: true` lists a client on `/clients/`, and the first six on the
+   home page.
 
 Any entry can carry `placeholder: true` to mark it as sample content. In
 `npm run dev` it shows a yellow **Sample** badge, which never appears in a
@@ -68,12 +69,10 @@ production build.
 
 ### Contact form
 
-The form posts to `site.contactEndpoint` in `src/data/site.ts`. It is empty by
-default, which makes the form open the visitor's email client instead. To get
-submissions in your inbox without a backend, create a free form at
-[Formspree](https://formspree.io) or [Basin](https://usebasin.com), paste the
-endpoint URL into `contactEndpoint`, and rebuild. The `_gotcha` honeypot field
-is already wired for Formspree's spam filter.
+The form posts to `site.contactEndpoint` in `src/data/site.ts`, a
+[Formspree](https://formspree.io) form. With that value empty, the form opens
+the visitor's email client instead. The `_gotcha` honeypot field is for
+Formspree's spam filter.
 
 With an endpoint set, a small script on `/contact/` sends the form in the
 background. Success goes to `/thanks/`. If Formspree is down or the visitor is
@@ -127,9 +126,9 @@ photo in by hand.
 
 A GitHub Actions workflow (`.github/workflows/deploy.yml`) builds and publishes
 to GitHub Pages on every push to `main`. Every pull request first runs
-`.github/workflows/ci.yml`: the build, the five case-study checks (`ghl:check`,
-`n8n:check`, `clickup:check`, `asana:check`, `airtable:check`) and the full
-browser QA (`npm run qa`).
+`.github/workflows/ci.yml`: the build, the six tool-page checks (`ghl:check`,
+`zapier:check`, `n8n:check`, `clickup:check`, `asana:check`, `airtable:check`)
+and the full browser QA (`npm run qa`).
 
 Pages is set to **Source: GitHub Actions**. To preview a fork at
 `https://<user>.github.io/portfolio/` before it has a custom domain, set the
@@ -139,8 +138,10 @@ repository variables `SITE_URL = https://<user>.github.io` and
 ## Custom domain
 
 The site is configured for `https://work-with-nick.com`, registered with
-Cloudflare Registrar. `src/data/site.ts`, `public/robots.txt` and
-`public/CNAME` all carry the domain; change all three if it ever moves.
+Cloudflare Registrar. If it ever moves, change `src/data/site.ts`,
+`public/robots.txt` and `public/CNAME` first; `git grep work-with-nick.com`
+finds the rest (the contact form's subject, the n8n export, the concept sites'
+credit line, `signalrig/` and `yetour/`).
 
 DNS lives in the Cloudflare dashboard (**work-with-nick.com → DNS → Records**).
 Add these, with the proxy toggle set to **DNS only** (grey cloud) so GitHub can
@@ -166,13 +167,18 @@ each of them handles the domain and certificate from their dashboard.
 ## QA and SEO audit
 
 `npm run build && npm run qa` checks every built page at phone, tablet and
-desktop widths in both themes: JavaScript errors, horizontal overflow,
-heading outline, alt text, form labels, tap targets, tiny text, internal
-links and anchors, plus an SEO audit (title and description length,
-canonical, robots, Open Graph image, JSON-LD validity, sitemap coverage) and
-the interactive flows (menu, theme toggle, work filters, Apps tiles, contact
-form). It exits non-zero with a findings list. Needs Playwright with
-Chromium, or `PLAYWRIGHT_MODULE` pointing at an existing install.
+desktop widths in both themes, and at ten more widths by resizing:
+JavaScript errors, horizontal overflow, heading outline, alt text, form
+labels, image `sizes` hints, tap targets, tiny text, internal links and
+anchors, plus an SEO audit (title and description length, canonical, robots,
+Open Graph image, JSON-LD validity, sitemap coverage) and the interactive
+flows (menu, theme toggle, work filters, Apps tiles, contact form, and the
+tool pages' forms, simulators and Back button). On the tool pages it opens
+every case and workflow, and fails if a list or table there starts to scroll
+sideways at 768px or 1280px. It exits non-zero with a findings list.
+Playwright comes with `npm install`; its browser is a separate download, once
+per machine (`npx playwright install chromium`). `PLAYWRIGHT_MODULE` can point
+at another install.
 A weekly routine runs this and reports.
 
 For the judgment calls the checks can't make, ask Claude Code to run the
@@ -234,17 +240,17 @@ not, the way a visitor's own run works.
 Deep links: `/ghl/#saas` opens a case, `/ghl/#saas-pql-alert` opens one
 of its workflows and `/ghl/#coaching-demo` jumps to a landing page. To
 attach proof of a live build (a Loom or screenshots of a real sub-account),
-add a `proof` array to that workflow's file. The page is linked from its
-AI Projects tile and the Work page, not from the nav or footer; to add it,
-put it in `footerNav` in `src/data/site.ts`.
+add a `proof` array to that workflow's file. The page is linked from the home
+page, `/case-studies/`, `/work/` and the other tool pages, not from the nav or
+footer; to add it, put it in `footerNav` in `src/data/site.ts`.
 
 Only one case shows at a time, so the page's HTML carries the first case in
 full except its later workflows. Every other workflow's diagram, simulator and
 build notes, and the other cases' landing pages, are slots filled from
 `/ghl/parts/<case>.json` when the case or workflow is opened (by a tab, a link
 or a deep link); names, intros and workflow summaries stay in the HTML. Each
-case's data also loads only when needed. The n8n, ClickUp, Asana and Airtable
-pages work the same way, each with its own `src/lib/<platform>/parts.ts`.
+case's data also loads only when needed. The Zapier, n8n, ClickUp, Asana and
+Airtable pages work the same way, each with its own `src/lib/<platform>/parts.ts`.
 
 ## n8n case studies (`/n8n/`)
 
@@ -333,7 +339,8 @@ so use a throwaway one), and saves a crop of each canvas. The current files
 were captured from n8n 2.43.8.
 
 The cases are made up to show the skill; none is client work. Deep links
-work as on `/ghl/`: `/n8n/#saas`, `/n8n/#saas-usage-sync`, `/n8n/#coffee-demo`.
+work as on `/ghl/`: `/n8n/#recruiting`, `/n8n/#recruiting-screen-booked`,
+`/n8n/#coffee-demo`.
 
 ## Asana case studies (`/asana/`)
 
@@ -402,8 +409,8 @@ projects that already exist.
 
 Deep links: `/asana/#services` opens a case, `/asana/#services-conflict-check`
 opens one of its automations and `/asana/#nonprofit-form` jumps to a form.
-The page is linked from the Case studies hub (`src/data/caseStudies.ts`),
-the Systems & tools service card and the Work page.
+The page is linked from the home page, `/case-studies/`
+(`src/data/caseStudies.ts`), `/work/` and the other tool pages.
 
 ## SignalRig (GTM engineering showcase)
 

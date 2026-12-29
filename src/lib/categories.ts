@@ -1,5 +1,5 @@
 /** Display names for project categories, shared by the Work filter chips and the project cards. */
-const labels: Record<string, string> = { video: 'Events & video' };
+const labels: Record<string, string> = { video: 'Events & video', admin: 'Executive support' };
 
 /** Senior work first: where a list of case studies breaks ties between categories. */
 const lead = ['operations', 'consulting', 'automation', 'video', 'admin'];

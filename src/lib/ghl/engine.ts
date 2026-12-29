@@ -146,10 +146,6 @@ const EVENT_LABEL: Record<EventType, string> = {
 /** GHL's appointment statuses: New, Confirmed, Cancelled, Showed, No-show, Invalid. */
 const APPT_LABEL = { booked: 'New', confirmed: 'Confirmed', showed: 'Showed', noshow: 'No-show', cancelled: 'Cancelled' } as const;
 
-export function eventLabel(type: EventType): string {
-  return EVENT_LABEL[type];
-}
-
 /** Plain-English version of a condition, as it would read in the If/Else editor. */
 export function describeCondition(c: Condition): string {
   switch (c.type) {

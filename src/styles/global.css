@@ -122,6 +122,9 @@ h4 {
   letter-spacing: -0.02em;
   margin: 0 0 0.5em;
   font-weight: 600;
+  /* With a reader's own wide text spacing, a phrase kept whole by non-breaking spaces breaks
+     instead of running off a phone screen. */
+  overflow-wrap: break-word;
 }
 h1 {
   font-size: clamp(2.1rem, 4vw, 2.95rem);
@@ -191,6 +194,8 @@ p {
   gap: 0.5rem;
   padding: 0.7rem 1.15rem;
   border-radius: 999px;
+  /* A <button> does not take the page's font by itself. */
+  font-family: inherit;
   font-weight: 600;
   font-size: 0.95rem;
   border: 1px solid transparent;
@@ -240,9 +245,6 @@ p {
 }
 .grid-3 {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-}
-.grid-4 {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
 }
 
 .tags {
@@ -439,10 +441,7 @@ p {
   .section-head a,
   .back,
   .channels a,
-  .detail,
-  .devlinks a,
-  .follow .inline,
-  .client .foot a {
+  .detail {
     display: inline-block;
     padding-block: 0.55rem;
   }
@@ -468,5 +467,68 @@ p {
   * {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+/* Windows contrast themes replace the fills that mark a chosen tab, filter or tile, so it gets
+   an outline. A focused one keeps its own ring. */
+@media (forced-colors: active) {
+  :is([role='tab'][aria-selected='true'], button[aria-pressed='true']):not(:focus-visible) {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
+}
+
+/* On paper: the name, the page and one line of contact details. No menus, no closing band, no
+   shadows (they print as grey slabs), and buttons keep an outline because fills are not printed.
+   Nav.astro switches a dark page to the light theme while it prints. */
+@media print {
+  .skip,
+  .nav .menu,
+  .nav .menu-btn,
+  .nav .hire-phone,
+  .nav .brand-mark,
+  .cta-band,
+  .gx-closing,
+  .footer nav,
+  .footer .copy,
+  .mail-toast {
+    display: none !important;
+  }
+  .nav {
+    position: static !important;
+  }
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+  }
+  .btn-primary {
+    background: none;
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .section {
+    padding-block: 1.5rem;
+  }
+  h2,
+  h3,
+  dt {
+    break-after: avoid;
+  }
+  .footer {
+    padding-block: 1rem 0 !important;
+    break-inside: avoid;
+  }
+  .footer-inner {
+    display: block !important;
+  }
+  .footer-inner > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+  }
+  .footer p {
+    margin: 0;
   }
 }

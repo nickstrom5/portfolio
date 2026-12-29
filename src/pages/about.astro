@@ -22,12 +22,12 @@ const linkedinLive = !site.links.linkedin.includes('REPLACE');
 const upworkLive = !site.links.upwork.includes('REPLACE');
 const connect = [
   // The contact form, not a mailto: link, which does nothing for a visitor with no mail app set up.
-  { label: 'Send a message', value: 'I reply within one business day', href: url('/contact?from=about'), mark: '@' },
-  site.links.calendly && { label: 'Book a call', value: 'Let’s talk', href: site.links.calendly, mark: 'phone' },
-  upworkLive && { label: 'Upwork', value: 'Top Rated Plus', href: site.links.upwork, mark: 'Up' },
-  linkedinLive && { label: 'LinkedIn', value: 'Connect with me', href: site.links.linkedin, mark: 'in' },
-  site.links.github && { label: 'GitHub', value: 'See the code behind my apps', href: site.links.github, mark: '{}' },
-].filter(Boolean) as { label: string; value: string; href: string; mark: string }[];
+  { label: 'Send a message', value: 'I reply within one business day', href: url('/contact?from=about') },
+  site.links.calendly && { label: 'Book a call', value: 'Let’s talk', href: site.links.calendly },
+  upworkLive && { label: 'Upwork', value: 'Top Rated Plus', href: site.links.upwork },
+  linkedinLive && { label: 'LinkedIn', value: 'Connect with me', href: site.links.linkedin },
+  site.links.github && { label: 'GitHub', value: 'See the code behind my apps', href: site.links.github },
+].filter(Boolean) as { label: string; value: string; href: string }[];
 const photos = personal.photos as { src: string; alt: string; caption?: string }[];
 // Search results show the plain square headshot; left to itself, Google cropped the round photo out of the share card.
 const primaryImageOfPage = `${site.url}${site.photo}`;
@@ -85,13 +85,6 @@ try {
             {connect.map((c) => (
               <li>
                 <a href={c.href} target={/^https?:/.test(c.href) ? '_blank' : undefined} rel={/^https?:/.test(c.href) ? 'me noopener' : undefined}>
-                  <span class="mark" aria-hidden="true">
-                    {c.mark === 'phone' ? (
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
-                    ) : (
-                      c.mark
-                    )}
-                  </span>
                   <span class="text">
                     <strong>{c.label}</strong>
                     <span class="muted">{c.value}</span>
@@ -107,9 +100,7 @@ try {
           {Object.entries(skills).map(([group, items]) => (
             <div class="skill-group">
               <h3>{group}</h3>
-              <ul class="tags">
-                {items.map((s) => <li class="tag">{s}</li>)}
-              </ul>
+              <p class="skill-line">{items.map((s, i) => <><span>{s}{i < items.length - 1 && ' ·'}</span>{' '}</>)}</p>
             </div>
           ))}
           <p class="muted skills-more"><a href={url('/resume')}>Full tool list on the resume →</a></p>
@@ -183,38 +174,27 @@ try {
     font-size: 1.25rem;
     margin-bottom: 1rem;
   }
+  /* Connect: hairline rows, like the credentials under it. */
+  .connect .h3 {
+    margin-bottom: 0.6rem;
+  }
   .connect ul {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    gap: 0.4rem;
   }
   .connect a {
-    display: grid;
-    grid-template-columns: 40px 1fr auto;
+    display: flex;
+    justify-content: space-between;
     align-items: center;
     gap: 0.8rem;
-    padding: 0.6rem 0.7rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
-    color: var(--text);
     min-height: 44px;
-    transition: border-color 0.15s ease;
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--border);
+    color: var(--text);
   }
-  .connect a:hover {
-    border-color: var(--text-faint);
-  }
-  .connect .mark {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    display: grid;
-    place-items: center;
-    background: var(--accent-soft);
+  .connect a:hover strong {
     color: var(--accent);
-    font-weight: 800;
-    font-size: 0.85rem;
   }
   .connect .text {
     display: flex;
@@ -225,7 +205,7 @@ try {
   .connect .text .muted {
     font-size: 0.85rem;
     overflow-wrap: anywhere;
-    /* On a phone two of these take two lines; split them evenly, never one word alone. */
+    /* If one wraps, it splits evenly, never one word alone. */
     text-wrap: balance;
   }
   .connect .arrow {
@@ -309,9 +289,18 @@ try {
     color: var(--text-faint);
     margin-bottom: 0.5rem;
   }
+  /* Plain lines, as on the resume. Each skill stays whole, with its dot. */
+  .skill-line {
+    margin: 0;
+    font-size: 0.95rem;
+    text-wrap: balance;
+  }
+  .skill-line span {
+    white-space: nowrap;
+  }
   @media (max-width: 800px) {
     .about {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 2rem;
     }
   }

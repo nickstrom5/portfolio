@@ -194,14 +194,18 @@ const linkedinLive = !site.links.linkedin.includes('REPLACE');
   .channels .seg {
     display: inline-block;
   }
-  /* Beside the form the intro column is too narrow for the four facts on one line, and they
-     wrapped three and one. Two rows of two instead, in aligned columns. Auto columns, not
-     max-content, so the facts can still wrap inside a narrow column. Phones keep the flex row. */
+  /* Beside the form the intro column is too narrow for the four facts on one line. Two rows of two in
+     aligned columns there. Auto columns, not max-content, so the facts can still wrap inside a narrow
+     column. `ul.proof` so these win over the component's own rules in any order. */
   @media (min-width: 801px) {
-    .intro :global(.proof) {
+    .intro :global(ul.proof) {
       display: grid;
       grid-template-columns: auto auto;
       justify-content: start;
+      column-gap: 1.25rem;
+    }
+    .intro :global(ul.proof li) {
+      margin-right: 0;
     }
   }
   .form {
@@ -346,6 +350,8 @@ const linkedinLive = !site.links.linkedin.includes('REPLACE');
       }
       reset();
       failed.hidden = false;
+      // Disabling Send took the focus off it; give it back, unless the visitor has moved on to a field.
+      if (document.activeElement === document.body) send.focus();
     });
   }
 </script>

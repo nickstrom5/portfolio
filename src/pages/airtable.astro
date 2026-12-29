@@ -131,7 +131,7 @@ const process = [
 const caseWord = words[cases.length] ?? String(cases.length);
 const listOf = (xs: string[]) => (xs.length < 3 ? xs.join(' and ') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 
-/** Plain-English meanings for the Airtable words the page uses; the decoder in the hero. */
+/** Plain-English meanings for the Airtable words the page uses; the decoder below the case studies. */
 const decoder: [string, string][] = [
   ['Airtable', 'A database that looks like a spreadsheet. Each table holds one kind of thing, and records in different tables can be linked, so a pitch knows its speaker and a speaker knows all their pitches.'],
   ['Base', 'One Airtable database: a set of tables that belong together, with their views, interfaces and automations.'],
@@ -173,17 +173,16 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
           <span class="eyebrow">Airtable · Bases, interfaces and automations</span>
           <h1>{all.length}&nbsp;Airtable {all.length === 1 ? 'automation' : 'automations'} for {caseWord.toLowerCase()} {cases.length === 1 ? 'business' : 'businesses'}. Run every one yourself.</h1>
           <p class="lede">Airtable is a database that looks like a spreadsheet. Its tables link to each other, so a pitch knows its speaker and a client knows its fees, and its formulas keep every total up to date. On top sit forms, interfaces for the people who use it, and automations that act when a form is sent, a record changes or a schedule fires.</p>
+          <div class="gx-cta">
+            <a class="btn btn-primary" href={`#${cases[0].business.id}-demo`} data-open-auto={`${cases[0].business.id}-demo`}>Try it: fill in a form</a>
+            <a class="btn btn-secondary" href="#cases">See the {caseWord.toLowerCase()} {cases.length === 1 ? 'business' : 'businesses'}</a>
+          </div>
           <p class="gx-hero-sub">
             {cases.length === 3
               ? `I built three bases and ${all.length} automations for three made-up businesses: a conference team, a film-equipment rental house and a small recruiting firm. Each has a form you can fill in. Everything runs here in your browser, on test events or on your own answers.`
               : `I built ${all.length} of them for ${caseWord.toLowerCase()} made-up ${cases.length === 1 ? 'business' : 'businesses'}, each with a form. Everything runs here in your browser.`}{' '}
             Need this for your business, or hiring for Airtable? <a href={contactHref}>Get&nbsp;in&nbsp;touch</a>.
           </p>
-          <div class="gx-cta">
-            <a class="btn btn-primary" href={`#${cases[0].business.id}-demo`} data-open-auto={`${cases[0].business.id}-demo`}>Try it: fill in a form</a>
-            <a class="btn btn-secondary" href="#cases">See the {caseWord.toLowerCase()} {cases.length === 1 ? 'business' : 'businesses'}</a>
-            <a class="btn btn-secondary" href={contactHref}>Get in touch</a>
-          </div>
         </div>
         <aside class="gx-peek" aria-labelledby="peek-title">
           <p class="gx-peek-kicker" id="peek-title">What one speaker pitch gets</p>
@@ -205,42 +204,11 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
         </aside>
       </div>
 
-      <div class="gx-howto">
-        <h2 class="gx-howto-title">How to use this page</h2>
-        <ol>
-          <li><strong>Pick a business.</strong> New to Airtable? Start with the conference team, and open The base to see how the tables link.</li>
-          <li><strong>Fill in its form, or pick a test event.</strong> Ready‑made ones include “the Slack connection has expired” and “an item with no vendor”.</li>
-          <li><strong>Press Run automation.</strong> Watch every step run, with every field it writes, every rollup and formula that changes with it, and every email and Slack message it sends.</li>
-        </ol>
-        <p class="gx-howto-hurry">Short on time? Each automation opens with <strong>The problem</strong> and <strong>What I built</strong> in plain words. The editor, the base and the <strong>Build notes</strong> are the detail an Airtable builder would check. <a href="#decoder">Words you may not know</a></p>
-      </div>
-
       <dl class="gx-stats">
         {stats.map((s) => (
           <div><dt>{s.label}</dt><dd>{s.value}</dd></div>
         ))}
       </dl>
-
-      <div class="gx-real">
-        <div>
-          <h2 class="gx-real-title">Are these real businesses?</h2>
-          <p>No. {listOf(cases.map((c) => c.business.name))}, and everyone who works there, are made up, so every base and automation can be shown end to end with its data and tried by anyone. The bases use Airtable’s real field types, views, interfaces, triggers and actions, and the scripts use Airtable’s scripting API, so each one can be rebuilt in a real base. Nothing on this page sends a message or keeps what you type.</p>
-        </div>
-        <div>
-          <h2 class="gx-real-title">Who built this</h2>
-          <p>I’m {site.name}, a freelance senior project manager and operations lead ({upworkProof}) who builds the systems teams run on. My client automation work so far has been in GoHighLevel and Zapier (<a href={`${url('/work')}#contracts`}>see recent contracts</a>), and there are <a href={url('/ghl')}>GoHighLevel</a>, <a href={url('/zapier')}>Zapier</a> and <a href={url('/n8n')}>n8n</a> versions of this page. These Airtable cases are not client work: I built them to show how I design, test and hand off an Airtable base. This page and its simulator were built by directing AI, like the projects on my <a href={url('/apps')}>AI Projects page</a>.</p>
-          <p class="gx-real-links"><a href={url('/resume')}>View resume</a> · <a href="#process">How I work</a> · <a href={contactHref}>Get in touch</a></p>
-        </div>
-      </div>
-
-      <details class="gx-conventions gx-decoder" id="decoder">
-        <summary>Airtable words in plain English <span class="g-count">({decoder.length})</span></summary>
-        <dl>
-          {decoder.map(([term, meaning]) => (
-            <div><dt>{term}</dt><dd>{meaning}</dd></div>
-          ))}
-        </dl>
-      </details>
     </div>
   </section>
 
@@ -273,6 +241,31 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
   </div>
 
   {cases.map((c, i) => <CaseStudyView study={c} index={i} hidden={i !== 0} />)}
+
+  <section class="section n-about-section" aria-label="About these examples">
+    <div class="container">
+      <div class="gx-real">
+        <div>
+          <h2 class="gx-real-title">Are these real businesses?</h2>
+          <p>No. {listOf(cases.map((c) => c.business.name))}, and everyone who works there, are made up, so every base and automation can be shown end to end with its data and tried by anyone. The bases use Airtable’s real field types, views, interfaces, triggers and actions, and the scripts use Airtable’s scripting API, so each one can be rebuilt in a real base. Nothing on this page sends a message or keeps what you type.</p>
+        </div>
+        <div>
+          <h2 class="gx-real-title">Who built this</h2>
+          <p>I’m {site.name}, a freelance senior project manager and operations lead ({upworkProof}) who builds the systems teams run on. My client automation work so far has been in GoHighLevel and Zapier (<a href={`${url('/work')}#ghl-zapier-slack`}>see recent contracts</a>), and there are <a href={url('/ghl')}>GoHighLevel</a>, <a href={url('/zapier')}>Zapier</a> and <a href={url('/n8n')}>n8n</a> versions of this page. These Airtable cases are not client work: I built them to show how I design, test and hand off an Airtable base. This page and its simulator were built by directing AI, like the projects on my <a href={url('/apps')}>AI Projects page</a>.</p>
+          <p class="gx-real-links"><a href={url('/resume')}>View resume</a> · <a href="#process">How I work</a> · <a href={contactHref}>Get in touch</a></p>
+        </div>
+      </div>
+
+      <details class="gx-conventions gx-decoder" id="decoder">
+        <summary>Airtable words in plain English <span class="g-count">({decoder.length})</span></summary>
+        <dl>
+          {decoder.map(([term, meaning]) => (
+            <div><dt>{term}</dt><dd>{meaning}</dd></div>
+          ))}
+        </dl>
+      </details>
+    </div>
+  </section>
 
   <section class="section" id="reliability" aria-labelledby="reliability-title">
     <div class="container">
@@ -351,7 +344,6 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
       <div class="gx-cta">
         <a class="btn btn-primary" href={contactHref}>Get in touch</a>
         <a class="btn btn-secondary" href={url('/resume')}>View resume</a>
-        <a class="btn btn-secondary" href={`mailto:${site.email}`}>Email me</a>
       </div>
     </div>
     <MoreCaseStudies current="airtable" />

@@ -120,6 +120,32 @@ export function restoreScroll(y: number, isCurrent?: () => boolean) {
   });
 }
 
+/** Where keepLogInView last left each simulator's column, to tell its own scrolling from the visitor's. */
+const leftAt = new WeakMap<HTMLElement, number>();
+
+/**
+ * Two columns: the simulator's column is one screen tall and scrolls by itself, so a run's log
+ * grows below its visible edge. Scrolls the column (never the page) until the end of the log
+ * shows, and stops with the buttons at the top. `following` is for a run's later steps: a visitor
+ * who has scrolled the column since the last one is left alone until the run ends.
+ * On one-column layouts the column does not scroll, and this does nothing.
+ */
+export function keepLogInView(root: HTMLElement, following = false) {
+  const col = root.closest<HTMLElement>('.gx-lab-sim');
+  const screen = root.querySelector<HTMLElement>('.g-screen');
+  const controls = root.querySelector<HTMLElement>('.g-controls');
+  if (!col || !screen || !controls) return;
+  const was = leftAt.get(col);
+  if (following && was !== undefined && Math.abs(col.scrollTop - was) > 1) return;
+  if (col.scrollHeight > col.clientHeight) {
+    const box = col.getBoundingClientRect();
+    const over = screen.getBoundingClientRect().bottom - Math.min(box.bottom, window.innerHeight);
+    const room = controls.getBoundingClientRect().top - box.top - parseFloat(getComputedStyle(col).paddingTop);
+    if (over > 0 && room > 0) col.scrollTop += Math.min(over + 8, room);
+  }
+  leftAt.set(col, col.scrollTop);
+}
+
 /**
  * One loader per page. `ensure(caseId)` fetches a case's parts once, hands the
  * elements added to `onFill` (to wire up tabs, simulators and so on), and

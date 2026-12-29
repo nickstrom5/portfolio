@@ -5,6 +5,7 @@
  */
 import { DAY, approvalLabel, formatClock, formatDay, formatDue, formatDuration, formatTime, simulate, startTask, type People, type Trace, type TraceStep } from './engine';
 import type { Automation, CaseStudy, Task } from './types';
+import { keepLogInView } from '@/lib/parts';
 
 const STEP_MS = 480;
 
@@ -150,7 +151,11 @@ export class Simulator {
     });
     root.querySelector('[data-run]')?.addEventListener('click', () => this.run(false));
     root.querySelector('[data-instant]')?.addEventListener('click', () => this.run(true));
-    root.querySelector('[data-reset]')?.addEventListener('click', () => this.reset());
+    root.querySelector('[data-reset]')?.addEventListener('click', () => {
+      this.reset();
+      // A run scrolls the column down to its log; start again at the samples.
+      root.closest<HTMLElement>('.gx-lab-sim')?.scrollTo({ top: 0 });
+    });
     root.querySelectorAll<HTMLInputElement>('input[type=radio]').forEach((r) => r.addEventListener('change', () => this.reset()));
     this.reset();
   }
@@ -204,6 +209,7 @@ export class Simulator {
     let i = 0;
     const tick = () => {
       this.apply(trace.steps[i], trace, true);
+      keepLogInView(this.root, i > 0);
       i++;
       if (i < trace.steps.length) this.timer = window.setTimeout(tick, STEP_MS);
       else this.finish(trace);
@@ -273,6 +279,8 @@ export class Simulator {
     tech.append(el('strong', undefined, 'Run complete'), document.createTextNode(` · ${trace.steps.filter((s) => s.kind === 'action').length} actions · ${trace.end > trace.start ? `over ${formatDuration(trace.end - trace.start)}` : 'all at once'}`));
     this.outcome.replaceChildren(p, tech);
     this.outcome.hidden = false;
+    if (trace.end === trace.start) this.elapsed.textContent = 'Under a minute';
+    keepLogInView(this.root);
     if (this.announce) this.announce.textContent = text;
   }
 }

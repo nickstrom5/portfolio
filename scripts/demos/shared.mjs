@@ -62,7 +62,7 @@ const csp = "default-src 'none'; script-src 'self'; style-src 'self' https://fon
  * <head> for a concept-site page. Concept sites are noindex and use their own fonts and CSS.
  * The policy comes straight after the charset: a <meta> policy only governs what follows it.
  */
-export function head({ slug, title, desc, path, fonts, css, theme, icon }) {
+export function head({ title, desc, path, fonts, css, theme, icon }) {
   const fontLinks = `<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${fonts}">`;

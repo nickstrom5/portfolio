@@ -48,17 +48,20 @@ const kind = { instant: 'Instant', polling: `Polling, every ${b.pollMinutes} min
         <div><dt>Test events</dt><dd>{zaps.reduce((n, z) => n + z.scenarios.length, 0)}</dd></div>
         <div><dt>Where</dt><dd class="gx-small">{b.area}</dd></div>
       </dl>
-      <div class="gx-team">
-        <p class="gx-team-title">The sample team</p>
-        <ul>
-          {b.team.map((m) => <li><strong>{m.name}</strong> <span>{m.role}</span></li>)}
-        </ul>
-      </div>
-      <div class="gx-team n-host">
-        <p class="gx-team-title">How the Zapier account is set up</p>
-        <p>{b.setup}</p>
-        <p class="n-stack" aria-label="Apps it connects">{b.stack.map((s) => <span class="gx-stage">{s}</span>)}</p>
-      </div>
+      <details class="gx-notes-more n-about">
+        <summary>The team, the Zapier account and the apps it connects</summary>
+        <div class="gx-team">
+          <p class="gx-team-title">The sample team</p>
+          <ul>
+            {b.team.map((m) => <li><strong>{m.name}</strong> <span>{m.role}</span></li>)}
+          </ul>
+        </div>
+        <div class="gx-team n-host">
+          <p class="gx-team-title">How the Zapier account is set up</p>
+          <p>{b.setup}</p>
+          <p class="n-stack" aria-label="Apps it connects">{b.stack.map((s) => <span class="gx-stage">{s}</span>)}</p>
+        </div>
+      </details>
       <p class="gx-disclaimer">{b.disclaimer}</p>
       <ul class="gx-jump" aria-label={`Jump to a part of ${b.name}`}>
         <li><a href={`#${b.id}-journey`} data-open-auto={`${b.id}-journey`}>The system</a></li>
@@ -121,7 +124,7 @@ const kind = { instant: 'Instant', polling: `Polling, every ${b.pollMinutes} min
     <div class="container">
       <span class="eyebrow">Live demo</span>
       <h3 class="gx-h3">Fill in the form yourself</h3>
-      <p class="lede">This is the form the business’s customers use. Fill it in and press {demo.submitLabel}. Use any name and a made-up email: nothing is sent or stored. Then press Watch the Zap run, which appears once you submit, to see every step {feedsName} takes on your answers and what each person would receive.</p>
+      <p class="lede">Fill it in as a customer would and press {demo.submitLabel}. Use any name and a made-up email: nothing is sent or stored. A “Watch the Zap run” button then appears; press it to see {feedsName} run on your answers.</p>
       {inFull(index) ? <DemoForm caseId={b.id} demo={demo} feedsName={feedsName} triggerName={triggerName} /> : <Part id={`${b.id}/demo`} what="the form" />}
       <div class="gx-landing-notes">
         <details class="gx-notes-more">

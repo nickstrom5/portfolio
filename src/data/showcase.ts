@@ -11,9 +11,6 @@ export type Screen =
   | 'clam-home'
   | 'clam-block'
   | 'clam-live'
-  | 'lume-scan'
-  | 'lume-score'
-  | 'lume-ritual'
   | 'image';
 
 export interface Feature {

@@ -35,6 +35,12 @@ const { image, alt = '', sizes = '(max-width: 792px) calc(100vw - 60px), (max-wi
       0 0 0 1.5px #2a2a31,
       0 40px 70px -30px rgb(0 0 0 / 0.6);
   }
+  /* On paper the frame line (a shadow on screen) is an outline. */
+  @media print {
+    .lid {
+      outline: 1.5px solid #55555c;
+    }
+  }
   .cam {
     position: absolute;
     top: 5px;
@@ -65,6 +71,13 @@ const { image, alt = '', sizes = '(max-width: 792px) calc(100vw - 60px), (max-wi
     background: linear-gradient(#d9d9dd, #b9b9c0);
     border-radius: 0 0 14px 14px;
     box-shadow: 0 6px 12px -8px rgb(0 0 0 / 0.5);
+  }
+  /* In windows this narrow there is less than 4% of the laptop beside it, so the base stops 4px
+     short of the edge. Further out it made the whole page wider than the window. */
+  @media (max-width: 1160px) {
+    .base {
+      margin-inline: max(-4%, -12px);
+    }
   }
   .notch {
     position: absolute;

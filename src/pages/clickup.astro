@@ -134,7 +134,7 @@ const process = [
 const caseWord = words[cases.length] ?? String(cases.length);
 const listOf = (xs: string[]) => (xs.length < 3 ? xs.join(' and ') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 
-/** Plain-English meanings for the ClickUp words the page uses; the decoder in the hero. */
+/** Plain-English meanings for the ClickUp words the page uses; the decoder below the case studies. */
 const decoder: [string, string][] = [
   ['ClickUp', 'A work-management app: tasks, projects, docs, forms, goals and dashboards in one place. Teams use it to plan work, track who is doing what and see what is late.'],
   ['Workspace', 'A company’s whole ClickUp account: its people, projects and settings.'],
@@ -177,17 +177,16 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'Project manage
           <span class="eyebrow">ClickUp · Lists, Automations and Forms</span>
           <h1>{automations.length}&nbsp;ClickUp Automations for {caseWord.toLowerCase()} {cases.length === 1 ? 'team' : 'teams'}. Watch every one run.</h1>
           <p class="lede">ClickUp is a work-management app: tasks, projects, forms, docs and dashboards in one place. A well-built Workspace does more than store tasks. When a request arrives, a deadline passes or a step is finished, it assigns the next person, sets the date, posts the note and flags what is late, so nobody has to chase it.</p>
+          <div class="gx-cta">
+            <a class="btn btn-primary" href={`#${cases[0].workspace.id}-demo`} data-open-auto={`${cases[0].workspace.id}-demo`}>Try it: fill in a Form</a>
+            <a class="btn btn-secondary" href="#cases">See the {caseWord.toLowerCase()} {cases.length === 1 ? 'team' : 'teams'}</a>
+          </div>
           <p class="gx-hero-sub">
             {cases.length === 3
               ? `I set up ${all.length} processes for three made-up teams: a design agency, a property management office and a software product team. Each one has a working Form and a simulator that runs sample tasks through the real Automations, here in your browser.`
               : `I set up ${all.length} processes for ${caseWord.toLowerCase()} made-up ${cases.length === 1 ? 'team' : 'teams'}, each with a working Form and a simulator that runs sample tasks through the real Automations, here in your browser.`}{' '}
             Need this for your team, or hiring someone who knows ClickUp? <a href={contactHref}>Get&nbsp;in&nbsp;touch</a>.
           </p>
-          <div class="gx-cta">
-            <a class="btn btn-primary" href={`#${cases[0].workspace.id}-demo`} data-open-auto={`${cases[0].workspace.id}-demo`}>Try it: fill in a Form</a>
-            <a class="btn btn-secondary" href="#cases">See the {caseWord.toLowerCase()} {cases.length === 1 ? 'team' : 'teams'}</a>
-            <a class="btn btn-secondary" href={contactHref}>Get in touch</a>
-          </div>
         </div>
         <aside class="gx-peek" aria-labelledby="peek-title">
           <p class="gx-peek-kicker" id="peek-title">What one new request gets</p>
@@ -205,42 +204,11 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'Project manage
         </aside>
       </div>
 
-      <div class="gx-howto">
-        <h2 class="gx-howto-title">How to use this page</h2>
-        <ol>
-          <li><strong>Pick a team.</strong> New to ClickUp? Start with the agency.</li>
-          <li><strong>Pick a sample task,</strong> such as “Big brand job, late Friday”, or fill in the team’s Form with your own answers.</li>
-          <li><strong>Press Run it.</strong> Watch each Automation fire, or stay quiet because its Conditions aren’t met, with the time it would happen. Days are fast‑forwarded.</li>
-        </ol>
-        <p class="gx-howto-hurry">Short on time? Each process opens with <strong>The problem</strong> and <strong>What I built</strong> in plain words. The Automation cards and <strong>Build notes</strong> are the detail a ClickUp admin would check. <a href="#decoder">Words you may not know</a></p>
-      </div>
-
       <dl class="gx-stats">
         {stats.map((s) => (
           <div><dt>{s.label}</dt><dd>{s.value}</dd></div>
         ))}
       </dl>
-
-      <div class="gx-real">
-        <div>
-          <h2 class="gx-real-title">Are these real teams?</h2>
-          <p>No. {listOf(cases.map((c) => c.workspace.name))}, and everyone who works there, are made up, so every List and Automation can be shown end to end and tried by anyone. The setups use ClickUp’s real Triggers, Conditions, Actions and features, checked against ClickUp’s help center, so each one can be rebuilt as written in a real Workspace. Four of the processes have been: their panels show screenshots from that ClickUp Workspace. Nothing on this page sends anything or keeps what you type.</p>
-        </div>
-        <div>
-          <h2 class="gx-real-title">Who built this</h2>
-          <p>I’m {site.name}, a freelance senior project manager and operations lead: {upworkProof}. ClickUp is one of the project tools I work in, alongside Asana, Monday, Jira and Notion, and I build CRM and workflow automations too (<a href={url('/case-studies')}>see the other automation examples</a>). This page and its simulator were built by directing AI, like the projects on my <a href={url('/apps')}>AI Projects page</a>.</p>
-          <p class="gx-real-links"><a href={url('/resume')}>View resume</a> · <a href="#process">How I work</a> · <a href={contactHref}>Get in touch</a></p>
-        </div>
-      </div>
-
-      <details class="gx-conventions gx-decoder" id="decoder">
-        <summary>ClickUp words in plain English <span class="g-count">({decoder.length})</span></summary>
-        <dl>
-          {decoder.map(([term, meaning]) => (
-            <div><dt>{term}</dt><dd>{meaning}</dd></div>
-          ))}
-        </dl>
-      </details>
     </div>
   </section>
 
@@ -273,6 +241,31 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'Project manage
   </div>
 
   {cases.map((c, i) => <CaseStudyView study={c} index={i} hidden={i !== 0} />)}
+
+  <section class="section n-about-section" aria-label="About these examples">
+    <div class="container">
+      <div class="gx-real">
+        <div>
+          <h2 class="gx-real-title">Are these real teams?</h2>
+          <p>No. {listOf(cases.map((c) => c.workspace.name))}, and everyone who works there, are made up, so every List and Automation can be shown end to end and tried by anyone. The setups use ClickUp’s real Triggers, Conditions, Actions and features, checked against ClickUp’s help center, so each one can be rebuilt as written in a real Workspace. Four of the processes have been: their panels show screenshots from that ClickUp Workspace. Nothing on this page sends anything or keeps what you type.</p>
+        </div>
+        <div>
+          <h2 class="gx-real-title">Who built this</h2>
+          <p>I’m {site.name}, a freelance senior project manager and operations lead: {upworkProof}. ClickUp is one of the project tools I work in, alongside Asana, Monday, Jira and Notion, and I build CRM and workflow automations too (<a href={url('/case-studies')}>see the other automation examples</a>). This page and its simulator were built by directing AI, like the projects on my <a href={url('/apps')}>AI Projects page</a>.</p>
+          <p class="gx-real-links"><a href={url('/resume')}>View resume</a> · <a href="#process">How I work</a> · <a href={contactHref}>Get in touch</a></p>
+        </div>
+      </div>
+
+      <details class="gx-conventions gx-decoder" id="decoder">
+        <summary>ClickUp words in plain English <span class="g-count">({decoder.length})</span></summary>
+        <dl>
+          {decoder.map(([term, meaning]) => (
+            <div><dt>{term}</dt><dd>{meaning}</dd></div>
+          ))}
+        </dl>
+      </details>
+    </div>
+  </section>
 
   <section class="section" id="rules" aria-labelledby="rules-title">
     <div class="container">
@@ -351,7 +344,6 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'Project manage
       <div class="gx-cta">
         <a class="btn btn-primary" href={contactHref}>Get in touch</a>
         <a class="btn btn-secondary" href={url('/resume')}>View resume</a>
-        <a class="btn btn-secondary" href={`mailto:${site.email}`}>Email me</a>
       </div>
     </div>
     <MoreCaseStudies current="clickup" />

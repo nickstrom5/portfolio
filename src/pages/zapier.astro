@@ -130,7 +130,7 @@ const process = [
 const caseWord = words[cases.length] ?? String(cases.length);
 const listOf = (xs: string[]) => (xs.length < 3 ? xs.join(' and ') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 
-/** Plain-English meanings for the Zapier words the page uses; the decoder in the hero. */
+/** Plain-English meanings for the Zapier words the page uses; the decoder below the case studies. */
 const decoder: [string, string][] = [
   ['Zapier', 'A service that connects the apps a business already uses, so that something happening in one starts work in the others. No code is needed.'],
   ['Zap', 'One automation: a trigger, then the steps that follow it.'],
@@ -171,17 +171,16 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
           <span class="eyebrow">Zapier · Zaps, filters, paths and loops</span>
           <h1>{all.length}&nbsp;Zaps for {caseWord.toLowerCase()} {cases.length === 1 ? 'business' : 'businesses'}. Run every one yourself.</h1>
           <p class="lede">Zapier connects the apps a business already uses. When something happens in one, such as a form being sent, a payment going through or a row changing in a spreadsheet, a Zap does the next steps in the others: add the contact, send the email, create the invoice, tell the team.</p>
+          <div class="gx-cta">
+            <a class="btn btn-primary" href={`#${cases[0].business.id}-demo`} data-open-auto={`${cases[0].business.id}-demo`}>Try it: fill in a form</a>
+            <a class="btn btn-secondary" href="#cases">See the {caseWord.toLowerCase()} {cases.length === 1 ? 'business' : 'businesses'}</a>
+          </div>
           <p class="gx-hero-sub">
             {cases.length === 3
               ? `I built ${all.length} Zaps for three made-up businesses: a home-cleaning company, a solar sales team and a company that runs paid workshops on Zoom. Each has a form you can fill in. Everything runs here in your browser, on test events or on your own answers.`
               : `I built ${all.length} of them for ${caseWord.toLowerCase()} made-up ${cases.length === 1 ? 'business' : 'businesses'}, each with a form. Everything runs here in your browser.`}{' '}
             Need this for your business, or hiring for Zapier? <a href={contactHref}>Get&nbsp;in&nbsp;touch</a>.
           </p>
-          <div class="gx-cta">
-            <a class="btn btn-primary" href={`#${cases[0].business.id}-demo`} data-open-auto={`${cases[0].business.id}-demo`}>Try it: fill in a form</a>
-            <a class="btn btn-secondary" href="#cases">See the {caseWord.toLowerCase()} {cases.length === 1 ? 'business' : 'businesses'}</a>
-            <a class="btn btn-secondary" href={contactHref}>Get in touch</a>
-          </div>
         </div>
         <aside class="gx-peek" aria-labelledby="peek-title">
           <p class="gx-peek-kicker" id="peek-title">What one quote request gets</p>
@@ -203,42 +202,11 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
         </aside>
       </div>
 
-      <div class="gx-howto">
-        <h2 class="gx-howto-title">How to use this page</h2>
-        <ol>
-          <li><strong>Pick a business.</strong> New to Zapier? Start with the cleaning company: its three Zaps cover most of what Zapier does.</li>
-          <li><strong>Fill in its form, or pick a test event.</strong> Ready‑made ones include “Gmail fails once” and “the number on file is a landline”.</li>
-          <li><strong>Press Run Zap.</strong> Watch every step run, with what it did in each app, every message it sent and how many tasks it used.</li>
-        </ol>
-        <p class="gx-howto-hurry">Short on time? Each Zap opens with <strong>The problem</strong> and <strong>What I built</strong> in plain words. The editor and the <strong>Build notes</strong> are the detail a Zapier builder would check. <a href="#decoder">Words you may not know</a></p>
-      </div>
-
       <dl class="gx-stats">
         {stats.map((s) => (
           <div><dt>{s.label}</dt><dd>{s.value}</dd></div>
         ))}
       </dl>
-
-      <div class="gx-real">
-        <div>
-          <h2 class="gx-real-title">Are these real businesses?</h2>
-          <p>No. {listOf(cases.map((c) => c.business.name))}, and everyone who works there, are made up, so every Zap can be shown end to end with its messages and tried by anyone. The Zaps use Zapier’s real triggers, actions and built-in tools, under their real names, and follow its rules for filters, paths, loops, delays and tasks, checked against Zapier’s help center, so each one can be rebuilt step for step in a real account. Nothing on this page sends a message or keeps what you type.</p>
-        </div>
-        <div>
-          <h2 class="gx-real-title">Who built this</h2>
-          <p>I’m {site.name}, a freelance senior project manager and operations lead ({upworkProof}) who builds automations. My client automation work so far has been in Zapier and GoHighLevel, including a 2025 Upwork contract for GoHighLevel, Zapier and Slack automations (<a href={`${url('/work')}#contracts`}>see recent contracts</a>) and a <a href={url('/work/production-company-operations-lead')}>2026 operations lead role</a> where I kept the Zapier workflows running. Those Zaps belong to the clients, so the ones here are samples I built to show how I design, test and hand off a Zap. This page and its simulator were built by directing AI, like the projects on my <a href={url('/apps')}>AI Projects page</a>.</p>
-          <p class="gx-real-links"><a href={url('/resume')}>View resume</a> · <a href="#process">How I work</a> · <a href={contactHref}>Get in touch</a></p>
-        </div>
-      </div>
-
-      <details class="gx-conventions gx-decoder" id="decoder">
-        <summary>Zapier words in plain English <span class="g-count">({decoder.length})</span></summary>
-        <dl>
-          {decoder.map(([term, meaning]) => (
-            <div><dt>{term}</dt><dd>{meaning}</dd></div>
-          ))}
-        </dl>
-      </details>
     </div>
   </section>
 
@@ -271,6 +239,31 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
   </div>
 
   {cases.map((c, i) => <CaseStudyView study={c} index={i} hidden={i !== 0} />)}
+
+  <section class="section n-about-section" aria-label="About these examples">
+    <div class="container">
+      <div class="gx-real">
+        <div>
+          <h2 class="gx-real-title">Are these real businesses?</h2>
+          <p>No. {listOf(cases.map((c) => c.business.name))}, and everyone who works there, are made up, so every Zap can be shown end to end with its messages and tried by anyone. The Zaps use Zapier’s real triggers, actions and built-in tools, under their real names, and follow its rules for filters, paths, loops, delays and tasks, checked against Zapier’s help center, so each one can be rebuilt step for step in a real account. Nothing on this page sends a message or keeps what you type.</p>
+        </div>
+        <div>
+          <h2 class="gx-real-title">Who built this</h2>
+          <p>I’m {site.name}, a freelance senior project manager and operations lead ({upworkProof}) who builds automations. My client automation work so far has been in Zapier and GoHighLevel, including a 2025 Upwork contract for GoHighLevel, Zapier and Slack automations (<a href={`${url('/work')}#ghl-zapier-slack`}>see recent contracts</a>) and a <a href={url('/work/production-company-operations-lead')}>2026 operations lead role</a> where I kept the Zapier workflows running. Those Zaps belong to the clients, so the ones here are samples I built to show how I design, test and hand off a Zap. This page and its simulator were built by directing AI, like the projects on my <a href={url('/apps')}>AI Projects page</a>.</p>
+          <p class="gx-real-links"><a href={url('/resume')}>View resume</a> · <a href="#process">How I work</a> · <a href={contactHref}>Get in touch</a></p>
+        </div>
+      </div>
+
+      <details class="gx-conventions gx-decoder" id="decoder">
+        <summary>Zapier words in plain English <span class="g-count">({decoder.length})</span></summary>
+        <dl>
+          {decoder.map(([term, meaning]) => (
+            <div><dt>{term}</dt><dd>{meaning}</dd></div>
+          ))}
+        </dl>
+      </details>
+    </div>
+  </section>
 
   <section class="section" id="reliability" aria-labelledby="reliability-title">
     <div class="container">
@@ -349,7 +342,6 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
       <div class="gx-cta">
         <a class="btn btn-primary" href={contactHref}>Get in touch</a>
         <a class="btn btn-secondary" href={url('/resume')}>View resume</a>
-        <a class="btn btn-secondary" href={`mailto:${site.email}`}>Email me</a>
       </div>
     </div>
     <MoreCaseStudies current="zapier" />

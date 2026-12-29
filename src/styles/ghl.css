@@ -191,7 +191,11 @@
 .g-canvas:not(.is-expanded):has(> .g-canvas-more:not([hidden])) .g-canvas-body:not(:focus-visible) {
   mask-image: linear-gradient(#000 calc(100% - 3rem), transparent);
 }
-.g-canvas-body:focus-visible {
+/* Inside the edge: the boxes around these clip a ring drawn outside it. */
+.g-canvas-body:focus-visible,
+.g-canvas-more:focus-visible,
+.g-settings-more > summary:focus-visible,
+.g-log:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
@@ -790,22 +794,28 @@
 .g-controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
 .g-controls .btn {
   min-height: 40px;
 }
-/* Narrower than the site's 1.15rem so all three buttons fit one row in the simulator
-   column from 1100px up. With the wider padding the longest labels (n8n, Asana, Airtable)
-   pushed Reset onto a second row alone. 0.9rem is not enough at 1100px. From 961px, where
-   the two-column layout starts, the column is narrower than the longer labels need, so
-   Reset still wraps on four of the pages: to about 1026px on GoHighLevel, 1064px on Asana
-   and Airtable, and 1093px on n8n. */
+/* Narrower than the site's 1.15rem so all three buttons share one row in the simulator column
+   on every tool page, with room for scrollbars that take up space, as on Windows. n8n has the
+   longest labels. */
 .g-controls .btn {
-  padding-inline: 0.85rem;
+  padding-inline: 0.75rem;
 }
 .g-controls .btn svg {
   flex: none;
+}
+/* The column is narrowest just after it starts, so here the two lesser buttons drop their icons. */
+@media (min-width: 961px) and (max-width: 1139px) {
+  .g-controls .btn {
+    padding-inline: 0.55rem;
+  }
+  .g-controls .btn-secondary svg {
+    display: none;
+  }
 }
 /* Phones: the main button takes the whole row and the other two share the next, the
    same on every tool page, instead of wrapping two and one (or one and two). The
@@ -814,6 +824,7 @@
   .g-controls {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
   }
   .g-controls .btn {
     justify-content: center;
@@ -895,6 +906,11 @@
   overscroll-behavior: contain;
   scroll-behavior: smooth;
 }
+@media (prefers-reduced-motion: reduce) {
+  .g-log {
+    scroll-behavior: auto;
+  }
+}
 .g-log-empty {
   color: var(--text-muted);
   font-size: 0.9rem;
@@ -929,12 +945,13 @@
 }
 .g-li-title {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.4rem;
   font-weight: 600;
 }
 .g-li-title::before {
   content: '';
+  margin-top: calc((1.45em - 8px) / 2); /* level with the first line (line-height 1.45) when a title wraps */
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -1285,6 +1302,10 @@
   margin: 0.75rem 0 0;
   color: var(--text-muted);
 }
+/* The hero's buttons come straight after the lede; the "I built" paragraph follows them. */
+.gx-cta + .gx-hero-sub {
+  margin-top: 1.5rem;
+}
 .gx-peek {
   padding: 1rem 1.1rem;
   border: 1px solid var(--border);
@@ -1334,49 +1355,12 @@
   }
 }
 
-/* How to use this page */
-.gx-howto {
-  margin-top: 2.5rem;
-}
-.gx-howto-title {
-  font-size: 1.05rem;
-  margin: 0;
-}
-.gx-howto ol {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem 2rem;
-  margin: 0.6rem 0 0;
-  padding-left: 1.25rem;
-}
-.gx-howto li::marker {
-  font-weight: 800;
-  color: var(--accent);
-}
-.gx-howto li {
-  color: var(--text-muted);
-}
-.gx-howto li strong {
-  color: var(--text);
-}
-.gx-howto-hurry {
-  margin: 1rem 0 0;
-  color: var(--text-muted);
-  max-width: 75ch;
-  font-size: 0.92rem;
-}
-.gx-howto-hurry a,
 .gx-hero-sub a,
 .gx-real a,
 .gx-builder-note a,
 .gx-notes-intro a {
   text-decoration: underline;
   text-underline-offset: 2px;
-}
-@media (max-width: 760px) {
-  .gx-howto ol {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* Are these real? / Who built this */
@@ -1390,6 +1374,9 @@
   border-radius: var(--radius);
   background: var(--bg-elev);
   font-size: 0.92rem;
+}
+.n-about-section .gx-real {
+  margin-top: 0;
 }
 .gx-real-title {
   font-size: 1rem;
@@ -2126,16 +2113,20 @@
   align-items: start;
   margin-top: 2rem;
 }
+/* It scrolls, so it clips: the 6px of padding leaves room for a focus ring, and the margin, top
+   and max-height give those pixels back. The contents sit 82px from the top of the screen. */
 .gx-lab-sim {
   position: sticky;
-  top: 80px;
+  top: 76px;
   /* Never taller than the screen, so the log and result stay in view while the canvas scrolls. */
-  max-height: calc(100vh - 96px);
+  max-height: calc(100vh - 88px);
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* keepLogInView does the following; the browser's own anchoring would look like a visitor's scroll. */
+  overflow-anchor: none;
   scrollbar-width: thin;
-  padding: 2px;
-  margin: -2px;
+  padding: 6px;
+  margin: -6px;
 }
 .gx-lab-sim .g-log {
   max-height: min(420px, 42vh);
@@ -2154,6 +2145,7 @@
     order: -1;
     max-height: none;
     overflow: visible;
+    overflow-anchor: auto;
   }
   .gx-lab-sim .g-log {
     max-height: 420px;
@@ -2437,18 +2429,18 @@ a[href='#decoder'] {
 }
 
 /* Compliance, audit, process */
+/* Three to a row, and a short last row shares its width: seven cards end on one wide card, eight
+   on two halves, never on a hole. Four columns made the cards too narrow to read. */
 .gx-cards {
   list-style: none;
   margin: 2rem 0 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 1.25rem;
 }
-/* Seven cards: three to a row as usual, and the seventh spans the last row instead of
-   sitting alone in a third of it. Four columns made the cards too narrow to read. */
-.gx-cards > li:nth-child(7):last-child {
-  grid-column: 1 / -1;
+.gx-cards > li {
+  flex: 1 1 300px;
 }
 .gx-cards > li:nth-child(7):last-child p {
   max-width: 70ch;
@@ -2594,7 +2586,7 @@ a[href='#decoder'] {
     gap: 0.1rem;
   }
 }
-/* The word decoder in the hero: the conventions box, collapsed. */
+/* The word decoder below the case studies: the conventions box, collapsed. */
 .gx-conventions.gx-decoder {
   margin-top: 1rem;
   padding: 0;
@@ -2863,7 +2855,11 @@ a[href='#decoder'] {
 }
 .gx-h3 {
   font-size: clamp(1.6rem, 3.5vw, 2.25rem);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+/* A page-level heading sits as close to its lead sentence as a business's headings do. */
+.section-head:has(+ .lede) {
+  margin-bottom: 0.75rem;
 }
 .gx-pipe-lg {
   margin: 1.25rem 0 0;

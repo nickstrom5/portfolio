@@ -89,7 +89,10 @@ const names = workflowNames(study);
       <span class="eyebrow">The workflows</span>
       <h3 class="gx-h3">Pick a workflow, pick a test event, press Execute</h3>
       <p class="lede">Each tab is one workflow. The problem and What I built are the short version; pick a test event and press Execute workflow to watch it run.</p>
-      <p class="gx-builder-note">For n8n builders: the simulator follows n8n’s rules. Nodes run once per item, an If or Switch can send items down several outputs in one execution, v1 order finishes each branch before the next, a node with no input items does not run, branches meet at a Merge, and a failed production execution starts the error workflow. <a href="#decoder">New to the words? Open the decoder.</a></p>
+      <details class="gx-notes-more gx-sim-rules">
+        <summary>How the simulator follows n8n’s rules <span class="g-count">(for n8n builders)</span></summary>
+        <p class="gx-builder-note">Nodes run once per item, an If or Switch can send items down several outputs in one execution, v1 order finishes each branch before the next, a node with no input items does not run, branches meet at a Merge, and a failed production execution starts the error workflow. <a href="#decoder">New to the words? Open the decoder.</a></p>
+      </details>
       <div class="gx-tabs" role="tablist" aria-label={`${b.name} workflows`} data-case-tabs={b.id}>
         {automations.map((a, i) => (
           <button

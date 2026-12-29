@@ -3,9 +3,9 @@
  *
  *   npm run build && npm run resume:pdf
  *
- * Needs Playwright with Chromium. Install it once with
- * `npm i -D playwright && npx playwright install chromium`, or point
- * PLAYWRIGHT_MODULE at an existing install.
+ * Playwright is a devDependency; its browser is a separate download, once per
+ * machine (`npx playwright install chromium`). Or point PLAYWRIGHT_MODULE at an
+ * existing install.
  */
 import http from 'node:http';
 import { createReadStream, existsSync, statSync } from 'node:fs';

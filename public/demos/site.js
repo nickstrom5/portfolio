@@ -6,9 +6,14 @@
   const menu = document.querySelector('[data-menu]');
   const nav = document.getElementById('nav');
   if (menu && nav) {
-    menu.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
+    const set = (open) => {
+      nav.classList.toggle('open', open);
       menu.setAttribute('aria-expanded', String(open));
+      menu.textContent = open ? 'Close' : 'Menu';
+    };
+    menu.addEventListener('click', () => set(!nav.classList.contains('open')));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); menu.focus(); }
     });
   }
 
@@ -127,7 +132,8 @@
       form.hidden = true;
       const thanks = form.parentElement.querySelector('[data-thanks]');
       thanks.hidden = false;
-      thanks.focus();
+      thanks.focus({ preventScroll: true });
+      thanks.scrollIntoView({ block: 'nearest' });
     });
   });
 })();

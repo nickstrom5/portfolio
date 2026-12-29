@@ -295,6 +295,11 @@ export function initAsanaPage() {
     } catch {
       // Not a valid escape sequence; use it as written.
     }
+    // Arriving at the decoder opens it, as pressing a link to it does.
+    if (target === 'decoder') {
+      const d = document.getElementById(target);
+      if (d instanceof HTMLDetailsElement) d.open = true;
+    }
     const saved = history.state as Saved | null;
     if (saved?.gxCase) {
       // Back or Forward onto a spot this page saved: show the same case and put the scroll back.

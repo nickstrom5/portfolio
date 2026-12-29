@@ -3,15 +3,18 @@
  *
  *   npm run build && npm run qa
  *
- * Checks every page at phone, tablet and desktop widths in light and dark:
- * JS errors, horizontal overflow, heading outline, alt text, labels, tap
- * targets and tiny text on phones, internal links and anchors, plus SEO:
+ * Checks every page at phone, tablet and desktop widths in light and dark,
+ * then at ten more widths by resizing it (light only):
+ * JS errors, horizontal overflow, heading outline, alt text, labels, image
+ * `sizes` hints, tap targets and tiny text on phones, internal links and
+ * anchors, plus SEO:
  * title length, description length, canonical, robots, Open Graph image
  * (in the build, with a 1200px width tag that matches the file),
  * JSON-LD validity, sitemap coverage, CSP placement and photo metadata.
  * Exercises the menu, theme toggle, work filters, Apps tiles, contact form
  * (including its failure path) and key assets, and opens every case and
- * workflow on the platform pages so the parts they load get checked too.
+ * workflow on the platform pages so the parts they load get checked too,
+ * sideways-scrolling boxes included.
  * On each platform page it follows a link into another case and checks that
  * Back returns to the earlier case and scroll, and Forward to the jump; Back
  * pressed while the jump is still scrolling must land in the same place, and a
@@ -19,9 +22,10 @@
  * their case has loaded, and with the case failing to load. No form may lack a method: the browser's default puts what
  * the visitor typed in the page's address.
  *
- * Exits 1 with a findings list if anything fails. Needs Playwright with
- * Chromium (`npm i -D playwright && npx playwright install chromium`) or
- * PLAYWRIGHT_MODULE pointing at an existing install.
+ * Exits 1 with a findings list if anything fails. Playwright is a
+ * devDependency; its browser is a separate download, once per machine
+ * (`npx playwright install chromium`). Or point PLAYWRIGHT_MODULE at an
+ * existing install.
  */
 import http from 'node:http';
 import { createHash } from 'node:crypto';
@@ -208,10 +212,32 @@ function domChecks({ vpName }) {
     const tiny = [...document.querySelectorAll('body *')].filter((el) => el.children.length === 0 && el.textContent.trim() && parseFloat(getComputedStyle(el).fontSize) < 11 && getComputedStyle(el).visibility !== 'hidden');
     if (tiny.length) out.push('text < 11px: ' + tiny.slice(0, 4).map((el) => el.tagName + '.' + el.className + ' ' + getComputedStyle(el).fontSize).join(' | '));
   }
-  return out;
+  // A `sizes` hint that promises less than the picture's width on screen gets the visitor too small a file.
+  const probe = document.body.appendChild(document.createElement('div'));
+  document.querySelectorAll('img[sizes][srcset], source[sizes][srcset]').forEach((el) => {
+    const shown = (el.matches('img') ? el : el.parentElement.querySelector('img')).getBoundingClientRect().width;
+    for (const entry of el.sizes.split(/,(?![^(]*\))/)) { // each is "(condition) length" or just a length; the first that applies wins
+      const [, condition, length] = entry.trim().match(/^(?:(\(.*?\)(?:\s+and\s+\(.*?\))*)\s+)?(.+)$/);
+      if (condition && !matchMedia(condition).matches) continue;
+      probe.style.cssText = `position:absolute;width:${length}`;
+      const promised = probe.getBoundingClientRect().width;
+      if (promised < shown * 0.9) out.push(`sizes hint too small: a picture ${Math.round(shown)}px wide is hinted at ${Math.round(promised)}px (${el.sizes})`);
+      break;
+    }
+  });
+  probe.remove();
+  return [...new Set(out)];
 }
 
-// Browser checks.
+// Boxes that scroll sideways inside themselves, which the page-wide overflow check cannot see. Airtable's
+// grids, the Asana board and code samples are meant to; any other is a list or table that no longer fits.
+const scrollers = () => [...document.querySelectorAll('body *')]
+  .filter((el) => el.clientWidth && el.scrollWidth > el.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(el).overflowX) && !el.matches('.a-grid-wrap, .a-board, pre'))
+  .map((el) => `${el.tagName}.${el.className} scrolls sideways by ${el.scrollWidth - el.clientWidth}px`);
+
+// Browser checks. Widths between and beyond the three contexts are reached by resizing the loaded page:
+// a layout can break only between two breakpoints, and a `sizes` hint be wrong at one column count.
+const sweep = [320, 360, 480, 600, 640, 700, 820, 1024, 1100, 1440];
 for (const [vpName, width, height] of viewports) {
   for (const scheme of ['light', 'dark']) {
     const ctx = await browser.newContext({ viewport: { width, height }, colorScheme: scheme, hasTouch: vpName === 'phone' });
@@ -228,6 +254,13 @@ for (const [vpName, width, height] of viewports) {
       if (!resp || resp.status() !== 200) { findings.push(`${vpName}/${scheme} ${p}: HTTP ${resp && resp.status()}`); continue; }
       const r = await page.evaluate(domChecks, { vpName });
       for (const f of r) findings.push(`${vpName}/${scheme} ${p}: ${f}`);
+      if (vpName === 'phone' && scheme === 'light') {
+        for (const w of sweep) {
+          await page.setViewportSize({ width: w, height: 900 });
+          for (const f of await page.evaluate(domChecks, { vpName: 'sweep' })) if (!r.includes(f)) findings.push(`${w}px ${p}: ${f}`);
+        }
+        await page.setViewportSize({ width, height });
+      }
       for (const e of errs) findings.push(`${vpName}/${scheme} ${p}: ${e}`);
       (await page.evaluate(() => [...document.querySelectorAll('a[href^="/"]')].map((a) => a.getAttribute('href')))).forEach((l) => seenLinks.add(l));
     }
@@ -247,6 +280,10 @@ for (const p of pages.filter((p) => existsSync(join(dist, p, 'parts')))) {
     await caseTab.click();
     for (const tab of await page.$$('[data-case-panel]:not([hidden]) [data-tab]')) await tab.click();
     await page.waitForLoadState('networkidle');
+    for (const width of [768, 1280]) { // ends at the desktop width the checks below expect
+      await page.setViewportSize({ width, height: 900 });
+      for (const f of await page.evaluate(scrollers)) findings.push(`parts ${p} ${await caseTab.getAttribute('data-case-tab')} at ${width}px: ${f}`);
+    }
   }
   const empty = await page.$$eval('[data-part]', (slots) => slots.map((s) => s.dataset.part));
   if (empty.length) findings.push(`parts ${p}: slots still empty after opening everything: ${empty.join(', ')}`);
@@ -291,12 +328,19 @@ await page.goto(base + '/apps/', { waitUntil: 'load' });
 await page.tap('[data-project="clam"]');
 await page.waitForTimeout(400);
 if (!(await page.evaluate(() => !document.getElementById('clam').hidden && document.getElementById('goodwalk').hidden && location.hash === '#clam'))) findings.push('apps tiles: switching to Clam failed');
+// The tile's press moves focus to its story. A press inside the story has to end that, or every later
+// press on its text sends focus, and the next Tab, back to the top of the story.
+const holdsFocus = (id) => page.evaluate((id) => document.activeElement?.id === id || document.getElementById(id).hasAttribute('tabindex'), id);
+await page.click('#clam h2');
+if (await holdsFocus('clam')) findings.push('apps tiles: the Clam story still takes focus after a press inside it');
 await page.goto(base + '/apps/#site', { waitUntil: 'load' });
 if (!(await page.evaluate(() => !document.getElementById('site').hidden))) findings.push('apps deep link #site failed');
 await page.goto(base + '/case-studies/', { waitUntil: 'load' });
 await page.tap('[data-platform="n8n"]');
 await page.waitForTimeout(400);
 if (!(await page.evaluate(() => !document.getElementById('n8n').hidden && document.getElementById('ghl').hidden && location.hash === '#n8n'))) findings.push('case-studies tiles: switching to n8n failed');
+await page.click('#n8n h2');
+if (await holdsFocus('n8n')) findings.push('case-studies tiles: the n8n panel still takes focus after a press inside it');
 await page.goto(base + '/case-studies/#n8n', { waitUntil: 'load' });
 if (!(await page.evaluate(() => !document.getElementById('n8n').hidden && document.getElementById('ghl').hidden))) findings.push('case-studies deep link #n8n failed');
 await page.goto(base + '/contact/', { waitUntil: 'load' });
@@ -327,6 +371,7 @@ if (!page.url().endsWith('/contact/')) findings.push('contact: a failed send lef
 else {
   if ((await page.inputValue('textarea[name=message]', { timeout: 2000 }).catch(() => null)) !== 'Testing the failure path.') findings.push('contact: a failed send lost the message');
   if (!(await page.isEnabled('[data-send]', { timeout: 2000 }).catch(() => false))) findings.push('contact: after a failed send the Send button stays disabled, so the visitor cannot retry');
+  if (!(await page.evaluate(() => document.activeElement?.hasAttribute('data-send')))) findings.push('contact: a failed send leaves keyboard focus nowhere instead of on the Send button');
 }
 await page.unroute('https://formspree.io/**');
 await ctx.close();

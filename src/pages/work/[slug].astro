@@ -6,6 +6,7 @@ import type { ImageMetadata } from 'astro';
 import Base from '@/layouts/Base.astro';
 import ProjectCard from '@/components/ProjectCard.astro';
 import Testimonial from '@/components/Testimonial.astro';
+import Shot from '@/components/showcase/Shot.astro';
 import { getImage } from 'astro:assets';
 import testimonials from '@/data/testimonials.json';
 import { site } from '@/data/site';
@@ -125,8 +126,15 @@ const links = [
       <p class="lede">{tieLast(d.summary)}</p>
 
       <div class="layout">
-        <div class="prose">
-          <Content />
+        <div>
+          {d.cover && (
+            <figure class="cover">
+              <Shot src={d.cover} alt={coverAlt} width={1600} height={1000} widths={[720, 1100, 1440, 1600]} sizes="(max-width: 860px) calc(100vw - 34px), 705px" loading="eager" />
+            </figure>
+          )}
+          <div class="prose">
+            <Content />
+          </div>
         </div>
         <aside class="facts card">
           <dl>
@@ -166,15 +174,14 @@ const links = [
                 </dd>
               </>
             )}
-            {d.published && (
-              <>
-                <dt>{d.updated ? 'Page updated' : 'Page published'}</dt>
-                <dd><time datetime={iso(d.updated ?? d.published)}>{shortDate(d.updated ?? d.published)}</time></dd>
-              </>
-            )}
           </dl>
-          <a class="btn btn-primary full" href={ctaHref}>{cta}</a>
-          {d.source !== 'personal' && <a class="btn btn-secondary full" href={url('/resume')}>View resume</a>}
+          <div class="actions">
+            <a class="btn btn-primary full" href={ctaHref}>{cta}</a>
+            {d.source !== 'personal' && <a class="btn btn-secondary full" href={url('/resume')}>View resume</a>}
+          </div>
+          {d.published && (
+            <p class="page-date">{d.updated ? 'Page updated' : 'Page published'} <time datetime={iso(d.updated ?? d.published)}>{shortDate(d.updated ?? d.published)}</time></p>
+          )}
         </aside>
       </div>
     </div>
@@ -186,7 +193,9 @@ const links = [
         <div class="section-head">
           <h2>Client feedback</h2>
         </div>
-        {quotes.map((t) => <Testimonial {...t} />)}
+        <div class="feedback">
+          {quotes.map((t) => <Testimonial {...t} />)}
+        </div>
       </div>
     </section>
   )}
@@ -222,12 +231,30 @@ const links = [
     color: var(--text-muted);
     font-size: 0.9rem;
   }
+  .back:hover {
+    color: var(--text);
+  }
   .layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 300px;
     gap: 3rem;
     margin-top: 2.5rem;
     align-items: start;
+  }
+  /* The build's own site, framed like the facts card and level with its top. Beside the card it is as
+     wide as the text (.prose is 70ch); in one column it runs the full width, like the card. */
+  .cover {
+    max-width: 70ch;
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    background: var(--bg-elev);
+  }
+  .cover img {
+    width: 100%;
+    height: auto;
   }
   .facts {
     position: sticky;
@@ -261,22 +288,34 @@ const links = [
      "… · PM from / Mar 2023". A part wraps inside itself only when it is wider than its line. */
   .part {
     display: inline-block;
+    vertical-align: top;
   }
-  /* Two links sit side by side, each with a touch-size target that adds no height to the row. The
+  /* The client link and the Links row have a touch-size target that adds no height to the row. The
      larger area is a pseudo-element, not padding, so the keyboard focus ring stays on the text and
-     does not run through the "Links" label above. */
+     does not run through the label above. */
   .links {
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem 1.75rem;
   }
+  .client-link {
+    display: inline-block;
+    font-weight: 600;
+  }
+  .client-link,
   .links a {
     position: relative;
   }
+  .client-link::after,
   .links a::after {
     content: '';
     position: absolute;
     inset: -0.6rem 0;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
   }
   /* On a 320 px phone: "Talk about a / project like this", not "… like / this". */
   .full {
@@ -285,22 +324,79 @@ const links = [
     text-align: center;
     text-wrap: balance;
   }
-  .full + .full {
-    margin-top: 0.6rem;
+  /* The date of the page, not of the work: one quiet line, apart from the facts. */
+  .page-date {
+    margin: 0.9rem 0 0;
+    font-size: 0.8rem;
+    color: var(--text-faint);
+    text-align: center;
+  }
+  /* A pinned card has to show its buttons, whose lower edge is up to 613px down the window. In a
+     shorter one (a phone on its side, a zoomed-in laptop) it scrolls with the page instead. */
+  @media (max-height: 620px) {
+    .facts {
+      position: static;
+    }
   }
   @media (max-width: 860px) {
     .layout {
       grid-template-columns: 1fr;
       gap: 2rem;
     }
+    .cover {
+      max-width: none;
+    }
     .facts {
       position: static;
     }
   }
-  .client-link {
-    display: inline-block;
-    font-weight: 600;
-    padding: 0.6rem 0;
-    margin: -0.6rem 0;
+  /* Between a phone and the two-column layout the card is the full page width: labels in one column,
+     values in the next, and the buttons side by side. */
+  @media (min-width: 560px) and (max-width: 860px) {
+    dl {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: 0.9rem 2rem;
+      align-items: baseline;
+    }
+    dt,
+    dd {
+      margin: 0;
+    }
+    .full {
+      width: auto;
+    }
+    .page-date {
+      text-align: left;
+    }
+  }
+  /* After the article: supporting sections. Their headings match the article's own (1.5rem) and the
+     bands are shorter, so they do not outrank the case study above them. */
+  section.section {
+    padding-block: clamp(2.5rem, 6vw, 4rem);
+  }
+  section .section-head {
+    margin-bottom: 1.25rem;
+  }
+  section .section-head h2 {
+    font-size: 1.5rem;
+  }
+  /* The quote keeps the article column's width (.layout: 1fr, a 3rem gap and 300px; .prose: 70ch)
+     instead of running the full page width. */
+  .feedback {
+    display: grid;
+    gap: 2rem;
+    max-width: 70ch;
+  }
+  @media (min-width: 861px) {
+    .feedback {
+      max-width: min(70ch, calc(100% - 300px - 3rem));
+    }
+  }
+  /* A related card stays on one sheet; a split card prints text over text. */
+  @media print {
+    section :global(.project) {
+      break-inside: avoid;
+    }
   }
 </style>

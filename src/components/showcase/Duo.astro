@@ -96,6 +96,12 @@ const { image, alt, size = 'md', tilt = false } = Astro.props;
       0 0 0 2px #45474f,
       0 18px 36px -18px rgb(0 0 0 / 0.45);
   }
+  /* On paper the frame line (a shadow on screen) is an outline. */
+  @media print {
+    .body {
+      outline: 1.5px solid #55555c;
+    }
+  }
   .screen {
     position: relative;
     width: 100%;

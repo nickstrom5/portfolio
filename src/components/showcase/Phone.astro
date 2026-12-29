@@ -10,9 +10,6 @@ interface Props {
     | 'clam-home'
     | 'clam-block'
     | 'clam-live'
-    | 'lume-scan'
-    | 'lume-score'
-    | 'lume-ritual'
     | 'image';
   image?: string;
   alt?: string;
@@ -73,46 +70,6 @@ const isShot = screen === 'image' && !!image;
         <p class="hint">Live Activity on the lock screen, Dynamic Island and the iPhone Duo outer display.</p>
       </div>
     )}
-
-    {screen === 'lume-scan' && (
-      <div class="ui lume-ui">
-        <div class="status"><span>7:02</span><span>●●●</span></div>
-        <p class="eyebrow">Same window · same hour</p>
-        <div class="viewfinder"><div class="oval"></div><span>Line up your face</span></div>
-        <span class="big light">Take photo</span>
-        <p class="hint">The picture stays on this device.</p>
-      </div>
-    )}
-
-    {screen === 'lume-score' && (
-      <div class="ui lume-ui">
-        <div class="status"><span>7:03</span><span>●●●</span></div>
-        <p class="eyebrow">Today</p>
-        <div class="score"><span class="n">78</span><span class="l">Glow score. Not a diagnosis.</span></div>
-        <ul class="bars">
-          <li><span>Glow</span><i style="--v: 82%"></i><b>82</b></li>
-          <li><span>Evenness</span><i style="--v: 74%"></i><b>74</b></li>
-          <li><span>Texture</span><i style="--v: 79%"></i><b>79</b></li>
-          <li><span>Calm</span><i style="--v: 77%"></i><b>77</b></li>
-        </ul>
-        <p class="hint">14-day trend · +3 this week</p>
-      </div>
-    )}
-
-    {screen === 'lume-ritual' && (
-      <div class="ui lume-ui">
-        <div class="status"><span>7:04</span><span>●●●</span></div>
-        <p class="eyebrow">Morning ritual</p>
-        <div class="timer"><span>0:60</span></div>
-        <ol class="ritual">
-          <li class="done"><span>Rinse</span><b>15s</b></li>
-          <li class="now"><span>Press</span><b>15s</b></li>
-          <li><span>Seal</span><b>15s</b></li>
-          <li><span>SPF</span><b>15s</b></li>
-        </ol>
-        <p class="hint">Sixty seconds. Then you're done.</p>
-      </div>
-    )}
   </div>
 </div>
 
@@ -139,6 +96,13 @@ const isShot = screen === 'image' && !!image;
   }
   .phone.tilt {
     transform: rotate(-4deg);
+  }
+  /* On paper the frame line (a shadow on screen) is an outline, and a phone stays on one sheet. */
+  @media print {
+    .phone {
+      outline: 1.5px solid #55555c;
+      break-inside: avoid;
+    }
   }
   .island {
     position: absolute;
@@ -168,10 +132,6 @@ const isShot = screen === 'image' && !!image;
     object-fit: cover;
     object-position: top;
     display: block;
-  }
-  .screen.lume {
-    background: #0e0e0c;
-    color: #f3f1ec;
   }
   .ui {
     height: 100%;
@@ -271,10 +231,6 @@ const isShot = screen === 'image' && !!image;
     background: #2b2b35;
     color: #fff;
   }
-  .big.light {
-    background: #e8e4db;
-    color: #0e0e0c;
-  }
   .hint {
     margin: 0;
     text-align: center;
@@ -344,122 +300,6 @@ const isShot = screen === 'image' && !!image;
   .ring span {
     position: relative;
     font-size: 0.95em;
-    font-weight: 700;
-  }
-  .lume-ui .eyebrow {
-    margin: calc(var(--w) * 0.04) 0 0;
-    font-size: 0.8em;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #9c9890;
-  }
-  .viewfinder {
-    flex: 1;
-    border-radius: 1em;
-    background: radial-gradient(circle at 50% 40%, #3a3631, #171714 70%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6em;
-    color: #9c9890;
-    font-size: 0.8em;
-  }
-  .oval {
-    width: 55%;
-    aspect-ratio: 3 / 4;
-    border: 2px dashed #e8e4db;
-    border-radius: 50%;
-    opacity: 0.8;
-  }
-  .score {
-    display: flex;
-    flex-direction: column;
-    margin-top: 0.4em;
-  }
-  .score .n {
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 4.2em;
-    line-height: 1;
-    letter-spacing: -0.03em;
-  }
-  .score .l {
-    color: #9c9890;
-    font-size: 0.85em;
-  }
-  .bars {
-    list-style: none;
-    margin: 0.6em 0 0;
-    padding: 0;
-    display: grid;
-    gap: 0.55em;
-    flex: 1;
-  }
-  .bars li {
-    display: grid;
-    grid-template-columns: 4.5em 1fr 2em;
-    align-items: center;
-    gap: 0.5em;
-    font-size: 0.85em;
-  }
-  .bars i {
-    display: block;
-    height: 0.5em;
-    border-radius: 999px;
-    background: #2a2925;
-    position: relative;
-    overflow: hidden;
-  }
-  .bars i::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    width: var(--v);
-    background: #e8e4db;
-    border-radius: inherit;
-  }
-  .bars b {
-    text-align: right;
-    font-weight: 600;
-  }
-  .timer {
-    align-self: center;
-    width: 5.5em;
-    height: 5.5em;
-    border-radius: 50%;
-    border: 0.35em solid #2a2925;
-    border-top-color: #e8e4db;
-    border-right-color: #e8e4db;
-    display: grid;
-    place-items: center;
-    font-size: 1em;
-    font-weight: 600;
-    margin: 0.4em 0;
-  }
-  .ritual {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 0.45em;
-    flex: 1;
-  }
-  .ritual li {
-    display: flex;
-    justify-content: space-between;
-    padding: 0.6em 0.8em;
-    border-radius: 0.8em;
-    background: #171714;
-    border: 1px solid #2a2925;
-    font-size: 0.9em;
-  }
-  .ritual .done {
-    opacity: 0.45;
-    text-decoration: line-through;
-  }
-  .ritual .now {
-    background: #e8e4db;
-    color: #0e0e0c;
     font-weight: 700;
   }
   .screen .ui .clam-logo {

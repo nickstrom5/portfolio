@@ -4,6 +4,7 @@
  */
 import { formatClock, formatDay, formatDuration, formatTime, isFinished, namesOf, simulate, startTask, type Names, type Trace, type TraceStep } from './engine';
 import type { CaseStudy, FieldValue, Process, Scenario, Task, Workspace } from './types';
+import { keepLogInView } from '@/lib/parts';
 
 const STEP_MS = 480;
 type Override = { name?: string; fields?: Record<string, FieldValue> };
@@ -81,7 +82,11 @@ export class Simulator {
       this.run(true);
       this.showScreen();
     });
-    root.querySelector('[data-reset]')?.addEventListener('click', () => this.reset());
+    root.querySelector('[data-reset]')?.addEventListener('click', () => {
+      this.reset();
+      // A run scrolls the column down to its log; start again at the samples.
+      root.closest<HTMLElement>('.gx-lab-sim')?.scrollTo({ top: 0 });
+    });
     root.querySelectorAll<HTMLInputElement>('input[type=radio]').forEach((r) => r.addEventListener('change', () => this.useTask(undefined)));
     root.querySelector('[data-clear-override]')?.addEventListener('click', () => {
       this.useTask(undefined);
@@ -177,6 +182,7 @@ export class Simulator {
     const tick = () => {
       const s = trace.steps[i];
       this.apply(s, trace, true);
+      keepLogInView(this.root, i > 0);
       i++;
       if (i < trace.steps.length) this.timer = window.setTimeout(tick, s.kind === 'event' ? STEP_MS * 1.4 : STEP_MS);
       else this.finish(trace);
@@ -257,12 +263,7 @@ export class Simulator {
     tech.append(el('strong', undefined, label), document.createTextNode(` · ${parts.join(' · ')}`));
     this.outcome.replaceChildren(plain, tech);
     this.outcome.hidden = false;
-    const col = this.root.closest<HTMLElement>('.gx-lab-sim');
-    if (col) {
-      const visBottom = Math.min(col.getBoundingClientRect().bottom, window.innerHeight);
-      const over = this.outcome.getBoundingClientRect().bottom - visBottom;
-      if (over > 0) col.scrollTop += over + 8;
-    }
+    keepLogInView(this.root);
     if (this.announce) this.announce.textContent = `${this.plain(trace)} ${label}.`;
   }
 

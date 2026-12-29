@@ -5,13 +5,14 @@ client: 'Rippling'
 summary: 'A year of scheduling and project coordination for multiple executives at the HR and IT platform company.'
 category: 'admin'
 platforms: ['Remote']
-stack: ['Executive support', 'Scheduling', 'Project coordination', 'Administration']
+stack: ['Scheduling', 'Administration', 'Project coordination']
 year: 2020
 featured: false
 source: 'upwork'
 links:
   live: 'https://www.rippling.com'
 placeholder: false
+dates: 'Mar 2019 – Mar 2020'
 published: 2026-09-18
 ---
 

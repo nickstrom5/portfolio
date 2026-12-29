@@ -33,7 +33,7 @@ const buildShots: Record<string, { image: string; alt: string }> = {
 const builds = showcase.flatMap((p) => (buildShots[p.id] ? [{ id: p.id, name: p.name, kicker: p.kicker, line: p.tileBlurb, ...buildShots[p.id] }] : []));
 ---
 
-<Base>
+<Base description={`${site.name}, ${site.role.toLowerCase()} in Chicago, open to full-time and freelance roles. Clients include SPARC, Symplicity and BARBRI.`}>
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
@@ -177,6 +177,13 @@ const builds = showcase.flatMap((p) => (buildShots[p.id] ? [{ id: p.id, name: p.
       align-items: center;
     }
   }
+  /* Short laptop screens: centred against the tall demo panel, the copy started 270px down and
+     the buttons and the four facts fell at or under the fold. Both columns start level instead. */
+  @media (min-width: 1000px) and (max-height: 800px) {
+    .hero-grid {
+      align-items: start;
+    }
+  }
   .who {
     display: flex;
     align-items: center;
@@ -214,6 +221,13 @@ const builds = showcase.flatMap((p) => (buildShots[p.id] ? [{ id: p.id, name: p.
     display: block;
     color: var(--text-faint);
     text-wrap: balance;
+  }
+  /* Phones: the size follows the screen, so the headline keeps its four lines on a 320px phone
+     instead of running to five or six. 8.3vw leaves the longest line 4px or more to spare. */
+  @media (max-width: 420px) {
+    h1 {
+      font-size: min(8.3vw, 2.1rem);
+    }
   }
   .hero .lede {
     font-size: 1.1rem;
@@ -358,7 +372,7 @@ const builds = showcase.flatMap((p) => (buildShots[p.id] ? [{ id: p.id, name: p.
   .builds::-webkit-scrollbar {
     display: none;
   }
-  @media (min-width: 760px) {
+  @media (min-width: 760px), print {
     .builds {
       grid-auto-flow: row;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -376,6 +390,7 @@ const builds = showcase.flatMap((p) => (buildShots[p.id] ? [{ id: p.id, name: p.
     border-radius: var(--radius);
     background: var(--bg-muted);
     overflow: hidden;
+    break-inside: avoid;
     transition: transform 0.2s ease;
   }
   .build:hover {

@@ -79,12 +79,37 @@ const justSent = within('/thanks');
     if (isOpen() && !menu?.contains(t) && !toggle?.contains(t)) setOpen(false);
   });
 
+  // A theme picked with the button also colors the browser's own toolbar, which otherwise follows
+  // the system setting.
+  function colorToolbar() {
+    const root = document.documentElement;
+    if (!root.dataset.theme) return;
+    const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', bg));
+  }
+  colorToolbar();
+
+  // Paper is white: print in the light theme, then put back whatever was there.
+  let held: string | null = null;
+  window.addEventListener('beforeprint', () => {
+    const root = document.documentElement;
+    held ??= root.dataset.theme ?? '';
+    root.dataset.theme = 'light';
+  });
+  window.addEventListener('afterprint', () => {
+    const root = document.documentElement;
+    if (held) root.dataset.theme = held;
+    else if (held === '') delete root.dataset.theme;
+    held = null;
+  });
+
   document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
     const root = document.documentElement;
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     const currentIsDark = root.dataset.theme ? root.dataset.theme === 'dark' : prefersDark;
     const next = currentIsDark ? 'light' : 'dark';
     root.dataset.theme = next;
+    colorToolbar();
     try {
       localStorage.setItem('theme', next);
     } catch {}
@@ -160,6 +185,13 @@ const justSent = within('/thanks');
   .menu li a:hover,
   .menu li a[aria-current='page'] {
     color: var(--text);
+  }
+  /* Contrast themes give every link one color. */
+  @media (forced-colors: active) {
+    .menu li a[aria-current='page'] {
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
   }
   .menu-actions {
     display: flex;
@@ -279,6 +311,13 @@ const justSent = within('/thanks');
     }
     .nav-inner:has(.hire-phone) .menu .hire {
       display: inline-flex;
+    }
+  }
+  /* These two buttons need script; the footer carries the same links. */
+  @media (scripting: none) {
+    .theme-btn,
+    .menu-btn {
+      display: none;
     }
   }
 </style>

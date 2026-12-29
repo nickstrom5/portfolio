@@ -11,6 +11,7 @@ featured: false
 source: 'upwork'
 links: {}
 placeholder: false
+dates: 'Oct 2024 – Sep 2026'
 published: 2026-09-18
 updated: 2026-10-09
 ---

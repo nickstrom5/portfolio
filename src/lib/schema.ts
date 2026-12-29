@@ -38,7 +38,7 @@ export function personNode() {
     givenName: 'Nick',
     familyName: 'Soderstrom',
     jobTitle: site.role,
-    description: `${site.name} is a ${site.role.toLowerCase()} based in Chicago, open to full-time and freelance roles. Freelance since 2015, 300+ client contracts, Top Rated Plus on Upwork with 100% Job Success.`,
+    description: `${site.name} is a ${site.role.toLowerCase()} based in Chicago, open to full-time and freelance roles. Freelance since 2015, with 300+ contracts for clients including SPARC.science, Symplicity, BARBRI and Rippling. Top Rated Plus on Upwork with 100% Job Success.`,
     url: `${site.url}/`,
     mainEntityOfPage: { '@id': ids.profile },
     email: `mailto:${site.email}`,

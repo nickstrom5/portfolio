@@ -11,6 +11,7 @@ featured: false
 source: 'upwork'
 links: {}
 placeholder: false
+dates: 'Jul 2024 – Feb 2025'
 published: 2026-09-18
 ---
 
