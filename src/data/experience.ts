@@ -57,7 +57,7 @@ export const experience: Role[] = [
   {
     title: 'Project Manager\u00a0· Video\u00a0Production',
     company: 'BARBRI',
-    start: '2023',
+    start: '2020',
     end: '2024',
     location: 'Dallas, TX · Remote',
     summary: 'Tracked post-production on hundreds of video courses, managing timelines with professors and creatives.',
