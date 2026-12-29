@@ -17,6 +17,8 @@ interface Props {
 }
 const { steps, depth = 0, names = {} } = Astro.props;
 const targetName = (id: string) => names[id] ?? id;
+/** A merge field is one long word: let it wrap after a dot or underscore, so its braces stay with it. */
+const fieldParts = (text = '') => text.split(/(?<=\{\{[^{}\s]*[._])(?=[^{}\s]+\}\})/);
 
 const actionIcon: Record<ActionKind, IconName> = {
   send_sms: 'sms',
@@ -72,7 +74,7 @@ const needsEnd = !last || !(last.kind === 'ifelse' || last.kind === 'end' || las
         <div class="g-txt">
           <span class="g-kind">{s.title}</span>
           {s.label && <span class="g-name">{s.label}</span>}
-          <p class="g-sum">{s.summary}</p>
+          <p class="g-sum">{fieldParts(s.summary).map((part, i) => <>{i > 0 && <wbr />}{part}</>)}</p>
           {s.message && (
             <p class="g-msg">
               {s.message.subject && <span class="g-subj">{segments(s.message.subject).map((seg) => (/^\{\{/.test(seg) ? <code class="g-merge">{seg}</code> : seg))}</span>}
@@ -96,7 +98,7 @@ const needsEnd = !last || !(last.kind === 'ifelse' || last.kind === 'end' || las
         <div class="g-txt">
           <span class="g-kind">{s.title}</span>
           <span class="g-name">{s.label ?? (s.minutes ? formatDuration(s.minutes) : s.title)}</span>
-          <p class="g-sum">{s.summary}</p>
+          <p class="g-sum">{fieldParts(s.summary).map((part, i) => <>{i > 0 && <wbr />}{part}</>)}</p>
         </div>
         <span class="g-state" aria-hidden="true"></span>
       </div>
@@ -155,7 +157,7 @@ const needsEnd = !last || !(last.kind === 'ifelse' || last.kind === 'end' || las
         <div class="g-txt">
           <span class="g-kind">{s.title}</span>
           <span class="g-name">→ {targetName(s.target)}</span>
-          <p class="g-sum">{s.summary}</p>
+          <p class="g-sum">{fieldParts(s.summary).map((part, i) => <>{i > 0 && <wbr />}{part}</>)}</p>
         </div>
         <span class="g-state" aria-hidden="true"></span>
       </div>
@@ -167,7 +169,7 @@ const needsEnd = !last || !(last.kind === 'ifelse' || last.kind === 'end' || las
         <div class="g-txt">
           <span class="g-kind">{s.title}</span>
           {s.label && <span class="g-name">{s.label}</span>}
-          <p class="g-sum">{s.summary}</p>
+          <p class="g-sum">{fieldParts(s.summary).map((part, i) => <>{i > 0 && <wbr />}{part}</>)}</p>
         </div>
         <span class="g-state" aria-hidden="true"></span>
       </div>
@@ -178,7 +180,7 @@ const needsEnd = !last || !(last.kind === 'ifelse' || last.kind === 'end' || las
         <span class="g-ico"><Icon name="stop" /></span>
         <div class="g-txt">
           <span class="g-kind">{s.title}</span>
-          {s.summary && <p class="g-sum">{s.summary}</p>}
+          {s.summary && <p class="g-sum">{fieldParts(s.summary).map((part, i) => <>{i > 0 && <wbr />}{part}</>)}</p>}
         </div>
         <span class="g-state" aria-hidden="true"></span>
       </div>
