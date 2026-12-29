@@ -172,7 +172,10 @@ const inList = (name: string) => processes.filter((p) => p.location.list === nam
       <span class="eyebrow">The processes</span>
       <h3 class="gx-h3">Pick a process, pick a sample task, press Run</h3>
       <p class="lede">Each tab below is one List and its Automations. Read The problem and What I built for the short version. Then pick a sample task and press Run it: the activity log lists what people do and every Automation that fires, with the time it would happen, and the Automation cards tick off as they fire.</p>
-      <p class="gx-builder-note">For ClickUp builders: each card reads as it does in the Automations manager. The simulator follows ClickUp’s rules: Conditions must all be true, Actions run top to bottom, date Triggers fire at 4 AM, and Every… skips tasks in a Done or Closed status. No Action here starts another Automation, so nothing depends on chaining. <a href="#decoder">New to the words? Open the decoder.</a></p>
+      <details class="gx-notes-more gx-sim-rules">
+        <summary>How the simulator follows ClickUp’s rules <span class="g-count">(for ClickUp builders)</span></summary>
+        <p class="gx-builder-note">Each card reads as it does in the Automations manager. Conditions must all be true, Actions run top to bottom, date Triggers fire at 4 AM, and Every… skips tasks in a Done or Closed status. No Action here starts another Automation, so nothing depends on chaining. <a href="#decoder">New to the words? Open the decoder.</a></p>
+      </details>
       <div class="gx-tabs" role="tablist" aria-label={`${w.name} processes`} data-case-tabs={w.id}>
         {processes.map((p, i) => (
           <button class="gx-tab" role="tab" type="button" id={`tab-${w.id}-${p.id}`} aria-controls={`${w.id}-${p.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={p.id}>

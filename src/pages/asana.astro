@@ -122,7 +122,7 @@ const process = [
   { title: 'Hand off and watch', body: 'A short screen-recorded walkthrough (Loom) and a one‑page how‑to (SOP). Run history checked in the first week, then monthly.' },
 ];
 
-/** Plain-English meanings for the Asana words the page uses; the decoder in the hero. */
+/** Plain-English meanings for the Asana words the page uses; the decoder below the case studies. */
 const decoder: [string, string][] = [
   ['Asana', 'A work management app: teams keep their tasks, projects, plans and reports in it, and see who is doing what by when.'],
   ['Task, subtask', 'A task is one piece of work with an owner (the assignee) and usually a due date. Subtasks are the smaller steps inside it.'],
@@ -158,15 +158,14 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'Project manage
           <span class="eyebrow">Asana · Projects, forms and automations</span>
           <h1>{all.length}&nbsp;Asana automations for {caseWord.toLowerCase()} {cases.length === 1 ? 'organization' : 'organizations'}. Try every one yourself.</h1>
           <p class="lede">Asana is where many teams keep their work: every task with an owner and a due date, grouped into projects, rolled up into portfolios and goals for leadership. An automation (Asana used to call them rules) does the routine moving: when a request comes in, it can assign the right person, set the deadline, add the checklist and tell the lead, before anyone opens it.</p>
+          <div class="gx-cta">
+            <a class="btn btn-primary" href={`#${cases[0].org.id}-form`} data-open-auto={`${cases[0].org.id}-form`}>Try it: submit a request</a>
+            <a class="btn btn-secondary" href="#cases">See the {caseWord.toLowerCase()} {cases.length === 1 ? 'organization' : 'organizations'}</a>
+          </div>
           <p class="gx-hero-sub">
             I set up three made-up organizations the way I would a real one: {listOf(cases.map((c) => `a ${c.org.industry.toLowerCase()}`))}. Each has a working intake form, its projects in every view, the portfolio and goals leadership reads, and the automations that move the work. Everything runs here in your browser, on sample tasks or on a request you submit.{' '}
             Need this for your team, or hiring a project manager who knows Asana? <a href={contactHref}>Get&nbsp;in&nbsp;touch</a>.
           </p>
-          <div class="gx-cta">
-            <a class="btn btn-primary" href={`#${cases[0].org.id}-form`} data-open-auto={`${cases[0].org.id}-form`}>Try it: submit a request</a>
-            <a class="btn btn-secondary" href="#cases">See the {caseWord.toLowerCase()} {cases.length === 1 ? 'organization' : 'organizations'}</a>
-            <a class="btn btn-secondary" href={contactHref}>Get in touch</a>
-          </div>
         </div>
         <aside class="gx-peek" aria-labelledby="peek-title">
           <p class="gx-peek-kicker" id="peek-title">What one new request gets</p>
@@ -184,38 +183,9 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'Project manage
         </aside>
       </div>
 
-      <div class="gx-howto">
-        <h2 class="gx-howto-title">How to use this page</h2>
-        <ol>
-          <li><strong>Pick an organization.</strong> New to Asana? Start with the marketing team.</li>
-          <li><strong>Submit a request.</strong> Fill in its intake form with any name and see the task Asana would make, and every automation that runs on it.</li>
-          <li><strong>Run an automation.</strong> Pick a sample task such as “Becomes rush later” or “The client is late”, press Run, and watch each action happen, with its time.</li>
-        </ol>
-        <p class="gx-howto-hurry">Short on time? Each automation opens with <strong>The problem</strong> and <strong>What I built</strong> in plain words. The builder cards and <strong>Build notes</strong> are the detail an Asana admin would check. <a href="#decoder">Words you may not know</a></p>
-      </div>
-
       <dl class="gx-stats">
         {stats.map((s) => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
       </dl>
-
-      <div class="gx-real">
-        <div>
-          <h2 class="gx-real-title">Are these real organizations?</h2>
-          <p>No. {listOf(cases.map((c) => c.org.name))}, and everyone who works there, are made up, so every form, project and automation can be shown end to end and tried by anyone. The setup itself uses Asana’s real triggers, actions, conditions, views and features, checked against Asana’s help center, so each one can be rebuilt step for step in a real workspace. Each case also has screenshots of the same setup built in a real Asana workspace. Nothing on this page sends anything or keeps what you type.</p>
-        </div>
-        <div>
-          <h2 class="gx-real-title">Who built this</h2>
-          <p>I’m {site.name}, a freelance senior project manager and operations lead: {upworkProof}. Asana is the first tool in my project management stack, alongside ClickUp, Monday and Jira. This page and its simulator were built by directing AI, like the projects on my <a href={url('/apps')}>AI Projects page</a>.</p>
-          <p class="gx-real-links"><a href={url('/resume')}>View resume</a> · <a href="#process">How I work</a> · <a href={contactHref}>Get in touch</a></p>
-        </div>
-      </div>
-
-      <details class="gx-conventions gx-decoder" id="decoder">
-        <summary>Asana words in plain English <span class="g-count">({decoder.length})</span></summary>
-        <dl>
-          {decoder.map(([term, meaning]) => <div><dt>{term}</dt><dd>{meaning}</dd></div>)}
-        </dl>
-      </details>
     </div>
   </section>
 
@@ -248,6 +218,29 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'Project manage
   </div>
 
   {cases.map((c, i) => <CaseStudyView study={c} index={i} hidden={i !== 0} />)}
+
+  <section class="section n-about-section" aria-label="About these examples">
+    <div class="container">
+      <div class="gx-real">
+        <div>
+          <h2 class="gx-real-title">Are these real organizations?</h2>
+          <p>No. {listOf(cases.map((c) => c.org.name))}, and everyone who works there, are made up, so every form, project and automation can be shown end to end and tried by anyone. The setup itself uses Asana’s real triggers, actions, conditions, views and features, checked against Asana’s help center, so each one can be rebuilt step for step in a real workspace. Each case also has screenshots of the same setup built in a real Asana workspace. Nothing on this page sends anything or keeps what you type.</p>
+        </div>
+        <div>
+          <h2 class="gx-real-title">Who built this</h2>
+          <p>I’m {site.name}, a freelance senior project manager and operations lead: {upworkProof}. Asana is the first tool in my project management stack, alongside ClickUp, Monday and Jira. This page and its simulator were built by directing AI, like the projects on my <a href={url('/apps')}>AI Projects page</a>.</p>
+          <p class="gx-real-links"><a href={url('/resume')}>View resume</a> · <a href="#process">How I work</a> · <a href={contactHref}>Get in touch</a></p>
+        </div>
+      </div>
+
+      <details class="gx-conventions gx-decoder" id="decoder">
+        <summary>Asana words in plain English <span class="g-count">({decoder.length})</span></summary>
+        <dl>
+          {decoder.map(([term, meaning]) => <div><dt>{term}</dt><dd>{meaning}</dd></div>)}
+        </dl>
+      </details>
+    </div>
+  </section>
 
   <section class="section" id="principles" aria-labelledby="principles-title">
     <div class="container">
@@ -324,7 +317,6 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'Project manage
       <div class="gx-cta">
         <a class="btn btn-primary" href={contactHref}>Get in touch</a>
         <a class="btn btn-secondary" href={url('/resume')}>View resume</a>
-        <a class="btn btn-secondary" href={`mailto:${site.email}`}>Email me</a>
       </div>
     </div>
     <MoreCaseStudies current="asana" />

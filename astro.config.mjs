@@ -4,29 +4,33 @@ import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { site } from './src/data/site';
 
-// SITE_URL lets CI (GitHub Pages) override the canonical URL until the custom
-// domain is live. Once the domain is pointed, keep `site.url` as the source of truth.
+// SITE_URL and BASE_PATH are only for previewing a fork on github.io (README, Deploying).
+// Everywhere else the address is `site.url`.
 const siteUrl = process.env.SITE_URL || site.url;
 const base = process.env.BASE_PATH || '/';
 
 // Source files behind each page, so the sitemap's <lastmod> is the date of the
-// last commit that changed that page's content. Needs full git history in CI.
+// last commit that changed what the page says or shows: its own file and
+// components, its data, its pictures. Stylesheets, scripts and shared pieces
+// (nav, footer, closing band) are left out on purpose, because a restyle is not
+// new content. A case study follows its own write-up (serialize, below).
+// Needs full git history in CI.
 /** @type {Record<string, string[]>} */
 const pageSources = {
-  '/': ['src/pages/index.astro', 'src/components/LiveRun.astro', 'src/lib/home-runs.ts', 'src/data/experience.ts', 'src/data/testimonials.json', 'src/data/site.ts', 'src/data/clients.json', 'src/data/caseStudies.ts', 'src/data/showcase.ts'],
-  '/about/': ['src/pages/about.astro', 'src/data/personal.json', 'src/data/credentials.ts', 'src/data/site.ts'],
-  '/apps/': ['src/pages/apps.astro', 'src/data/showcase.ts', 'src/data/caseStudies.ts'],
+  '/': ['src/pages/index.astro', 'src/components/LiveRun.astro', 'src/lib/home-runs.ts', 'src/data/experience.ts', 'src/data/testimonials.json', 'src/data/site.ts', 'src/data/clients.json', 'src/data/caseStudies.ts', 'src/data/showcase.ts', 'src/data/ghl', 'src/data/clickup', 'src/data/asana', 'src/assets/nick-soderstrom.jpg', 'src/assets/showcase/eatsranked-chicago-home.jpg', 'src/assets/showcase/goodwalk-iphone-home.jpg', 'src/assets/showcase/cartworth-iphone-compare.jpg'],
+  '/about/': ['src/pages/about.astro', 'src/data/personal.json', 'src/data/credentials.ts', 'src/data/site.ts', 'src/assets/nick-soderstrom.jpg'],
+  '/apps/': ['src/pages/apps.astro', 'src/components/showcase', 'src/data/showcase.ts', 'src/data/caseStudies.ts', 'src/assets/showcase'],
   '/case-studies/': ['src/pages/case-studies.astro', 'src/data/caseStudies.ts', 'src/data/ghl', 'src/data/zapier', 'src/data/n8n', 'src/data/clickup', 'src/data/asana', 'src/data/airtable'],
   '/clickup/': ['src/pages/clickup.astro', 'src/components/clickup', 'src/data/clickup', 'src/assets/clickup'],
   '/clients/': ['src/pages/clients.astro', 'src/data/clients.json', 'src/data/testimonials.json', 'src/data/site.ts', 'src/content/projects'],
   '/contact/': ['src/pages/contact.astro', 'src/data/site.ts'],
-  '/asana/': ['src/pages/asana.astro', 'src/components/asana', 'src/data/asana'],
+  '/asana/': ['src/pages/asana.astro', 'src/components/asana', 'src/data/asana', 'src/assets/asana'],
   '/ghl/': ['src/pages/ghl.astro', 'src/components/ghl', 'src/data/ghl'],
-  '/n8n/': ['src/pages/n8n.astro', 'src/components/n8n', 'src/data/n8n'],
+  '/n8n/': ['src/pages/n8n.astro', 'src/components/n8n', 'src/data/n8n', 'src/assets/n8n'],
   '/zapier/': ['src/pages/zapier.astro', 'src/components/zapier', 'src/data/zapier'],
   '/airtable/': ['src/pages/airtable.astro', 'src/components/airtable', 'src/data/airtable'],
   '/resume/': ['src/pages/resume.astro', 'src/data/experience.ts', 'src/data/services.ts', 'src/data/site.ts'],
-  '/work/': ['src/pages/work/index.astro', 'src/content/projects', 'src/data/contracts.json', 'src/data/experience.ts', 'src/data/site.ts'],
+  '/work/': ['src/pages/work/index.astro', 'src/lib/categories.ts', 'src/content/projects', 'src/data/contracts.json', 'src/data/experience.ts', 'src/data/site.ts'],
 };
 /** @param {string[]} paths */
 const lastCommit = (paths) => {

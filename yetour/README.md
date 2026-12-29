@@ -83,15 +83,14 @@ Everything the pages render comes from `src/data/`, one file per subject:
 | `tour.ts` | Every announced date (played, upcoming and cancelled), legs, songs, the reference set, and per-show sources |
 | `globe.ts` | The stage, its eight states, and the verified video ids |
 | `discography.ts` | The albums, their palettes and their verified Spotify ids |
-| `credits.ts` | Guest verses, production for others, and non-music ventures |
-| `donda.ts` | Donda West, and the house on South Shore Drive |
+| `covers.ts` | Album cover URLs, filled by `npm run covers` |
 | `andre.ts` | André Troutman, the talk box, and the Troutman lineage |
 | `site.ts` | Domain, title, byline |
 
 Each show record carries its own `sources` array, and setlists are tagged `reported`,
 `partial` or `reference` so a page can never imply more certainty than the sourcing supports.
-Add a date by appending to `shows` in `tour.ts`; the grid, the map, the route table, the
-pager, the sitemap and the JSON-LD all follow from it.
+Add a date by appending to `shows` in `tour.ts`; the grid, the pager, the sitemap and the
+JSON-LD all follow from it.
 
 ## House rules
 
@@ -100,9 +99,9 @@ pager, the sitemap and the JSON-LD all follow from it.
   each record, as their terms require. The stage photographs on the globe page are frames
   YouTube serves from the two full-length Istanbul uploads, each linked to its video.
   Nothing is copied into this repository and nothing is re-hosted.
-- **Everything else is drawn.** Posters, stage plots, crowd fields, the Donda memorial plate
-  and the house elevation are original vector work generated from the data. They are labelled
-  as drawings and never presented as photographs.
+- **Everything else is drawn.** Posters, stage plots, lighting elevations, crowd fields and the
+  talk box diagram are original vector work. They are labelled as drawings and never presented
+  as photographs.
 - **Nothing unsourced is stated as fact.** Editorial writing is clearly editorial; numbers,
   dates, venues and guests are footnoted on the page they appear on.
 - **Playback is the rights holder's.** Albums play through Spotify's own embed and shows

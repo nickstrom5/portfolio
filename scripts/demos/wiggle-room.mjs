@@ -7,7 +7,7 @@ const INK = '#1d2a4d';
 const nav = [['Play', 'play/'], ['Pricing', 'pricing/'], ['Parties & events', 'parties/'], ['Visit', 'visit/']];
 const hours = '[[10,18],[9,18],[9,18],[9,18],[9,18],[9,20],[9,20]]';
 
-const logo = `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ffc83d" stroke="${INK}" stroke-width="2.5"/><circle cx="14" cy="17" r="2.2" fill="${INK}"/><circle cx="26" cy="17" r="2.2" fill="${INK}"/><path d="M12 25q4 5 8 0t8 0" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+const logo = `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ffc83d" stroke="${INK}" stroke-width="2.5"/><circle cx="14" cy="17" r="2.2" fill="${INK}"/><circle cx="26" cy="17" r="2.2" fill="${INK}"/><path d="M11 23c1.6 4.4 4.9 5.6 7 4.4c1.3-.7 2.7-.7 4 0c2.1 1.2 5.4 0 7-4.4" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/></svg>`;
 
 const wave = (fill) => `<svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q150 0 300 30T600 30T900 30T1200 30V60H0Z" fill="${fill}"/></svg>`;
 
@@ -61,8 +61,8 @@ const zones = [
 
 const reviews = [
   ['We came for an hour and stayed for three. My four-year-old slept the whole drive home.', 'Priya, mom of two'],
-  ['Best party we have thrown. We showed up with a cake and they handled everything else.', 'Marcus, dad of a new six-year-old'],
-  ['Clean, bright and the coffee is actually good. Tiny Town is perfect for my one-year-old.', 'Elena, mom of one'],
+  ['Best party we have thrown. We showed up with a cake and they handled everything else.', 'Marcus, dad of a new six-⁠year-⁠old'],
+  ['Clean, bright and the coffee is actually good. Tiny Town is perfect for my one-⁠year-⁠old.', 'Elena, mom of one'],
 ];
 
 // [weekday (0 = Sunday), weeks ahead, name, text, tag], soonest first on the day the pages are
@@ -92,7 +92,7 @@ const pages = [
 ${art.hero}</div>
 ${wave(INK)}</section>
 <section class="stats" aria-label="At a glance"><div class="wrap">
-<p><strong>12,000 sq ft</strong><span>of indoor play</span></p><p><strong>Ages 0 to 10</strong><span>with a zone for each size</span></p><p><strong>3 times a day</strong><span>every surface is cleaned</span></p><p><strong>Grown-ups free</strong><span>and the Wi-Fi is too</span></p></div></section>
+<p><strong>12,000 sq ft</strong><span>of indoor play</span></p><p><strong>Ages 0 to 10</strong><span>with a zone for each size</span></p><p><strong>3 times a day</strong><span>every surface is cleaned</span></p><p><strong>Grown-ups free</strong><span>and the Wi-⁠Fi is too</span></p></div></section>
 <section class="sec"><div class="wrap"><div class="sec-head"><p class="eyebrow">What’s inside</p><h2>Something for every size</h2><p>Babies get their own gated space, big kids get the tall stuff, and everyone meets in the middle to make things.</p></div>
 <div class="grid g3">${zones.map((z) => `<article class="card"><div class="zone-art">${zoneArt(z.key, z.label)}</div><span class="tag bg-${z.bg}" style="align-self:flex-start;margin-top:14px">${z.age}</span><h3>${z.name}</h3><p>${z.text}</p></article>`).join('')}</div>
 <div class="btns"><a class="btn" href="${base}play/">Explore the play zones</a></div></div></section>
@@ -201,7 +201,7 @@ function layout(p) {
   return `<!doctype html>
 <html lang="en">
 <head>
-${head({ slug, title: p.title, desc: p.desc, path: here, theme: '#fff8ec', icon: logo, css: `${base}styles.css`, fonts: 'https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800;900&display=swap' })}
+${head({ title: p.title, desc: p.desc, path: here, theme: '#fff8ec', icon: logo, css: `${base}styles.css`, fonts: 'https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800;900&display=swap' })}
 </head>
 <body>
 ${target.top}<a class="skip" href="#main">Skip to content</a>

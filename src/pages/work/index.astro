@@ -93,7 +93,7 @@ const upworkLive = !site.links.upwork.includes('REPLACE');
       <p class="lede">A sample of contract titles since 2024, current and completed. Client names are kept private.</p>
       <ul class="contracts">
         {contracts.map((c) => (
-          <li>
+          <li id={'id' in c ? c.id : undefined}>
             <span class="c-title">{c.title}</span>
             <span class="c-meta muted">{c.type} · {c.year}</span>
           </li>
@@ -137,26 +137,29 @@ const upworkLive = !site.links.upwork.includes('REPLACE');
   }
   .roles li {
     display: grid;
-    grid-template-columns: 7rem 1fr auto;
+    grid-template-columns: 8rem 1fr auto;
     gap: 1rem;
     align-items: baseline;
     padding: 1rem 0;
     border-bottom: 1px solid var(--border);
   }
+  /* The same type and spacing as the shared dated rows (.rows in global.css), which show these
+     roles on the home page. */
   .years {
-    font-size: 0.9rem;
-    font-weight: 600;
+    font-size: 0.85rem;
     color: var(--text-faint);
     font-variant-numeric: tabular-nums;
   }
   .what {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 0.75rem;
+    gap: 0 0.6rem;
     align-items: baseline;
   }
   .what strong {
-    font-size: 1.05rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
   }
   .company {
     color: var(--text-muted);
@@ -175,6 +178,11 @@ const upworkLive = !site.links.upwork.includes('REPLACE');
     text-decoration-thickness: 1px;
     text-underline-offset: 0.18em;
     text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  }
+  @media (min-width: 801px) {
+    .roles li {
+      padding: 1.1rem 0;
+    }
   }
   @media (max-width: 800px) {
     .roles li {
@@ -240,6 +248,10 @@ const upworkLive = !site.links.upwork.includes('REPLACE');
     color: var(--bg);
     border-color: var(--text);
   }
+  .chip:hover:not(.active) {
+    color: var(--text);
+    border-color: var(--text-faint);
+  }
   .empty {
     margin-top: 1.5rem;
   }
@@ -268,6 +280,14 @@ const upworkLive = !site.links.upwork.includes('REPLACE');
     padding: 0.6rem 0;
     border-bottom: 1px solid var(--border);
     font-size: 0.95rem;
+    /* A link to one contract lands mid-screen, with its neighbours around it. */
+    scroll-margin-top: 40vh;
+  }
+  /* The tool pages cite one contract (/work/#ghl-zapier-slack): it arrives on a soft tint. */
+  .contracts li:target {
+    background: var(--accent-soft);
+    box-shadow: -0.6rem 0 0 var(--accent-soft), 0.6rem 0 0 var(--accent-soft);
+    border-radius: 4px;
   }
   .c-title {
     text-wrap: balance;

@@ -215,6 +215,10 @@
 
 /* ---------- Simulator ---------- */
 
+/* Times on these three pages carry seconds ("11:48:00 AM" is 80.5px wide), which wrapped in the shared 4.6rem column. */
+.g-log .g-li {
+  grid-template-columns: 5.25rem minmax(0, 1fr);
+}
 .g-li.k-error {
   --k: var(--n-error);
 }
@@ -299,9 +303,6 @@
 }
 .n-about > .gx-team:first-of-type {
   margin-top: 0.75rem;
-}
-.n-about-section .gx-real {
-  margin-top: 0;
 }
 
 .n-host {

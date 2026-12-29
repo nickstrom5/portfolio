@@ -12,6 +12,7 @@ source: 'upwork'
 links:
   live: 'https://www.blackdove.com'
 placeholder: false
+dates: 'Jan 2022 – Dec 2024'
 published: 2026-09-18
 ---
 

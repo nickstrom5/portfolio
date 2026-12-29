@@ -4,6 +4,7 @@
  */
 import { simulate, startContact, formatClock, formatDay, formatTime, formatDuration, type Trace, type TraceStep } from './engine';
 import type { Automation, CaseStudy, Contact, Scenario, ScenarioEvent } from './types';
+import { keepLogInView } from '@/lib/parts';
 
 /** What a simulator needs from its case study: the sample contact, merge env and field labels. */
 export interface SimEnv {
@@ -100,7 +101,11 @@ export class Simulator {
       this.run(true);
       this.showScreen();
     });
-    root.querySelector('[data-reset]')?.addEventListener('click', () => this.reset());
+    root.querySelector('[data-reset]')?.addEventListener('click', () => {
+      this.reset();
+      // A run scrolls the column down to its log; start again at the samples.
+      root.closest<HTMLElement>('.gx-lab-sim')?.scrollTo({ top: 0 });
+    });
     root.querySelectorAll<HTMLInputElement>('input[type=radio]').forEach((r) =>
       // A sample contact runs as described, so the visitor's form details and timing go.
       r.addEventListener('change', () => this.useContact(undefined)),
@@ -209,6 +214,7 @@ export class Simulator {
     const tick = () => {
       const s = trace.steps[i];
       this.apply(s, trace, i === trace.steps.length - 1, true);
+      keepLogInView(this.root, i > 0);
       i++;
       if (i < trace.steps.length) this.timer = window.setTimeout(tick, s.kind === 'wait' || s.kind === 'hold' ? STEP_MS * 1.4 : STEP_MS);
       else this.finish(trace);
@@ -316,13 +322,8 @@ export class Simulator {
     tech.append(el('strong', undefined, label), document.createTextNode(` · ${parts.join(' · ')}`));
     this.outcome.replaceChildren(plain, tech);
     this.outcome.hidden = false;
-    // In the sticky column the result can sit below its visible edge; scroll the column, never the page.
-    const col = this.root.closest<HTMLElement>('.gx-lab-sim');
-    if (col) {
-      const visBottom = Math.min(col.getBoundingClientRect().bottom, window.innerHeight);
-      const over = this.outcome.getBoundingClientRect().bottom - visBottom;
-      if (over > 0) col.scrollTop += over + 8;
-    }
+    if (trace.end === trace.start) this.elapsed.textContent = 'Under a minute';
+    keepLogInView(this.root);
     if (this.announce) this.announce.textContent = `${this.plain(trace, last)} ${label}.`;
   }
 

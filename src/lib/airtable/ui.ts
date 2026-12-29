@@ -5,6 +5,7 @@
  */
 import { simulate, formatClock, formatDay, formatDuration, formatTime, previewJson, type Change, type Trace, type TraceStep } from './engine';
 import type { Automation, CaseStudy, Message, Scenario } from './types';
+import { keepLogInView } from '@/lib/parts';
 
 const STEP_MS = 520;
 const MIN = 60000;
@@ -123,7 +124,11 @@ export class Simulator {
       this.run(true);
       this.showScreen();
     });
-    root.querySelector('[data-reset]')?.addEventListener('click', () => this.reset());
+    root.querySelector('[data-reset]')?.addEventListener('click', () => {
+      this.reset();
+      // A run scrolls the column down to its log; start again at the samples.
+      root.closest<HTMLElement>('.gx-lab-sim')?.scrollTo({ top: 0 });
+    });
     root.querySelectorAll<HTMLInputElement>('input[type=radio]').forEach((r) => r.addEventListener('change', () => this.useEvent(undefined)));
     root.querySelector('[data-clear-override]')?.addEventListener('click', () => {
       this.useEvent(undefined);
@@ -218,6 +223,7 @@ export class Simulator {
     const tick = () => {
       const s = trace.steps[i];
       this.apply(s, trace);
+      keepLogInView(this.root, i > 0);
       i++;
       if (i < trace.steps.length) this.timer = window.setTimeout(tick, s.kind === 'error' ? STEP_MS * 1.5 : STEP_MS);
       else this.finish(trace);
@@ -308,12 +314,7 @@ export class Simulator {
     this.outcome.classList.toggle('is-error', trace.status === 'failed');
     this.renderHistory(trace);
     if (this.recDot && this.record.parentElement?.hidden) this.recDot.hidden = false;
-    const col = this.root.closest<HTMLElement>('.gx-lab-sim');
-    if (col) {
-      const visBottom = Math.min(col.getBoundingClientRect().bottom, window.innerHeight);
-      const over = this.outcome.getBoundingClientRect().bottom - visBottom;
-      if (over > 0) col.scrollTop += over + 8;
-    }
+    keepLogInView(this.root);
     if (this.announce) this.announce.textContent = `${this.plain(trace)} ${label}.`;
   }
 

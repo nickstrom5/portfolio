@@ -43,9 +43,10 @@ Judge the site three ways, as the people who decide:
 - Read the source (`src/data/*.ts|json`, `src/pages/**`, `src/content/projects/*.md`,
   `src/components/**`) and the built site. Build into a copy, never into the
   repo's `dist/`: `npx astro build --outDir <scratch>/dist` is fine, or audit
-  the live site with `curl`. For rendered checks, Playwright is at
-  `/opt/node22/lib/node_modules/playwright/index.mjs`; serve the build with a
-  tiny Node HTTP server on port 0. Look at pages at 390px and 1440px, in both
+  the live site with `curl`. For rendered checks, import Playwright from this
+  repo's `node_modules` (a devDependency), or from
+  `/opt/node22/lib/node_modules/playwright/index.mjs` where that exists; serve
+  the build with a tiny Node HTTP server on port 0. Look at pages at 390px and 1440px, in both
   themes, the way a person would, and read the copy in full.
 - `npm run qa` already covers mechanical checks (lengths, alt text, tap targets,
   overflow, JSON-LD validity). Don't repeat it; look for what it can't judge.
@@ -61,7 +62,7 @@ Judge the site three ways, as the people who decide:
   write to or change any external account, DNS, Search Console, Formspree,
   Upwork, LinkedIn or GitHub settings.
 - **Facts are Nick's.** Don't propose changing client names, counts (300+
-  contracts, 257 on Upwork, 18,000+ hours), dates, hours, titles or reviews.
+  contracts, 18,000+ hours, `upworkJobs` in `src/data/site.ts`), dates, hours, titles or reviews.
   Testimonials are verbatim and stay that way. If something looks
   inconsistent, flag it as a question for Nick.
 - **Privacy.** Many clients appear only by type (for example "a 100-rep
@@ -69,7 +70,7 @@ Judge the site three ways, as the people who decide:
   identify them, and never put a private name, email or phone in your
   report.
 - **Decided on purpose; don't relitigate unless something is broken:** the
-  home buttons "Start a project", "Resume", "My work", "Upwork"; the green
+  home buttons "Hire me" and "Resume"; the green
   "Open to full-time and freelance roles" line; the AI Projects tile colors;
   `/food/` being noindex and linked only from About; the CSP being a `<meta>`
   with two theme scripts before it; Pizzeria Bebu shown as the one staff job.

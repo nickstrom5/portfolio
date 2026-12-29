@@ -19,7 +19,7 @@ npm run lint       # eslint
 npm run typecheck  # tsc --noEmit
 ```
 
-Node 20 or newer.
+Node 20.9 or newer. Vercel runs it on Node 24.
 
 ## Deploy to Vercel
 

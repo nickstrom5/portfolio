@@ -71,7 +71,7 @@ function ghlRun(): HomeRun {
     steps,
     end: run.outcome === 'stopped' ? `${lead} replied, so the automatic messages stop${owner ? ` and ${owner} takes it from here` : ' and a person takes it from here'}.` : 'The follow-up runs on from here.',
     href: '/ghl',
-    more: `${cases.reduce((n, x) => n + x.automations.length, 0)} workflows for ${cases.length} businesses`,
+    more: `${cases.reduce((n, x) => n + x.automations.length, 0)} workflows for ${cases.length} sample businesses`,
   };
 }
 
@@ -101,7 +101,7 @@ function clickupRun(): HomeRun {
     steps,
     end: 'The request has an owner and a reply-by date before anyone opens ClickUp.',
     href: '/clickup',
-    more: `${cases.reduce((n, x) => n + x.processes.reduce((k, p) => k + p.automations.length, 0), 0)} Automations for ${cases.length} teams`,
+    more: `${cases.reduce((n, x) => n + x.processes.reduce((k, p) => k + p.automations.length, 0), 0)} Automations for ${cases.length} sample teams`,
   };
 }
 
@@ -128,7 +128,7 @@ function asanaRun(): HomeRun {
     steps,
     end: 'Before anyone opens the board, the request has an owner, a deadline and its checklist.',
     href: '/asana',
-    more: `${asanaCases.reduce((n, x) => n + x.automations.length, 0)} automations for ${asanaCases.length} teams`,
+    more: `${asanaCases.reduce((n, x) => n + x.automations.length, 0)} automations for ${asanaCases.length} sample teams`,
   };
 }
 

@@ -95,7 +95,7 @@ const pages = [
 <section class="sec"><div class="wrap"><div class="sec-head"><p class="eyebrow">Programs</p><h2>A week with room to <em>wander</em></h2><p>Come for open play, stay for a class, or let us host the birthday.</p></div>
 <div class="grid g3">${programs.slice(0, 3).map((p) => `<article class="program"><div class="arch">${art[p.key]}</div><span class="tag" style="align-self:flex-start">${p.age}</span><h3>${p.name}</h3><p>${p.short}</p></article>`).join('')}</div>
 <div class="btns"><a class="btn btn-line" href="${base}programs/">All programs and the timetable</a></div></div></section>
-<section class="sec bg-forest"><div class="wrap"><blockquote class="pull"><p>“It is the one place my daughter slows down. She spent forty minutes pouring water between two jugs and came out glowing.”</p><footer>Hannah, parent of a three-year-old</footer></blockquote></div></section>
+<section class="sec bg-forest"><div class="wrap"><blockquote class="pull"><p>“It is the one place my daughter slows down. She spent forty minutes pouring water between two jugs and came out glowing.”</p><footer>Hannah, parent of a three-⁠year-⁠old</footer></blockquote></div></section>
 <section class="sec"><div class="wrap"><div class="sec-head"><p class="eyebrow">Coming up</p><h2>Next at the playhouse</h2></div>
 <ul class="events" data-limit="3">${upcoming(events, 3).map(eventRow).join('')}</ul>
 <div class="btns"><a class="btn btn-line" href="${base}events/">See every event</a></div></div></section>
@@ -133,7 +133,7 @@ ${cta('Not sure where to start?', 'Your first Open Play session is on us. Come a
 <article class="plan"><span class="tag" style="align-self:flex-start">Save $10</span><h3>Bundle of five</h3><p class="price">$80</p><p>Five Open Play sessions to use within three months.</p><ul class="ticks"><li>Share between siblings</li><li>Book up to 7 days ahead</li></ul><a class="btn btn-line" href="${base}contact/">Buy a bundle</a></article>
 <article class="plan"><span class="tag" style="align-self:flex-start">Classes</span><h3>Class, per session</h3><p class="price">$22</p><p>Baby & Me, Little Makers or Forest Fridays, booked one at a time.</p><ul class="ticks"><li>Materials included</li><li>Term of 8 weeks for $150</li></ul><a class="btn btn-line" href="${base}programs/">See the timetable</a></article></div>
 </div></section>
-<section class="sec bg-blush"><div class="wrap grid g2" style="align-items:center"><div><p class="eyebrow">Celebrations</p><h2>Birthdays, from $350</h2><p class="lead">Two hours with the whole studio to yourselves, for up to twelve children. Styled, set up and tidied by us.</p></div>
+<section class="sec bg-blush"><div class="wrap grid g2" style="align-items:center"><div><p class="eyebrow">Celebrations</p><h2>Birthdays, from $350</h2><p class="lead">Two hours with the whole studio to yourselves, for up to twelve children. Styled, set up and tidied by us.</p><div class="btns"><a class="btn" href="${base}contact/">Ask about a party</a></div></div>
 <ul class="ticks" style="font-size:1.1rem"><li>A play host for the whole party</li><li>Table styling with seasonal flowers</li><li>Fruit, juice and tea for the grown-⁠ups</li><li>Add a craft activity for $60</li></ul></div></section>
 <section class="sec"><div class="wrap"><div class="sec-head center"><h2>Before you ask</h2></div>
 <div class="faq">
@@ -182,7 +182,7 @@ function layout(p) {
   return `<!doctype html>
 <html lang="en">
 <head>
-${head({ slug, title: p.title, desc: p.desc, path: here, theme: '#faf5ea', icon: logo, css: `${base}styles.css`, fonts: 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&display=swap' })}
+${head({ title: p.title, desc: p.desc, path: here, theme: '#faf5ea', icon: logo, css: `${base}styles.css`, fonts: 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&display=swap' })}
 </head>
 <body>
 ${target.top}<a class="skip" href="#main">Skip to content</a>

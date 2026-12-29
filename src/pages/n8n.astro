@@ -158,17 +158,16 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
           <span class="eyebrow">n8n · Workflows, webhooks and APIs</span>
           <h1>{all.length}&nbsp;n8n {all.length === 1 ? 'workflow' : 'workflows'} for {caseWord.toLowerCase()} {cases.length === 1 ? 'business' : 'businesses'}. Run every one yourself.</h1>
           <p class="lede">n8n is a workflow automation tool, like Zapier or Make. A workflow is a chain of steps that runs on its own: when a form is sent or an order comes in, it looks things up, decides, updates the right apps, and tells a person when something needs them.</p>
-          <p class="gx-hero-sub">
-            {cases.length === 3
-              ? `I built ${all.length} of them for three made-up businesses: a coffee roaster on Shopify, a bookkeeping firm and a recruiting agency. Each has a test form you can fill in. Everything runs here in your browser, on test events or on your own answers.`
-              : `I built ${all.length} of them for ${caseWord.toLowerCase()} made-up ${cases.length === 1 ? 'business' : 'businesses'}, each with a test form. Everything runs here in your browser, on test events or on your own answers.`}{' '}
-            Need this for your business, or hiring for n8n? <a href={contactHref}>Get&nbsp;in&nbsp;touch</a>.
-          </p>
           <div class="gx-cta">
             <a class="btn btn-primary" href={`#${cases[0].business.id}-demo`} data-open-auto={`${cases[0].business.id}-demo`}>Try it: fill in a form</a>
             <a class="btn btn-secondary" href="#cases">See the {caseWord.toLowerCase()} {cases.length === 1 ? 'business' : 'businesses'}</a>
-            <a class="btn btn-secondary" href={contactHref}>Get in touch</a>
           </div>
+          <p class="gx-hero-sub">
+            {cases.length === 3
+              ? `I built ${all.length} workflows for three made-up businesses: a coffee roaster on Shopify, a bookkeeping firm and a recruiting agency. Each has a test form you can fill in. Everything runs here in your browser, on test events or on your own answers.`
+              : `I built ${all.length} workflows for ${caseWord.toLowerCase()} made-up ${cases.length === 1 ? 'business' : 'businesses'}, each with a test form. Everything runs here in your browser, on test events or on your own answers.`}{' '}
+            Need this for your business, or hiring for n8n? <a href={contactHref}>Get&nbsp;in&nbsp;touch</a>.
+          </p>
         </div>
         <aside class="gx-peek" aria-labelledby="peek-title">
           <p class="gx-peek-kicker" id="peek-title">What one wholesale inquiry gets</p>
@@ -237,7 +236,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
         </div>
         <div>
           <h2 class="gx-real-title">Who built this</h2>
-          <p>I’m {site.name}, a freelance senior project manager and operations lead ({upworkProof}) who builds automations. My client automation work so far has been in GoHighLevel and Zapier (<a href={`${url('/work')}#contracts`}>see recent contracts</a>), and there are <a href={url('/ghl')}>GoHighLevel</a> and <a href={url('/zapier')}>Zapier</a> versions of this page. These n8n cases are not client work: I built them to show how I design, test and hand off an n8n build. This page and its simulator were built by directing AI, like the projects on my <a href={url('/apps')}>AI Projects page</a>.</p>
+          <p>I’m {site.name}, a freelance senior project manager and operations lead ({upworkProof}) who builds automations. My client automation work so far has been in GoHighLevel and Zapier (<a href={`${url('/work')}#ghl-zapier-slack`}>see recent contracts</a>), and there are <a href={url('/ghl')}>GoHighLevel</a> and <a href={url('/zapier')}>Zapier</a> versions of this page. These n8n cases are not client work: I built them to show how I design, test and hand off an n8n build. This page and its simulator were built by directing AI, like the projects on my <a href={url('/apps')}>AI Projects page</a>.</p>
           <p class="gx-real-links"><a href={url('/resume')}>View resume</a> · <a href="#process">How I work</a> · <a href={contactHref}>Get in touch</a></p>
         </div>
       </div>
@@ -330,7 +329,6 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
       <div class="gx-cta">
         <a class="btn btn-primary" href={contactHref}>Get in touch</a>
         <a class="btn btn-secondary" href={url('/resume')}>View resume</a>
-        <a class="btn btn-secondary" href={`mailto:${site.email}`}>Email me</a>
       </div>
     </div>
     <MoreCaseStudies current="n8n" />

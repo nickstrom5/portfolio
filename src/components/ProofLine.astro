@@ -1,7 +1,7 @@
 ---
 /**
- * The four headline facts as one line: under the home page's buttons and the Work page's intro.
- * (The Contact page lays them out two by two beside its form; see contact.astro.)
+ * The four headline facts, under the home page's buttons and the intros of Clients and Contact:
+ * one line, or two and two. (Contact sets them in a grid beside its form; see contact.astro.)
  * scripts/make-og.mjs reads this list (ul.proof) from the built home page for the share card.
  */
 import { site } from '@/data/site';
@@ -19,15 +19,22 @@ const proof = [
 </ul>
 
 <style>
+  /* Inline items on a balanced line, not a flex row: where the four facts need two lines they break
+     two and two, never three and one. The bottom margins stand in for a row gap. */
   .proof {
     list-style: none;
-    margin: 0;
+    margin: 0 0 -0.35rem;
     padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem 1.25rem;
     font-size: 0.9rem;
     color: var(--text-muted);
+    text-wrap: balance;
+  }
+  .proof li {
+    display: inline-block;
+    margin: 0 1.25rem 0.35rem 0;
+  }
+  .proof li:last-child {
+    margin-right: 0;
   }
   .proof strong {
     color: var(--text);

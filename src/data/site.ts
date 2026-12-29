@@ -11,11 +11,10 @@ export const site = {
   role: 'Senior project manager & operations lead',
   tagline:
     'I take ownership of the moving parts, projects, timelines, tools, people and processes, so you can stay focused on growth.',
-  /** Canonical URL. Update once the domain is registered and DNS is live. */
+  /** The site's own address, used for canonical URLs, the sitemap and share links. */
   url: 'https://work-with-nick.com',
   location: 'Chicago, IL · Remote (US) or onsite Chicago',
   email: 'hello@work-with-nick.com',
-  /** Replace with your real profile URLs. */
   links: {
     upwork: 'https://www.upwork.com/freelancers/~01f494a703078d9515',
     linkedin: 'https://www.linkedin.com/in/nick-soderstrom/',

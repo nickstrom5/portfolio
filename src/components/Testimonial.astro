@@ -5,97 +5,59 @@ interface Props {
   period: string;
   rating: number;
   hours?: number;
-  endorsements?: string[];
   source: string;
   placeholder?: boolean;
 }
-const { quote, contract, period, rating, hours, endorsements = [], source, placeholder } = Astro.props;
+const { quote, contract, period, rating, hours, source, placeholder } = Astro.props;
 const showBadge = import.meta.env.DEV && placeholder;
-const hoursLabel = hours && hours > 1 ? `${hours.toLocaleString()} hours` : '';
 ---
 
-<figure class="card quote">
+<figure class="quote">
   {showBadge && <span class="placeholder-badge">Sample</span>}
-  <div class="head">
-    <span class="rating">
-      <span class="star" aria-hidden="true">★</span>
-      <span aria-hidden="true">{rating.toFixed(1)}</span>
-      <span class="sr-only">Rated {rating} out of 5</span>
-    </span>
-    {hoursLabel && <span class="muted small">{hoursLabel}</span>}
-  </div>
   <blockquote>“{quote}”</blockquote>
   <figcaption>
     <strong>{contract}</strong>
-    <span class="muted">{period} · via {source}</span>
-    {endorsements.length > 0 && (
-      <ul class="tags">
-        {endorsements.map((e) => <li class="tag">{e}</li>)}
-      </ul>
-    )}
+    <span class="facts">{hours && hours >= 100 && <>{hours.toLocaleString()}&nbsp;hours&nbsp;· </>}{period} · rated {rating.toFixed(1)} on {source}</span>
   </figcaption>
 </figure>
 
 <style>
-  /* In a grid row every card shares row tracks (subgrid): rating, quote, contract
-     title, date line and pills each start on the same line across the row, even when
-     one title wraps. Outside a grid it is a plain stack. */
+  /* The same voice as the reviews on /clients/ and the home page: the client's words, then one quiet
+     line. No stars, counters or badges. */
   .quote {
     position: relative;
     margin: 0;
-    display: grid;
-    grid-row: span 5;
-    grid-template-rows: subgrid;
-    row-gap: 0.75rem;
-  }
-  .head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .rating {
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-  }
-  .star {
-    color: #f5b301;
-    font-size: 1.1rem;
-    line-height: 1;
-  }
-  .small {
-    font-size: 0.85rem;
+    container-type: inline-size;
   }
   blockquote {
     margin: 0;
-    flex: 1;
-    font-size: 1.02rem;
+    font-size: clamp(1.15rem, 2.1vw, 1.25rem);
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
     text-wrap: pretty;
   }
   figcaption {
+    margin-top: 0.7rem;
     font-size: 0.9rem;
-    display: grid;
-    grid-row: span 3;
-    grid-template-rows: subgrid;
-    row-gap: 0.5rem;
-    align-content: start;
-  }
-  /* "Operations Lead for a / production company", not "… production / company". */
-  figcaption strong {
-    color: var(--text);
+    color: var(--text-muted);
     text-wrap: balance;
   }
-  /* Rows are as tall as the tallest card's; keep each part (and a lone pill) at its natural height. */
-  figcaption > * {
-    align-self: start;
+  figcaption strong {
+    color: var(--text);
+    font-weight: 600;
   }
-  /* No pills: the date line takes the pills' row too, so the card does not end on an empty row and its gap. */
-  figcaption > span:last-child {
-    grid-row: span 2;
+  /* The contract name, then the facts: on one line where both fit, the facts on their own line in a
+     narrow column so no line ends with a separator dot. */
+  .facts {
+    display: block;
   }
-  .tags {
-    margin-top: 0.1rem;
-    align-content: flex-start;
+  @container (min-width: 600px) {
+    .facts {
+      display: inline;
+    }
+    .facts::before {
+      content: '\00a0· ';
+    }
   }
 </style>

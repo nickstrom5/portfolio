@@ -248,7 +248,7 @@ export function initClickUpPage() {
       }).observe(body);
     });
 
-    // The decoder in the hero opens itself when a link points at it.
+    // The decoder opens itself when a link points at it.
     root.querySelectorAll<HTMLAnchorElement>('a[href="#decoder"]').forEach((a) =>
       a.addEventListener('click', () => {
         const d = document.getElementById('decoder');
@@ -297,6 +297,11 @@ export function initClickUpPage() {
       target = decodeURIComponent(target);
     } catch {
       // Not a valid escape sequence; use it as written.
+    }
+    // Arriving at the decoder opens it, as pressing a link to it does.
+    if (target === 'decoder') {
+      const d = document.getElementById(target);
+      if (d instanceof HTMLDetailsElement) d.open = true;
     }
     const saved = history.state as Saved | null;
     if (saved?.gxCase) {

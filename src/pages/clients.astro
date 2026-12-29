@@ -105,7 +105,7 @@ const others = testimonials.filter((t) => t.rating !== 5).map((t) => t.rating.to
             <blockquote>“{shown(t)}”</blockquote>
             <figcaption>
               <strong>{t.contract}</strong>
-              <span class="facts">{t.hours && t.hours >= 100 && <>{t.hours.toLocaleString()}&nbsp;hours&nbsp;· </>}{t.period}</span>
+              <span class="facts">{t.hours && t.hours >= 100 && <>{t.hours.toLocaleString()}&nbsp;hours&nbsp;· </>}{t.period}{'slug' in t && t.slug && <>&nbsp;· <a class="cs" href={url(`/work/${t.slug}`)} aria-label={`Case study: ${t.contract}`}>Case study <span aria-hidden="true">→</span></a></>}</span>
             </figcaption>
           </figure>
         ))}
@@ -193,6 +193,18 @@ const others = testimonials.filter((t) => t.rating !== 5).map((t) => t.rating.to
       content: '\00a0· ';
     }
   }
+  /* The review's case study, at the end of its caption. */
+  .said .cs {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  @media (pointer: coarse) {
+    .said .cs {
+      display: inline-block;
+      padding-block: 0.55rem;
+      margin-block: -0.55rem;
+    }
+  }
   /* Role and industry break only after their dot, as on the home page's role rows. */
   .row-co .seg {
     display: inline-block;
@@ -205,6 +217,11 @@ const others = testimonials.filter((t) => t.rating !== 5).map((t) => t.rating.to
   .row-tools span {
     white-space: nowrap;
   }
+  /* Arriving from a client name on the home page (/clients/#symplicity): the row it points at shows
+     its name in the accent colour, as a row does under the pointer. */
+  .rows li:target .row-what strong {
+    color: var(--accent);
+  }
   /* The other reviews, one line until opened. */
   .more {
     border-bottom: 1px solid var(--border);
@@ -216,6 +233,9 @@ const others = testimonials.filter((t) => t.rating !== 5).map((t) => t.rating.to
     color: var(--accent);
     cursor: pointer;
     width: fit-content;
+  }
+  .more summary:hover {
+    color: var(--accent-strong);
   }
   .more-list {
     columns: 2 22rem;

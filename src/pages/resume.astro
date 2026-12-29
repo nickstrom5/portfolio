@@ -15,7 +15,7 @@ import { shareCard } from '@/lib/share-card';
 
 const summary =
   'Senior project manager and operations lead with 10+ years across federal research, universities, large corporations, startups and nonprofits. I own the moving parts (projects, timelines, tools, people and processes) so leadership can stay focused on growth. I also ship iPhone apps and websites by directing AI models from brief to production.';
-/** Résumé-only skills, kept off the home page service cards. */
+/** Résumé-only skills, added to the groups from services.ts. */
 const resumeExtras: Record<string, string[]> = {
   'Executive assistant support': ['QuickBooks bookkeeping: bills, AP/AR, reports'],
   'CRM & automation': ['n8n and Keap'],
@@ -226,7 +226,8 @@ const contacts = [
         margin: 0 auto;
         padding: 1.1rem 1.25rem 0;
       }
-      .chrome :focus-visible {
+      .chrome :focus-visible,
+      .after :focus-visible {
         outline-color: var(--chrome-ink);
       }
       .back {
@@ -238,6 +239,24 @@ const contacts = [
         align-items: center;
       }
       .back:hover {
+        color: var(--chrome-ink);
+      }
+      /* Under the sheet, on screen only: where to go after reading it. */
+      .after {
+        display: flex;
+        justify-content: center;
+        gap: 0.25rem 1.5rem;
+        margin: 1.25rem 0 0;
+        font-size: 0.92rem;
+        font-weight: 500;
+      }
+      .after a {
+        color: var(--chrome-muted);
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+      }
+      .after a:hover {
         color: var(--chrome-ink);
       }
       .btn {
@@ -873,6 +892,10 @@ const contacts = [
           <p class="note">Full contract history and client feedback on <a href={site.links.upwork}>Upwork</a>. References on request.</p>
         </footer>
       </article>
+      <p class="after web-only">
+        <a href={url('/contact?from=resume')}>Get in touch</a>
+        <a href={site.links.calendly} target="_blank" rel="me noopener">Book a call</a>
+      </p>
     </main>
     <Analytics />
   </body>

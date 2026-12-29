@@ -86,7 +86,7 @@ const steps = automations.reduce((n, a) => n + countSteps(a.workflow.steps), 0);
     <div class="container">
       <span class="eyebrow">Live demo</span>
       <h3 class="gx-h3">The landing page, working</h3>
-      <p class="lede">Fill in the form as if you were a customer and press {landing.submitLabel}. Use any name and a made-up number if you like: nothing is sent or stored. Then press Watch the workflow run, which appears once you submit, to see each email, text and task you would get from {feedsName}, and when. {landing.demoNote ?? 'It runs at your local time, so if it is late where you are, you will see texts wait for morning.'}</p>
+      <p class="lede">Fill in the form as if you were a customer and press {landing.submitLabel}. Use any name and a made-up number if you like: nothing is sent or stored. A “Watch the workflow run” button then appears; press it to see each email, text and task you would get from {feedsName}, and when. {landing.demoNote ?? 'It runs at your local time, so if it is late where you are, you will see texts wait for morning.'}</p>
       {inFull(index) ? <LandingDemo caseId={b.id} landing={landing} feedsName={feedsName} /> : <Part id={`${b.id}/demo`} what="the landing page" />}
       <div class="gx-landing-notes">
         <p class="gx-notes-plain">{landing.notesSummary}</p>
@@ -105,7 +105,10 @@ const steps = automations.reduce((n, a) => n + countSteps(a.workflow.steps), 0);
       <span class="eyebrow">The workflows</span>
       <h3 class="gx-h3">Pick a workflow, pick a sample customer, press Run</h3>
       <p class="lede">Each tab below is one workflow. Read The problem and What I built for the short version. Then pick a sample customer and press Run workflow: the log lists every email, text and task in order, with the time it would happen, and the diagram ticks off each step as it runs.</p>
-      <p class="gx-builder-note">For GoHighLevel builders: the diagram reads as it does in the workflow builder, and the simulator follows the builder’s rules: branches never rejoin, a goal pulls the contact forward, Stop on Response ends the run, DND skips the message and time windows hold it. <a href="#decoder">New to the words? Open the decoder.</a></p>
+      <details class="gx-notes-more gx-sim-rules">
+        <summary>How the simulator follows GoHighLevel’s rules <span class="g-count">(for GoHighLevel builders)</span></summary>
+        <p class="gx-builder-note">The diagram reads as it does in the workflow builder, and the simulator follows the builder’s rules: branches never rejoin, a goal pulls the contact forward, Stop on Response ends the run, DND skips the message and time windows hold it. <a href="#decoder">New to the words? Open the decoder.</a></p>
+      </details>
       <div class="gx-tabs" role="tablist" aria-label={`${b.name} workflows`} data-case-tabs={b.id}>
         {automations.map((a, i) => (
           <button

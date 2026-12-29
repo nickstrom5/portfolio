@@ -2,7 +2,8 @@ export interface Service {
   title: string;
   description: string;
   bullets: string[];
-  /** Case studies or pages that show this service, linked from the home page card. */
+  /** Pages that show this service. No page reads this or `description` now: the resume, the
+      only page that uses this file, takes each title and its bullets. */
   links?: { href: string; label: string }[];
 }
 

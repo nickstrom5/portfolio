@@ -398,7 +398,7 @@ const appNodes = projects
 
 <style>
   .intro {
-    padding-block: clamp(3rem, 8vw, 5.5rem) 2rem;
+    padding-block: clamp(3rem, 8vw, 6rem) 2rem;
   }
   .tiles {
     display: grid;
@@ -624,6 +624,14 @@ const appNodes = projects
     border: 1px solid var(--border);
     box-shadow: var(--shadow);
     background: var(--bg-elev);
+  }
+  /* The frame clips what is outside it, so this link's focus ring is drawn just inside. */
+  .shot .browser a {
+    display: block;
+  }
+  .shot .browser a:focus-visible {
+    outline-offset: -2px;
+    border-radius: 0 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px);
   }
   .chrome {
     display: flex;
@@ -1003,5 +1011,25 @@ const appNodes = projects
     --tile-fg-use: var(--tile-fg-dark);
     --story-bg-use: var(--story-bg-dark);
     --story-fg-use: var(--story-fg-dark);
+  }
+
+  /* Without script the tiles cannot open anything, so every story shows. */
+  @media (scripting: none) {
+    .story[hidden] {
+      display: block;
+    }
+    button.tile .t-cta {
+      display: none;
+    }
+  }
+  /* Blocks not scrolled to yet are still transparent and would print as blank sheets. */
+  @media print {
+    [data-reveal] {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .shot .browser {
+      break-inside: avoid;
+    }
   }
 </style>

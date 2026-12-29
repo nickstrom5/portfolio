@@ -12,7 +12,8 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  # A deploy that has started finishes. Of the ones waiting behind it, only the newest runs.
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -77,6 +78,7 @@ jobs:
             public
       - name: Submit changed pages
         run: |
+          set -o pipefail # or a failed fetch reads as "no pages changed"
           sleep 60 # let Pages serve the new sitemap
           urls=$(curl -fsS --max-time 20 "https://$(cat public/CNAME)/sitemap-0.xml" | python3 -c '
           import re, sys
@@ -85,5 +87,5 @@ jobs:
           for loc, mod in re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", sys.stdin.read()):
               if datetime.fromisoformat(mod.replace("Z", "+00:00")) >= cutoff:
                   print(loc)
-          ')
+          ') || { echo "::warning::Could not read the live sitemap, so no pages were submitted to IndexNow."; exit 0; }
           if [ -n "$urls" ]; then bash scripts/indexnow.sh $urls; else echo "No pages changed in this deploy."; fi
