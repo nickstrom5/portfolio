@@ -29,7 +29,7 @@ export const dayBefore: Zap = {
   problem:
     'The join link arrives when someone pays, which can be three weeks before the workshop. By the day itself it is buried, and the half hour before each session was spent answering “where is my link?” one email at a time.',
   solution:
-    'Each new registrant starts a run that works out the moment one day before their workshop and then waits for it. When that moment comes, they get one short email with their own join link, the start time and what to have ready. Someone who registers on the day itself, after that moment has passed, gets the email straight away.',
+    'Each new registrant starts a run that works out the moment one day before their workshop and then waits for it. When that moment comes, they get one short email with their own join link, the start time and what to have ready. Someone who registers on the day itself, after that moment has passed, gets the email right away.',
   folder: 'Fieldnote',
   trigger: {
     app: 'Zoom',
@@ -128,7 +128,7 @@ export const dayBefore: Zap = {
     {
       id: 'sending-limit',
       label: 'Gmail’s daily limit is reached',
-      summary: 'A large workshop’s reminders all come due in the same minute and Gmail refuses the last few. The run errors and Jules is emailed.',
+      summary: 'Fieldnote’s Gmail account has already hit its daily limit when Mei’s reminder comes due, so Gmail refuses it. The run errors and Jules is emailed.',
       start: 1440 + 11 * 60 + 3,
       event: 'In Zoom: Mei is registered for Wednesday’s workshop',
       trigger: registrant({ 'First Name': 'Mei', Email: 'mei.tanaka@example.com', 'Webinar Topic': 'Year-end appeals that work', 'Webinar ID': '84477201563', 'Webinar Start Time': '2026-03-04T12:00:00', 'Join URL': 'https://zoom.example/w/84477201563?tk=rg_2Nc7', 'Registrant ID': 'rg_2Nc7' }),
@@ -150,7 +150,7 @@ export const dayBefore: Zap = {
   ],
   edgeCases: [
     { title: 'Someone registers more than 30 days ahead', body: 'A delay can hold a run for at most 30 days. Registration for each workshop opens three weeks before it, so no run waits longer than 20 days; opening sales earlier would need a different design.' },
-    { title: 'The workshop is moved', body: 'Runs already waiting keep the old time. Moving a workshop is rare and announced by email from Mailchimp; the checklist for it includes replaying or cancelling the waiting runs in Zap history.' },
+    { title: 'The workshop is moved', body: 'Runs already waiting keep the old time. Moving a workshop is rare and announced by email from Mailchimp; the checklist for it includes replaying or canceling the waiting runs in Zap history.' },
     { title: 'Many reminders come due together', body: 'Everyone who registered early is released at the same moment. Up to about a hundred emails is within the account’s Gmail limits; beyond that the send step would move to a bulk email service.' },
     { title: 'Someone registers after the workshop has started', body: 'By then “one day before” is more than a day in the past, which the default setting does not continue from, so no reminder goes out. That is fine: Zoom’s own confirmation, sent the moment they registered, has their link.' },
     { title: 'A registrant is removed in Zoom', body: 'Their run still wakes and emails them. For a refund, Ama finds the delayed run by email address in Zap history and cancels it.' },

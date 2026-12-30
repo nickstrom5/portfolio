@@ -475,7 +475,7 @@ export const estimateFollowUp: Automation = {
     },
     {
       title: 'Test, publish, hand off',
-      body: 'Five test contacts, one per scenario above, on cards moved by hand, including a Saturday-evening move to confirm the texts wait until Monday. Checked in Execution Logs and Enrollment History before publishing. The close-out rules went on a one-page SOP pinned next to the estimate template.',
+      body: 'Six test contacts, one per scenario above, on cards moved by hand, including a Saturday-evening move to confirm the texts wait until Monday. Checked in Execution Logs and Enrollment History before publishing. The close-out rules went on a one-page SOP pinned next to the estimate template.',
     },
   ],
   edgeCases: [

@@ -83,7 +83,7 @@ export const overdueEscalation: Automation = {
   edgeCases: [
     { title: 'The date moves after it went overdue', body: 'Moving the due date clears the overdue state. If the new date passes too, the automation fires again, so a second slip is never silent.' },
     { title: 'Waiting on is stale', body: 'Once a late task is done, its Waiting on value stays as history. The portfolio’s chart counts only open tasks, so it never misleads.' },
-    { title: 'Weekends', body: 'A Friday due date goes overdue on Saturday at midnight. The Slack post waits in the channel for Monday, which is fine for a week-long onboarding.' },
+    { title: 'Weekends', body: 'A Friday due date goes overdue on Saturday at midnight. The Slack post waits in the channel for Monday, which is fine for a month-long onboarding.' },
   ],
   qa: [
     'A client to-do past its date gets Waiting on: Client, Sam added and one Slack post.',

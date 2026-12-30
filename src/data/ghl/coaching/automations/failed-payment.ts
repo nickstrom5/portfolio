@@ -673,7 +673,7 @@ Sasha${footer}`,
   },
   build: [
     {
-      title: 'Agree the rules first',
+      title: 'Agree on the rules first',
       body: 'With Morgan and Sasha, before any workflow: how long a student keeps access while a payment is open (10 days), who reaches out as a person (Sasha, on day 5), and what the messages never do: no fees that do not exist, no "final notice" subject lines, no threats and no guilt. Pausing access is a fact stated in advance, not a penalty. It never happens to someone the notice could not reach, and it undoes itself when they pay.',
     },
     {
@@ -720,7 +720,7 @@ Sasha${footer}`,
     },
     {
       title: 'They ask for more time',
-      body: 'Stop on Response is off, so a reply does not end the run whose goal restores access, and 04a pings Sasha. If she agrees a later date, she removes them from this workflow on the contact record so nothing pauses, and sets herself a task for that date. The payment-failed tag stays, so her Smart List still shows them, and she removes it when the payment lands.',
+      body: 'Stop on Response is off, so a reply does not end the run whose goal restores access, and 04a pings Sasha. If she agrees to a later date, she removes them from this workflow on the contact record so nothing pauses, and sets herself a task for that date. The payment-failed tag stays, so her Smart List still shows them, and she removes it when the payment lands.',
     },
     {
       title: 'Two installments open at once',

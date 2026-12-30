@@ -28,7 +28,7 @@ export const launch: Process = {
     { name: 'Ready to launch', group: 'active', color: '#1090e0' },
     { name: 'Launching', group: 'active', color: '#5f55ee' },
     { name: 'Launched', group: 'done', color: '#008844' },
-    { name: 'Cancelled', group: 'closed', color: '#656f7d' },
+    { name: 'Canceled', group: 'closed', color: '#656f7d' },
   ],
   fields: [
     { name: 'Launch tier', type: 'Dropdown', options: ['Tier 1: email, blog and press', 'Tier 2: email and blog', 'Tier 3: changelog only'] },
@@ -135,7 +135,7 @@ export const launch: Process = {
   edgeCases: [
     { title: 'What if the launch moves twice?', body: 'Each move fires the broadcast again, and the at-risk check follows the newest date. Followers see the history in the comments.' },
     { title: 'What if a dependency is added late?', body: 'Adding a blocking task makes the milestone blocked again, but its status does not change by itself. Owen moves it back to Waiting on dependencies; the next unblock fires as normal.' },
-    { title: 'What if the launch is cancelled?', body: 'Cancelled is a Closed status. The at-risk Condition checks the status, so it stays quiet; the date-change broadcast still fires if someone clears the date, which is a useful record.' },
+    { title: 'What if the launch is canceled?', body: 'Canceled is a Closed status. The at-risk Condition checks the status, so it stays quiet; the date-change broadcast still fires if someone clears the date, which is a useful record.' },
     { title: 'What if the at-risk flag fires but the date holds?', body: 'The Urgent priority and tag stay until the last dependency is done; the ready Automation removes the tag and sets High.' },
   ],
   qa: [

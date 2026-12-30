@@ -20,7 +20,7 @@ export const retainer: Process = {
     { name: 'In progress', group: 'active', color: '#5f55ee' },
     { name: 'Client check', group: 'active', color: '#e16b16' },
     { name: 'Done', group: 'done', color: '#008844' },
-    { name: 'Cancelled', group: 'closed', color: '#656f7d' },
+    { name: 'Canceled', group: 'closed', color: '#656f7d' },
   ],
   fields: [
     { name: 'Client', type: 'Dropdown', options: ['Juniper Dental', 'Copperleaf Bakery', 'Alder & Pine Law', 'Harbor Point Hotels'], note: 'Groups time tracked per client on the Dashboard.' },
@@ -146,7 +146,7 @@ export const retainer: Process = {
     { title: 'Hours per client', body: 'The Client dropdown groups the Table view and the Dashboard’s Time Reporting card, which is what the month-end summary is built from.' },
   ],
   edgeCases: [
-    { title: 'What if a client sends a bug on Saturday?', body: 'It is Urgent and assigned to Kenji straight away; the comment notifies him. Weekend cover is a business decision, not an Automation: the Form’s confirmation says bugs are fixed on the next business day.' },
+    { title: 'What if a client sends a bug on Saturday?', body: 'It is Urgent and assigned to Kenji right away; the comment notifies him. Weekend cover is a business decision, not an Automation: the Form’s confirmation says bugs are fixed on the next business day.' },
     { title: 'What if a request arrives at 9:05 on Monday?', body: 'It missed the 9:00 run, so it waits a week unless Sam pulls it in by hand during planning, as in the “just after” sample.' },
     { title: 'What if someone tracks time on a task still in Requested?', body: 'The Condition only looks for Scheduled, so nothing moves. The task shows up in the Monday run, which schedules it with the time already logged.' },
     { title: 'What if a client goes over their monthly hours?', body: 'The Hours by client table shows it; Sam raises it in the monthly summary. ClickUp Automations can’t sum time across tasks, so the check is a person reading a report.' },

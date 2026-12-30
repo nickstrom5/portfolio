@@ -121,7 +121,7 @@ const EVENT_LABEL: Record<EventType, string> = {
   appointment_confirmed: 'Appointment confirmed',
   appointment_showed: 'Appointment status: Showed',
   appointment_noshow: 'Appointment status: No-show',
-  appointment_cancelled: 'Appointment cancelled',
+  appointment_cancelled: 'Appointment canceled',
   link_clicked: 'Trigger link clicked',
   email_opened: 'Email opened',
   call_answered: 'Call answered',

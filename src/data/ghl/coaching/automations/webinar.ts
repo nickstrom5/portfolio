@@ -58,7 +58,7 @@ Apply             1:1 Pivot Coaching application               Offer email
 
 Insert each one with the Trigger Links picker in the email or SMS editor.
 A raw URL, or the custom value on its own, sends people to the same page
-but records no click, and both Join waits and both Replay waits read that click.`;
+but records no click, and helper 01a and both Replay waits read that click.`;
 
 export const webinar: Automation = {
   id: 'webinar',
@@ -192,7 +192,7 @@ export const webinar: Automation = {
                         action: 'send_email',
                         title: 'Send Email',
                         label: 'You are registered',
-                        summary: 'Straight away, day or night: it answers the form they just sent. The Join link, what the hour covers, the replay promise, and a request to reply.',
+                        summary: 'Right away, day or night: it answers the form they just sent. The Join link, what the hour covers, the replay promise, and a request to reply.',
                         message: {
                           channel: 'email',
                           subject: 'You are in: {{custom_values.workshop_title}}, Thursday at 7 PM Central',
@@ -319,7 +319,7 @@ export const webinar: Automation = {
                               mode: 'after_appointment',
                               offset: 75,
                               ifPassed: 'continue',
-                              summary: 'An upcoming appointment or booking: 1 hour 15 minutes after the Event Start Date. The hour plus Q&A, so nobody gets the offer while Morgan is still answering questions. If this date has already passed: Continue to next action, so a Join click at 8:15 on the dot still gets the offer straight away.',
+                              summary: 'An upcoming appointment or booking: 1 hour 15 minutes after the Event Start Date. The hour plus Q&A, so nobody gets the offer while Morgan is still answering questions. If this date has already passed: Continue to next action, so a Join click at 8:15 on the dot still gets the offer right away.',
                             },
                             {
                               id: 'joined',
@@ -820,7 +820,7 @@ export const webinar: Automation = {
     },
     {
       title: 'One clock: Event Start Date',
-      body: 'Event Start Date sets Thursday at 7 PM as the reference, and three waits of the type An upcoming appointment or booking count from it: a day before, an hour before and 75 minutes after. GHL documents that this action uses the account time zone even when the workflow runs on contact time, which suits a live session. Each wait sets "If this date has already passed" on purpose: both before-waits use Skip all outbound communication actions till next wait or event start date action, so a Thursday-afternoon registrant gets no day-before email and no "starts in 1 hour" text can go out late, and the 8:15 PM wait uses Continue to next action, so a late joiner still gets the offer.',
+      body: 'Event Start Date sets Thursday at 7 PM as the reference, and four waits of the type An upcoming appointment or booking count from it: a day before, an hour before, 5 minutes before and 75 minutes after. GHL documents that this action uses the account time zone even when the workflow runs on contact time, which suits a live session. Each wait sets "If this date has already passed" on purpose: the three before-waits use Skip all outbound communication actions till next wait or event start date action, so a Thursday-afternoon registrant gets no day-before email and no "starts in 1 hour" text can go out late, and the 8:15 PM wait uses Continue to next action, so a late joiner still gets the offer.',
     },
     {
       title: 'Reading the Join click',

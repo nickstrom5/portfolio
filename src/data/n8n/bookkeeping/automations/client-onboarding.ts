@@ -80,7 +80,7 @@ export const clientOnboarding: Automation = {
   problem:
     'Setting up a client took Tom about forty minutes of copying the same details into five places, usually a day or two after the client signed. Folders were named three different ways, a returning client once got a second folder and a second bookkeeper, and the welcome email sometimes waited for a free afternoon.',
   solution:
-    'The site posts the form to an n8n Webhook protected by header auth. An If checks the three fields everything depends on; if one is missing, Respond to Webhook sends the site a 422 with the list, so the form can say what to fix. If they are all there, the site gets a 200 straight away and the work goes on. Google Sheets looks the email up in the client list, with Always Output Data on so “not found” still produces an item. A returning client stops at a Slack note. A new one gets an ID and an owner from a Code node, a Drive folder shared with them, a row in the client list, a ClickUp task for their bookkeeper and a welcome email, and an Execute Sub-workflow node starts 02, the document chase, without waiting for it. If Drive or anything after it fails for good, the execution stops and 03, the error workflow, tells Tom.',
+    'The site posts the form to an n8n Webhook protected by header auth. An If checks the three fields everything depends on; if one is missing, Respond to Webhook sends the site a 422 with the list, so the form can say what to fix. If they are all there, the site gets a 200 right away and the work goes on. Google Sheets looks the email up in the client list, with Always Output Data on so “not found” still produces an item. A returning client stops at a Slack note. A new one gets an ID and an owner from a Code node, a Drive folder shared with them, a row in the client list, a ClickUp task for their bookkeeper and a welcome email, and an Execute Sub-workflow node starts 02, the document chase, without waiting for it. If Drive or anything after it fails for good, the execution stops and 03, the error workflow, tells Tom.',
   workflow: {
     name: '01 · Onboarding · New client',
     folder: 'Ledgerline / Onboarding',
@@ -386,7 +386,7 @@ export const clientOnboarding: Automation = {
                           summary: 'Source Database, the 02 workflow, Mode Run once for each item. Wait For Sub-Workflow Completion is off: 02 waits for days, and this execution should finish now, not hold a webhook execution open for a week.',
                           params: [
                             { k: 'Workflow', v: 'From list: 02 · Onboarding · Document chase' },
-                            { k: 'Workflow Inputs', v: "client_id, first_name, email, service, accountant, folder_id = {{ $('Create the client folder').item.json.id }}, task_id = {{ $('Task for the bookkeeper').item.json.id }}" },
+                            { k: 'Workflow Inputs', v: "client_id, first_name, email, business_name, service, accountant, folder_id = {{ $('Create the client folder').item.json.id }}, task_id = {{ $('Task for the bookkeeper').item.json.id }}" },
                             { k: 'Wait For Sub-Workflow Completion', v: 'Off' },
                           ],
                           run: (items, ctx) => ({ items, log: `Started 02 for ${client(ctx).client_id} as its own execution and moved on.` }),

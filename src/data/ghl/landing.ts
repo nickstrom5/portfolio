@@ -54,7 +54,7 @@ export const roofingLanding: LandingPage = {
   steps: [
     'GoHighLevel creates your contact, or updates it if your email or phone is already on file. Name, phone and email go in the standard fields, and the roof answers in custom fields. Hidden fields also record which ad or link brought you (UTM tags), if any.',
     'That starts workflow 01 · Speed to lead. Its trigger is Form Submitted.',
-    'A rep is assigned and alerted, you get an email straight away, and a text if you ticked the first box, but never after 8 PM your time.',
+    'A rep is assigned and alerted, you get an email right away, and a text if you ticked the first box, but never after 8 PM your time.',
   ],
   notesSummary: 'In short: one goal and no menu, a six-question form, separate unticked boxes for service texts and for offers, hidden fields that record which ad brought the visitor, and the booking calendar on the thank-you page.',
   notes: [

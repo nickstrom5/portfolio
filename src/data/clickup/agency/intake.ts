@@ -134,8 +134,8 @@ export const intake: Process = {
   scenarios: [
     {
       id: 'website-fast',
-      label: 'Website, replied the same morning',
-      summary: 'A $25k–$60k website request on Monday morning. Sam replies within two hours and the deal is signed that week.',
+      label: 'Website, replied the same day',
+      summary: 'A $25k–$60k website request on Monday morning. Sam replies in about two hours and the deal is signed that week.',
       start: 615,
       created: 'form',
       task: { name: 'Juniper Dental', fields: { Service: 'Website', Budget: '$25k–$60k', Timeline: '6–12 weeks', 'Contact email': 'dana@juniperdental.example', 'Heard about us': 'Referral' } },
@@ -187,7 +187,7 @@ export const intake: Process = {
   ],
   edgeCases: [
     { title: 'What if the request comes in on a Friday night?', body: '“1 day after trigger date” counts calendar days, so it is due Saturday and the nudge fires Saturday at 4 AM. It sits at the top of Sam’s Inbox on Monday, marked Urgent. If weekend replies mattered, a second Automation on Every… Monday could re-flag it.' },
-    { title: 'What if someone picks “Brand + website”?', body: 'The website Condition matches it (it is neither Brand identity nor Ongoing support), so Maya follows it. Theo is added by hand on the discovery call; the comment says so.' },
+    { title: 'What if someone picks “Brand + website”?', body: 'The website Condition matches it (it is neither Brand identity nor Ongoing support), so Maya follows it. Theo is added by hand on the discovery call.' },
     { title: 'What if the same company submits twice?', body: 'Two tasks. Sam merges them with ClickUp’s Merge tasks, which keeps both comment histories. An Automation cannot spot duplicates, so the Needs a reply view sorts by name to make them obvious.' },
     { title: 'What if a request is created by hand, not from the Form?', body: 'The Trigger is limited to tasks created from the Form, so a task Sam adds while on the phone is not re-routed. He sets the fields himself.' },
     { title: 'What if a won deal is reopened?', body: 'Moving it out of Won and back would create a second kickoff task. Jo archives the extra one; Won is rarely reopened, so a guard is not worth the complexity.' },

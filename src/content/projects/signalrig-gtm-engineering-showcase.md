@@ -18,7 +18,7 @@ published: 2026-09-20
 
 ## The idea
 
-Go-to-market engineering is the discipline of building the automated systems that find, qualify, contact and route buyers, so a small team runs at a large team's volume. SignalRig proves the capability instead of describing it: five systems, each a working demo on labelled sample data, in the order they should be built.
+Go-to-market engineering is the discipline of building the automated systems that find, qualify, contact and route buyers, so a small team runs at a large team's volume. SignalRig proves the capability instead of describing it: five systems, each a working demo on labeled sample data, in the order they should be built.
 
 ## What I did
 

@@ -275,7 +275,7 @@ export const leadRouting: Zap = {
     { title: 'A state outside the three', body: 'Both lookup tables return their fallback, the contact is created in sales operations’ queue, and Darius gets the message. Nothing is dropped.' },
     { title: 'A phone number that cannot be read', body: 'The contact is still created, with the phone empty, and the message says there is no usable number so the owner emails instead.' },
     { title: 'HubSpot’s rate limit during a busy campaign', body: 'Autoreplay creates the contact a few minutes later, but Zapier never replays a Paths step, so nobody would be told to call. Darius checks HubSpot twice a day for new contacts with no activity and messages the owner himself.' },
-    { title: 'A territory lead is on holiday', body: 'Their row in both lookup tables is pointed at their cover for the week. It is a two-cell edit, listed in the handoff guide.' },
+    { title: 'A territory lead is on vacation', body: 'Their row in both lookup tables is pointed at their cover for the week. It is a two-cell edit, listed in the handoff guide.' },
   ],
   qa: [
     'A homeowner in each of the three states is created with that territory’s lead as owner.',

@@ -722,7 +722,7 @@ export const demoRequest: Automation = {
   },
   build: [
     {
-      title: 'Agree the routing with sales',
+      title: 'Agree on the routing with sales',
       body: "I sat down with Hana and the three reps and asked one question: whose hour is this request worth? The answer became the routing table in the snippets: 201 people and up to Aisha, 11 to 200 to Ben, 1 to 10 to the weekly live demo with Priya following up, and anything with a fit score under 50 to Priya first, whatever size it claims. Nobody wanted a black box, so the score is three answers added up, and anyone can read it in the code.",
     },
     {

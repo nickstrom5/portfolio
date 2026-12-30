@@ -11,7 +11,7 @@ export const maintenance: Process = {
   number: '01',
   name: 'Maintenance requests',
   kicker: 'Request to fixed',
-  tagline: 'A burst pipe at midnight reaches the on-call technician in seconds; a dripping tap gets a date; a slow vendor gets chased.',
+  tagline: 'A burst pipe at midnight reaches the on-call technician in seconds; a dripping faucet gets a date; a slow vendor gets chased.',
   problem:
     'Residents phoned, emailed or left notes at the front desk. A leak reported at 11 PM sat in the voicemail until morning. Routine jobs had no target date, jobs waiting on a vendor were forgotten for weeks, and nobody called the resident afterwards to check the fix held.',
   solution:
@@ -166,8 +166,8 @@ export const maintenance: Process = {
     { title: 'Closing the loop with residents', body: 'Completed hands the task to resident services with a two-day due date. Only they move it to Closed, after speaking to the resident.' },
   ],
   edgeCases: [
-    { title: 'What if a resident marks a dripping tap as an emergency?', body: 'The on-call technician gets it at night. Elena changes the Urgency the next morning and resets the due date; the handbook link on the Form keeps this rare. Changing the field later does not re-run the creation Automations.' },
-    { title: 'What if the technician on call changes?', body: 'The emergency Automation assigns one person. The rota changes weekly, so Rosa edits that Action every Monday; it is the first line of the Monday checklist. A People field cannot stand in here, because a new task has nothing in it yet.' },
+    { title: 'What if a resident marks a dripping faucet as an emergency?', body: 'The on-call technician gets it at night. Elena changes the Urgency the next morning and resets the due date; the handbook link on the Form keeps this rare. Changing the field later does not re-run the creation Automations.' },
+    { title: 'What if the technician on call changes?', body: 'The emergency Automation assigns one person. The schedule changes weekly, so Rosa edits that Action every Monday; it is the first line of the Monday checklist. A People field cannot stand in here, because a new task has nothing in it yet.' },
     { title: 'What if the vendor comes but the job isn’t finished?', body: 'Elena moves it back to Waiting on vendor. Time in Status counts total time in that status, so the tag is what decides whether she is told again; she removes it if she wants another reminder.' },
     { title: 'What if the resident reports the same problem twice?', body: 'Two tasks. Elena merges them and the comments from both stay on the one that remains.' },
     { title: 'What if the fix fails?', body: 'Tasha moves the task back to Scheduled instead of Closed and @mentions Elena. The history stays on one task.' },

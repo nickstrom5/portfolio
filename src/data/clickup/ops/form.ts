@@ -6,7 +6,7 @@ export const form: FormDemo = {
   description: 'Something broken in your apartment or building? Tell us here. For fire or a gas smell, call 911 first.',
   url: 'forms.clickup.com/9015xxxx/f/maintenance-request',
   fields: [
-    { name: 'problem', label: 'What’s the problem?', type: 'text', required: true, placeholder: 'Kitchen tap drips all night', maps: 'name' },
+    { name: 'problem', label: 'What’s the problem?', type: 'text', required: true, placeholder: 'Kitchen faucet drips all night', maps: 'name' },
     { name: 'property', label: 'Building', type: 'select', required: true, options: ['Cedar Row Flats', 'Maple Court', 'The Linden', 'Birch Commons'], maps: { field: 'Property' } },
     { name: 'unit', label: 'Apartment number', type: 'text', required: true, placeholder: '3B', maps: { field: 'Unit' } },
     { name: 'category', label: 'Type of problem', type: 'select', required: true, options: ['Plumbing', 'Electrical', 'Heating and cooling', 'Appliance', 'Pests', 'Other'], maps: { field: 'Category' } },

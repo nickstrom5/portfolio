@@ -482,7 +482,7 @@ export const trialOnboarding: Automation = {
     },
     {
       title: 'Test before publishing',
-      body: 'I sent staging events for each scenario below, and ran a test copy of the workflow with the waits cut to minutes. Execution Logs had to show the goal jump, the skipped nudges and the day-5 task. Then I walked Leo through the two tasks he will get.',
+      body: 'I sent staging events for each scenario above, and ran a test copy of the workflow with the waits cut to minutes. Execution Logs had to show the goal jump, the skipped nudges and the day-5 task. Then I walked Leo through the two tasks he will get.',
     },
   ],
   edgeCases: [

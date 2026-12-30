@@ -241,9 +241,9 @@ export const reviewsReferrals: Automation = {
                         action: 'add_task',
                         title: 'Add Task',
                         label: 'Service recovery call',
-                        summary: 'Assign To Jordan Blake, Due In 1 day, Skip Weekends on. The description says to call, agree the fix, and log it in a note.',
+                        summary: 'Assign To Jordan Blake, Due In 1 day, Skip Weekends on. The description says to call, agree on the fix, and log it in a note.',
                         run: ({ contact, now }) => ({
-                          log: `Task for Jordan Blake, due ${formatDay(nextWeekdayAt(now, 0))}: call ${contact.firstName} ${contact.lastName} about the check-in, agree the fix, and add a note saying what was agreed.`,
+                          log: `Task for Jordan Blake, due ${formatDay(nextWeekdayAt(now, 0))}: call ${contact.firstName} ${contact.lastName} about the check-in, agree on the fix, and add a note saying what was agreed.`,
                         }),
                       },
                       {
@@ -373,7 +373,7 @@ export const reviewsReferrals: Automation = {
   },
   build: [
     {
-      title: 'Agree the rules first',
+      title: 'Agree on the rules first',
       body: 'The common review funnel texts the Google link to happy customers and sends unhappy ones to a private form. I built the opposite and walked Jordan through why: Google lists "selectively solicit positive reviews from customers" among its prohibited practices. So the rules became: every finished job gets the same request, the same words and the same link; nothing is ever offered for a review; a low score gets Jordan on the phone, not a different link.',
     },
     {
@@ -402,7 +402,7 @@ export const reviewsReferrals: Automation = {
     },
     {
       title: 'Test, publish, hand off',
-      body: 'Four test contacts, one per scenario below, checked in Execution Logs and in Reputation › Requests, where each request should show as sent and, for the clickers, clicked. Then the one-page reply SOP below, and Reviews AI in Suggestive mode, so a person posts every reply.',
+      body: 'Four test contacts, one per scenario above, checked in Execution Logs and in Reputation › Requests, where each request should show as sent and, for the clickers, clicked. Then the one-page reply SOP below, and Reviews AI in Suggestive mode, so a person posts every reply.',
     },
   ],
   edgeCases: [

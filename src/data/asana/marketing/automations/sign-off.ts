@@ -52,7 +52,7 @@ export const signOff: Automation = {
         actions: [
           { type: 'move', section: 'Cut' },
           { type: 'collaborators', users: ['ava'] },
-          { type: 'slack', channel: '#marketing-leads', body: 'A launch asset was rejected at sign-off and moved to Cut. Creative locked may move: Ava and Dana to agree the plan today.' },
+          { type: 'slack', channel: '#marketing-leads', body: 'A launch asset was rejected at sign-off and moved to Cut. Creative locked may move: Ava and Dana to agree on the plan today.' },
         ],
       },
     ],
@@ -60,7 +60,7 @@ export const signOff: Automation = {
       triggeredByOthers: false,
       runsOn: 'tasks',
       notes: [
-        'Approvals need Asana Advanced. All three decisions complete the approval task, so the dependent tasks are unblocked on Approve and on the other two as well; that is why Changes requested and Rejected create work or a conversation straight away.',
+        'Approvals need Asana Advanced. All three decisions complete the approval task, so the dependent tasks are unblocked on Approve and on the other two as well; that is why Changes requested and Rejected create work or a conversation right away.',
         'Revisions get a new task instead of reopening the approval, so the approval keeps an honest history of each decision.',
       ],
     },
@@ -69,7 +69,7 @@ export const signOff: Automation = {
     {
       id: 'approved',
       label: 'Approved',
-      summary: 'Dana approves the landing page on Thursday.',
+      summary: 'Dana approves the landing page on Wednesday.',
       start: 7 * D + 540,
       task: { name: 'Sign-off: landing page', section: 'Sign-off', assignee: 'dana', due: 9, approval: 'pending', fields: { Asset: 'Web' } },
       events: [{ at: 9 * D + 630, by: 'dana', type: 'approval', status: 'approved' }],

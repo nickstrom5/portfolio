@@ -557,7 +557,7 @@ export const npsHealth: Automation = {
       id: 'promoter',
       label: 'Promoter, first case-study ask',
       summary:
-        'Elena, a customer since last spring, answers 10 on Wednesday morning. She gets the referral email at once and opens her referral page before lunch. Four days later falls on a Sunday, so the case-study invite goes on Monday at 8 AM.',
+        'Elena, a customer since last spring, answers 10 on Wednesday morning. She gets the referral email at once and opens her referral page at lunchtime. Four days later falls on a Sunday, so the case-study invite goes on Monday at 8 AM.',
       start: at(2, 9, 12),
       contact: {
         firstName: 'Elena',
@@ -635,7 +635,7 @@ export const npsHealth: Automation = {
   },
   build: [
     {
-      title: 'Agree the playbook with Leo first',
+      title: 'Agree on the playbook with Leo first',
       body: 'Before anything in GHL, Leo and Hana agreed what each answer should cause. 0 to 6: Leo calls within a business day, and the team hears about it. 7 or 8: one question, answered by a person. 9 or 10: the referral program, and once per customer a case-study invite. No public review ask anywhere in this workflow; the edge cases say why.',
     },
     {

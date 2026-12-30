@@ -268,7 +268,7 @@ export const closedWon: Automation = {
                 channel: 'internal',
                 to: 'Leo Park',
                 subject: 'New customer: {{contact.company_name}}, {{contact.seats}} seats',
-                body: '{{user.name}} closed {{contact.company_name}}: {{contact.seats}} seats on {{contact.plan}}. Admin: {{contact.name}}, {{contact.email}}, {{contact.phone}}. Workspace {{contact.workspace_id}}; the provisioning request has gone to the app. Your welcome email with the kickoff link goes out now, the contact moves to you straight after it, and the deal stays with {{user.first_name}}, with you as a follower. A prep task is on your list.',
+                body: '{{user.name}} closed {{contact.company_name}}: {{contact.seats}} seats on {{contact.plan}}. Admin: {{contact.name}}, {{contact.email}}, {{contact.phone}}. Workspace {{contact.workspace_id}}; the provisioning request has gone to the app. Your welcome email with the kickoff link goes out now, the contact moves to you right after it, and the deal stays with {{user.first_name}}, with you as a follower. A prep task is on your list.',
               },
             },
             {
@@ -727,7 +727,7 @@ export const closedWon: Automation = {
     },
     {
       title: 'Wait for a booking the workflow cannot see',
-      body: 'Appointment merge fields only resolve in a workflow with an appointment trigger, and If/Else only offers appointment conditions there. So a one-action helper, 05a · Sales · Kickoff Booked, copies the start time into Kickoff Date on any Kickoff Call booking, including one Leo or the AE makes for the customer. This workflow waits for Specific conditions to be met: Kickoff Date is not empty. Only customers book Kickoff Calls, so a first deal starts with the field empty, and a kickoff the AE booked on the signing call releases the wait straight away instead of being chased.',
+      body: 'Appointment merge fields only resolve in a workflow with an appointment trigger, and If/Else only offers appointment conditions there. So a one-action helper, 05a · Sales · Kickoff Booked, copies the start time into Kickoff Date on any Kickoff Call booking, including one Leo or the AE makes for the customer. This workflow waits for Specific conditions to be met: Kickoff Date is not empty. Only customers book Kickoff Calls, so a first deal starts with the field empty, and a kickoff the AE booked on the signing call releases the wait right away instead of being chased.',
     },
     {
       title: 'The chase, inside the rules',
@@ -735,7 +735,7 @@ export const closedWon: Automation = {
     },
     {
       title: 'Test against staging',
-      body: 'With API Base pointed at staging, I won one test deal per scenario below, plus one with the key deliberately wrong and one with Plan left on trial. Execution Logs showed each request body and response, the failures showed up in Needs Review with an error email to Hana, and Enrollment History showed the removals from 02 and 04. Then API Base went back to production and the workflow was published.',
+      body: 'With API Base pointed at staging, I won one test deal per scenario above, plus one with the key deliberately wrong and one with Plan left on trial. Execution Logs showed each request body and response, the failures showed up in Needs Review with an error email to Hana, and Enrollment History showed the removals from 02 and 04. Then API Base went back to production and the workflow was published.',
     },
   ],
   edgeCases: [

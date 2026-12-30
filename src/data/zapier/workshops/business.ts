@@ -33,7 +33,7 @@ export const business: Business = {
 
 export const connections: Connection[] = [
   { app: 'Stripe', icon: 'card', account: 'Fieldnote (live mode, restricted key)', use: 'One payment link per workshop. A completed checkout starts Zap 01.' },
-  { app: 'Zoom', icon: 'video', account: 'workshops@fieldnote.example (Webinars licence)', use: 'Registers each buyer for their webinar; new registrants and finished recordings start Zaps 02 and 03.' },
+  { app: 'Zoom', icon: 'video', account: 'workshops@fieldnote.example (Webinars license)', use: 'Registers each buyer for their webinar; new registrants and finished recordings start Zaps 02 and 03.' },
   { app: 'Google Sheets', icon: 'sheet', account: 'ops@fieldnote.example', use: 'The Attendees worksheet: one row per paid seat, read back after the workshop.' },
   { app: 'Slack', icon: 'slack', account: 'Fieldnote workspace (ops)', use: 'A line in #registrations for each seat sold.' },
   { app: 'Mailchimp', icon: 'megaphone', account: 'Fieldnote audience (ops)', use: 'Adds buyers who asked to hear about new dates, tagged with the workshop they bought.' },

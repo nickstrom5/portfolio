@@ -29,7 +29,7 @@ export const servicesOrg: Org = {
       'conflict-check': 'Nobody sends a proposal until the conflict check is clear; a possible conflict goes to the managing partner.',
       'engaged': 'A signed engagement starts onboarding: the request list by service, and a task to spin up the project.',
       'client-reminders': 'Two days before a client to\u2011do is due, the coordinator sends a friendly nudge.',
-      'overdue-escalation': 'Overdue work is labelled by who is holding it up, and the right person is pulled in.',
+      'overdue-escalation': 'Overdue work is labeled by who is holding it up, and the right person is pulled in.',
     },
   },
   fields: [
@@ -150,7 +150,7 @@ export const servicesOrg: Org = {
     author: 'sam',
     date: 'Thursday, week 1',
     status: 'At risk',
-    summary: 'Bank feeds are connected, but the statement upload is overdue and Books received can’t land until it does. Owen is chasing; first close is at risk by two days.',
+    summary: 'Bank feeds are connected, but the statements are not in yet, and Books received can’t land until they are. Owen is chasing; first close is at risk by two days.',
     sections: [
       { heading: 'Done', items: ['Engagement signed and kickoff held.', 'Bank and card feeds connected.'] },
       { heading: 'Waiting on the client', items: ['Twelve months of statements, due Friday. One reminder sent, one call booked for Monday.'] },

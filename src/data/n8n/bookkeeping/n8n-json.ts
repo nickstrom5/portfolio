@@ -201,8 +201,8 @@ export const bookkeepingSpecs: Record<string, Specs> = {
     complete: { type: 'n8n-nodes-base.if', typeVersion: 2.2, parameters: ifParams([cond(ex('{{ $json.missing }}'), { type: 'array', operation: 'notEmpty' })]) },
     almost: gmail(
       ex(`{{ ${d}.email }}`),
-      'Thanks, nearly everything is in',
-      ex(`Hi {{ ${d}.first_name }},\n\nThank you, we have your files. To finish, we still need:\n{{ $json.missing_text }}\n\nSame folder as before. Reply here if you are not sure where to find them.\n\nThe Ledgerline team`),
+      'What we still need from you',
+      ex(`Hi {{ ${d}.first_name }},\n\nThank you for letting us know. To finish, we still need:\n{{ $json.missing_text }}\n\nSame folder as before. Reply here if you are not sure where to find them.\n\nThe Ledgerline team`),
     ),
     ready: {
       type: 'n8n-nodes-base.clickUp',

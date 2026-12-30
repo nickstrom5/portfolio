@@ -124,7 +124,7 @@ export const nonprofitOrg: Org = {
       { title: 'Field mapping', body: 'Data type, Sensitive locations, Organization type and Site map to fields. The Site field is the same library field the field season uses, so requests and surveys can be compared.' },
     ],
   },
-  portfolio: { name: 'Salmon Habitat Program', owner: 'ben', note: 'Field season, data requests, grant reporting and the Cedar Fork restoration, each with an owner and a status. The board reads this, not the projects.' },
+  portfolio: { name: 'Salmon Habitat Program', owner: 'ben', note: 'Field season, data requests and grant reporting, each with an owner and a status. The board reads this, not the projects.' },
   goals: [
     {
       name: 'Restore 12 miles of spawning habitat by the end of 2027',

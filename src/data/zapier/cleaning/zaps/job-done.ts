@@ -99,7 +99,7 @@ export const jobDone: Zap = {
         { k: 'Line Amount', v: '{trigger › Amount}' },
       ],
       run: (c) => {
-        const no = `10${str(T(c)['Job ID']).replace(/\D/g, '').slice(-2)}`;
+        const no = String(Number(str(T(c)['Job ID']).replace(/\D/g, '')) - 1200);
         return {
           log: `Invoice ${no} for ${money(amount(c))}`,
           output: { Id: `9${no}`, 'Doc Number': no, 'Total Amt': amount(c), Balance: amount(c) },
@@ -125,7 +125,7 @@ export const jobDone: Zap = {
             channel: 'email',
             to: str(T(c).Email),
             subject: `Invoice ${invoiceNo(c)} from Maple & Main Cleaning`,
-            body: `Dear ${str(T(c).Client)},\n\nHere is your invoice for ${str(T(c).Service).toLowerCase()} on ${shortDate(T(c)['Cleaned On'])}.\n\nAmount due: ${money(amount(c))}\nDue within 7 days\n\n[Review and pay]\n\nThank you for your business.\nMaple & Main Cleaning`,
+            body: `Dear ${str(T(c).Client)},\n\nHere is your invoice.\n\nService: ${str(T(c).Service)}\nCleaned on: ${shortDate(T(c)['Cleaned On'])}\n\nAmount due: ${money(amount(c))}\nDue within 7 days\n\n[Review and pay]\n\nThank you for your business.\nMaple & Main Cleaning`,
           },
         ],
         effects: [{ app: 'QuickBooks Online', what: 'Invoice emailed', name: `Invoice ${invoiceNo(c)}`, fields: { To: str(T(c).Email) } }],

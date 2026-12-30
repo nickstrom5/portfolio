@@ -64,7 +64,7 @@ export const inspectionBooked: Automation = {
   problem:
     'Homeowners booked an inspection and forgot about it. Estimators drove out to empty driveways, nobody chased the no-shows, and cards sat in Inspection Booked long after the visit.',
   solution:
-    'One workflow for every visit on the Roof Inspection calendar. A booking gets a confirmation and two reminders naming the estimator, and the card moves by itself. Showed starts the estimate task straight away; No-show and Cancelled each get a rebook text and a person to follow up. It finds the deal before it updates it, and it is built around the GHL rule that a cancellation ends the reminder run.',
+    'One workflow for every visit on the Roof Inspection calendar. A booking gets a confirmation and two reminders naming the estimator, and the card moves by itself. Showed starts the estimate task right away; No-show and Cancelled each get a rebook text and a person to follow up. It finds the deal before it updates it, and it is built around the GHL rule that a cancellation ends the reminder run.',
   evidence: {
     text: 'When an appointment moves from New, Confirmed or Showed to Cancelled, Invalid or No-show, GHL treats it as "Cancelled": "The customer will be pulled out of the workflow, and no further actions will occur."',
     source: 'HighLevel Help Center, "Appointment scenarios in Workflow"',
@@ -359,7 +359,7 @@ export const inspectionBooked: Automation = {
                             action: 'send_sms',
                             title: 'Send SMS',
                             label: 'Booking confirmed',
-                            summary: 'Goes straight away, day or night: it answers a booking they just made. Carries the reschedule link, not the cancel link.',
+                            summary: 'Goes right away, day or night: it answers a booking they just made. Carries the reschedule link, not the cancel link.',
                             message: {
                               channel: 'sms',
                               body: "Hi {{contact.first_name}}, you're booked: free roof inspection on {{appointment.only_start_date}} at {{appointment.only_start_time}} with {{user.first_name}} from Harbor & Pine Roofing. Need a different time? {{appointment.reschedule_link}} Reply STOP to opt out.",
@@ -728,7 +728,7 @@ export const inspectionBooked: Automation = {
   edgeCases: [
     {
       title: 'Cancels during the reminders',
-      body: 'GHL ends the booking run the moment the status changes, so no reminder follows a cancellation. The Cancelled trigger starts a new run: the card goes back to Contacted, the estimator is told at once, and the rebook text waits for 8 AM if they cancelled at night. Invalid, for spam bookings, ends the run the same way and sends nothing.',
+      body: 'GHL ends the booking run the moment the status changes, so no reminder follows a cancellation. The Cancelled trigger starts a new run: the card goes back to Contacted, the estimator is told at once, and the rebook text waits for 8 AM if they canceled at night. Invalid, for spam bookings, ends the run the same way and sends nothing.',
     },
     {
       title: 'Reschedules instead',

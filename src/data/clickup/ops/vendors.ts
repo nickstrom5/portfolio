@@ -83,7 +83,7 @@ export const vendors: Process = {
     {
       id: 'early',
       label: 'Renewed before it expires',
-      summary: 'The request goes out 30 days ahead and the plumber sends the new certificate nine days later.',
+      summary: 'The request goes out 30 days ahead and the plumber sends the new certificate eight days later.',
       start: 540,
       task: vendor(31),
       events: [
@@ -100,7 +100,7 @@ export const vendors: Process = {
       start: 540,
       task: vendor(31),
       events: [
-        { at: 15 * D + 60, type: 'note', text: 'Ana phones Northside: “we’re on it”' },
+        { at: 15 * D + 60, type: 'note', text: 'Ana calls Northside: “we’re on it”' },
         { at: 33 * D + 60, type: 'note', text: 'The new certificate arrives' },
         { at: 33 * D + 65, type: 'due', day: 398, by: 'ana' },
       ],

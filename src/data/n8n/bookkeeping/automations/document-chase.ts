@@ -336,12 +336,12 @@ export const documentChase: Automation = {
                           icon: 'mail',
                           tone: 'app',
                           credential: 'Ledgerline Gmail (OAuth2)',
-                          summary: 'Thanks them for what came in and names only what is missing, from the Code node. The bookkeeper is on Reply To and picks it up from here.',
+                          summary: 'Names only what is missing, from the Code node. The bookkeeper is on Reply To and picks it up from here.',
                           run: (items, ctx) => {
                             const d = docsOf(ctx);
                             return {
                               items: [item({ id: '18e2c90a33f1b8e7', labelIds: ['SENT'] })],
-                              messages: [{ channel: 'email', to: d.email, subject: 'Thanks, nearly everything is in', body: `Hi ${d.first_name},\n\nThank you, we have your files. To finish, we still need:\n${items[0].json.missing_text}\n\nSame folder as before: ${d.folder_url}\nReply here if you are not sure where to find them, and ${firstName(d.accountant)} will help.\n\nThe Ledgerline team` }],
+                              messages: [{ channel: 'email', to: d.email, subject: 'What we still need from you', body: `Hi ${d.first_name},\n\nThank you for letting us know. To finish, we still need:\n${items[0].json.missing_text}\n\nSame folder as before: ${d.folder_url}\nReply here if you are not sure where to find them, and ${firstName(d.accountant)} will help.\n\nThe Ledgerline team` }],
                             };
                           },
                         },
@@ -463,7 +463,7 @@ export const documentChase: Automation = {
     {
       id: 'empty',
       label: 'Presses the link with nothing uploaded',
-      summary: 'Lena presses the link straight away, before uploading. Drive finds no files; Always Output Data keeps the run going with one empty item, and she gets the full list back.',
+      summary: 'Lena presses the link right away, before uploading. Drive finds no files; Always Output Data keeps the run going with one empty item, and she gets the full list back.',
       start: at(4, 16, 40),
       input: [input({ client_id: 'LL-2603-5188', first_name: 'Lena', email: 'lena@fischerdesign.example', business_name: 'Fischer Design Studio', service: 'Monthly bookkeeping', accountant: 'Grace Kim' })],
       resume: { 'wait-1': { afterMs: 6 * 60000, json: resumed('LL-2603-5188') } },

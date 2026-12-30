@@ -488,7 +488,7 @@ export const trialEnding: Automation = {
       id: 'extends',
       label: 'Not activated, clicks Extend',
       summary:
-        "Marcus never got a job to a tech's phone. He clicks the extension link at 9:12 on Sunday night: Crewlo's API extends the workspace, Trial Ends moves a week, and the confirmation goes out straight away.",
+        "Marcus never got a job to a tech's phone. He clicks the extension link at 9:12 on Sunday night: Crewlo's API extends the workspace, Trial Ends moves a week, and the confirmation goes out right away.",
       start: at(13, 5),
       contact: {
         firstName: 'Marcus',
@@ -577,12 +577,12 @@ export const trialEnding: Automation = {
   },
   build: [
     {
-      title: 'Agree the end of a trial first',
+      title: 'Agree on the end of a trial first',
       body: 'With Hana and Leo: activated teams get pricing and a call, teams that have not activated get one 7-day extension, and nobody gets two. The product team owns the rule in the app too: the extension endpoint refuses a second extension for the same workspace, whatever GHL sends.',
     },
     {
       title: 'Trigger on the date the app already sends',
-      body: "Custom Date Reminder on Trial Ends, Before Number of Days 3, Has Tag trial. The trigger can require a tag but not exclude one, so both ways of paying remove trial: 04a on subscription.created and 05 when a deal is won. Match on Year Along with Day and Month is on, or a trial that ended last April would get \"3 days left\" every April; the article's FAQ describes that toggle the other way round, so the test plan checks it. The article gives no hour for the trigger, so a zero-length Wait with an Advance Window decides when the first email goes.",
+      body: "Custom Date Reminder on Trial Ends, Before Number of Days 3, Has Tag trial. The trigger can require a tag but not exclude one, so both ways of paying remove trial: 04a on subscription.created and 05 when a deal is won. Match on Year Along with Day and Month is on, or a trial that ended last April would get \"3 days left\" every April; the article's FAQ describes that toggle the other way around, so the test plan checks it. The article gives no hour for the trigger, so a zero-length Wait with an Advance Window decides when the first email goes.",
     },
     {
       title: 'Count from Trial Ends, not from the trigger',

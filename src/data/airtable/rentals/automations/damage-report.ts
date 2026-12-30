@@ -77,7 +77,7 @@ export const damageReport: Automation = {
   kicker: 'Report → pulled, quoted, desk warned',
   tagline: 'A damaged light is off the shelf the second it is reported, the repair shop has the details, and the desk knows which jobs it affects.',
   problem: 'Damage was written on a whiteboard at the check-in bench. A light with a frayed cable went out to a set because nobody had changed its status, repair quotes waited until Kim had time to write an email, and the desk learned a booked item was broken when the client came to pick it up.',
-  solution: 'The crew report damage on an Airtable form at the bench. The automation sets the asset to In repair straight away, so it cannot be booked. Then one conditional group branches on severity. Unsafe: email the asset’s repair vendor for a quote, and run a short script to find bookings in the next week that include the item and post them to the desk’s Slack channel. Major: just the quote request. Otherwise, for minor damage: onto Kim’s repair board.',
+  solution: 'The crew report damage on an Airtable form at the bench. The automation sets the asset to In repair right away, so it cannot be booked. Then one conditional group branches on severity. Unsafe: email the asset’s repair vendor for a quote, and run a short script to find bookings in the next week that include the item and post them to the desk’s Slack channel. Major: just the quote request. Otherwise, for minor damage: onto Kim’s repair board.',
   trigger: {
     type: 'When a form is submitted',
     table: 'Maintenance',

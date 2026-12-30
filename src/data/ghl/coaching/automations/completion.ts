@@ -531,7 +531,7 @@ export const completion: Automation = {
     },
     {
       title: 'Testimonial rules before the email',
-      body: 'Before writing the request, Morgan and I agreed the rules in the snippets below: every graduate gets the same ask, there is no reward, the form asks permission and how to show the name, and a story with a result is checked before it goes on a page. The Student Story form sits behind the Testimonial Link custom value, so no email has the URL typed in.',
+      body: 'Before writing the request, Morgan and I agreed on the rules in the snippets below: every graduate gets the same ask, there is no reward, the form asks permission and how to show the name, and a story with a result is checked before it goes on a page. The Student Story form sits behind the Testimonial Link custom value, so no email has the URL typed in.',
     },
     {
       title: 'Trigger and settings',

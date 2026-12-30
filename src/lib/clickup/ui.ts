@@ -249,7 +249,7 @@ export class Simulator {
     const blocked = new Set(trace.blocked.filter((b) => !fired.has(b)));
     const actions = trace.steps.filter((s) => s.kind === 'action').length;
     const t = trace.task;
-    const label = isFinished(this.proc, t.status) ? `Finished in ${t.status}` : `Still open in ${t.status}`;
+    const label = isFinished(this.proc, t.status) ? `Ended at “${t.status}”` : `Still open at “${t.status}”`;
     const parts = [
       `${fired.size} of ${this.proc.automations.length} Automations fired`,
       `${actions} Action${actions === 1 ? '' : 's'}`,

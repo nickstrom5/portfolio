@@ -93,6 +93,7 @@ export function formatValue(f: Pick<Field, 'type' | 'format'>, v: Value): string
   if (f.type === 'Checkbox') return v ? '✓' : '';
   if (f.type === 'Rating' && typeof v === 'number') return '★'.repeat(v);
   const kind = f.format ?? ({ Currency: 'currency', Percent: 'percent', Date: 'date', 'Created time': 'datetime', 'Last modified time': 'datetime' } as Record<string, Field['format']>)[f.type];
+  if (f.type === 'Autonumber') return String(v);
   if (typeof v === 'number') {
     if (kind === 'currency') return `$${Number.isSafeInteger(v) ? whole(v) : v.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 })}`;
     if (kind === 'percent') return `${Math.round(v * 1000) / 10}%`;

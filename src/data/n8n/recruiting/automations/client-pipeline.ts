@@ -15,13 +15,13 @@ const JOBS: Json[] = [
 
 /** Candidates past the first screen, by job. */
 const PIPELINE: Json[] = [
-  { job_id: 'J-118', candidate: 'Elena K.', stage: 'Screen booked' },
-  { job_id: 'J-118', candidate: 'Ray O.', stage: 'Submitted' },
+  { job_id: 'J-118', candidate: 'Nina R.', stage: 'Screen booked' },
+  { job_id: 'J-118', candidate: 'Paul D.', stage: 'Submitted' },
   { job_id: 'J-118', candidate: 'Mei L.', stage: 'Client interview' },
-  { job_id: 'J-121', candidate: 'Tom B.', stage: 'Screen booked' },
+  { job_id: 'J-121', candidate: 'Omar H.', stage: 'Screen booked' },
   { job_id: 'J-121', candidate: 'Grace P.', stage: 'Offer' },
   { job_id: 'J-122', candidate: 'Andre W.', stage: 'Submitted' },
-  { job_id: 'J-124', candidate: 'Sam W.', stage: 'Client interview' },
+  { job_id: 'J-124', candidate: 'Kate S.', stage: 'Client interview' },
   { job_id: 'J-124', candidate: 'Luis R.', stage: 'Submitted' },
 ];
 
@@ -313,7 +313,7 @@ export const clientPipeline: Automation = {
     {
       id: 'monday',
       label: 'A normal Monday',
-      summary: 'Five open searches across four clients, eight candidates in play. Nine rows after the Merge, four reports, four emails, and one line to Dana. Halsted’s new search has no candidates yet and still gets a line.',
+      summary: 'A small sample of the 25: five open searches across four clients, with eight candidates in play. Nine rows after the Merge, four reports, four emails, and one line to Dana. Halsted’s new search has no candidates yet and still gets a line.',
       start: at(0, 7, 30),
       input: [item({})],
       expect: { status: 'success', visits: ['fan:0', 'fan:1', 'jobs', 'pipeline', 'combine', 'group', 'send', 'send:0', 'sent', 'all', 'tell-dana'], skips: ['unsent'], items: { jobs: 5, pipeline: 8, combine: 9, group: 4, sent: 4 } },

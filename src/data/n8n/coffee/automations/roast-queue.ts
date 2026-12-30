@@ -286,7 +286,7 @@ export const roastQueue: Automation = {
           tone: 'core',
           summary: 'Folds the lines into one item with a lines list, so the If and the Slack post run once per order, not once per bag.',
           params: [{ k: 'Put Output in Field', v: 'lines' }],
-          run: (items) => ({ items: [item({ lines: items.map((it) => it.json) })], log: `1 item, ${items.length} lines.` }),
+          run: (items) => ({ items: [item({ lines: items.map((it) => it.json) })], log: `1 item, ${items.length} line${items.length === 1 ? '' : 's'}.` }),
         },
       },
       {
@@ -372,7 +372,7 @@ export const roastQueue: Automation = {
     {
       id: 'subscription',
       label: 'Subscription renewal',
-      summary: 'Ben’s fortnightly subscription renews on Tuesday evening: one bag, no note, standard shipping. One roast row for Thursday, and #packing is left alone.',
+      summary: 'Ben’s every-other-week subscription renews on Tuesday evening: one bag, no note, standard shipping. One roast row for Thursday, and #packing is left alone.',
       start: at(1, 19, 30),
       input: [
         order({
@@ -466,8 +466,8 @@ export const roastQueue: Automation = {
     { title: 'Test with real payloads', body: 'I pinned four real orders on the trigger (a gift order, a subscription, a gift card and a test order) and executed the workflow against a copy of the sheet, checking item counts on every node before pointing it at the live one.' },
   ],
   edgeCases: [
-    { title: 'An order is edited after payment', body: 'Order Paid fires once. If a customer changes a grind by email, Jess edits the row by hand; an Order Updated workflow would also fire for every fulfilment and tracking change, which is noisier than it is worth here.' },
-    { title: 'A refund or cancellation', body: 'Not handled here on purpose: the row stays and Theo crosses it off. A cancelled order before roast day is rare, and a person should decide whether the beans go back on the shelf.' },
+    { title: 'An order is edited after payment', body: 'Order Paid fires once. If a customer changes a grind by email, Jess edits the row by hand; an Order Updated workflow would also fire for every fulfillment and tracking change, which is noisier than it is worth here.' },
+    { title: 'A refund or cancellation', body: 'Not handled here on purpose: the row stays and Theo crosses it off. A canceled order before roast day is rare, and a person should decide whether the beans go back on the shelf.' },
     { title: 'Google Sheets says 429', body: 'Retry On Fail, three tries a second apart, covers the per-minute quota. A longer outage fails the execution, which is saved, and Sam retries it from the Executions list once Sheets is back. A retry starts again at the failed node with the data the earlier nodes already produced, so Remove Duplicates, which has already seen this order, does not stop it.' },
     { title: 'A new kind of product', body: 'Its SKU prefix matches no rule, so it lands in the Fallback output and the count shows in the execution. Adding GR- or CF- to its SKU, or a third rule, is the fix.' },
     { title: 'Two webhooks for one order at the same moment', body: 'Remove Duplicates checks the history when its node runs. Two deliveries a second apart could both pass, which is why the roast sheet is also sorted by order number: a doubled order is easy to spot. Shopify’s retries usually come minutes apart.' },

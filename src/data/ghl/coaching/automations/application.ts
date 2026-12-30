@@ -405,7 +405,7 @@ export const application: Automation = {
                         action: 'send_email',
                         title: 'Send Email',
                         label: 'Book your call',
-                        summary: 'Straight away, from Devon. What the call covers, that nothing has to be decided on it, the booking link, and no promise about outcomes.',
+                        summary: 'Right away, from Devon. What the call covers, that nothing has to be decided on it, the booking link, and no promise about outcomes.',
                         message: {
                           channel: 'email',
                           subject: 'Your {{custom_values.coaching_name}} application: next step',
@@ -661,7 +661,7 @@ export const application: Automation = {
                       title: 'Create Opportunity',
                       label: 'Applied',
                       summary:
-                        'Enrollment › Applied, named "{{contact.name}} · 1:1 Pivot Coaching", Opportunity Value 0 until Devon agrees a package, status Open, Duplicate Opportunity on. Reached whenever there is no open coaching card, which is almost everyone: the course card (a registrant’s at Attended, a student’s Won at Customer) stays exactly as it is.',
+                        'Enrollment › Applied, named "{{contact.name}} · 1:1 Pivot Coaching", Opportunity Value 0 until Devon agrees on a package, status Open, Duplicate Opportunity on. Reached whenever there is no open coaching card, which is almost everyone: the course card (a registrant’s at Attended, a student’s Won at Customer) stays exactly as it is.',
                       run: ({ contact }) => {
                         const prev = contact.opportunity;
                         const name = `${contact.firstName} ${contact.lastName} · ${COACHING}`;
@@ -972,7 +972,7 @@ export const application: Automation = {
     },
     {
       title: 'Applies at 10 PM',
-      body: 'The invitation email and Devon’s notification go out straight away. The text waits for 8 AM in their time zone, and if they booked from the email overnight, the call-booked tag is already there, so no "book your call" text goes out and the condition wait releases at once. The two-day follow-up only lands between 9 AM and 5 PM on a weekday.',
+      body: 'The invitation email and Devon’s notification go out right away. The text waits for 8 AM in their time zone, and if they booked from the email overnight, the call-booked tag is already there, so no "book your call" text goes out and the condition wait releases at once. The two-day follow-up only lands between 9 AM and 5 PM on a weekday.',
     },
     {
       title: 'Mid-checkout when they apply',

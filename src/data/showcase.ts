@@ -244,7 +244,7 @@ export const projects: Project[] = [
     tone: 'light',
     hero: {
       title: 'Which store near you is actually cheaper?',
-      sub: 'Cartworth searches the grocery stores around any US ZIP code at the same time, converts every price to the same unit, and shows where an item is cheapest right now. Every price is read from the store’s own published listing and labelled shelf, online or weekly ad. No account, no tracking. On the App Store since November 2026, with a free web version.',
+      sub: 'Cartworth searches the grocery stores around any US ZIP code at the same time, converts every price to the same unit, and shows where an item is cheapest right now. Every price is read from the store’s own published listing and labeled shelf, online or weekly ad. No account, no tracking. On the App Store since November 2026, with a free web version.',
       screen: 'image',
       image: '/showcase/cartworth-iphone-compare.jpg',
       alt: 'Cartworth on iPhone: the best price per pound for basmati rice and the cheapest match at each nearby store',
@@ -275,10 +275,10 @@ export const projects: Project[] = [
       {
         eyebrow: 'Also on the iPhone Duo',
         title: 'Every price says where it came from.',
-        body: 'Nothing is crowdsourced and nothing is guessed. Shelf prices are labelled shelf, online listings, which can run higher, are labelled online, and weekly-ad prices come from the store’s own circular.',
+        body: 'Nothing is crowdsourced and nothing is guessed. Shelf prices are labeled shelf, online listings, which can run higher, are labeled online, and weekly-ad prices come from the store’s own circular.',
         screen: 'image',
         image: '/showcase/cartworth-duo-stores.jpg',
-        alt: 'Cartworth on the iPhone Duo cover screen: nearby stores, each labelled shelf prices, online prices or weekly ad',
+        alt: 'Cartworth on the iPhone Duo cover screen: nearby stores, each labeled shelf prices, online prices or weekly ad',
         frame: 'duo',
       },
     ],
@@ -289,7 +289,7 @@ export const projects: Project[] = [
       meDid: 'The idea, the name, the domain, running the builds on my Mac, and every call on what ships.',
     },
     steps: [
-      { title: 'Web app first', ai: 'Built the price search: the stores near a ZIP code, searched at once, every price converted to one unit and labelled by where it came from.', me: 'The idea: which store near me is actually cheaper for the thing I’m buying today.' },
+      { title: 'Web app first', ai: 'Built the price search: the stores near a ZIP code, searched at once, every price converted to one unit and labeled by where it came from.', me: 'The idea: which store near me is actually cheaper for the thing I’m buying today.' },
       { title: 'Then the iPhone app', ai: 'Wrote the SwiftUI app with search, weekly ads, a priced shopping list, trip planning, recipe scanning and price watches, plus tests that keep it in step with the web version.', me: 'Ran the builds on my Mac and reviewed the results.' },
       { title: 'Real renders, not mockups', ai: 'Drove the real app in the simulator to capture unretouched screenshots, on iPhone and on the iPhone Duo’s folded cover screen, and wrote down what was and wasn’t ready to ship.', me: 'Picked the shots worth showing.' },
       { title: 'Site and launch', ai: 'Built cartworth.app with its privacy, terms and support pages, the App Store listing copy and a launch checklist.', me: 'Put cartworth.app live and shipped the app. Cartworth went live on the App Store on November 6, 2026.' },
@@ -341,7 +341,7 @@ export const projects: Project[] = [
     tone: 'light',
     hero: {
       title: 'GTM systems that compound.',
-      sub: 'SignalRig is a client-facing showcase for GTM engineering: five working demos of the pipeline that replaces manual SDR and RevOps volume, enrichment, scoring, routing, signal detection and reporting, plus a prompt lab and the commercial foundation behind it. Every demo runs on labelled sample data in the browser. The whole site was built in one working session.',
+      sub: 'SignalRig is a client-facing showcase for GTM engineering: five working demos of the pipeline that replaces manual SDR and RevOps volume, enrichment, scoring, routing, signal detection and reporting, plus a prompt lab and the commercial foundation behind it. Every demo runs on labeled sample data in the browser. The whole site was built in one working session.',
       screen: 'image',
       image: '/showcase/signalrig-site.jpg',
       frame: 'laptop',

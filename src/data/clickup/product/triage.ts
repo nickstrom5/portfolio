@@ -174,7 +174,7 @@ export const triage: Process = {
   ],
   edgeCases: [
     { title: 'What if support picks the wrong severity?', body: 'Ines changes the field and the priority by hand during triage. The creation Automations don’t run again; the Triaged move uses the priority she set.' },
-    { title: 'What if the on-call engineer changes?', body: 'The S1 Action names one person, so the rota change on Monday includes editing it. A Workload view of the on-call week makes a missed edit obvious.' },
+    { title: 'What if the on-call engineer changes?', body: 'The S1 Action names one person, so the schedule change on Monday includes editing it. A Workload view of the on-call week makes a missed edit obvious.' },
     { title: 'What if a bug is a duplicate?', body: 'Ines links it to the original and moves it to Duplicate, a Closed status, so nothing else fires.' },
     { title: 'What if steps are added before anyone asks?', body: 'The Automation sees the field change but the status is New, so its Condition holds it back, as in the “extra detail” sample.' },
     { title: 'What if a bug is Triaged with no priority?', body: 'Neither destination Condition matches and it stays in the Bug Inbox, visible in the Triage queue view. Every Form bug gets a priority on creation, so only hand-made tasks can hit this.' },

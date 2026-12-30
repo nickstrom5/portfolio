@@ -751,7 +751,7 @@ export const pqlAlert: Automation = {
     },
     {
       title: 'Test with staging payloads',
-      body: 'I posted a staging snapshot for each scenario below and read Execution Logs for the branch taken, the saved fields and the skipped steps. Then I sent the same payload twice, and a higher one the next morning, to prove the guard: one post in #pql, one deal, one email. A test contact with a card owned by Priya proved that Add Owner to Opportunity moves the card, not only the contact.',
+      body: 'I posted a staging snapshot for each scenario above and read Execution Logs for the branch taken, the saved fields and the skipped steps. Then I sent the same payload twice, and a higher one the next morning, to prove the guard: one post in #pql, one deal, one email. A test contact with a card owned by Priya proved that Add Owner to Opportunity moves the card, not only the contact.',
     },
   ],
   edgeCases: [
