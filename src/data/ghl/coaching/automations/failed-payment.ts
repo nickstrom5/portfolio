@@ -142,14 +142,14 @@ export const failedPayment: Automation = {
       timeWindow: { start: '08:00', end: '20:00', days: ALL_WEEK },
       senderName: 'Sasha at Trailhead Career Coaching',
       notes: [
-        "Time Window 8 AM to 8 PM in the contact's time zone, every day. An installment that fails at 6:40 AM gets its notice at 8. Tags, the Math Operation, Sasha's tasks and notifications and the course access steps are internal and run on time.",
-        'Stop on Response off: a reply like "I will fix it tonight" must not end the run whose goal restores access. Replies land in Conversations under the owner, still Jules from 03, so a one-step helper, 04a · Billing · Replies to Sasha (Customer Replied, Replied to Workflow is 04), sends Sasha an in-app notification for each one.',
+        "Time Window 8 AM to 8 PM in the contact’s time zone, every day. An installment that fails at 6:40 AM gets its notice at 8. Tags, the Math Operation, Sasha’s tasks and notifications and the course access steps are internal and run on time.",
+        'Stop on Response off: a reply like “I will fix it tonight” must not end the run whose goal restores access. Replies land in Conversations under the owner, still Jules from 03, so a one-step helper, 04a · Billing · Replies to Sasha (Customer Replied, Replied to Workflow is 04), sends Sasha an in-app notification for each one.',
         'Allow Re-entry on: the last installment can fail after an earlier one was recovered, and that is a new run. A retry that fails during a run, or a later installment that fails while an unpaid student waits at the goal, starts nothing new, because GHL never enrolls a contact who is still active.',
         'One Goal Event per workflow is a GHL limit. It sits after the hand-off, on the path that holds every message, and it is set to Wait until the goal is met, so a payment on day 3 or day 40 ends recovery the same way. The three If/Else splits before it reach it through that path or a Go To.',
-        'Sender Details: From Name "Sasha at Trailhead Career Coaching". Billing emails come from the person who handles billing, not from a no-reply address. Every email ends with the business name and {{location.full_address}}, and Include Unsubscribe Link (Business Profile › General) stays on.',
+        'Sender Details: From Name “Sasha at Trailhead Career Coaching”. Billing emails come from the person who handles billing, not from a no-reply address. Every email ends with the business name and {{location.full_address}}, and Include Unsubscribe Link (Business Profile › General) stays on.',
         'Email DND does the gating here, and GHL only sets it by itself for an unsubscribe, a spam complaint or a permanent bounce. An account-wide, one-step helper workflow (trigger Email Events, Event is Bounced; action Enable/Disable DND, Outbound, Email), the build GHL’s help center describes, covers soft bounces too, so every check on Email DND here also catches an address that bounces.',
         'One opportunity model across the case: the course card moves Registered, Attended, Checkout Started, Customer, and 03 marks it Won at Customer for $497; a coaching deal is a separate card that 05 creates at Applied, then Call Booked and Coaching Client. This workflow moves no card: a failed installment is a billing problem, not a lost sale, so the course card stays Customer, Won, and Sasha’s Smart List is the billing view.',
-        'When access pauses, this workflow removes the contact from 03 and 06, so no "log in", story or coaching email reaches someone who cannot open the course. Both list it as an exit.',
+        'When access pauses, this workflow removes the contact from 03 and 06, so no “log in”, story or coaching email reaches someone who cannot open the course. Both list it as an exit.',
       ],
     },
     steps: [
@@ -249,7 +249,7 @@ export const failedPayment: Automation = {
                       mode: 'time',
                       minutes: 0,
                       window: { start: '08:00', end: '17:00', days: ALL_WEEK },
-                      summary: "No delay, but an Advance Window of 8 AM to 5 PM in the contact's time zone. Current Date in the Math Operation is Chicago's date, and inside this window Chicago is on the same calendar day as every student from Newfoundland to Hawaii, so the date the day-5 email names is their own day plus ten.",
+                      summary: "No delay, but an Advance Window of 8 AM to 5 PM in the contact’s time zone. Current Date in the Math Operation is Chicago’s date, and inside this window Chicago is on the same calendar day as every student from Newfoundland to Hawaii, so the date the day-5 email names is their own day plus ten.",
                     },
                     {
                       id: 'pause-date',
@@ -304,7 +304,7 @@ Sasha${footer}`,
                       action: 'send_email',
                       title: 'Send Email',
                       label: 'Day 5 notice',
-                      summary: 'Names the pause date five days ahead, says access comes back on its own, and invites a reply. No fee, no "final notice".',
+                      summary: 'Names the pause date five days ahead, says access comes back on its own, and invites a reply. No fee, no “final notice”.',
                       message: { channel: 'email', subject: day5Subject, body: day5Body },
                     },
                     {
@@ -370,7 +370,7 @@ Sasha${footer}`,
                               action: 'internal_notification',
                               title: 'Internal Notification',
                               label: 'Not paused, Sasha decides',
-                              summary: 'Type Notification (in-app), To User Type Particular Users: Sasha Kim. Access is never paused on a date the student was not told, and the "access paused" email would be skipped too.',
+                              summary: 'Type Notification (in-app), To User Type Particular Users: Sasha Kim. Access is never paused on a date the student was not told, and the “access paused” email would be skipped too.',
                               message: {
                                 channel: 'internal',
                                 to: 'Sasha Kim (Notification, Particular Users)',
@@ -415,7 +415,7 @@ Sasha${footer}`,
                             title: 'Remove from Workflow',
                             label: 'Stop 03 and 06',
                             summary:
-                              'Another Workflow: 03 · Students · Course Onboarding and 06 · Students · Completion, Testimonial and Upgrade. Neither may send a "log in" nudge, a story request or a coaching invitation to someone who cannot open the course. Most paused students are in neither: 03 ends about two weeks after purchase.',
+                              'Another Workflow: 03 · Students · Course Onboarding and 06 · Students · Completion, Testimonial and Upgrade. Neither may send a “log in” nudge, a story request or a coaching invitation to someone who cannot open the course. Most paused students are in neither: 03 ends about two weeks after purchase.',
                             run: ({ contact }) => ({
                               log:
                                 contact.fields.course_progress === 'Completed'
@@ -656,11 +656,11 @@ Sasha${footer}`,
   dataModel: {
     customFields: [
       { name: 'Access Pause Date', key: 'access_pause_date', type: 'Date Picker', note: 'Written by Math Operation: Current Date + 10 days, right after the first notice. The day-5 email and Sasha’s notifications quote it.' },
-      { name: 'SMS consent (service)', key: 'sms_consent', type: 'Checkbox', note: 'The service box on the workshop form, unticked and optional. Its wording covers "course and billing notices", so it is enough for this account message, which has no offer. SMS consent (offers) is never read here.' },
+      { name: 'SMS consent (service)', key: 'sms_consent', type: 'Checkbox', note: 'The service box on the workshop form, unticked and optional. Its wording covers “course and billing notices”, so it is enough for this account message, which has no offer. SMS consent (offers) is never read here.' },
       { name: 'Payment Plan / Course Progress', key: 'payment_plan', type: 'Dropdown (single) ×2', note: 'Written by 03 (and 06 for Completed). Shown in Sasha’s day-5 notification. Routing does not need them: the trigger’s plan-price filter already limits this workflow to installments.' },
     ],
     tags: [
-      { name: 'payment-failed', note: 'Added on entry, removed on payment. Sasha’s "Billing recovery" Smart List is everyone who has it, and 06 holds back the coaching invitation while it is on.' },
+      { name: 'payment-failed', note: 'Added on entry, removed on payment. Sasha’s “Billing recovery” Smart List is everyone who has it, and 06 holds back the coaching invitation while it is on.' },
       { name: 'access-paused', note: 'Added when access pauses, removed when it comes back. The If/Else after the goal reads it, and 06 holds back its coaching invitation while it is on.' },
     ],
     customValues: [
@@ -674,7 +674,7 @@ Sasha${footer}`,
   build: [
     {
       title: 'Agree on the rules first',
-      body: 'With Morgan and Sasha, before any workflow: how long a student keeps access while a payment is open (10 days), who reaches out as a person (Sasha, on day 5), and what the messages never do: no fees that do not exist, no "final notice" subject lines, no threats and no guilt. Pausing access is a fact stated in advance, not a penalty. It never happens to someone the notice could not reach, and it undoes itself when they pay.',
+      body: 'With Morgan and Sasha, before any workflow: how long a student keeps access while a payment is open (10 days), who reaches out as a person (Sasha, on day 5), and what the messages never do: no fees that do not exist, no “final notice” subject lines, no threats and no guilt. Pausing access is a fact stated in advance, not a penalty. It never happens to someone the notice could not reach, and it undoes itself when they pay.',
     },
     {
       title: 'Let the gateway retry first',
@@ -690,7 +690,7 @@ Sasha${footer}`,
     },
     {
       title: 'One goal, and it waits',
-      body: 'GHL allows one Goal Event per workflow and moves the contact to it the moment a payment succeeds: Payment Received, product Career Pivot Blueprint, status Success, whether it comes from a retry, the invoice GHL emails or Sasha’s Retry Payment. It sits after the last wait on the path that holds every message, so a payment at any point skips everything in between. If they reach it unpaid, the goal is set to Wait until the goal is met, so a student who pays weeks after the hand-off still gets access back without anyone noticing first. The If/Else after it reads access-paused: a thank-you for most people, Course Grant Offer and an "access is back" email for the rest.',
+      body: 'GHL allows one Goal Event per workflow and moves the contact to it the moment a payment succeeds: Payment Received, product Career Pivot Blueprint, status Success, whether it comes from a retry, the invoice GHL emails or Sasha’s Retry Payment. It sits after the last wait on the path that holds every message, so a payment at any point skips everything in between. If they reach it unpaid, the goal is set to Wait until the goal is met, so a student who pays weeks after the hand-off still gets access back without anyone noticing first. The If/Else after it reads access-paused: a thank-you for most people, Course Grant Offer and an “access is back” email for the rest.',
     },
     {
       title: 'Dates that match what we said',
@@ -708,11 +708,11 @@ Sasha${footer}`,
   edgeCases: [
     {
       title: 'They fix it before the first notice',
-      body: 'An installment that fails at 6:40 AM waits for the 8 AM Time Window. If they pay the invoice GHL emailed in the meantime, the goal pulls them out before the text or the billing email sends, because both sit on the same path as the goal. All they get is the short "all set" email at 8.',
+      body: 'An installment that fails at 6:40 AM waits for the 8 AM Time Window. If they pay the invoice GHL emailed in the meantime, the goal pulls them out before the text or the billing email sends, because both sit on the same path as the goal. All they get is the short “all set” email at 8.',
     },
     {
       title: 'A retry fails during the run',
-      body: 'A failed retry is another failed charge that matches this trigger. GHL never enrolls a contact who is still active, so the run carries on and nobody gets a second "your installment did not go through". Re-entry is on for the last installment, which is a new run once this one has finished.',
+      body: 'A failed retry is another failed charge that matches this trigger. GHL never enrolls a contact who is still active, so the run carries on and nobody gets a second “your installment did not go through”. Re-entry is on for the last installment, which is a new run once this one has finished.',
     },
     {
       title: 'Email DND is on',
@@ -738,7 +738,7 @@ Sasha${footer}`,
     'Email DND test contact: every email step shows as skipped, Sasha’s task is created on day 0, and on day 10 she gets the not-paused notification instead of a Course Revoke Offer',
     'Access Pause Date is the first notice plus 10 days, and in the shortened copy the pause lands on that date',
     'On a test student, pause and then pay: the course disappears from the client portal and comes back after payment. I checked lesson progress before any email mentioned it, and none does',
-    'Leave a test student unpaid past the hand-off: the run shows them waiting at the goal, and a payment after that still restores access and sends "access is back"',
+    'Leave a test student unpaid past the hand-off: the run shows them waiting at the goal, and a payment after that still restores access and sends “access is back”',
     'Every merge field renders in Gmail, Outlook and on a phone, the pause date included; the text is GSM-7 and at most two segments',
   ],
   snippets: [
@@ -758,7 +758,7 @@ Sasha${footer}`,
       title: 'Day 10 email: access paused',
       language: 'text',
       code: `Subject: ${pausedSubject}\n\n${pausedBody}`,
-      note: 'Facts first, then the one link that restores access. It never says "failed to pay", "final" or "suspended".',
+      note: 'Facts first, then the one link that restores access. It never says “failed to pay”, “final” or “suspended”.',
     },
   ],
   features: [

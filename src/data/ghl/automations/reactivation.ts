@@ -115,14 +115,14 @@ export const reactivation: Automation = {
   kicker: 'Nurture',
   tagline: 'Old leads get one plain question, sent slowly and only where there is consent. Every reply is read and routed: back into the pipeline, a note, an opt-out or a person.',
   problem:
-    'Years of old leads and undecided estimates sat in the CRM, and nobody had time to call through them. Texting the whole list at once would have risked the phone number, reached people who never agreed to offers, and missed opt-outs written as "please stop texting me" instead of STOP.',
+    'Years of old leads and undecided estimates sat in the CRM, and nobody had time to call through them. Texting the whole list at once would have risked the phone number, reached people who never agreed to offers, and missed opt-outs written as “please stop texting me” instead of STOP.',
   evidence: {
-    text: 'Under the FCC consent-revocation rules as amended on November 25, 2026, a sender may name one opt-out method as the only one. A sender that does not must honor a request made by any reasonable means. Either way it must be honored within 10 business days, and replies such as "stop", "quit", "end", "revoke", "opt out", "cancel" or "unsubscribe" count.',
+    text: 'Under the FCC consent-revocation rules as amended on November 25, 2026, a sender may name one opt-out method as the only one. A sender that does not must honor a request made by any reasonable means. Either way it must be honored within 10 business days, and replies such as “stop”, “quit”, “end”, “revoke”, “opt out”, “cancel” or “unsubscribe” count.',
     source: 'FCC final rule, Federal Register, October 26, 2026 (document 2026-21821)',
     href: 'https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21821.htm',
   },
   solution:
-    'One tag on a cleaned-up Smart List starts it. A start wait lets the first text go out only Monday to Wednesday, so both texts land on weekdays. A Drip then releases 50 contacts every 15 minutes, and the Time Window keeps every send to weekdays, 10 to 6. Contacts who ticked the offers box get two short texts from the estimator they dealt with, and everyone else gets two emails. An AI Decision Maker routes every reply. Interested homeowners go back into the pipeline on a new card, and their estimator is alerted. "Not now" gets a note. An opt-out in plain words gets SMS DND the same minute. Anything unclear goes to a person. In the simulator, keyword rules stand in for the model.',
+    'One tag on a cleaned-up Smart List starts it. A start wait lets the first text go out only Monday to Wednesday, so both texts land on weekdays. A Drip then releases 50 contacts every 15 minutes, and the Time Window keeps every send to weekdays, 10 to 6. Contacts who ticked the offers box get two short texts from the estimator they dealt with, and everyone else gets two emails. An AI Decision Maker routes every reply. Interested homeowners go back into the pipeline on a new card, and their estimator is alerted. “Not now” gets a note. An opt-out in plain words gets SMS DND the same minute. Anything unclear goes to a person. In the simulator, keyword rules stand in for the model.',
   workflow: {
     name: '07 · Nurture · Database Reactivation',
     folder: 'Nurture',
@@ -146,7 +146,7 @@ export const reactivation: Automation = {
         'Time Window Mon-Fri 10 AM-6 PM holds texts and emails only. Routing, DND, tags and notifications run the moment a reply arrives.',
         'Stop on Response off: the workflow routes replies itself. With it on, a reply would end the run before the Decision Maker saw it.',
         'Allow Re-entry off: one run per contact per campaign. Next year the workflow is cloned with a new trigger tag, reactivate-2027.',
-        "Timezone: Contact. Old imports with no time zone fall back to the account's, Chicago, which is right for a local roofer.",
+        "Timezone: Contact. Old imports with no time zone fall back to the account’s, Chicago, which is right for a local roofer.",
         'Allow multiple Opportunities is for opportunity-based triggers. Here the Duplicate Opportunity toggle on Create Opportunity is what matters.',
       ],
     },
@@ -259,7 +259,7 @@ export const reactivation: Automation = {
                                 action: 'add_tag',
                                 title: 'Add Contact Tag',
                                 label: 'reactivation-opt-out',
-                                summary: 'Keeps them off every future campaign list, email included. Fields get overwritten by next year\'s run; this tag does not.',
+                                summary: 'Keeps them off every future campaign list, email included. Fields get overwritten by next year’s run; this tag does not.',
                                 effect: { addTags: ['reactivation-opt-out'] },
                               },
                               {
@@ -295,7 +295,7 @@ export const reactivation: Automation = {
                                 action: 'update_field',
                                 title: 'Update Contact Field',
                                 label: 'Reply Intent: Interested',
-                                summary: 'The Decision Maker\'s choice shows in Execution Logs, not on the contact, so each branch writes it to Reply Intent for the campaign report.',
+                                summary: 'The Decision Maker’s choice shows in Execution Logs, not on the contact, so each branch writes it to Reply Intent for the campaign report.',
                                 effect: { fields: { reply_intent: 'Interested' } },
                               },
                               {
@@ -306,7 +306,7 @@ export const reactivation: Automation = {
                                 label: 'Keep the estimator',
                                 summary: 'Maya and Luis, split equally, with Only Apply to Unassigned Contacts on. The estimator who signed the texts keeps the lead. It only assigns someone if the list clean-up missed an owner.',
                                 run: ({ contact }) => {
-                                  if (contact.assignedTo) return { vars: { owner: contact.assignedTo }, log: `Already ${owner(contact)}'s contact, and ${owner(contact)} signed the texts, so the owner stays the same.` };
+                                  if (contact.assignedTo) return { vars: { owner: contact.assignedTo }, log: `Already ${owner(contact)}’s contact, and ${owner(contact)} signed the texts, so the owner stays the same.` };
                                   const who = [...`${contact.firstName}${contact.lastName}`].reduce((n, ch) => n + ch.charCodeAt(0), 0) % 2 ? 'luis' : 'maya';
                                   return { effect: { assignTo: who }, vars: { owner: who }, log: `No owner on file, so the rotation picks ${env.users[who].name}.` };
                                 },
@@ -323,7 +323,7 @@ export const reactivation: Automation = {
                                   const old = contact.opportunity;
                                   return {
                                     effect: { opportunity: { pipeline: 'Roofing Sales', stage: 'New Lead', status: 'open', name } },
-                                    log: `New card at New Lead: "${name}", source Reactivation.${old ? ` The old card (${old.stage}, ${old.status}) stays as it was.` : ''}`,
+                                    log: `New card at New Lead: “${name}”, source Reactivation.${old ? ` The old card (${old.stage}, ${old.status}) stays as it was.` : ''}`,
                                   };
                                 },
                               },
@@ -370,8 +370,8 @@ export const reactivation: Automation = {
                                 action: 'add_note',
                                 title: 'Add Note',
                                 label: 'Their words',
-                                summary: 'Keeps what they said, so whoever builds next year\'s list can decide whether to ask again. No more messages in this campaign.',
-                                run: ({ lastReply }) => ({ log: `Note added: replied "${lastReply ?? ''}" to the 2026 check-in. No more messages this campaign.` }),
+                                summary: 'Keeps what they said, so whoever builds next year’s list can decide whether to ask again. No more messages in this campaign.',
+                                run: ({ lastReply }) => ({ log: `Note added: replied “${lastReply ?? ''}” to the 2026 check-in. No more messages this campaign.` }),
                               },
                             ],
                           },
@@ -453,7 +453,7 @@ export const reactivation: Automation = {
                                 action: 'add_tag',
                                 title: 'Add Contact Tag',
                                 label: 'reactivation-no-response',
-                                summary: 'Two texts, no reply. The campaign report counts them, and next year\'s list can leave them out.',
+                                summary: 'Two texts, no reply. The campaign report counts them, and next year’s list can leave them out.',
                                 effect: { addTags: ['reactivation-no-response'] },
                               },
                             ],
@@ -490,7 +490,7 @@ export const reactivation: Automation = {
               action: 'send_email',
               title: 'Send Email',
               label: 'Last note',
-              summary: 'Short, and written to read fine even to someone who already answered the first one. Email replies land in the estimator\'s Conversations, and the SOP says to remove the contact from 07 when answering one, so someone who wrote back does not get this.',
+              summary: 'Short, and written to read fine even to someone who already answered the first one. Email replies land in the estimator’s Conversations, and the SOP says to remove the contact from 07 when answering one, so someone who wrote back does not get this.',
               message: {
                 channel: 'email',
                 subject: 'One last note about your roof',
@@ -506,7 +506,7 @@ export const reactivation: Automation = {
     {
       id: 'interested',
       label: 'Asks for a visit',
-      summary: 'Got an estimate last year and never decided. Answers the check-in within the hour and asks whether someone can stop by. "Stop by" is not an opt-out, so they go back into the pipeline on a new card.',
+      summary: 'Got an estimate last year and never decided. Answers the check-in within the hour and asks whether someone can stop by. “Stop by” is not an opt-out, so they go back into the pipeline on a new card.',
       start: S.interested,
       contact: oldLead('maya', 'estimate-no-decision', { fields: { service_needed: 'Full replacement', roof_age: 'Over 20 years', estimate_amount: 16200 } }),
       events: [{ at: 47, type: 'reply', value: 'Yes, still on the list. A few shingles came off this winter. Can someone stop by next week?' }],
@@ -515,7 +515,7 @@ export const reactivation: Automation = {
     {
       id: 'opt-out',
       label: 'Opts out in plain words',
-      summary: 'An old inspection request. Replies "Please stop texting me." That is not a STOP keyword, so nothing switches DND on by itself. The workflow does it the same minute.',
+      summary: 'An old inspection request. Replies “Please stop texting me.” That is not a STOP keyword, so nothing switches DND on by itself. The workflow does it the same minute.',
       start: S.optOut,
       contact: oldLead('luis', 'stl-no-response', { fields: { service_needed: 'Leak or repair', roof_age: '10-20 years' } }),
       events: [{ at: 2 * 60 + 5, type: 'reply', value: 'Please stop texting me. We sold that house last year.' }],
@@ -533,7 +533,7 @@ export const reactivation: Automation = {
     {
       id: 'yes-later',
       label: 'Yes, on the second text',
-      summary: "One of Luis's old inspection requests. Ignores the check-in, then answers the second text on Thursday morning: they want a price this spring. Luis gets the new card, the alert and the call task.",
+      summary: "One of Luis’s old inspection requests. Ignores the check-in, then answers the second text on Thursday morning: they want a price this spring. Luis gets the new card, the alert and the call task.",
       start: S.yesLater,
       contact: oldLead('luis', 'stl-no-response', { fields: { service_needed: 'Full replacement', roof_age: 'Over 20 years' } }),
       events: [{ at: at(3, 9, 50) - S.yesLater, type: 'reply', value: "Yes, we're finally doing it this spring. Can you give me a call about a quote?" }],
@@ -590,11 +590,11 @@ export const reactivation: Automation = {
     },
     {
       title: 'Consent picks the channel',
-      body: 'The form has two SMS boxes: one for inspection updates and one for offers. A reactivation text is an offer, so only the second box counts. Everyone else, including old imports with no consent on record, gets email. Each email ends with the business name and postal address, and the sub-account\'s unsubscribe link setting stays on, which is what CAN-SPAM asks of a marketing email.',
+      body: 'The form has two SMS boxes: one for inspection updates and one for offers. A reactivation text is an offer, so only the second box counts. Everyone else, including old imports with no consent on record, gets email. Each email ends with the business name and postal address, and the sub-account’s unsubscribe link setting stays on, which is what CAN-SPAM asks of a marketing email.',
     },
     {
       title: 'Pace it, and pick the start days',
-      body: 'A Drip releases 50 contacts every 15 minutes, so the number never sends to the whole list at once, and the replies arrive at a pace two estimators can handle. The workflow Time Window is Monday to Friday, 10 AM to 6 PM: inside the 8 AM to 8 PM rule, and no weekends for a marketing send. Before the Drip, a zero-minute Wait with an Advance Window (Monday to Wednesday, 10 AM to 4 PM) decides when texting starts. A reply wait only listens while it is running, so a Thursday text would time out on Saturday and hold text 2 until Monday with nothing listening in between. GHL\'s Drip Preview lists the batch times and warns when the Time Window shifts a batch. For a list much bigger than 400, I raise the batch size so the last batch still clears 6 PM.',
+      body: 'A Drip releases 50 contacts every 15 minutes, so the number never sends to the whole list at once, and the replies arrive at a pace two estimators can handle. The workflow Time Window is Monday to Friday, 10 AM to 6 PM: inside the 8 AM to 8 PM rule, and no weekends for a marketing send. Before the Drip, a zero-minute Wait with an Advance Window (Monday to Wednesday, 10 AM to 4 PM) decides when texting starts. A reply wait only listens while it is running, so a Thursday text would time out on Saturday and hold text 2 until Monday with nothing listening in between. GHL’s Drip Preview lists the batch times and warns when the Time Window shifts a batch. For a list much bigger than 400, I raise the batch size so the last batch still clears 6 PM.',
     },
     {
       title: 'Two short texts',
@@ -606,34 +606,34 @@ export const reactivation: Automation = {
     },
     {
       title: 'AI Decision Maker, with a person behind it',
-      body: 'AI Intent Detection only sorts text into positive, negative or none, which cannot tell "not this year" from "stop texting me". AI Decision Maker takes named branches with a plain-English description each, plus a Default Branch GHL adds for anything else. It is a premium action billed per execution, and it only runs on replies, not on the whole list. Its choice shows in Execution Logs, not on the contact, so each branch saves it to Reply Intent. On this page, keyword rules stand in for the model.',
+      body: 'AI Intent Detection only sorts text into positive, negative or none, which cannot tell “not this year” from “stop texting me”. AI Decision Maker takes named branches with a plain-English description each, plus a Default Branch GHL adds for anything else. It is a premium action billed per execution, and it only runs on replies, not on the whole list. Its choice shows in Execution Logs, not on the contact, so each branch saves it to Reply Intent. On this page, keyword rules stand in for the model.',
     },
     {
       title: 'Opt-outs handled the same minute',
-      body: 'Standard opt-out keywords such as STOP switch on DND by themselves. "Please stop texting me" does not. Unless a sender has named one opt-out method as the only one, the FCC requires honoring any reasonable request within 10 business days, so the Opt-out branch turns on SMS DND with Enable/Disable DND, tags the contact and tells Jordan. The branch description tells the model to pick Opt-out whenever it cannot tell whether they want us to stop, and the instructions say "stop by" is a visit.',
+      body: 'Standard opt-out keywords such as STOP switch on DND by themselves. “Please stop texting me” does not. Unless a sender has named one opt-out method as the only one, the FCC requires honoring any reasonable request within 10 business days, so the Opt-out branch turns on SMS DND with Enable/Disable DND, tags the contact and tells Jordan. The branch description tells the model to pick Opt-out whenever it cannot tell whether they want us to stop, and the instructions say “stop by” is a visit.',
     },
     {
       title: 'Test, publish, report',
-      body: 'Seven test contacts, one per scenario above, checked in Execution Logs before publishing. The first thing I check is the Decision Maker\'s input. GHL documents {{message.body}} as the message that triggered the workflow, and this one starts from a tag, so the test has to show the reply the wait caught. If it does not, the routing moves to a small companion workflow triggered by Customer Replied (Replied to Workflow is 07, Reply Channel is SMS), where it always does. Results live in two places: Reply Intent for how the list answered, and Roofing Sales cards with source Reactivation for what it was worth. Next year I clone the workflow and change the trigger tag.',
+      body: 'Seven test contacts, one per scenario above, checked in Execution Logs before publishing. The first thing I check is the Decision Maker’s input. GHL documents {{message.body}} as the message that triggered the workflow, and this one starts from a tag, so the test has to show the reply the wait caught. If it does not, the routing moves to a small companion workflow triggered by Customer Replied (Replied to Workflow is 07, Reply Channel is SMS), where it always does. Results live in two places: Reply Intent for how the list answered, and Roofing Sales cards with source Reactivation for what it was worth. Next year I clone the workflow and change the trigger tag.',
     },
   ],
   edgeCases: [
-    { title: '"Can someone stop by?"', body: 'The automatic opt-out only fires when the whole reply is a keyword such as STOP, and the Decision Maker reads the whole sentence, with an instruction that "stop by" means a visit, so this goes to Interested. The simulator\'s keyword rules look for phrases such as "stop texting", never the bare word, for the same reason.' },
-    { title: 'An opt-out in plain words', body: '"Please stop texting me" or "wrong number" does not trigger the keyword opt-out. The Opt-out branch switches on SMS DND at once, and Jordan decides whether they meant every channel. Missing an opt-out is a compliance problem. Misreading a yes as an opt-out loses one lead. That is why the model is told to pick Opt-out whenever it cannot tell, and only then: a reply it simply cannot place goes to the Default Branch and a person.' },
+    { title: '“Can someone stop by?”', body: 'The automatic opt-out only fires when the whole reply is a keyword such as STOP, and the Decision Maker reads the whole sentence, with an instruction that “stop by” means a visit, so this goes to Interested. The simulator’s keyword rules look for phrases such as “stop texting”, never the bare word, for the same reason.' },
+    { title: 'An opt-out in plain words', body: '“Please stop texting me” or “wrong number” does not trigger the keyword opt-out. The Opt-out branch switches on SMS DND at once, and Jordan decides whether they meant every channel. Missing an opt-out is a compliance problem. Misreading a yes as an opt-out loses one lead. That is why the model is told to pick Opt-out whenever it cannot tell, and only then: a reply it simply cannot place goes to the Default Branch and a person.' },
     { title: 'The model gets it wrong', body: 'The AI only picks a branch. It never writes to the homeowner, so a wrong call costs a phone call, not a wrong text. Interested creates a card and alerts a person. Anything it cannot place goes to the Default Branch, where a person reads it.' },
-    { title: 'Most of the list already has a card', body: 'Create Opportunity checks for duplicates by contact ID. With duplicates off it would create nothing for anyone who ever had a card, which is almost everyone here. So Duplicate Opportunity is on in the action, and Allow Multiple Opportunities per Contact is on in the account\'s opportunity settings. The Smart List leaves out open cards, and 01, 02 and 03 take a contact out of 07 when they come back by form, call or booking, so the new card is the only open one. When they book, 03 finds the latest open card and moves that one, not the old one.' },
-    { title: 'Tagged late in the week', body: 'Without the start wait, a Thursday text times out on Saturday, the Time Window holds text 2 until Monday, and a Sunday reply lands while no wait is listening: it is never routed, and text 2 still goes out on Monday, even after "please stop texting me". The start wait holds a Thursday tag until Monday at 10 AM, so both texts land on weekdays and a wait is always listening.' },
-    { title: 'Someone picks up the conversation by hand', body: 'GHL\'s help center warns that a text sent by hand while a contact is waiting for a reply can stop the workflow from counting their reply. The wait then times out and they get text 2 while already talking to the estimator. The SOP: whoever answers someone on this list by text, email or phone removes them from 07 first, from the contact\'s Workflows tab. Booking needs no SOP, because 03 removes them.' },
+    { title: 'Most of the list already has a card', body: 'Create Opportunity checks for duplicates by contact ID. With duplicates off it would create nothing for anyone who ever had a card, which is almost everyone here. So Duplicate Opportunity is on in the action, and Allow Multiple Opportunities per Contact is on in the account’s opportunity settings. The Smart List leaves out open cards, and 01, 02 and 03 take a contact out of 07 when they come back by form, call or booking, so the new card is the only open one. When they book, 03 finds the latest open card and moves that one, not the old one.' },
+    { title: 'Tagged late in the week', body: 'Without the start wait, a Thursday text times out on Saturday, the Time Window holds text 2 until Monday, and a Sunday reply lands while no wait is listening: it is never routed, and text 2 still goes out on Monday, even after “please stop texting me”. The start wait holds a Thursday tag until Monday at 10 AM, so both texts land on weekdays and a wait is always listening.' },
+    { title: 'Someone picks up the conversation by hand', body: 'GHL’s help center warns that a text sent by hand while a contact is waiting for a reply can stop the workflow from counting their reply. The wait then times out and they get text 2 while already talking to the estimator. The SOP: whoever answers someone on this list by text, email or phone removes them from 07 first, from the contact’s Workflows tab. Booking needs no SOP, because 03 removes them.' },
   ],
   qa: [
     'Tag a test contact on a Thursday afternoon: it waits at the start step until Monday 10 AM, then leaves with its Drip batch',
-    'Reply "Can someone stop by next week?": Reply Intent is Interested, a new New Lead card with source Reactivation sits next to the old closed one, and the estimator gets the alert and a call task',
-    'Reply "please stop texting me": SMS DND is on within the minute, the contact is tagged reactivation-opt-out, and Jordan is notified',
+    'Reply “Can someone stop by next week?”: Reply Intent is Interested, a new New Lead card with source Reactivation sits next to the old closed one, and the estimator gets the alert and a call task',
+    'Reply “please stop texting me”: SMS DND is on within the minute, the contact is tagged reactivation-opt-out, and Jordan is notified',
     'Reply STOP: the keyword sets DND, and the reply still routes to Opt-out and gets tagged',
     'Contact with only the service box ticked: two emails, no texts, address and unsubscribe link in the footer',
     'No reply: the second text two days later on a weekday, reactivation-no-response three days after that',
     'Reply to the second text: the Go To runs the same routing',
-    'In Execution Logs, the Decision Maker\'s instructions show the actual reply where {{message.body}} sits, for both the first and the second text',
+    'In Execution Logs, the Decision Maker’s instructions show the actual reply where {{message.body}} sits, for both the first and the second text',
   ],
   snippets: [
     {

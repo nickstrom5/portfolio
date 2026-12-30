@@ -43,7 +43,7 @@ export const landing: LandingPage = {
   trigger: 0,
   textWindow: { start: '08:00', end: '20:00', days: [0, 1, 2, 3, 4, 5, 6] },
   demoNote: 'It runs at your local time. 01 answers by email, from the rep the routing picks, whatever the hour.',
-  textsNote: 'You ticked the SMS box. 01 sends email only; the consent is saved for the demo calendar\'s reminders and, if you buy, setup texts.',
+  textsNote: 'You ticked the SMS box. 01 sends email only; the consent is saved for the demo calendar’s reminders and, if you buy, setup texts.',
   behaviors: [
     {
       value: 'books',

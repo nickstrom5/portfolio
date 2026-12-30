@@ -104,7 +104,7 @@ export const reviewsReferrals: Automation = {
   solution:
     'When a card reaches Job Complete, every customer gets the same review request the next day by text, and one email reminder if they have not clicked. A few days later a short check-in asks how the job went. A score below 4 puts Jordan on the phone within a business day. A 4 or 5 gets a referral email a week later, and so does anyone who has not answered in ten days. The review request never depends on the score: it has gone to everyone before the check-in is even sent.',
   evidence: {
-    text: 'Since October 21, 2024, the FTC\'s rule on consumer reviews bans giving anything in exchange for reviews that express a particular sentiment (§465.4). It also bans using threats or intimidation to keep reviews down, and presenting the reviews you show as most or all of the ones you received while negative ones are held back (§465.7). The FTC can seek civil penalties for each violation.',
+    text: 'Since October 21, 2024, the FTC’s rule on consumer reviews bans giving anything in exchange for reviews that express a particular sentiment (§465.4). It also bans using threats or intimidation to keep reviews down, and presenting the reviews you show as most or all of the ones you received while negative ones are held back (§465.7). The FTC can seek civil penalties for each violation.',
     source: '16 CFR Part 465, Trade Regulation Rule on the Use of Consumer Reviews and Testimonials (FTC)',
     href: 'https://www.ecfr.gov/current/title-16/part-465',
   },
@@ -126,11 +126,11 @@ export const reviewsReferrals: Automation = {
       timeWindow: { start: '10:00', end: '19:00', days: MON_SAT },
       senderName: 'Jordan Blake, Harbor & Pine Roofing',
       notes: [
-        'Stop on Response off: "thanks, the crew was great" is a reply, and the customer who sends it should still get the check-in and the referral email. Replies land in Conversations for Jordan.',
+        'Stop on Response off: “thanks, the crew was great” is a reply, and the customer who sends it should still get the check-in and the referral email. Replies land in Conversations for Jordan.',
         'Time Window Monday to Saturday, 10 AM to 7 PM, contact time zone. It holds the texts and emails. The alert and the task for Jordan are internal, so they go out the moment a low score comes in, at any hour.',
         'Allow Re-entry off: one review request per homeowner, even if a card is moved back to Job Scheduled and forward again.',
         'Allow multiple Opportunities off (new workflows start with it on): a second finished card for the same homeowner does not start a second run either.',
-        'Sender Details: From Name Jordan Blake, From Email jordan@harborpine.example, for the check-in and referral emails. The review requests use the default sender number and email set in Reputation › Settings: the main line and Jordan\'s address.',
+        'Sender Details: From Name Jordan Blake, From Email jordan@harborpine.example, for the check-in and referral emails. The review requests use the default sender number and email set in Reputation › Settings: the main line and Jordan’s address.',
       ],
     },
     steps: [
@@ -191,7 +191,7 @@ export const reviewsReferrals: Automation = {
         action: 'send_email',
         title: 'Send Email',
         label: 'Check-in',
-        summary: 'From Jordan: rate the job 1 to 5, plus an optional "anything we should fix?". It goes out after the review request, so no answer can decide who is asked for a review.',
+        summary: 'From Jordan: rate the job 1 to 5, plus an optional “anything we should fix?”. It goes out after the review request, so no answer can decide who is asked for a review.',
         message: {
           channel: 'email',
           subject: 'How did we do on your roof?',
@@ -206,7 +206,7 @@ export const reviewsReferrals: Automation = {
         mode: 'event',
         event: 'survey_submitted',
         minutes: 10 * DAY,
-        summary: "Specific conditions to be met: Satisfaction is not empty (the survey's rating element writes it). Timeout: 10 days, so a slow answer still reaches Jordan the moment it lands, not after a referral email has gone out.",
+        summary: "Specific conditions to be met: Satisfaction is not empty (the survey’s rating element writes it). Timeout: 10 days, so a slow answer still reaches Jordan the moment it lands, not after a referral email has gone out.",
         branches: {
           met: {
             label: 'Answered',
@@ -252,7 +252,7 @@ export const reviewsReferrals: Automation = {
                         action: 'add_tag',
                         title: 'Add Contact Tag',
                         label: 'service-recovery',
-                        summary: "For Jordan's open-issues Smart List. This path ends here, so no referral email; the review request has already gone.",
+                        summary: "For Jordan’s open-issues Smart List. This path ends here, so no referral email; the review request has already gone.",
                         effect: { addTags: ['service-recovery'] },
                       },
                     ],
@@ -321,7 +321,7 @@ export const reviewsReferrals: Automation = {
     {
       id: 'quiet',
       label: 'Never clicks, never answers',
-      summary: "A storm-damage roof for one of Luis's customers. Gets the text, the one email reminder and the check-in, answers none of them, and gets the referral email ten days after the check-in.",
+      summary: "A storm-damage roof for one of Luis’s customers. Gets the text, the one email reminder and the check-in, answers none of them, and gets the referral email ten days after the check-in.",
       start: S.quiet,
       contact: finished(S.quiet, 'luis', 11200, { fields: { service_needed: 'Storm damage', roof_age: '10-20 years' } }),
       events: [],
@@ -340,7 +340,7 @@ export const reviewsReferrals: Automation = {
           type: 'survey_submitted',
           value: 2,
           field: 'satisfaction',
-          label: 'Job check-in: 2 of 5. "The gutter over the garage is pulling away, and there were nails in the flower bed."',
+          label: 'Job check-in: 2 of 5. “The gutter over the garage is pulling away, and there were nails in the flower bed.”',
         },
       ],
       expect: { outcome: 'goal', visits: ['ask-sms', 'goal-clicked', 'email-checkin', 'wait-survey:met', 'score:0', 'notify-owner', 'task-call', 'tag-recovery'], tags: ['service-recovery'], stage: 'Job Complete' },
@@ -351,14 +351,14 @@ export const reviewsReferrals: Automation = {
       summary: 'Replied STOP to an estimate follow-up text before she signed. The text request is skipped, and the email request is her ask: day four is a Sunday, so GHL holds it until Monday at 10 AM. She rates the job 4 the morning after the check-in.',
       start: S.textsOff,
       contact: finished(S.textsOff, 'luis', 9800, { dnd: { sms: true } }),
-      events: [{ at: at(12, 9, 30) - S.textsOff, type: 'survey_submitted', value: 4, field: 'satisfaction', label: 'Job check-in: 4 of 5. "Good job, a bit slow to start."' }],
+      events: [{ at: at(12, 9, 30) - S.textsOff, type: 'survey_submitted', value: 4, field: 'satisfaction', label: 'Job check-in: 4 of 5. “Good job, a bit slow to start.”' }],
       expect: { outcome: 'completed', visits: ['ask-email', 'goal-clicked', 'email-checkin', 'wait-survey:met', 'score:else', 'wait-referral', 'email-referral'], skips: ['ask-sms'], stage: 'Job Complete' },
     },
   ],
   dataModel: {
     customFields: [
-      { name: 'Satisfaction', key: 'satisfaction', type: 'Number', note: "Written by the check-in survey's rating element, 1 to 5, stored as Absolute Value. The Wait watches it and the If/Else reads it" },
-      { name: 'Job Date', key: 'job_date', type: 'Date', note: "Set by 05 when the crew signs off. Quoted in Jordan's alert, so the call starts with how old the job is" },
+      { name: 'Satisfaction', key: 'satisfaction', type: 'Number', note: "Written by the check-in survey’s rating element, 1 to 5, stored as Absolute Value. The Wait watches it and the If/Else reads it" },
+      { name: 'Job Date', key: 'job_date', type: 'Date', note: "Set by 05 when the crew signs off. Quoted in Jordan’s alert, so the call starts with how old the job is" },
     ],
     tags: [{ name: 'service-recovery', note: 'Check-in score below 4. Jordan owns it until the fix is agreed; no referral email' }],
     pipeline: { name: 'Roofing Sales', stages: ['New Lead', 'Contacted', 'Inspection Booked', 'Inspected', 'Estimate Sent', 'Job Scheduled', 'Job Complete'] },
@@ -374,11 +374,11 @@ export const reviewsReferrals: Automation = {
   build: [
     {
       title: 'Agree on the rules first',
-      body: 'The common review funnel texts the Google link to happy customers and sends unhappy ones to a private form. I built the opposite and walked Jordan through why: Google lists "selectively solicit positive reviews from customers" among its prohibited practices. So the rules became: every finished job gets the same request, the same words and the same link; nothing is ever offered for a review; a low score gets Jordan on the phone, not a different link.',
+      body: 'The common review funnel texts the Google link to happy customers and sends unhappy ones to a private form. I built the opposite and walked Jordan through why: Google lists “selectively solicit positive reviews from customers” among its prohibited practices. So the rules became: every finished job gets the same request, the same words and the same link; nothing is ever offered for a review; a low score gets Jordan on the phone, not a different link.',
     },
     {
       title: 'Reputation settings before the workflow',
-      body: "The Review Link is a Custom Link that opens the Google review form directly, and every template uses {{reputation.review_link}}, so clicks are tracked. The SMS and email templates are written and set Live, with the main line and Jordan's address as the default senders. One help article says a workflow request goes out on behalf of the contact's assigned user, so the text is signed by the company, not a person, and the QA list checks which number it comes from. When to send after check-in is Immediately, and Recurring Review Requests is off, so each request sends once: the workflow owns the timing, so the Time Window, the reminder and the Execution Logs are in one place.",
+      body: "The Review Link is a Custom Link that opens the Google review form directly, and every template uses {{reputation.review_link}}, so clicks are tracked. The SMS and email templates are written and set Live, with the main line and Jordan’s address as the default senders. One help article says a workflow request goes out on behalf of the contact’s assigned user, so the text is signed by the company, not a person, and the QA list checks which number it comes from. When to send after check-in is Immediately, and Recurring Review Requests is off, so each request sends once: the workflow owns the timing, so the Time Window, the reminder and the Execution Logs are in one place.",
     },
     {
       title: 'Trigger on the stage 05 sets',
@@ -386,7 +386,7 @@ export const reviewsReferrals: Automation = {
     },
     {
       title: 'Settings that decide behavior',
-      body: "Stop on Response off, because a thank-you reply is not a reason to stop. Time Window Monday to Saturday, 10 AM to 7 PM in the contact's time zone, well inside the 8 AM to 8 PM texting rule and closed on Sunday. The window holds communication actions, and the help center files Send Review Request with them; the Saturday check in the QA list proves the hold in the account before this goes live. Waits after a held step count from when it actually sent. Re-entry off, so nobody is asked twice.",
+      body: "Stop on Response off, because a thank-you reply is not a reason to stop. Time Window Monday to Saturday, 10 AM to 7 PM in the contact’s time zone, well inside the 8 AM to 8 PM texting rule and closed on Sunday. The window holds communication actions, and the help center files Send Review Request with them; the Saturday check in the QA list proves the hold in the account before this goes live. Waits after a held step count from when it actually sent. Re-entry off, so nobody is asked twice.",
     },
     {
       title: 'One ask, one reminder, one Goal Event',
@@ -394,7 +394,7 @@ export const reviewsReferrals: Automation = {
     },
     {
       title: 'The check-in comes after the ask',
-      body: 'A one-page survey with GHL\'s rating element (5 stars, stored as an absolute value in the Satisfaction field) and an optional "anything we should fix?" box. It goes out after the review request on purpose: by the time anyone answers, every customer has already been asked, so the answer cannot decide who gets the link. A Wait for Specific conditions to be met (Satisfaction is not empty) watches for ten days, not three: with a short wait followed by a long one before the referral email, a 2 on day five would never reach Jordan, and that customer would still be asked for referrals.',
+      body: 'A one-page survey with GHL’s rating element (5 stars, stored as an absolute value in the Satisfaction field) and an optional “anything we should fix?” box. It goes out after the review request on purpose: by the time anyone answers, every customer has already been asked, so the answer cannot decide who gets the link. A Wait for Specific conditions to be met (Satisfaction is not empty) watches for ten days, not three: with a short wait followed by a long one before the referral email, a 2 on day five would never reach Jordan, and that customer would still be asked for referrals.',
     },
     {
       title: 'Low scores add work, never remove the link',
@@ -408,7 +408,7 @@ export const reviewsReferrals: Automation = {
   edgeCases: [
     {
       title: 'An unhappy customer',
-      body: 'They got the same review request as everyone, the day after the job, before anyone knew how they felt. A low check-in score adds a call from Jordan. It does not withdraw the link or send them somewhere else: Google lists "selectively solicit positive reviews from customers" as prohibited, and routing people by score is exactly that.',
+      body: 'They got the same review request as everyone, the day after the job, before anyone knew how they felt. A low check-in score adds a call from Jordan. It does not withdraw the link or send them somewhere else: Google lists “selectively solicit positive reviews from customers” as prohibited, and routing people by score is exactly that.',
     },
     {
       title: 'Incentives',
@@ -416,7 +416,7 @@ export const reviewsReferrals: Automation = {
     },
     {
       title: 'A slow answer',
-      body: 'The check-in wait runs ten days and ends the moment Satisfaction is filled in, so a 2 on day five reaches Jordan that evening, before any referral email. An answer after day ten is still saved to Satisfaction, and Jordan\'s Smart List of Satisfaction below 4 picks it up: by then the workflow has finished, so the Smart List is the safety net.',
+      body: 'The check-in wait runs ten days and ends the moment Satisfaction is filled in, so a 2 on day five reaches Jordan that evening, before any referral email. An answer after day ten is still saved to Satisfaction, and Jordan’s Smart List of Satisfaction below 4 picks it up: by then the workflow has finished, so the Smart List is the safety net.',
     },
     {
       title: 'Texts turned off',
@@ -424,22 +424,22 @@ export const reviewsReferrals: Automation = {
     },
     {
       title: 'They reply to the review text',
-      body: 'Stop on Response is off, so "thanks, the crew was great" lands in Conversations and they stay in for the check-in. STOP switches SMS DND on automatically. "Please don\'t text me" does not, so the office turns on SMS DND from the conversation that day: unless a sender has named one opt-out method as the only one, the FCC requires honoring any reasonable request within 10 business days. Nothing later in this workflow is a text either way.',
+      body: 'Stop on Response is off, so “thanks, the crew was great” lands in Conversations and they stay in for the check-in. STOP switches SMS DND on automatically. “Please don’t text me” does not, so the office turns on SMS DND from the conversation that day: unless a sender has named one opt-out method as the only one, the FCC requires honoring any reasonable request within 10 business days. Nothing later in this workflow is a text either way.',
     },
     {
       title: 'Card moved back and forward',
-      body: 'Re-entry is off, so a card dragged back to Job Scheduled and forward again does not ask twice. The trade-off is a repeat customer next year: the workflow does not ask again, and Jordan sends that request by hand from the contact record. If re-entry is ever turned on for repeat jobs, the first step has to clear Satisfaction, or last year\'s score ends the check-in wait on day one.',
+      body: 'Re-entry is off, so a card dragged back to Job Scheduled and forward again does not ask twice. The trade-off is a repeat customer next year: the workflow does not ask again, and Jordan sends that request by hand from the contact record. If re-entry is ever turned on for repeat jobs, the first step has to clear Satisfaction, or last year’s score ends the check-in wait on day one.',
     },
   ],
   qa: [
-    "Move a test card assigned to Maya to Job Complete at 3 PM on a weekday: the text request arrives at 3 PM the next day from the main line, not Maya's number, and shows in Reputation › Requests as sent",
+    "Move a test card assigned to Maya to Job Complete at 3 PM on a weekday: the text request arrives at 3 PM the next day from the main line, not Maya’s number, and shows in Reputation › Requests as sent",
     'Move one at 5 PM on Saturday: nothing sends on Sunday, and the request goes out Monday at 10 AM',
     'Click the link in the text: Execution Logs show the Goal Event met, and the email reminder never sends',
     'Do not click: the email request arrives on day four with the same link',
     'Submit the survey with 2 stars on a Saturday night, five days after the check-in: Satisfaction is 2 on the contact, Jordan gets the email alert at once and a task due Monday, the tag is added, no referral email follows, and nothing about the review request changes',
     'Submit with 5, and on a second contact not at all: the first gets the referral email a week later, the second ten days after the check-in, both with the postal address and unsubscribe link in the footer',
     'Test contact on SMS DND: the text request shows as skipped and the email request goes out',
-    'Read every message out loud: no reward anywhere near a review ask, no "if you were happy" wording, and the review link opens the Google review form on a phone',
+    'Read every message out loud: no reward anywhere near a review ask, no “if you were happy” wording, and the review link opens the Google review form on a phone',
   ],
   snippets: [
     {

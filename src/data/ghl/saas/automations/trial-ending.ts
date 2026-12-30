@@ -96,7 +96,7 @@ export const trialEnding: Automation = {
   problem:
     'Trials ended on day 14 whether anyone was ready or not. Teams dispatching from Crewlo every day hit the end of the trial before anyone had talked price with them, and owners who wanted more time emailed support and waited a day or two for someone to extend it by hand.',
   solution:
-    "Three days before Trial Ends, the workflow looks at one tag. Activated teams get the price for the users they have, a reminder the day before, and a call from Leo on the last day, and paying at any point pulls them out through the Goal Event. Teams that have not activated get an offer of 7 more days: one click on the trigger link and GHL calls Crewlo's API to extend the workspace, moves Trial Ends and confirms by email. No click means a last-chance call from Leo and a trial-expired tag. Every later step counts from Trial Ends itself, not from the hour the trigger happened to fire, and each trial can be extended once.",
+    "Three days before Trial Ends, the workflow looks at one tag. Activated teams get the price for the users they have, a reminder the day before, and a call from Leo on the last day, and paying at any point pulls them out through the Goal Event. Teams that have not activated get an offer of 7 more days: one click on the trigger link and GHL calls Crewlo’s API to extend the workspace, moves Trial Ends and confirms by email. No click means a last-chance call from Leo and a trial-expired tag. Every later step counts from Trial Ends itself, not from the hour the trigger happened to fire, and each trial can be extended once.",
   workflow: {
     name: '04 · Product · Trial Ending',
     folder: 'Product',
@@ -115,13 +115,13 @@ export const trialEnding: Automation = {
       exits: [
         {
           event: 'opportunity_won',
-          by: "05 · Sales · Closed-Won to Onboarding, when a New Business deal is marked Won. It adds customer first, so a trial waiting here lands on this workflow's goal and Leo gets the in-app note. Its next step, Remove from Workflow, then takes the contact out of 02 and 04, ending whatever is left of this run, and the step after that removes the trial tag.",
+          by: "05 · Sales · Closed-Won to Onboarding, when a New Business deal is marked Won. It adds customer first, so a trial waiting here lands on this workflow’s goal and Leo gets the in-app note. Its next step, Remove from Workflow, then takes the contact out of 02 and 04, ending whatever is left of this run, and the step after that removes the trial tag.",
         },
       ],
       notes: [
         'Allow Re-entry on: an extension moves Trial Ends 7 days, and the reminder has to fire again for the new date. GHL does not let a contact re-enter while still active, and the first run has finished days before the second reminder.',
         "Stop on Response off: the deadline stays true whatever the reply says, and an out-of-office reply must not cancel the last-day call. Replies go to Leo, and both of his tasks tell him to read Conversations first.",
-        "Timezone: Contact, for the first email's Advance Window. Event Start Date always runs on the account time zone, Pacific, so the waits that count from Trial Ends release at 8 AM in San Francisco, 11 AM in New York: a fine hour for an email and for a call task.",
+        "Timezone: Contact, for the first email’s Advance Window. Event Start Date always runs on the account time zone, Pacific, so the waits that count from Trial Ends release at 8 AM in San Francisco, 11 AM in New York: a fine hour for an email and for a call task.",
         'No workflow Time Window: the extension confirmation answers a click and goes at any hour. The first email waits inside an Advance Window, and the rest are pinned to Trial Ends.',
         'Sender Details: From Name Leo Park, From Email leo@crewlo.example, the same sender as onboarding.',
         'Custom Webhook is a premium action, billed per execution. It runs only when someone clicks the extension link.',
@@ -140,7 +140,7 @@ export const trialEnding: Automation = {
         run: ({ contact }) => {
           const start = trialEndsAt(contact);
           if (start === undefined) return { log: 'Trial Ends is empty, so there is no date to count from. The Custom Date Reminder does not fire without one.' };
-          return { eventStart: start, log: `Event start set to ${formatClock(start)} in ${contact.firstName}'s time zone: midnight Pacific, the start of the day Trial Ends names (${contact.fields.trial_end}). The waits below count from it.` };
+          return { eventStart: start, log: `Event start set to ${formatClock(start)} in ${contact.firstName}’s time zone: midnight Pacific, the start of the day Trial Ends names (${contact.fields.trial_end}). The waits below count from it.` };
         },
       },
       {
@@ -152,7 +152,7 @@ export const trialEnding: Automation = {
         minutes: 0,
         window: { start: '08:00', end: '18:00', days: ALL_WEEK },
         summary:
-          "No delay, but its Advance Window only resumes between 8 AM and 6 PM in the contact's time zone, any day. The Birthday Reminder article says that trigger runs at 8 AM account time; the Custom Date Reminder article gives no hour, so this step decides when the first email goes.",
+          "No delay, but its Advance Window only resumes between 8 AM and 6 PM in the contact’s time zone, any day. The Birthday Reminder article says that trigger runs at 8 AM account time; the Custom Date Reminder article gives no hour, so this step decides when the first email goes.",
       },
       {
         id: 'if-activated',
@@ -188,7 +188,7 @@ export const trialEnding: Automation = {
                 offset: 16 * 60,
                 ifPassed: 'skip_outbound',
                 summary:
-                  "An upcoming appointment or booking, Type Appointment / Calendar Event (the Event Start Date article's Wait for Event/Appointment Time): Before, 16 hours, which is 8 AM Pacific the day before Trial Ends. If this date has already passed: Skip all outbound communication actions till next wait or event start date action, so an \"ends tomorrow\" email can never go out on the last day.",
+                  "An upcoming appointment or booking, Type Appointment / Calendar Event (the Event Start Date article’s Wait for Event/Appointment Time): Before, 16 hours, which is 8 AM Pacific the day before Trial Ends. If this date has already passed: Skip all outbound communication actions till next wait or event start date action, so an “ends tomorrow” email can never go out on the last day.",
               },
               {
                 id: 'email-tomorrow',
@@ -224,7 +224,7 @@ export const trialEnding: Automation = {
                 summary:
                   'Assign To Leo Park, Due In Now: the trial ends today, so this cannot wait for a weekday. The description has the seat count and phone, and says to check Conversations, Email DND (then they never saw the pricing) and the opportunity first. If an account executive is working it in Trial Sales-Assist, the call is theirs.',
                 run: ({ contact, now }) => ({
-                  log: `Task for Leo Park, due now (${formatDay(now)}): "Activated, not paid: ${name(contact)}, ${company(contact)}". Seats: ${contact.fields.seats}. Trial Ends is today. Check Conversations, Email DND and the opportunity, then call ${contact.phone}.`,
+                  log: `Task for Leo Park, due now (${formatDay(now)}): “Activated, not paid: ${name(contact)}, ${company(contact)}”. Seats: ${contact.fields.seats}. Trial Ends is today. Check Conversations, Email DND and the opportunity, then call ${contact.phone}.`,
                 }),
               },
               {
@@ -346,9 +346,9 @@ export const trialEnding: Automation = {
                       title: 'Custom Webhook',
                       label: 'Extend the workspace',
                       summary:
-                        "Premium. Event CUSTOM, Method POST to the app's trial-extension endpoint for this workspace. Authorization is a Bearer Token saved as a masked key in the action, so the API key lives in the webhook's headers and never in the body, a message, a field or a custom value. An Idempotency-Key header makes a retry harmless.",
+                        "Premium. Event CUSTOM, Method POST to the app’s trial-extension endpoint for this workspace. Authorization is a Bearer Token saved as a masked key in the action, so the API key lives in the webhook’s headers and never in the body, a message, a field or a custom value. An Idempotency-Key header makes a retry harmless.",
                       run: ({ contact }) => ({
-                        log: `POST ${api}/workspaces/${contact.fields.workspace_id}/trial-extension with "days": 7 and an Idempotency-Key header. Crewlo answers 200 and the workspace gets 7 more days.`,
+                        log: `POST ${api}/workspaces/${contact.fields.workspace_id}/trial-extension with “days”: 7 and an Idempotency-Key header. Crewlo answers 200 and the workspace gets 7 more days.`,
                       }),
                       code: { language: 'json', source: extensionBody },
                     },
@@ -359,7 +359,7 @@ export const trialEnding: Automation = {
                       title: 'Math Operation',
                       label: 'Trial Ends + 7 days',
                       summary:
-                        "Select Field Trial Ends, add 7 days, Update Field Trial Ends. Update Contact Field cannot add days to a date; Math Operation can. GHL's date now matches the app's, and moving it is what fires the reminder again for the new end date.",
+                        "Select Field Trial Ends, add 7 days, Update Field Trial Ends. Update Contact Field cannot add days to a date; Math Operation can. GHL’s date now matches the app’s, and moving it is what fires the reminder again for the new end date.",
                       run: ({ contact }) => {
                         const before = String(contact.fields.trial_end ?? '');
                         if (!before) return { log: 'Trial Ends is empty, so there is nothing to add to.' };
@@ -406,7 +406,7 @@ export const trialEnding: Automation = {
                       run: ({ contact, now }) => {
                         const again = contact.tags.includes('trial-extended');
                         return {
-                          log: `Task for Leo Park, due now (${formatDay(now)}): "Last-chance call: ${name(contact)}, ${company(contact)}". Trial Ends is today${again ? ', after its one extension' : ''}. Workspace ${contact.fields.workspace_id} had not sent a job to a tech when the reminder fired 3 days ago. Check Conversations, the activated tag and the activity timeline, then call ${contact.phone}.`,
+                          log: `Task for Leo Park, due now (${formatDay(now)}): “Last-chance call: ${name(contact)}, ${company(contact)}”. Trial Ends is today${again ? ', after its one extension' : ''}. Workspace ${contact.fields.workspace_id} had not sent a job to a tech when the reminder fired 3 days ago. Check Conversations, the activated tag and the activity timeline, then call ${contact.phone}.`,
                         };
                       },
                     },
@@ -443,7 +443,7 @@ export const trialEnding: Automation = {
       id: 'upgrades',
       label: 'Activated, then upgrades',
       summary:
-        "Rachel's crew has dispatched from Crewlo since day 2 of her trial. The reminder fires early Sunday and the pricing email waits for 8 AM. She picks a plan on Tuesday afternoon, after the day-before email, and the Goal Event takes her out.",
+        "Rachel’s crew has dispatched from Crewlo since day 2 of her trial. The reminder fires early Sunday and the pricing email waits for 8 AM. She picks a plan on Tuesday afternoon, after the day-before email, and the Goal Event takes her out.",
       start: at(13, 6),
       contact: {
         tags: ['trial', 'activated'],
@@ -463,7 +463,7 @@ export const trialEnding: Automation = {
       id: 'never-pays',
       label: 'Activated, unsubscribed, never pays',
       summary:
-        "Dana's team uses the board every day, but she unsubscribed from the onboarding tips in week one, so Email DND is on. GHL skips both emails. Leo's call task on the last morning is the only touch, and the trial ends tagged trial-expired.",
+        "Dana’s team uses the board every day, but she unsubscribed from the onboarding tips in week one, so Email DND is on. GHL skips both emails. Leo’s call task on the last morning is the only touch, and the trial ends tagged trial-expired.",
       start: at(14, 6),
       contact: {
         firstName: 'Dana',
@@ -488,7 +488,7 @@ export const trialEnding: Automation = {
       id: 'extends',
       label: 'Not activated, clicks Extend',
       summary:
-        "Marcus never got a job to a tech's phone. He clicks the extension link at 9:12 on Sunday night: Crewlo's API extends the workspace, Trial Ends moves a week, and the confirmation goes out right away.",
+        "Marcus never got a job to a tech’s phone. He clicks the extension link at 9:12 on Sunday night: Crewlo’s API extends the workspace, Trial Ends moves a week, and the confirmation goes out right away.",
       start: at(13, 5),
       contact: {
         firstName: 'Marcus',
@@ -558,7 +558,7 @@ export const trialEnding: Automation = {
         note: 'Written by 02 from trial.started as MM-DD-YYYY. The trigger counts back from it, Event Start Date anchors the waits to it, and the Math Operation here moves it on an extension. Empty means no reminder.',
       },
       { name: 'Seats', key: 'seats', type: 'Number', note: 'Written by 03 from each daily usage.snapshot while the plan is trial: people invited plus the owner, the number the pricing email quotes. Once paid, 04a writes the seats bought in the app, or the AE the seats sold (05).' },
-      { name: 'Workspace ID', key: 'workspace_id', type: 'Single line', note: "The app's ID for the workspace. Goes into the path of the extension call." },
+      { name: 'Workspace ID', key: 'workspace_id', type: 'Single line', note: "The app’s ID for the workspace. Goes into the path of the extension call." },
     ],
     tags: [
       { name: 'trial', note: 'Trigger filter: the trigger can require a tag but not exclude one, so this is the gate. Added by 02; 04a removes it on subscription.created and 05 when a deal is won, so customers never get a trial reminder' },
@@ -582,7 +582,7 @@ export const trialEnding: Automation = {
     },
     {
       title: 'Trigger on the date the app already sends',
-      body: "Custom Date Reminder on Trial Ends, Before Number of Days 3, Has Tag trial. The trigger can require a tag but not exclude one, so both ways of paying remove trial: 04a on subscription.created and 05 when a deal is won. Match on Year Along with Day and Month is on, or a trial that ended last April would get \"3 days left\" every April; the article's FAQ describes that toggle the other way around, so the test plan checks it. The article gives no hour for the trigger, so a zero-length Wait with an Advance Window decides when the first email goes.",
+      body: "Custom Date Reminder on Trial Ends, Before Number of Days 3, Has Tag trial. The trigger can require a tag but not exclude one, so both ways of paying remove trial: 04a on subscription.created and 05 when a deal is won. Match on Year Along with Day and Month is on, or a trial that ended last April would get “3 days left” every April; the article’s FAQ describes that toggle the other way around, so the test plan checks it. The article gives no hour for the trigger, so a zero-length Wait with an Advance Window decides when the first email goes.",
     },
     {
       title: 'Count from Trial Ends, not from the trigger',
@@ -594,11 +594,11 @@ export const trialEnding: Automation = {
     },
     {
       title: 'The extension: link, wait, API call, date',
-      body: "A trigger link named Extend my trial, inserted with the picker, whose URL is Settings > Billing in the app: that page shows the trial's real end date from Crewlo's own records, so a failed or late click never shows an extension that did not happen. The Wait listens for that one link, with a 3-day timeout. The Custom Webhook posts to the app with a Bearer token Hana saved as a masked key, plus an Idempotency-Key header, because GHL can retry a failed call with exponential backoff and a retry must not add a second week. Then Math Operation adds 7 days to Trial Ends, which keeps reports right and makes the reminder fire again for the new date. I tested it against the staging API with a test workspace and read the status codes in Execution Logs.",
+      body: "A trigger link named Extend my trial, inserted with the picker, whose URL is Settings > Billing in the app: that page shows the trial’s real end date from Crewlo’s own records, so a failed or late click never shows an extension that did not happen. The Wait listens for that one link, with a 3-day timeout. The Custom Webhook posts to the app with a Bearer token Hana saved as a masked key, plus an Idempotency-Key header, because GHL can retry a failed call with exponential backoff and a retry must not add a second week. Then Math Operation adds 7 days to Trial Ends, which keeps reports right and makes the reminder fire again for the new date. I tested it against the staging API with a test workspace and read the status codes in Execution Logs.",
     },
     {
       title: 'One goal: paid',
-      body: "GHL allows one Goal Event per workflow, so it is the one that matters: Contact Tag Added or Removed, watching for customer to be added. The app posts subscription.created to 04a · Product · Subscription Created, which finds the contact with Create/Update Contact (Plan and Seats mapped), adds customer and removes trial. A deal won in sales gets the same tag from 05, one step before 05's Remove from Workflow, so both kinds of payment land here and Leo gets the same note. The goal sits after the last-day steps with End this workflow, and a contact who pays in any branch moves to it, so paying skips everything that is left.",
+      body: "GHL allows one Goal Event per workflow, so it is the one that matters: Contact Tag Added or Removed, watching for customer to be added. The app posts subscription.created to 04a · Product · Subscription Created, which finds the contact with Create/Update Contact (Plan and Seats mapped), adds customer and removes trial. A deal won in sales gets the same tag from 05, one step before 05’s Remove from Workflow, so both kinds of payment land here and Leo gets the same note. The goal sits after the last-day steps with End this workflow, and a contact who pays in any branch moves to it, so paying skips everything that is left.",
     },
     {
       title: 'Email only, on purpose',
@@ -612,15 +612,15 @@ export const trialEnding: Automation = {
   edgeCases: [
     {
       title: 'Pays, signs or is already with sales',
-      body: "04a and 05 remove the trial tag, so Has Tag: trial keeps paying customers out. If they pay while in the workflow, the Goal Event moves them to the goal from wherever they are, extension path included, and Leo gets the in-app note. That holds for a deal won in sales too: 05 adds customer first, then removes the contact from 02 and 04, then removes trial, so its removal only ends what the goal has left. A trial that 03 sent to an account executive still gets the pricing email, which quotes the public price and routes quotes to a reply; Leo's last-day task says the call belongs to the AE if the deal is open.",
+      body: "04a and 05 remove the trial tag, so Has Tag: trial keeps paying customers out. If they pay while in the workflow, the Goal Event moves them to the goal from wherever they are, extension path included, and Leo gets the in-app note. That holds for a deal won in sales too: 05 adds customer first, then removes the contact from 02 and 04, then removes trial, so its removal only ends what the goal has left. A trial that 03 sent to an account executive still gets the pricing email, which quotes the public price and routes quotes to a reply; Leo’s last-day task says the call belongs to the AE if the deal is open.",
     },
     {
       title: 'Clicks late, twice, or from a forwarded email',
-      body: "The link opens Billing, which shows the real end date, so nobody is told they got a week they did not get. A click after the wait closes is only recorded in the activity timeline; Leo's task says to check it, and if they want the week he extends it in the app admin, adds 7 days to Trial Ends, adds trial-extended and removes them from 04 so trial-expired does not follow. A second click in the same run does nothing, and a forwarded click counts for the contact it was sent to, which is the same workspace.",
+      body: "The link opens Billing, which shows the real end date, so nobody is told they got a week they did not get. A click after the wait closes is only recorded in the activity timeline; Leo’s task says to check it, and if they want the week he extends it in the app admin, adds 7 days to Trial Ends, adds trial-extended and removes them from 04 so trial-expired does not follow. A second click in the same run does nothing, and a forwarded click counts for the contact it was sent to, which is the same workspace.",
     },
     {
       title: 'The extension call fails',
-      body: "Depending on the error, GHL retries with exponential backoff or marks the step failed and skips it. The docs offer Save response from this Webhook for GET only, so this build does not branch on the response: the date, the tag and the confirmation still follow. The workflow lands in Needs Review, and Hana's morning check extends that workspace in the app admin the same day, which makes the email true. A 409 means support had already extended that workspace by hand; she sets Trial Ends back to the app's date.",
+      body: "Depending on the error, GHL retries with exponential backoff or marks the step failed and skips it. The docs offer Save response from this Webhook for GET only, so this build does not branch on the response: the date, the tag and the confirmation still follow. The workflow lands in Needs Review, and Hana’s morning check extends that workspace in the app admin the same day, which makes the email true. A 409 means support had already extended that workspace by hand; she sets Trial Ends back to the app’s date.",
     },
     {
       title: 'Unsubscribed (Email DND)',
@@ -628,7 +628,7 @@ export const trialEnding: Automation = {
     },
     {
       title: 'Last day on a weekend',
-      body: "Leo's task is due Now on a Saturday or Sunday and may sit until Monday, when the trial has ended. That call becomes a win-back call, and it still works: the app keeps the workspace, and picking a plan brings it back. The emails do not wait for weekdays, because the trial clock does not.",
+      body: "Leo’s task is due Now on a Saturday or Sunday and may sit until Monday, when the trial has ended. That call becomes a win-back call, and it still works: the app keeps the workspace, and picking a plan brings it back. The emails do not wait for weekdays, because the trial clock does not.",
     },
     {
       title: 'The same company starts a new trial next year',
@@ -656,13 +656,13 @@ export const trialEnding: Automation = {
       title: 'Extension offer email',
       language: 'text',
       code: `Subject: ${extendOffer.subject}\n\n${extendOffer.body}`,
-      note: "{{trigger_link.extend_trial}} stands for the trigger link inserted with the picker. Its URL is Settings > Billing in the app, which shows the trial's end date from Crewlo's own records: the new date a few seconds after the call lands, or the old one if the click came too late.",
+      note: "{{trigger_link.extend_trial}} stands for the trigger link inserted with the picker. Its URL is Settings > Billing in the app, which shows the trial’s end date from Crewlo’s own records: the new date a few seconds after the call lands, or the old one if the click came too late.",
     },
     {
       title: 'subscription.created payload (feeds 04a)',
       language: 'json',
       code: subscriptionPayload,
-      note: "04a · Product · Subscription Created has its own Inbound Webhook URL. Create/Update Contact finds the contact by email and maps Plan and Seats, then Add Contact Tag adds customer and Remove Contact Tag removes trial. It does not remove anyone from 02: a team that pays before dispatching a job still needs the onboarding emails. The customer tag is what this workflow's goal listens for.",
+      note: "04a · Product · Subscription Created has its own Inbound Webhook URL. Create/Update Contact finds the contact by email and maps Plan and Seats, then Add Contact Tag adds customer and Remove Contact Tag removes trial. It does not remove anyone from 02: a team that pays before dispatching a job still needs the onboarding emails. The customer tag is what this workflow’s goal listens for.",
     },
   ],
   features: [

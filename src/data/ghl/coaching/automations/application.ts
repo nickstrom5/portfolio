@@ -281,11 +281,11 @@ export const application: Automation = {
       timezone: 'contact',
       senderName: 'Devon Brooks',
       notes: [
-        'Allow Re-entry on: someone who is "not a fit yet" can apply again after the course, and the new answers are scored fresh. GHL does not let a contact re-enter while still active, so a second submit during the follow-up starts nothing; the new answers still land on the record for Devon.',
-        'Stop on Response off: a reply is usually a question about the call ("is this a sales pitch?"), and the booking still has to be tracked afterward. Replies land in Devon’s Conversations inbox because he owns the contact, and the follow-up email still reads fine after a conversation. STOP still switches on SMS DND by itself.',
+        'Allow Re-entry on: someone who is “not a fit yet” can apply again after the course, and the new answers are scored fresh. GHL does not let a contact re-enter while still active, so a second submit during the follow-up starts nothing; the new answers still land on the record for Devon.',
+        'Stop on Response off: a reply is usually a question about the call (“is this a sales pitch?”), and the booking still has to be tracked afterward. Replies land in Devon’s Conversations inbox because he owns the contact, and the follow-up email still reads fine after a conversation. STOP still switches on SMS DND by itself.',
         'Timezone: Contact Timezone. The texting-hours and weekday-hours windows use the applicant’s time zone. A contact with no time zone falls back to the account’s, Central.',
         'No workflow Time Window: the invitation email should reach the applicant while they are still on the thank-you page, day or night. Only the text waits, behind its own Advance Window.',
-        'Sender Details: From Name Devon Brooks, From Email devon@trailheadcareers.example. The two "not yet" emails set From Name Morgan Hale and From Email morgan@trailheadcareers.example on the step, because they are not a sales conversation. Every email to the applicant ends with the business name and {{location.full_address}}, and Include Unsubscribe Link (Business Profile › General) stays on.',
+        'Sender Details: From Name Devon Brooks, From Email devon@trailheadcareers.example. The two “not yet” emails set From Name Morgan Hale and From Email morgan@trailheadcareers.example on the step, because they are not a sales conversation. Every email to the applicant ends with the business name and {{location.full_address}}, and Include Unsubscribe Link (Business Profile › General) stays on.',
         'One opportunity model across the case: the course card moves Registered, Attended, Checkout Started, Customer, and 03 marks it Won at Customer for $497; a coaching deal is a separate card that 05 creates at Applied, then Call Booked and Coaching Client. Both Finds here look only at open coaching cards, so a registrant’s course card is never turned into a coaching deal and a student’s Won sale is never touched.',
         'Allow Multiple Opportunities per Contact is on in Sub-Account Settings › Objects › Opportunities, and Create Opportunity has Duplicate Opportunity on, so the coaching card can sit in Enrollment next to the course card. The workflow’s own Allow multiple Opportunities toggle is left alone: it only matters for opportunity triggers.',
         'Custom Code is a premium action, so every application adds one billed execution.',
@@ -307,7 +307,7 @@ export const application: Automation = {
         action: 'custom_code',
         title: 'Custom Code',
         label: 'Readiness score',
-        summary: 'Scores readiness 0 to 100 from timeline, weekly hours, budget and current role. A budget under $500 or "Just exploring" caps the score at 60.',
+        summary: 'Scores readiness 0 to 100 from timeline, weekly hours, budget and current role. A budget under $500 or “Just exploring” caps the score at 60.',
         run: ({ contact }) => {
           const r = readiness(contact);
           const parts = `timeline ${r.parts.timeline}, hours ${r.parts.hours}, budget ${r.parts.budget}, role ${r.parts.role}`;
@@ -359,7 +359,7 @@ export const application: Automation = {
                 action: 'remove_tag',
                 title: 'Remove Contact Tag',
                 label: 'checkout-started',
-                summary: 'Takes off checkout-started with the removal above, so the tag still means "in checkout recovery right now". The course card keeps its stage, so Devon can see the unfinished checkout.',
+                summary: 'Takes off checkout-started with the removal above, so the tag still means “in checkout recovery right now”. The course card keeps its stage, so Devon can see the unfinished checkout.',
                 effect: { removeTags: ['checkout-started'] },
               },
               {
@@ -420,7 +420,7 @@ export const application: Automation = {
                         mode: 'time',
                         minutes: 0,
                         window: { start: '08:00', end: '20:00', days: ALL_WEEK },
-                        summary: "A set period of time: 0 minutes, with an Advance Window that only resumes between 8 AM and 8 PM in the contact's time zone, so a 10 PM applicant gets the text at 8 AM. It sits before the consent check, so a booking made overnight is seen before any text goes out.",
+                        summary: "A set period of time: 0 minutes, with an Advance Window that only resumes between 8 AM and 8 PM in the contact’s time zone, so a 10 PM applicant gets the text at 8 AM. It sits before the consent check, so a booking made overnight is seen before any text goes out.",
                       },
                       {
                         id: 'can-text',
@@ -447,7 +447,7 @@ export const application: Automation = {
                                 title: 'Enable/Disable DND',
                                 label: 'Texts back on',
                                 summary:
-                                  'Disable DND, SMS only, direction Outbound. 01 switched texts off when they registered without ticking the reminders box; the tag is its receipt. Ticking the texts box on the application is a new opt-in. Logged as "DND Disabled by Workflows". A STOP never carries the tag, so this never undoes an opt-out.',
+                                  'Disable DND, SMS only, direction Outbound. 01 switched texts off when they registered without ticking the reminders box; the tag is its receipt. Ticking the texts box on the application is a new opt-in. Logged as “DND Disabled by Workflows”. A STOP never carries the tag, so this never undoes an opt-out.',
                                 effect: { dnd: { sms: false } },
                               },
                               {
@@ -540,7 +540,7 @@ export const application: Automation = {
                                               action: 'internal_notification',
                                               title: 'Internal Notification',
                                               label: 'Card is closed',
-                                              summary: 'Type Email, To User Type Assigned User. Only reached when Devon has closed the coaching card since the application, usually after a "not now". Nothing is created or reopened automatically: Devon decides whether the call is on.',
+                                              summary: 'Type Email, To User Type Assigned User. Only reached when Devon has closed the coaching card since the application, usually after a “not now”. Nothing is created or reopened automatically: Devon decides whether the call is on.',
                                               message: {
                                                 channel: 'internal',
                                                 to: '{{user.name}} (Email, assigned user)',
@@ -564,7 +564,7 @@ export const application: Automation = {
                                         mode: 'time',
                                         minutes: 0,
                                         window: { start: '09:00', end: '17:00', days: WEEKDAYS },
-                                        summary: "A set period of time: 0 minutes, with an Advance Window that only resumes Monday to Friday, 9 AM to 5 PM in the contact's time zone. A personal email from Devon should not arrive at 11 PM on a Sunday.",
+                                        summary: "A set period of time: 0 minutes, with an Advance Window that only resumes Monday to Friday, 9 AM to 5 PM in the contact’s time zone. A personal email from Devon should not arrive at 11 PM on a Sunday.",
                                       },
                                       {
                                         id: 'task-devon',
@@ -581,7 +581,7 @@ export const application: Automation = {
                                         action: 'send_email',
                                         title: 'Send Email',
                                         label: 'Personal follow-up',
-                                        summary: 'Plain text from Devon, no button. It says only what is true (no call on the calendar yet), reads fine after a conversation, and makes "not now" an easy answer.',
+                                        summary: 'Plain text from Devon, no button. It says only what is true (no call on the calendar yet), reads fine after a conversation, and makes “not now” an easy answer.',
                                         message: {
                                           channel: 'email',
                                           subject: 'Your coaching application',
@@ -661,13 +661,13 @@ export const application: Automation = {
                       title: 'Create Opportunity',
                       label: 'Applied',
                       summary:
-                        'Enrollment › Applied, named "{{contact.name}} · 1:1 Pivot Coaching", Opportunity Value 0 until Devon agrees on a package, status Open, Duplicate Opportunity on. Reached whenever there is no open coaching card, which is almost everyone: the course card (a registrant’s at Attended, a student’s Won at Customer) stays exactly as it is.',
+                        'Enrollment › Applied, named “{{contact.name}} · 1:1 Pivot Coaching”, Opportunity Value 0 until Devon agrees on a package, status Open, Duplicate Opportunity on. Reached whenever there is no open coaching card, which is almost everyone: the course card (a registrant’s at Attended, a student’s Won at Customer) stays exactly as it is.',
                       run: ({ contact }) => {
                         const prev = contact.opportunity;
                         const name = `${contact.firstName} ${contact.lastName} · ${COACHING}`;
                         return {
                           effect: { opportunity: { pipeline: 'Enrollment', stage: 'Applied', status: 'open', value: 0, name } },
-                          log: `New coaching card "${name}" in Enrollment › Applied.${prev ? ` The ${prev.stage} card (${prev.status}) stays as it is.` : ''}`,
+                          log: `New coaching card “${name}” in Enrollment › Applied.${prev ? ` The ${prev.stage} card (${prev.status}) stays as it is.` : ''}`,
                         };
                       },
                     },
@@ -694,7 +694,7 @@ export const application: Automation = {
               action: 'add_tag',
               title: 'Add Contact Tag',
               label: 'not-a-fit-yet',
-              summary: 'For reporting: Morgan and Devon look at the "not yet" list each month to check that the line at 70 is in the right place. The card is not touched and nobody is assigned.',
+              summary: 'For reporting: Morgan and Devon look at the “not yet” list each month to check that the line at 70 is in the right place. The card is not touched and nobody is assigned.',
               effect: { addTags: ['not-a-fit-yet'] },
             },
             {
@@ -714,11 +714,11 @@ export const application: Automation = {
                       title: 'Remove from Workflow',
                       label: 'Stop 06',
                       summary:
-                        'Another Workflow: 06 · Students · Completion, Testimonial and Upgrade. A graduate who applies on their own and scores under 70 would otherwise get this "not yet" and 06’s coaching invitation days apart. For a student who is not in 06, it does nothing.',
+                        'Another Workflow: 06 · Students · Completion, Testimonial and Upgrade. A graduate who applies on their own and scores under 70 would otherwise get this “not yet” and 06’s coaching invitation days apart. For a student who is not in 06, it does nothing.',
                       run: ({ contact }) => ({
                         log:
                           contact.fields.course_progress === 'Completed'
-                            ? 'Removed from 06, so no coaching invitation follows this "not yet".'
+                            ? 'Removed from 06, so no coaching invitation follows this “not yet”.'
                             : `Not in 06: Course Progress is ${contact.fields.course_progress ?? 'empty'}, so there is nothing to stop. 06 starts when they finish, which is when an invitation to apply again makes sense.`,
                       }),
                     },
@@ -747,7 +747,7 @@ export const application: Automation = {
                     action: 'send_email',
                     title: 'Send Email',
                     label: 'The course first',
-                    summary: 'From Morgan. A plain "not yet" with the reason, the course with its price and refund policy, the free workshop, and the Apply link for later. No outcome or income promises.',
+                    summary: 'From Morgan. A plain “not yet” with the reason, the course with its price and refund policy, the free workshop, and the Apply link for later. No outcome or income promises.',
                     message: {
                       channel: 'email',
                       subject: 'About your coaching application',
@@ -844,7 +844,7 @@ export const application: Automation = {
       id: 'student-reapplies',
       label: 'Student says not now, then books',
       summary:
-        'Got "not yet" two months ago, bought the course and applies again on a Sunday afternoon without ticking texts. Answers Tuesday’s follow-up with "not this month", so Devon closes the coaching card, then books a call on Thursday night after all.',
+        'Got “not yet” two months ago, bought the course and applies again on a Sunday afternoon without ticking texts. Answers Tuesday’s follow-up with “not this month”, so Devon closes the coaching card, then books a call on Thursday night after all.',
       start: at(6, 15, 20),
       contact: student(['not-a-fit-yet'], {
         role: 'Senior leader',
@@ -880,7 +880,7 @@ export const application: Automation = {
     {
       id: 'student-not-yet',
       label: 'Student, not a fit yet',
-      summary: 'A current student applies on a Wednesday morning with little time and a small budget. Gets "keep going with the course", not a pitch for it.',
+      summary: 'A current student applies on a Wednesday morning with little time and a small budget. Gets “keep going with the course”, not a pitch for it.',
       start: at(2, 7, 45),
       contact: student([], {
         role: 'Individual contributor',
@@ -911,7 +911,7 @@ export const application: Automation = {
       { name: 'Application Score', key: 'application_score', type: 'Number', note: 'Written by the Custom Code step, 0 to 100. 06 reads it too' },
     ],
     tags: [
-      { name: 'not-a-fit-yet', note: 'Scored under 70 and got a "not yet" email. Cleared when they apply again' },
+      { name: 'not-a-fit-yet', note: 'Scored under 70 and got a “not yet” email. Cleared when they apply again' },
       { name: 'call-booked', note: 'Added by 05a when a Strategy Call is created. The If/Else and the waits read it, and each new application clears it' },
       { name: 'applied-no-call', note: 'Qualified, followed up, still no call after 9 days' },
       { name: 'sms-off-no-consent', note: 'From 01: it switched texts off for lack of consent. 05 removes it, and turns texts back on, only when the applicant ticks the texts box' },
@@ -929,8 +929,8 @@ export const application: Automation = {
   },
   build: [
     {
-      title: 'Agree what "ready" means',
-      body: 'Before building, I sat down with Morgan and Devon and turned "a good fit for 1:1" into four questions and a line: timeline, hours a week, budget and current role, weighted 30, 25, 30 and 15, with 70 as the line. Two answers cap the score at 60 whatever else they say: a budget under $500, because the $497 course fits it better, and "Just exploring", because coaching needs a decision to move. Only one answer is a hard no, wanting a recruiter, and the survey handles it. Everyone else gets a real reply, and nothing anywhere promises a job, a salary or a timeline.',
+      title: 'Agree what “ready” means',
+      body: 'Before building, I sat down with Morgan and Devon and turned “a good fit for 1:1” into four questions and a line: timeline, hours a week, budget and current role, weighted 30, 25, 30 and 15, with 70 as the line. Two answers cap the score at 60 whatever else they say: a budget under $500, because the $497 course fits it better, and “Just exploring”, because coaching needs a decision to move. Only one answer is a hard no, wanting a recruiter, and the survey handles it. Everyone else gets a real reply, and nothing anywhere promises a job, a salary or a timeline.',
     },
     {
       title: 'The survey, with its own Disqualify rule',
@@ -958,13 +958,13 @@ export const application: Automation = {
     },
     {
       title: 'Test, publish, hand off',
-      body: 'Five test contacts, one per scenario above, plus one that picks the recruiter answer, checked against Execution Logs, Enrollment History and the pipeline board. Then a Loom for Devon: where applications show up, what the score means, how to overrule it, and what the "card is closed" email asks of him. If he thinks a "not yet" deserves a call, he books it himself, and 05a tags it like any other booking.',
+      body: 'Five test contacts, one per scenario above, plus one that picks the recruiter answer, checked against Execution Logs, Enrollment History and the pipeline board. Then a Loom for Devon: where applications show up, what the score means, how to overrule it, and what the “card is closed” email asks of him. If he thinks a “not yet” deserves a call, he books it himself, and 05a tags it like any other booking.',
     },
   ],
   edgeCases: [
     {
       title: 'Wants a recruiter, not a coach',
-      body: 'Picking "A recruiter to find me a job" shows a short explanation on the same slide: Trailhead does not place people in jobs, nobody can promise a job offer, and the free workshop is a good start. The Disqualify Lead rule marks the submission, and the trigger’s Disqualified is false filter keeps it out of 05, so there is no card, no owner and no sales email.',
+      body: 'Picking “A recruiter to find me a job” shows a short explanation on the same slide: Trailhead does not place people in jobs, nobody can promise a job offer, and the free workshop is a good start. The Disqualify Lead rule marks the submission, and the trigger’s Disqualified is false filter keeps it out of 05, so there is no card, no owner and no sales email.',
     },
     {
       title: 'Strong on paper, budget under $500',
@@ -972,32 +972,32 @@ export const application: Automation = {
     },
     {
       title: 'Applies at 10 PM',
-      body: 'The invitation email and Devon’s notification go out right away. The text waits for 8 AM in their time zone, and if they booked from the email overnight, the call-booked tag is already there, so no "book your call" text goes out and the condition wait releases at once. The two-day follow-up only lands between 9 AM and 5 PM on a weekday.',
+      body: 'The invitation email and Devon’s notification go out right away. The text waits for 8 AM in their time zone, and if they booked from the email overnight, the call-booked tag is already there, so no “book your call” text goes out and the condition wait releases at once. The two-day follow-up only lands between 9 AM and 5 PM on a weekday.',
     },
     {
       title: 'Mid-checkout when they apply',
-      body: 'Someone who started the course checkout and then applies is in 02 · Sales · Checkout Recovery. At 70 or more, 05 removes them from 02 and takes off checkout-started before Devon’s emails go out, so they do not get cart nudges and a call invitation in the same week. Their course card stays at Checkout Started and the coaching card is new. Under 70 they stay in 02, because the "not yet" email recommends the same course.',
+      body: 'Someone who started the course checkout and then applies is in 02 · Sales · Checkout Recovery. At 70 or more, 05 removes them from 02 and takes off checkout-started before Devon’s emails go out, so they do not get cart nudges and a call invitation in the same week. Their course card stays at Checkout Started and the coaching card is new. Under 70 they stay in 02, because the “not yet” email recommends the same course.',
     },
     {
       title: 'Books by message, not by the link',
-      body: 'They reply "can we do Tuesday at 4?" and Devon books it from the calendar. Customer Booked Appointment would miss that, because it only fires when the contact books. Appointment Status fires for any booking, and 05a listens for both New and Confirmed, so the tag lands whether or not the calendar confirms bookings on its own.',
+      body: 'They reply “can we do Tuesday at 4?” and Devon books it from the calendar. Customer Booked Appointment would miss that, because it only fires when the contact books. Appointment Status fires for any booking, and 05a listens for both New and Confirmed, so the tag lands whether or not the calendar confirms bookings on its own.',
     },
     {
       title: 'No reminder texts, yes to application texts',
-      body: '01 switched SMS DND on when they registered without ticking the reminders box, and tagged sms-off-no-consent as the receipt. Ticking the texts box on the application is a new, separate opt-in, so 05 turns DND off and removes the tag right before the first text. The case\'s rule, the same one 02 follows: a tick next to a reminders box they left unticked on the same form is not consent to reminders, but a later opt-in whose wording names future workshops is. So if they are registered for a session, 01\'s reminders now reach them too, which is what this box says. Someone who replied STOP has DND without that tag, so their opt-out stands and they get email only.',
+      body: '01 switched SMS DND on when they registered without ticking the reminders box, and tagged sms-off-no-consent as the receipt. Ticking the texts box on the application is a new, separate opt-in, so 05 turns DND off and removes the tag right before the first text. The case’s rule, the same one 02 follows: a tick next to a reminders box they left unticked on the same form is not consent to reminders, but a later opt-in whose wording names future workshops is. So if they are registered for a session, 01’s reminders now reach them too, which is what this box says. Someone who replied STOP has DND without that tag, so their opt-out stands and they get email only.',
     },
     {
       title: 'A current student or a graduate applies',
-      body: 'Find Opportunity only looks at coaching cards, so their Won course card is never picked, and Create Opportunity adds a coaching card next to it; the course sale stays Won in revenue reports. Ownership moves from Jules to Devon for the sales conversation. Under 70 they get "put the plan to work", not an offer for a course they own, and Remove from Workflow takes a graduate out of 06, so no coaching invitation lands days after the "not yet".',
+      body: 'Find Opportunity only looks at coaching cards, so their Won course card is never picked, and Create Opportunity adds a coaching card next to it; the course sale stays Won in revenue reports. Ownership moves from Jules to Devon for the sales conversation. Under 70 they get “put the plan to work”, not an offer for a course they own, and Remove from Workflow takes a graduate out of 06, so no coaching invitation lands days after the “not yet”.',
     },
   ],
   qa: [
     'Score check: test answer sets that should land at 65, 70 and 75 give exactly those numbers in Execution Logs and route to not yet, call and call. A capped set shows 60',
     'Pick the recruiter answer: the explanation appears on the slide, the submission is marked disqualified, and Enrollment History for 05 has no entry',
-    'Qualified with SMS consent (offers) at 2 PM: a new coaching card in Applied named "... · 1:1 Pivot Coaching" with Devon as owner, the course card untouched, notification email with every answer, invitation email, and a text with the opt-out line that stays within two segments with an 11-letter first name and the real booking URL',
+    'Qualified with SMS consent (offers) at 2 PM: a new coaching card in Applied named “... · 1:1 Pivot Coaching” with Devon as owner, the course card untouched, notification email with every answer, invitation email, and a text with the opt-out line that stays within two segments with an 11-letter first name and the real booking URL',
     'A registrant 01 switched texts off, who ticks the texts box at 10 PM: the text waits in Execution Logs until 8 AM, then the log shows DND Disabled by Workflows and sms-off-no-consent removed before it sends. A contact who texted STOP gets email only',
     'Book through the link, have Devon book another test contact by hand, and book a third on a copy of the calendar that confirms bookings: all three get call-booked from 05a and all three cards move to Call Booked',
-    'Do not book: two days later, inside weekday hours, Devon has a task due the next weekday at 11 AM and the follow-up email is in Conversations. After 9 days, applied-no-call is on the contact. Close a test card as Lost, then book: Devon gets the "card is closed" email and nothing moves',
+    'Do not book: two days later, inside weekday hours, Devon has a task due the next weekday at 11 AM and the follow-up email is in Conversations. After 9 days, applied-no-call is on the contact. Close a test card as Lost, then book: Devon gets the “card is closed” email and nothing moves',
     'Student test contact: two cards in Enrollment, the course card still Won in Customer and the new one in Applied, and Execution Logs show Find Opportunity once before the booking. A graduate under 70 shows Remove from Workflow in 06’s Enrollment History. A qualified applicant mid-checkout shows it in 02’s, without checkout-started',
     'Apply twice, the second time three weeks later without booking in between: one coaching card, still in Applied, and no second one',
     'Every merge field renders in Gmail, Outlook and on a phone, each email ends with the postal address and the unsubscribe link, and Morgan signs off all four emails for tone and for no outcome or income claims',

@@ -503,7 +503,7 @@ export function simulate(auto: Automation, scenario: Scenario, baseContact: Cont
       // GHL pulls a contact out of an appointment-triggered workflow when the appointment is cancelled or
       // marked no-show after the run began. A change at the start minute is the trigger itself.
       if (apptTriggered && ev.at > start && (ev.type === 'appointment_cancelled' || ev.type === 'appointment_noshow')) {
-        log({ kind: 'stop', title: 'Pulled out of this run', detail: `The appointment is now ${ev.type === 'appointment_cancelled' ? 'Cancelled' : 'No-show'}, so GHL ends this appointment's run. A status trigger can start a new one.` });
+        log({ kind: 'stop', title: 'Pulled out of this run', detail: `The appointment is now ${ev.type === 'appointment_cancelled' ? 'Cancelled' : 'No-show'}, so GHL ends this appointment’s run. A status trigger can start a new one.` });
         throw new Halt('ended', ev.at);
       }
       if (watch && matches(ev, watch.event, watch.value)) return ev.at;
@@ -570,7 +570,7 @@ export function simulate(auto: Automation, scenario: Scenario, baseContact: Cont
       // The workflow Time Window holds communication steps only.
       const open = nextWindowOpen(t, settings.timeWindow);
       if (open > t) {
-        log({ kind: 'hold', nodeId: node.id, title: 'Held by the time window', detail: `Outside the workflow's time window, so this waits until ${formatClock(open)}.` });
+        log({ kind: 'hold', nodeId: node.id, title: 'Held by the time window', detail: `Outside the workflow’s time window, so this waits until ${formatClock(open)}.` });
         advanceTo(open);
         // They may have opted out while the step was held.
         if (contact.dnd[channel]) {

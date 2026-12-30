@@ -23,7 +23,7 @@ const callTask = (id: string, name: string): ActionNode => ({
   action: 'add_task',
   title: 'Add Task',
   label: `Call task for ${name.split(' ')[0]}`,
-  summary: `Assign To ${name}, Due In: Now. Title "Call {{contact.first_name}} {{contact.call_priority}}". The description has the service, roof age, score and SMS consent, so nobody texts a lead who did not tick the box.`,
+  summary: `Assign To ${name}, Due In: Now. Title “Call {{contact.first_name}} {{contact.call_priority}}”. The description has the service, roof age, score and SMS consent, so nobody texts a lead who did not tick the box.`,
   run: ({ contact }) => ({
     log: `Task for ${name}, due now: call ${contact.firstName} ${contact.fields.call_priority}. SMS consent: ${contact.fields.sms_consent === 'Yes' ? 'yes' : 'no, so call or email only'}.`,
   }),
@@ -105,7 +105,7 @@ export const speedToLead: Automation = {
       exits: [
         {
           event: 'appointment_booked',
-          by: 'Booking fires 03 · Inspection Booked, whose first step is Remove from Workflow: 01 · Speed to Lead. No more "are you still interested?" texts to someone who already booked.',
+          by: 'Booking fires 03 · Inspection Booked, whose first step is Remove from Workflow: 01 · Speed to Lead. No more “are you still interested?” texts to someone who already booked.',
         },
       ],
       notes: [
@@ -143,7 +143,7 @@ export const speedToLead: Automation = {
                 summary: 'Opportunity Name is {{contact.name}} · {{contact.service_needed}}. A card 02 made from a missed call only had a phone number to go on. Stage, status and source stay as they are.',
                 run: ({ contact }) => {
                   const name = `${contact.firstName} ${contact.lastName} · ${contact.fields.service_needed}`;
-                  return { effect: { opportunity: { name } }, log: `Found the open card at ${contact.opportunity?.stage}. Renamed it "${name}"; nothing else changed.` };
+                  return { effect: { opportunity: { name } }, log: `Found the open card at ${contact.opportunity?.stage}. Renamed it “${name}”; nothing else changed.` };
                 },
               },
               {
@@ -155,7 +155,7 @@ export const speedToLead: Automation = {
                 summary: 'Scores the lead 0 to 100 from the service, roof age and source, and sets how fast the rep should call: 15 minutes or an hour, or first thing after 8 AM for a lead that arrives outside the hours the texts keep.',
                 run: ({ contact, now }) => {
                   const out = score(contact, now);
-                  return { vars: out, log: `Returned lead_score ${out.lead_score} and call_within "${out.call_within}".` };
+                  return { vars: out, log: `Returned lead_score ${out.lead_score} and call_within “${out.call_within}”.` };
                 },
                 code: { language: 'javascript', source: scoreCode },
               },
@@ -252,7 +252,7 @@ export const speedToLead: Automation = {
                               mode: 'time',
                               minutes: 0,
                               window: { start: '08:00', end: '20:00', days: ALL_WEEK },
-                              summary: "A set period of time of 0 minutes with an Advance Window: resume between 8 AM and 8 PM in the contact's time zone, so a lead at midnight gets their text at 8 AM.",
+                              summary: "A set period of time of 0 minutes with an Advance Window: resume between 8 AM and 8 PM in the contact’s time zone, so a lead at midnight gets their text at 8 AM.",
                             },
                             {
                               id: 'sms-1',
@@ -286,7 +286,7 @@ export const speedToLead: Automation = {
                               action: 'send_email',
                               title: 'Send Email',
                               label: 'What we check',
-                              summary: 'Says what the inspection covers instead of another "just checking in".',
+                              summary: 'Says what the inspection covers instead of another “just checking in”.',
                               message: {
                                 channel: 'email',
                                 subject: 'What we look for on a free roof inspection',
@@ -448,7 +448,7 @@ export const speedToLead: Automation = {
                 const old = contact.opportunity;
                 return {
                   effect: { opportunity: { pipeline: 'Roofing Sales', stage: 'New Lead', status: 'open', name } },
-                  log: `New card in Roofing Sales › New Lead: "${name}".${old ? ` The ${old.status} card at ${old.stage} stays as it was.` : ''}`,
+                  log: `New card in Roofing Sales › New Lead: “${name}”.${old ? ` The ${old.status} card at ${old.stage} stays as it was.` : ''}`,
                 };
               },
             },
@@ -534,7 +534,7 @@ export const speedToLead: Automation = {
       { name: 'SMS consent (service)', key: 'sms_consent', type: 'Checkbox', note: 'The first box: texts about the inspection, estimate and job. Unticked by default, not required to submit. The If/Else reads it' },
       { name: 'SMS consent (offers)', key: 'sms_marketing_consent', type: 'Checkbox', note: 'The second box: offers and seasonal reminders. Only 07 reads it' },
       { name: 'Lead Score', key: 'lead_score', type: 'Number', note: 'Written by the Custom Code step' },
-      { name: 'Call Priority', key: 'call_priority', type: 'Single line', note: '"within 15 minutes", "within 1 hour", or "first thing after 8 AM" for a lead that arrives between 8 PM and 8 AM' },
+      { name: 'Call Priority', key: 'call_priority', type: 'Single line', note: '“within 15 minutes”, “within 1 hour”, or “first thing after 8 AM” for a lead that arrives between 8 PM and 8 AM' },
       { name: 'UTM Source / Medium / Campaign', key: 'utm_source', type: 'Single line ×3', note: 'Hidden form fields filled from the URL' },
     ],
     tags: [{ name: 'stl-no-response', note: 'Finished the sequence without replying or booking. One of the two lists 07 starts from' }],
@@ -550,13 +550,13 @@ export const speedToLead: Automation = {
     { title: 'One workflow, two sources', body: 'The website form and the Facebook lead form both trigger the same workflow, so there is one place to change the follow-up. The form carries hidden UTM fields and two SMS consent boxes, service and offers, both unticked and optional.' },
     { title: 'Clear the way, then find the card', body: 'The first step removes the contact from 02 · Missed-Call Text-Back and 07 · Database Reactivation, so a caller or an old lead who fills in the form gets one follow-up, not two. Find Opportunity then looks for the latest open Roofing Sales card. If 02 already made one from a missed call, Update Opportunity gives it the name and service. If not, Create Opportunity makes one at New Lead with Duplicate Opportunity on, because GHL checks duplicates by contact, and with it off a lead whose only card was lost last year would get none. A Go To joins the two paths at the score.' },
     { title: 'Score with Custom Code', body: 'Three properties go in through inputData, and a score and a call window come out through output. I tested the step with three sample contacts so later steps could map its output, then saved both values to contact fields with Update Contact Field.' },
-    { title: 'Route, alert, and one task per rep', body: 'Assign To User rotates Maya and Luis equally, only for unassigned contacts. The alert is an Internal Notification of type Email to the assigned user, not a text at midnight. Add Task takes one named user, so an If/Else on Assigned User gives Maya a task for her leads and Luis one for his, due now, and a Go To puts Luis\'s leads back on the shared sequence.' },
+    { title: 'Route, alert, and one task per rep', body: 'Assign To User rotates Maya and Luis equally, only for unassigned contacts. The alert is an Internal Notification of type Email to the assigned user, not a text at midnight. Add Task takes one named user, so an If/Else on Assigned User gives Maya a task for her leads and Luis one for his, due now, and a Go To puts Luis’s leads back on the shared sequence.' },
     { title: 'Compliance branch', body: 'An If/Else checks SMS consent (service) and SMS DND. The text path waits for an 8 AM to 8 PM Advance Window and carries the opt-out line in the first text. The other path turns on SMS DND with Enable/Disable DND, so no later workflow texts someone who did not tick the box, and follows up by email and phone.' },
     { title: 'Settings that decide behavior', body: 'Stop on Response on, so any reply hands the lead to a person. Re-entry on, so a lead who asks again after a finished run is followed up again; GHL does not enroll a contact who is still active, so a double submit does not double-text. 03 removes the contact from this workflow when they book.' },
     { title: 'Test, publish, hand off', body: 'Six test contacts, one per scenario above, checked against Execution Logs and Enrollment History before publishing. Then a short Loom walkthrough and a one-page SOP for the office.' },
   ],
   edgeCases: [
-    { title: 'Lead comes in at midnight', body: 'The email to the lead, the rep\'s email alert and the call task happen immediately, but the code sets Call Priority to "first thing after 8 AM", so nobody is told to phone a homeowner at midnight. The text waits for the Advance Window and goes out at 8 AM, around the same time as the call.' },
+    { title: 'Lead comes in at midnight', body: 'The email to the lead, the rep’s email alert and the call task happen immediately, but the code sets Call Priority to “first thing after 8 AM”, so nobody is told to phone a homeowner at midnight. The text waits for the Advance Window and goes out at 8 AM, around the same time as the call.' },
     { title: 'No SMS consent, or DND', body: 'The If/Else sends them down the email path, which turns SMS DND on first, so 02, 03 and the rest skip texts to them too. Ticking the box on the inspection form again does not turn texts back on. Ticking it on the booking calendar does: 03 · Inspection Booked treats that as a new opt-in and lifts a DND that carries the sms-off-no-consent tag, never one from a STOP. Any other new consent, the office checks and switches SMS DND off by hand.' },
     { title: 'They reply on day three', body: 'Stop on Response takes them out wherever they are in the sequence, because they answered a message this workflow sent. The conversation is already assigned to their rep. An out-of-office auto-reply counts too, which is fine here: a person looks at every reply anyway.' },
     { title: 'They book without replying', body: '03 · Inspection Booked removes them from this workflow in its first step, so the follow-ups stop.' },

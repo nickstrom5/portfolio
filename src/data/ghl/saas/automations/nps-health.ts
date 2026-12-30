@@ -101,7 +101,7 @@ export const npsHealth: Automation = {
   name: 'NPS and health',
   kicker: 'Customer success',
   tagline:
-    "Every answer to the quarterly NPS survey gets its own response. A detractor puts a call on the customer success manager's list within seconds, a passive gets one question, and a promoter gets the referral link. Nobody is asked for a public review because of their score.",
+    "Every answer to the quarterly NPS survey gets its own response. A detractor puts a call on the customer success manager’s list within seconds, a passive gets one question, and a promoter gets the referral link. Nobody is asked for a public review because of their score.",
   problem:
     'Crewlo sent an NPS survey every quarter and read the results in a spreadsheet weeks later. By then an unhappy customer had been unhappy for a month, the comments from the 7s and 8s had gone unanswered, and the customers who would gladly have recommended Crewlo were never asked.',
   solution:
@@ -117,10 +117,10 @@ export const npsHealth: Automation = {
       senderName: 'Leo Park, Crewlo',
       notes: [
         'Allow Re-entry on: the same customers answer every quarter. A contact still active here cannot be added again, and the longest path, a passive who answers on a Friday night and never replies, ends about eight days later, long before the next survey. The edge cases cover a second answer inside that time.',
-        'Stop on Response off: the passive path waits for a reply on purpose. With it on, that reply would end the run instead of taking the Replied branch to Leo. A "thanks" to the referral email should not cancel the case-study invite either.',
-        "No workflow Time Window. The settings article says it holds communication actions and not tags or field updates, but GHL files Internal Notification and Add Task under its communication actions, and a detractor alert must not wait for Monday. Each email to the customer sits behind its own zero-length Wait instead, with an Advance Window of Monday to Friday, 8 AM to 6 PM. Timezone is Contact, so that is the customer's 8 AM; a contact with no time zone falls back to the account's.",
+        'Stop on Response off: the passive path waits for a reply on purpose. With it on, that reply would end the run instead of taking the Replied branch to Leo. A “thanks” to the referral email should not cancel the case-study invite either.',
+        "No workflow Time Window. The settings article says it holds communication actions and not tags or field updates, but GHL files Internal Notification and Add Task under its communication actions, and a detractor alert must not wait for Monday. Each email to the customer sits behind its own zero-length Wait instead, with an Advance Window of Monday to Friday, 8 AM to 6 PM. Timezone is Contact, so that is the customer’s 8 AM; a contact with no time zone falls back to the account’s.",
         'Sender Details: From Name Leo Park, From Email leo@crewlo.example. Every email here is from him, so replies reach the person who can act on them.',
-        "Email only. The demo form's service box covers demo reminders and setup and kickoff texts, and its offers box covers product news and event invites; neither covers survey follow-ups or referral asks, and self-serve customers never saw either box.",
+        "Email only. The demo form’s service box covers demo reminders and setup and kickoff texts, and its offers box covers product news and event invites; neither covers survey follow-ups or referral asks, and self-serve customers never saw either box.",
         'Custom Webhook is a premium action, billed per execution, and it runs for detractors only. Workflow error notifications go to Hana, so a Slack post that fails reaches her inbox and the Needs Review tab.',
       ],
     },
@@ -130,13 +130,13 @@ export const npsHealth: Automation = {
         kind: 'action',
         action: 'remove_tag',
         title: 'Remove Contact Tag',
-        label: "Clear last quarter's answer",
+        label: "Clear last quarter’s answer",
         summary: 'Removes nps-detractor, nps-passive and nps-promoter, so the tag on the contact is always the latest answer and smart lists count each customer once.',
         run: ({ contact }) => {
           const old = contact.tags.filter((t) => NPS_TAGS.includes(t));
           return {
             effect: { removeTags: NPS_TAGS },
-            log: old.length ? `Removed ${old.join(', ')}, last quarter's answer.` : 'No NPS tag from an earlier quarter, so there is nothing to remove.',
+            log: old.length ? `Removed ${old.join(', ')}, last quarter’s answer.` : 'No NPS tag from an earlier quarter, so there is nothing to remove.',
           };
         },
       },
@@ -176,7 +176,7 @@ export const npsHealth: Automation = {
                 mode: 'time',
                 minutes: 0,
                 window: { start: '08:00', end: '18:00', days: WEEKDAYS },
-                summary: "No delay, but its Advance Window resumes only Monday to Friday (Resume On), 8 AM to 6 PM (Resume Between Hours) in the contact's time zone.",
+                summary: "No delay, but its Advance Window resumes only Monday to Friday (Resume On), 8 AM to 6 PM (Resume Between Hours) in the contact’s time zone.",
               },
               {
                 id: 'email-referral',
@@ -294,7 +294,7 @@ export const npsHealth: Automation = {
                 mode: 'time',
                 minutes: 0,
                 window: { start: '08:00', end: '18:00', days: WEEKDAYS },
-                summary: "No delay, but its Advance Window resumes only Monday to Friday, 8 AM to 6 PM in the contact's time zone, so the question arrives on a day Leo can answer.",
+                summary: "No delay, but its Advance Window resumes only Monday to Friday, 8 AM to 6 PM in the contact’s time zone, so the question arrives on a day Leo can answer.",
               },
               {
                 id: 'email-ten',
@@ -340,7 +340,7 @@ export const npsHealth: Automation = {
                         label: 'Answer the reply',
                         summary: 'Assign To Leo Park, Due In 1 day, Skip Weekends on. The description says to answer the customer and pass any product idea to the product team.',
                         run: ({ contact, now }) => ({
-                          log: `Task for Leo Park, due ${formatDay(nextWeekdayAt(now, now % DAY))}: "Answer ${contact.firstName} ${contact.lastName}, ${company(contact)}: what would make it a 10". The reply is in Conversations.`,
+                          log: `Task for Leo Park, due ${formatDay(nextWeekdayAt(now, now % DAY))}: “Answer ${contact.firstName} ${contact.lastName}, ${company(contact)}: what would make it a 10”. The reply is in Conversations.`,
                         }),
                       },
                     ],
@@ -358,7 +358,7 @@ export const npsHealth: Automation = {
                         run: ({ contact }) => {
                           const why = comment(contact);
                           return {
-                            log: `Note on ${contact.firstName}'s record: "Quarterly NPS: ${contact.fields.nps}, passive. ${why ? `Comment: ${why} ` : 'No comment. '}No answer to 'what would make it a 10?' within 5 days. Worth asking at the next check-in."`,
+                            log: `Note on ${contact.firstName}’s record: “Quarterly NPS: ${contact.fields.nps}, passive. ${why ? `Comment: ${why} ` : 'No comment. '}No answer to ‘what would make it a 10?’ within 5 days. Worth asking at the next check-in.”`,
                           };
                         },
                       },
@@ -416,7 +416,7 @@ export const npsHealth: Automation = {
               run: ({ contact, now }) => {
                 const why = comment(contact);
                 return {
-                  log: `Task for Leo Park, due now (${formatDay(now)}): "Call ${contact.firstName} ${contact.lastName}, ${company(contact)}: NPS ${contact.fields.nps}". ${why ? `Comment: "${why}" ` : 'No comment left. '}Read Conversations first, then call ${contact.phone}.`,
+                  log: `Task for Leo Park, due now (${formatDay(now)}): “Call ${contact.firstName} ${contact.lastName}, ${company(contact)}: NPS ${contact.fields.nps}”. ${why ? `Comment: “${why}” ` : 'No comment left. '}Read Conversations first, then call ${contact.phone}.`,
                 };
               },
             },
@@ -444,7 +444,7 @@ export const npsHealth: Automation = {
               mode: 'time',
               minutes: 0,
               window: { start: '08:00', end: '18:00', days: WEEKDAYS },
-              summary: "No delay, but its Advance Window resumes only Monday to Friday, 8 AM to 6 PM in the contact's time zone. It sits after the alert, the task and the Slack post, so only the customer's email waits.",
+              summary: "No delay, but its Advance Window resumes only Monday to Friday, 8 AM to 6 PM in the contact’s time zone. It sits after the alert, the task and the Slack post, so only the customer’s email waits.",
             },
             {
               id: 'email-sorry',
@@ -534,7 +534,7 @@ export const npsHealth: Automation = {
       id: 'passive-silent',
       label: 'Passive, Friday night, no reply',
       summary:
-        "Hector answers 8 at 7:34 on Friday evening in Denver, with no comment. The tag and Account Health change at once; Leo's question waits behind the Advance Window until Monday at 8 AM his time. Hector opens it but never replies, so a note is left for the next check-in.",
+        "Hector answers 8 at 7:34 on Friday evening in Denver, with no comment. The tag and Account Health change at once; Leo’s question waits behind the Advance Window until Monday at 8 AM his time. Hector opens it but never replies, so a note is left for the next check-in.",
       start: at(4, 19, 34),
       contact: {
         firstName: 'Hector',
@@ -591,7 +591,7 @@ export const npsHealth: Automation = {
       id: 'promoter-asked',
       label: 'Promoter, asked before',
       summary:
-        "Amy's team signed an annual deal last year. This week she asked for seven more seats through the demo form, so Ben owns her record while that deal is open, and 05 hands her back to Leo when he wins it. She answers 9 on Thursday afternoon. She was invited to a case study last quarter, so she gets the referral email, from Leo as always, and the run ends there.",
+        "Amy’s team signed an annual deal last year. This week she asked for seven more seats through the demo form, so Ben owns her record while that deal is open, and 05 hands her back to Leo when he wins it. She answers 9 on Thursday afternoon. She was invited to a case study last quarter, so she gets the referral email, from Leo as always, and the run ends there.",
       start: at(3, 13, 30),
       contact: {
         firstName: 'Amy',
@@ -624,7 +624,7 @@ export const npsHealth: Automation = {
     customFields: [
       { name: 'NPS Score', key: 'nps', type: 'Score', note: '0 to 10, from the survey Score field. The If/Else compares it as a number.' },
       { name: 'NPS Answer', key: 'nps_answer', type: 'Radio Select', note: 'Options 0 to 10, each scored with its own number. It feeds NPS Score.' },
-      { name: 'NPS Comment', key: 'nps_comment', type: 'Multi line', note: 'Optional. No "score" in the name, or GHL treats it as a scoring element.' },
+      { name: 'NPS Comment', key: 'nps_comment', type: 'Multi line', note: 'Optional. No “score” in the name, or GHL treats it as a scoring element.' },
       { name: 'Account Health', key: 'account_health', type: 'Dropdown (single)', note: 'Healthy · Watch · At risk. Set from the latest answer; Leo can override it after a call.' },
     ],
     tags: [
@@ -640,15 +640,15 @@ export const npsHealth: Automation = {
     },
     {
       title: 'A survey that stores a real 0 to 10',
-      body: 'GHL\'s Rating element offers a scale of 1 to 10 and has no 0. The question is a Radio Select with options 0 to 10, each option scored with its own number, and a Score field turns that into NPS Score, unique key nps: a number the If/Else can compare. GHL treats any custom field with "score" in its name as a numeric scoring element, so the word goes on that field and nowhere else. The comment field is NPS Comment, not Score Reason.',
+      body: 'GHL’s Rating element offers a scale of 1 to 10 and has no 0. The question is a Radio Select with options 0 to 10, each option scored with its own number, and a Score field turns that into NPS Score, unique key nps: a number the If/Else can compare. GHL treats any custom field with “score” in its name as a numeric scoring element, so the word goes on that field and nowhere else. The comment field is NPS Comment, not Score Reason.',
     },
     {
       title: 'How the survey reaches customers',
-      body: "A quarterly email campaign from Leo to the Customers smart list (tag customer) links the survey page. I did not use the email builder's inline NPS element: its help article only describes answers landing in the campaign's Submissions tab, not a Survey Submitted trigger or a contact field, and this workflow needs both. The survey asks for the email address and Sticky Contact fills it in, so the answer lands on the existing contact. GHL warns against Sticky Contact where staff fill in a form for customers, so Leo never enters an answer he hears on a call through the survey; he writes it on the record.",
+      body: "A quarterly email campaign from Leo to the Customers smart list (tag customer) links the survey page. I did not use the email builder’s inline NPS element: its help article only describes answers landing in the campaign’s Submissions tab, not a Survey Submitted trigger or a contact field, and this workflow needs both. The survey asks for the email address and Sticky Contact fills it in, so the answer lands on the existing contact. GHL warns against Sticky Contact where staff fill in a form for customers, so Leo never enters an answer he hears on a call through the survey; he writes it on the record.",
     },
     {
       title: 'Trigger, then clear last quarter',
-      body: "Survey Submitted, filtered to Survey is Quarterly NPS, so no other survey can start it. The first step removes last quarter's nps-detractor, nps-passive and nps-promoter tags, so a contact only ever carries the latest answer and the smart lists count each customer once.",
+      body: "Survey Submitted, filtered to Survey is Quarterly NPS, so no other survey can start it. The first step removes last quarter’s nps-detractor, nps-passive and nps-promoter tags, so a contact only ever carries the latest answer and the smart lists count each customer once.",
     },
     {
       title: 'One If/Else, detractor as the default',
@@ -656,7 +656,7 @@ export const npsHealth: Automation = {
     },
     {
       title: 'Detractors: record first, then people',
-      body: "Tag and Account Health go first, so reports stay right even if a later step fails. The Internal Notification emails Leo as a particular user rather than the assigned user: customers who closed through sales moved to Leo in 05, but self-serve customers who paid in the app (04a) still belong to the rep from their trial. Add Task is Due In Now. The #cs-alerts post is a Custom Webhook to a Slack incoming webhook, because the channel is private and GHL's Slack action posts to private channels as the user who connected Slack. Only then a zero-length Wait with a weekday Advance Window holds the customer's email.",
+      body: "Tag and Account Health go first, so reports stay right even if a later step fails. The Internal Notification emails Leo as a particular user rather than the assigned user: customers who closed through sales moved to Leo in 05, but self-serve customers who paid in the app (04a) still belong to the rep from their trial. Add Task is Due In Now. The #cs-alerts post is a Custom Webhook to a Slack incoming webhook, because the channel is private and GHL’s Slack action posts to private channels as the user who connected Slack. Only then a zero-length Wait with a weekday Advance Window holds the customer’s email.",
     },
     {
       title: 'Passives and promoters',
@@ -670,11 +670,11 @@ export const npsHealth: Automation = {
   edgeCases: [
     {
       title: 'No G2 or Capterra ask, on purpose',
-      body: 'Asking only promoters for public reviews is review gating. The FTC\'s guidance for businesses that ask for reviews says not to ask only the customers you expect to be happy, and Google lists "selectively solicit positive reviews from customers" among the practices its review policy prohibits. G2 and Capterra set their own rules for how vendors invite reviewers, and any ask would follow them. So the score never decides who is asked. If Crewlo wants G2 or Capterra reviews, the ask belongs in its own workflow that reaches every customer at the same point, say 90 days after go-live, whatever they answered here, with nothing offered for a review. The referral email never mentions reviews.',
+      body: 'Asking only promoters for public reviews is review gating. The FTC’s guidance for businesses that ask for reviews says not to ask only the customers you expect to be happy, and Google lists “selectively solicit positive reviews from customers” among the practices its review policy prohibits. G2 and Capterra set their own rules for how vendors invite reviewers, and any ask would follow them. So the score never decides who is asked. If Crewlo wants G2 or Capterra reviews, the ask belongs in its own workflow that reaches every customer at the same point, say 90 days after go-live, whatever they answered here, with nothing offered for a review. The referral email never mentions reviews.',
     },
     {
       title: 'The referral credit and the case study are endorsements',
-      body: "A free month for every company a customer refers is a material connection. Under the FTC's Endorsement Guides (16 CFR Part 255), a customer who recommends Crewlo in public with their referral link should say they get something for it, so the referral email asks them to, and the terms sit on the referral page. A case study is a testimonial: nothing is paid or discounted for taking part, and the customer approves the text. A result it features, such as hours saved, reads as what customers can generally expect, so Hana checks that Crewlo can back it up, or the piece says what is typical, before anything is published. The workflow only asks.",
+      body: "A free month for every company a customer refers is a material connection. Under the FTC’s Endorsement Guides (16 CFR Part 255), a customer who recommends Crewlo in public with their referral link should say they get something for it, so the referral email asks them to, and the terms sit on the referral page. A case study is a testimonial: nothing is paid or discounted for taking part, and the customer approves the text. A result it features, such as hours saved, reads as what customers can generally expect, so Hana checks that Crewlo can back it up, or the piece says what is typical, before anything is published. The workflow only asks.",
     },
     {
       title: 'A second answer inside a week',
@@ -682,23 +682,23 @@ export const npsHealth: Automation = {
     },
     {
       title: 'A 0, no score, or a different email',
-      body: "Detractor is the None branch, so a 0 that lands as empty, or an answer with no score because someone edited the survey, still reaches Leo; his email then shows an empty score, the cue to check the survey's field mapping. The survey matches the contact on the email typed in. A customer who types a personal address creates a new contact without the customer tag, plan or company, so Leo's alert shows those empty, and the SOP says to merge the two contacts before calling.",
+      body: "Detractor is the None branch, so a 0 that lands as empty, or an answer with no score because someone edited the survey, still reaches Leo; his email then shows an empty score, the cue to check the survey’s field mapping. The survey matches the contact on the email typed in. A customer who types a personal address creates a new contact without the customer tag, plan or company, so Leo’s alert shows those empty, and the SOP says to merge the two contacts before calling.",
     },
     {
       title: 'Comments with quotes or line breaks',
-      body: "The Custom Webhook's Raw Body is a text template, so a comment with a double quote or a line break would break the JSON and Slack would answer 400. The comment stays out of Slack: Leo's email and the contact record carry it, which also keeps customers' words out of a channel that more people read than work the account. A company name with a double quote can still break the post; the error notification and Execution Logs show it, and the email and task do not depend on Slack.",
+      body: "The Custom Webhook’s Raw Body is a text template, so a comment with a double quote or a line break would break the JSON and Slack would answer 400. The comment stays out of Slack: Leo’s email and the contact record carry it, which also keeps customers’ words out of a channel that more people read than work the account. A company name with a double quote can still break the post; the error notification and Execution Logs show it, and the email and task do not depend on Slack.",
     },
     {
       title: 'Weekends, email DND and auto-replies',
-      body: "The alert, the task and the Slack post run when the answer lands, so a Saturday detractor is the first task on Leo's list on Monday, and the customer's email waits for Monday 8 AM their time. A contact who is DND for email has every email skipped and logged; a detractor still gets Leo's call, and a promoter skips the case-study wait. If email DND comes on during the four days, GHL skips the invite but the tag is still added, so nobody asks them later either. An out-of-office reply to the passive email ends the wait like any reply, so Leo sometimes closes a task in seconds, and a real answer is never missed.",
+      body: "The alert, the task and the Slack post run when the answer lands, so a Saturday detractor is the first task on Leo’s list on Monday, and the customer’s email waits for Monday 8 AM their time. A contact who is DND for email has every email skipped and logged; a detractor still gets Leo’s call, and a promoter skips the case-study wait. If email DND comes on during the four days, GHL skips the invite but the tag is still added, so nobody asks them later either. An out-of-office reply to the passive email ends the wait like any reply, so Leo sometimes closes a task in seconds, and a real answer is never missed.",
     },
   ],
   qa: [
     'Live survey submitted with 0, 6, 7, 8, 9 and 10, each from a private browser window so Sticky Contact cannot reuse the last test email: NPS Score equals the answer, 0 included, and Execution Logs show the matching branch',
-    "A test submission with the score removed: it takes the detractor path, and Leo's email shows the empty score",
+    "A test submission with the score removed: it takes the detractor path, and Leo’s email shows the empty score",
     'Detractor: Leo gets the email with the comment and a task due now, #cs-alerts gets one post with no email, phone or comment, and the acknowledgment arrives from leo@crewlo.example',
     'Detractor submitted on a Saturday: the alert, task and Slack post run at once, and Execution Logs show the email waiting on its Advance Window until Monday 8 AM contact time',
-    "Every path removes last quarter's NPS tag, adds the new one and changes Account Health",
+    "Every path removes last quarter’s NPS tag, adds the new one and changes Account Health",
     'Reply to the passive email: Leo gets the in-app notification and a task due the next business day; in a copy with minute-long waits, no reply leaves the note instead',
     'Referral trigger link opens the Referrals page in the app and the click shows in the activity timeline; the referral and case-study emails show the full postal address and the unsubscribe link in Gmail and Outlook',
     'Promoter without case-study-invited gets the invite 4 days later (Monday if that is a weekend) and the tag; the same contact answering 9 next quarter gets the referral email only, and a second answer while still in the workflow shows up on NPS not handled',

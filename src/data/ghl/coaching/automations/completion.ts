@@ -163,7 +163,7 @@ export const completion: Automation = {
         {
           event: 'survey_submitted',
           value: 'Coaching Application',
-          by: 'A graduate whose own coaching application scores under 70 gets 05 · Sales · Coaching Application’s "not yet" email, and 05’s Remove from Workflow takes them out of this workflow, so no coaching invitation follows it days later.',
+          by: 'A graduate whose own coaching application scores under 70 gets 05 · Sales · Coaching Application’s “not yet” email, and 05’s Remove from Workflow takes them out of this workflow, so no coaching invitation follows it days later.',
         },
         {
           event: 'tag_added',
@@ -181,7 +181,7 @@ export const completion: Automation = {
         'Sender Details: From Name Morgan Hale, From Email morgan@trailheadcareers.example. Emails are signed with the Founder First Name custom value, not the assigned user, because the owner is Jules for most graduates and Devon for anyone who applied with a score of 70 or more.',
         'Every email ends with the business name and {{location.full_address}}, and Include Unsubscribe Link (Business Profile › General) stays on, so the footer carries the unsubscribe link. The invitation is a commercial email under CAN-SPAM; the other two carry the same footer so nothing depends on classifying them.',
         'One opportunity model across the case: the course card moves Registered, Attended, Checkout Started, Customer, and 03 marks it Won at Customer for $497; a coaching deal is a separate card that 05 creates at Applied, then Call Booked and Coaching Client. This workflow moves no card: a graduate’s course card is already Won, and an applicant’s coaching card belongs to Devon and 05.',
-        'No "log in" nudge goes to someone whose access is paused: the congratulations, the only email here with the portal link, goes the minute Product Completed fires, which takes working access, and 04 removes a contact from this workflow when it pauses access.',
+        'No “log in” nudge goes to someone whose access is paused: the congratulations, the only email here with the portal link, goes the minute Product Completed fires, which takes working access, and 04 removes a contact from this workflow when it pauses access.',
       ],
     },
     steps: [
@@ -380,7 +380,7 @@ export const completion: Automation = {
                             action: 'add_tag',
                             title: 'Add Contact Tag',
                             label: 'upgrade-clicked',
-                            summary: 'For Devon’s "Graduates who clicked Apply" Smart List. The owner stays Jules: the application itself goes through 05.',
+                            summary: 'For Devon’s “Graduates who clicked Apply” Smart List. The owner stays Jules: the application itself goes through 05.',
                             effect: { addTags: ['upgrade-clicked'] },
                           },
                         ],
@@ -514,7 +514,7 @@ export const completion: Automation = {
       { name: 'upgrade-clicked', note: 'Clicked Apply in the coaching invitation. Devon’s Smart List; the application in 05 is the real signal' },
       { name: 'course-stalled / course-not-started', note: 'From 03. Removed here the moment they finish' },
       { name: 'payment-failed / access-paused', note: 'From 04 · Billing · Failed Payment Recovery. Read here: no coaching invitation while a payment is failing or access is paused' },
-      { name: 'not-a-fit-yet', note: 'From 05. Left alone here, because Morgan and Devon review that list monthly. It does not block the invitation: for a student it meant "put the course to work first"' },
+      { name: 'not-a-fit-yet', note: 'From 05. Left alone here, because Morgan and Devon review that list monthly. It does not block the invitation: for a student it meant “put the course to work first”' },
     ],
     customValues: [
       { name: 'Testimonial Link', key: 'testimonial_link', value: 'trailheadcareers.example/share' },
@@ -572,8 +572,8 @@ export const completion: Automation = {
       body: 'GHL’s DND article says Email DND comes on when a contact unsubscribes, marks an email as spam or hits a permanent failure like a bounce, and every Send Email step then skips that contact. The If/Else before the story request sends them to alumni instead of leaving them in waits for emails that cannot go, and tells Jules. Someone who unsubscribes from the story request itself is caught by the Email DND condition before the invitation and goes to alumni the same day. I never switch DND off to push these through: the contact set it.',
     },
     {
-      title: 'Already applied, or told "not yet"',
-      body: 'Application Score is written by 05 on every application. At 70 or more the graduate is already Devon’s, booked, followed up or a client, so there is no invitation to apply again; Devon gets a note that they finished, a better opener for the next call than another form. Under 70, 05 suggested a student put the course’s plan to work before adding coaching, so finishing is a natural moment to ask again. The rare clash is a graduate who applies on their own in the week before the invitation and scores under 70: 05’s "not yet" and this invitation would land days apart. Nothing on the record here can tell that "not yet" from an earlier one, so the fix sits where the "not yet" is sent: a Remove from Workflow step in 05 that takes a graduate out of this one.',
+      title: 'Already applied, or told “not yet”',
+      body: 'Application Score is written by 05 on every application. At 70 or more the graduate is already Devon’s, booked, followed up or a client, so there is no invitation to apply again; Devon gets a note that they finished, a better opener for the next call than another form. Under 70, 05 suggested a student put the course’s plan to work before adding coaching, so finishing is a natural moment to ask again. The rare clash is a graduate who applies on their own in the week before the invitation and scores under 70: 05’s “not yet” and this invitation would land days apart. Nothing on the record here can tell that “not yet” from an earlier one, so the fix sits where the “not yet” is sent: a Remove from Workflow step in 05 that takes a graduate out of this one.',
     },
     {
       title: 'A payment is failing',
@@ -581,7 +581,7 @@ export const completion: Automation = {
     },
     {
       title: 'A click is not an application',
-      body: 'Some corporate email filters open every link to scan it, which can register as a trigger link click, and Apple Mail Privacy Protection preloads emails, which records opens nobody made. That is why opens never count here, and why Devon’s email says "clicked Apply", not "applied". Bot Detection in Business Profile › General (off by default, LC Email and Mailgun only) is on, so email opens and clicks GHL flags as bots do not run automations, but it will not catch every scanner. The application in 05 is the real signal, and Devon checks for one before reaching out.',
+      body: 'Some corporate email filters open every link to scan it, which can register as a trigger link click, and Apple Mail Privacy Protection preloads emails, which records opens nobody made. That is why opens never count here, and why Devon’s email says “clicked Apply”, not “applied”. Bot Detection in Business Profile › General (off by default, LC Email and Mailgun only) is on, so email opens and clicks GHL flags as bots do not run automations, but it will not catch every scanner. The application in 05 is the real signal, and Devon checks for one before reaching out.',
     },
   ],
   qa: [
@@ -591,7 +591,7 @@ export const completion: Automation = {
     'The story link opens the Student Story form, the permission box is unticked and optional, and nothing later in the run changes with the answers',
     'Click Apply from a personal inbox: the wait releases, Devon’s email shows role, goal, email and phone, and upgrade-clicked is added',
     'No click for four days: alumni is added and Devon gets nothing',
-    'Test contacts with Email DND, with Application Score 82, with 45 and not-a-fit-yet, and with payment-failed: the Execution Logs show the skipped email and Jules’s in-app notification, Devon’s "finished the course" email for 82, the invitation for 45, and no invitation for the other two',
+    'Test contacts with Email DND, with Application Score 82, with 45 and not-a-fit-yet, and with payment-failed: the Execution Logs show the skipped email and Jules’s in-app notification, Devon’s “finished the course” email for 82, the invitation for 45, and no invitation for the other two',
     'Every merge field renders in Gmail and Outlook, each email ends with the Chicago postal address and the unsubscribe link, and the Apply link in the sent email is a trigger link, not the raw application URL',
   ],
   snippets: [
@@ -611,7 +611,7 @@ export const completion: Automation = {
       title: 'Coaching invitation email',
       language: 'text',
       code: `Subject: ${inviteSubject}\n\n${inviteBody}`,
-      note: 'Sent at least five days after the story request, on a weekday, and only to graduates Devon does not already have, with no failing payment and no Email DND. The Apply link is the Apply trigger link, so the wait after it can see the click. No outcome, salary or job promise, and the "not a fit" path is described as plainly as the call.',
+      note: 'Sent at least five days after the story request, on a weekday, and only to graduates Devon does not already have, with no failing payment and no Email DND. The Apply link is the Apply trigger link, so the wait after it can see the click. No outcome, salary or job promise, and the “not a fit” path is described as plainly as the call.',
     },
   ],
   features: [

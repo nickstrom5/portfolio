@@ -105,9 +105,9 @@ export const closedWon: Automation = {
   tagline:
     'When an AE marks a deal Won, the app upgrades the workspace, #wins hears about it and the account moves to Leo with a kickoff invite. No booking in three days means a second email, a call task and, with consent, one text. Expansion deals provision without a second welcome.',
   problem:
-    'When a deal closed, the AE posted in Slack, forwarded the order form to Leo and asked an engineer to upgrade the workspace. The upgrade could wait a day, customers who had signed still got trial emails and a "your trial is ending" notice, and Leo sometimes heard about a new customer from their first support ticket.',
+    'When a deal closed, the AE posted in Slack, forwarded the order form to Leo and asked an engineer to upgrade the workspace. The upgrade could wait a day, customers who had signed still got trial emails and a “your trial is ending” notice, and Leo sometimes heard about a new customer from their first support ticket.',
   solution:
-    "Marking a New Business deal Won is the trigger, and the AE's only job is to fill in Plan and Seats first. The workflow moves the card to Onboarding, calls Crewlo's API to put the workspace on the plan and seat count that were sold, and posts the win in #wins. A new customer is then tagged, taken out of the trial workflows and off the trial tag, and handed to Leo: an email with the details, a prep task, a welcome from him with the Kickoff Call calendar, and the contact reassigned to him while the deal stays with the AE. A booking gets a tag and a hand-off note. No booking in three days gets a second email and a call task on the next working day, and a text only if the contact agreed to texts. A deal for an existing customer, usually more seats, ends after the upgrade with an email to Leo and the contact back in his name, so nobody is welcomed twice.",
+    "Marking a New Business deal Won is the trigger, and the AE’s only job is to fill in Plan and Seats first. The workflow moves the card to Onboarding, calls Crewlo’s API to put the workspace on the plan and seat count that were sold, and posts the win in #wins. A new customer is then tagged, taken out of the trial workflows and off the trial tag, and handed to Leo: an email with the details, a prep task, a welcome from him with the Kickoff Call calendar, and the contact reassigned to him while the deal stays with the AE. A booking gets a tag and a hand-off note. No booking in three days gets a second email and a call task on the next working day, and a text only if the contact agreed to texts. A deal for an existing customer, usually more seats, ends after the upgrade with an email to Leo and the contact back in his name, so nobody is welcomed twice.",
   workflow: {
     name: '05 · Sales · Closed-Won to Onboarding',
     folder: 'Sales',
@@ -126,11 +126,11 @@ export const closedWon: Automation = {
       senderName: 'Leo Park, Crewlo',
       notes: [
         'Allow multiple Opportunities on: the unit of work here is the deal. A first deal, an expansion next spring and a company coming back after canceling each need their own provisioning call and #wins post. With the toggle off, GHL enters the contact only for the first opportunity that meets the trigger, so a later deal would never provision, with no error anywhere. With it on, each contact and deal pair is its own run, and later edits to the deal do not restart it.',
-        "Allow Re-entry on, for the same reason: every later deal comes from a contact who has been through this workflow before. While a deal's run is still active, marking it Won again does not start a second one. A deal reopened and marked Won again after its run has finished does run again, and that is safe: the provisioning call sets the plan and seats rather than adding to them, the customer tag sends the run down the expansion path, so no second welcome goes out, and the only visible repeat is a second #wins post.",
-        "Stop on Response off: a reply to Leo's welcome is usually a question or a time that suits them. Leo answers in Conversations and books the call himself; 05a counts a booking made by a user, so the wait releases as if they had booked. Ending the run on a reply would lose the tag, the note and the chase for someone who then goes quiet.",
-        "No workflow Time Window: the upgrade and #wins cannot wait for business hours, and the welcome email answers a signature from minutes ago. The chase has its own Advance Window, weekdays 9 AM to 5 PM in the contact's time zone, which also keeps the one text inside 8 AM to 8 PM. A contact with no time zone falls back to the account's.",
+        "Allow Re-entry on, for the same reason: every later deal comes from a contact who has been through this workflow before. While a deal’s run is still active, marking it Won again does not start a second one. A deal reopened and marked Won again after its run has finished does run again, and that is safe: the provisioning call sets the plan and seats rather than adding to them, the customer tag sends the run down the expansion path, so no second welcome goes out, and the only visible repeat is a second #wins post.",
+        "Stop on Response off: a reply to Leo’s welcome is usually a question or a time that suits them. Leo answers in Conversations and books the call himself; 05a counts a booking made by a user, so the wait releases as if they had booked. Ending the run on a reply would lose the tag, the note and the chase for someone who then goes quiet.",
+        "No workflow Time Window: the upgrade and #wins cannot wait for business hours, and the welcome email answers a signature from minutes ago. The chase has its own Advance Window, weekdays 9 AM to 5 PM in the contact’s time zone, which also keeps the one text inside 8 AM to 8 PM. A contact with no time zone falls back to the account’s.",
         'Sender Details: From Name Leo Park, From Email leo@crewlo.example, so both emails come from the person running the kickoff. From the reassignment on, Leo owns the contact, so replies land in his Conversations.',
-        "Both emails are transactional under CAN-SPAM: they deliver the onboarding the customer just bought and carry no offer. Leo's signature still shows Crewlo's postal address.",
+        "Both emails are transactional under CAN-SPAM: they deliver the onboarding the customer just bought and carry no offer. Leo’s signature still shows Crewlo’s postal address.",
         'Custom Webhook is a premium action: two executions per won deal. Error Notifications are off by default; I turned them on with Hana as the recipient, so a failed provisioning call puts this workflow in the Needs Review tab and emails her.',
       ],
     },
@@ -145,7 +145,7 @@ export const closedWon: Automation = {
           'The deal that fired the trigger moves to New Business › Onboarding; status stays Won. An opportunity trigger puts the deal in context, so there is no Find Opportunity step. Allow Opportunity to Move to Any Previous Stage is off, and Onboarding is the last stage anyway.',
         run: ({ contact }) => ({
           effect: { opportunity: { pipeline: 'New Business', stage: 'Onboarding', status: 'won' } },
-          log: `Moved "${contact.opportunity?.name ?? companyOf(contact)}" from ${contact.opportunity?.stage || 'its stage'} to Onboarding. Status stays Won, so the AE sees the card move the moment the workflow picks it up.`,
+          log: `Moved “${contact.opportunity?.name ?? companyOf(contact)}” from ${contact.opportunity?.stage || 'its stage'} to Onboarding. Status stays Won, so the AE sees the card move the moment the workflow picks it up.`,
         }),
       },
       {
@@ -155,11 +155,11 @@ export const closedWon: Automation = {
         title: 'Custom Webhook',
         label: 'Provision the workspace',
         summary:
-          'Premium. Event CUSTOM, Method POST to {{custom_values.api_base}}\u200b/workspaces/provision, Authorization Bearer Token with the masked key "Crewlo API (workflows)", Content\u2011Type application/json. Sends the plan, the seats and the admin\'s email. The endpoint sets rather than adds, so a retry, a repeat or an expansion never doubles seats.',
+          'Premium. Event CUSTOM, Method POST to {{custom_values.api_base}}\u200b/workspaces/provision, Authorization Bearer Token with the masked key “Crewlo API (workflows)”, Content\u2011Type application/json. Sends the plan, the seats and the admin’s email. The endpoint sets rather than adds, so a retry, a repeat or an expansion never doubles seats.',
         run: ({ contact }) => {
           const ws = String(contact.fields.workspace_id ?? '');
           return {
-            log: `POST ${customValues.api_base}/workspaces/provision: ${ws ? `workspace ${ws}` : 'no workspace yet'}, plan ${contact.fields.plan}, ${contact.fields.seats} seats, admin ${contact.email}. Crewlo's API answers 200 and sets the workspace to ${contact.fields.seats} paid seats on ${contact.fields.plan}.`,
+            log: `POST ${customValues.api_base}/workspaces/provision: ${ws ? `workspace ${ws}` : 'no workspace yet'}, plan ${contact.fields.plan}, ${contact.fields.seats} seats, admin ${contact.email}. Crewlo’s API answers 200 and sets the workspace to ${contact.fields.seats} paid seats on ${contact.fields.plan}.`,
           };
         },
         code: { language: 'json', source: provisionBody },
@@ -228,7 +228,7 @@ export const closedWon: Automation = {
               title: 'Add Contact Tag',
               label: 'customer',
               summary:
-                "Marks a paying account, the same tag 04a adds when a trial pays in the app. It goes on one step before the removal from 02 and 04 on purpose: 04's Goal Event listens for it, so a trial still in 04 lands on the goal and Leo gets 04's in-app note to close any open last-day task.",
+                "Marks a paying account, the same tag 04a adds when a trial pays in the app. It goes on one step before the removal from 02 and 04 on purpose: 04’s Goal Event listens for it, so a trial still in 04 lands on the goal and Leo gets 04’s in-app note to close any open last-day task.",
               effect: { addTags: ['customer'] },
             },
             {
@@ -250,10 +250,10 @@ export const closedWon: Automation = {
               title: 'Remove Contact Tag',
               label: 'trial',
               summary:
-                "04's Custom Date Reminder fires 3 days before Trial Ends for anyone with Has Tag: trial. Removing the contact from 04 does nothing for a trial that is not there yet, so the tag comes off too, and a customer who signed on day 5 never gets a 'your trial ends in 3 days' email.",
+                "04’s Custom Date Reminder fires 3 days before Trial Ends for anyone with Has Tag: trial. Removing the contact from 04 does nothing for a trial that is not there yet, so the tag comes off too, and a customer who signed on day 5 never gets a 'your trial ends in 3 days’ email.",
               run: ({ contact }) =>
                 contact.tags.includes('trial')
-                  ? { effect: { removeTags: ['trial'] }, log: "Removed trial, so 04's reminder can no longer fire for this contact." }
+                  ? { effect: { removeTags: ['trial'] }, log: "Removed trial, so 04’s reminder can no longer fire for this contact." }
                   : { log: 'No trial tag on the record, so there is nothing to remove.' },
             },
             {
@@ -278,9 +278,9 @@ export const closedWon: Automation = {
               title: 'Add Task',
               label: 'Kickoff prep',
               summary:
-                "Assign To Leo Park, Due In 1 day, Skip Weekends on. The description sends him to the AE's notes on the deal and asks him to check the workspace shows the plan and seats that were sold.",
+                "Assign To Leo Park, Due In 1 day, Skip Weekends on. The description sends him to the AE’s notes on the deal and asks him to check the workspace shows the plan and seats that were sold.",
               run: ({ contact, now }) => ({
-                log: `Task for Leo Park, due ${due(now)}: "Kickoff prep: ${companyOf(contact)}". Read ${owner(contact)}'s notes on the deal, check workspace ${contact.fields.workspace_id} shows ${contact.fields.seats} seats on ${contact.fields.plan}, and fit the agenda to a team of ${contact.fields.company_size ?? 'unknown size'}.`,
+                log: `Task for Leo Park, due ${due(now)}: “Kickoff prep: ${companyOf(contact)}”. Read ${owner(contact)}’s notes on the deal, check workspace ${contact.fields.workspace_id} shows ${contact.fields.seats} seats on ${contact.fields.plan}, and fit the agenda to a team of ${contact.fields.company_size ?? 'unknown size'}.`,
               }),
             },
             {
@@ -331,7 +331,7 @@ export const closedWon: Automation = {
                       action: 'add_tag',
                       title: 'Add Contact Tag',
                       label: 'kickoff-booked',
-                      summary: "Leo's onboarding smart list reads it: customer plus kickoff-booked is on track, customer alone is someone to chase.",
+                      summary: "Leo’s onboarding smart list reads it: customer plus kickoff-booked is on track, customer alone is someone to chase.",
                       effect: { addTags: ['kickoff-booked'] },
                     },
                     {
@@ -345,7 +345,7 @@ export const closedWon: Automation = {
                       run: ({ contact }) => {
                         const when = KICKOFF[contact.email];
                         return {
-                          log: `Note on ${contact.firstName} ${contact.lastName}, "Onboarding hand-off": "Customer: ${contact.fields.seats} seats on ${contact.fields.plan}, workspace ${contact.fields.workspace_id}, provisioning request sent at the win. Kickoff with Leo Park: ${when === undefined ? 'see Kickoff Date' : formatClock(when)}."`,
+                          log: `Note on ${contact.firstName} ${contact.lastName}, “Onboarding hand-off”: “Customer: ${contact.fields.seats} seats on ${contact.fields.plan}, workspace ${contact.fields.workspace_id}, provisioning request sent at the win. Kickoff with Leo Park: ${when === undefined ? 'see Kickoff Date' : formatClock(when)}.”`,
                         };
                       },
                     },
@@ -363,7 +363,7 @@ export const closedWon: Automation = {
                       minutes: 0,
                       window: { start: '09:00', end: '17:00', days: WEEKDAYS },
                       summary:
-                        "No delay, but the Advance Window only resumes Monday to Friday (Resume On), 9 AM to 5 PM (Resume Between Hours) in the contact's time zone, so the chase lands on a day Leo can pick up the phone.",
+                        "No delay, but the Advance Window only resumes Monday to Friday (Resume On), 9 AM to 5 PM (Resume Between Hours) in the contact’s time zone, so the chase lands on a day Leo can pick up the phone.",
                     },
                     {
                       id: 'email-chase',
@@ -395,7 +395,7 @@ export const closedWon: Automation = {
                               ? 'SMS DND is on, so no texts: call or email only.'
                               : 'No SMS consent, so no texts: call or email only.';
                         return {
-                          log: `Task for Leo Park, due ${due(now)}: "Book the kickoff: ${companyOf(contact)}". Check Conversations and the Kickoff Call calendar first, then call ${contact.firstName} at ${contact.phone}. ${text}`,
+                          log: `Task for Leo Park, due ${due(now)}: “Book the kickoff: ${companyOf(contact)}”. Check Conversations and the Kickoff Call calendar first, then call ${contact.firstName} at ${contact.phone}. ${text}`,
                         };
                       },
                     },
@@ -479,7 +479,7 @@ export const closedWon: Automation = {
       id: 'books',
       label: 'Books the kickoff the next morning',
       summary:
-        "Maya's team signs the annual plan with Ben on Tuesday morning. Her trial ends next Tuesday, so with the trial tag left on, 04 would have told her on Saturday that it was ending. The tag comes off, the workspace is upgraded, #wins hears about it, and she books a kickoff with Leo from his welcome email the next morning.",
+        "Maya’s team signs the annual plan with Ben on Tuesday morning. Her trial ends next Tuesday, so with the trial tag left on, 04 would have told her on Saturday that it was ending. The tag comes off, the workspace is upgraded, #wins hears about it, and she books a kickoff with Leo from his welcome email the next morning.",
       start: at(1, 11, 20),
       contact: {
         firstName: 'Maya',
@@ -509,7 +509,7 @@ export const closedWon: Automation = {
           type: 'appointment_booked',
           value: 'Kickoff Call',
           appointmentAt: KICKOFF['maya@brennanheating.example'] - at(1, 11, 20),
-          label: "Picks Thursday 2 PM on Leo's Kickoff Call calendar. 05a copies the start time into Kickoff Date.",
+          label: "Picks Thursday 2 PM on Leo’s Kickoff Call calendar. 05a copies the start time into Kickoff Date.",
         },
       ],
       expect: {
@@ -523,7 +523,7 @@ export const closedWon: Automation = {
       id: 'replies',
       label: 'Replies, Leo books it',
       summary:
-        "Nadia's self-serve trial became a deal with Ben, and she signs on Wednesday afternoon. She answers Leo's welcome email with a time that suits her. The run keeps going, Leo books it from the conversation, and the wait releases.",
+        "Nadia’s self-serve trial became a deal with Ben, and she signs on Wednesday afternoon. She answers Leo’s welcome email with a time that suits her. The run keeps going, Leo books it from the conversation, and the wait releases.",
       start: at(2, 14, 5),
       contact: {
         firstName: 'Nadia',
@@ -550,14 +550,14 @@ export const closedWon: Automation = {
           type: 'reply',
           channel: 'email',
           value: "Thanks Leo. Could we do Friday morning? I'd like our office manager on the call and she's out until then.",
-          label: "Replies to Leo's welcome email. Stop on Response is off, so the run keeps waiting, and the reply lands in Leo's Conversations because he owns the contact now.",
+          label: "Replies to Leo’s welcome email. Stop on Response is off, so the run keeps waiting, and the reply lands in Leo’s Conversations because he owns the contact now.",
         },
         {
           at: 95,
           type: 'appointment_booked',
           value: 'Kickoff Call',
           appointmentAt: KICKOFF['nadia@greenwaylawn.example'] - at(2, 14, 5),
-          label: "Leo books Friday 9:30 AM from the conversation. 05a's Appointment Status trigger (New, Modified By User) fills Kickoff Date.",
+          label: "Leo books Friday 9:30 AM from the conversation. 05a’s Appointment Status trigger (New, Modified By User) fills Kickoff Date.",
         },
       ],
       expect: { outcome: 'completed', visits: ['if-first:else', 'email-welcome', 'assign-leo', 'wait-kickoff:met', 'tag-booked', 'note'], tags: ['customer', 'kickoff-booked'], stage: 'Onboarding' },
@@ -566,7 +566,7 @@ export const closedWon: Automation = {
       id: 'never',
       label: 'Never books',
       summary:
-        "Carlos signs a 44-seat annual deal with Aisha on Thursday afternoon, then goes quiet. The three days run out on Sunday, so the chase waits for Monday at 9 AM: a second email, a call task for Leo and one text. A week later the run ends and Leo's task is still open.",
+        "Carlos signs a 44-seat annual deal with Aisha on Thursday afternoon, then goes quiet. The three days run out on Sunday, so the chase waits for Monday at 9 AM: a second email, a call task for Leo and one text. A week later the run ends and Leo’s task is still open.",
       start: at(3, 16, 45),
       contact: {
         firstName: 'Carlos',
@@ -601,7 +601,7 @@ export const closedWon: Automation = {
       id: 'no-consent',
       label: 'No SMS consent',
       summary:
-        "Ruth signs on Monday afternoon and never ticked the SMS box on the demo form. Thursday's chase is email and a call task only, and she books the morning after Leo's second email, so the late wait gives her the same tag and note.",
+        "Ruth signs on Monday afternoon and never ticked the SMS box on the demo form. Thursday’s chase is email and a call task only, and she books the morning after Leo’s second email, so the late wait gives her the same tag and note.",
       start: at(0, 15, 10),
       contact: {
         firstName: 'Ruth',
@@ -630,7 +630,7 @@ export const closedWon: Automation = {
           type: 'appointment_booked',
           value: 'Kickoff Call',
           appointmentAt: KICKOFF['ruth@ridgelinefacility.example'] - at(0, 15, 10),
-          label: "Books next Tuesday 10 AM from the link in Leo's second email. 05a fills Kickoff Date.",
+          label: "Books next Tuesday 10 AM from the link in Leo’s second email. 05a fills Kickoff Date.",
         },
       ],
       expect: {
@@ -644,7 +644,7 @@ export const closedWon: Automation = {
       id: 'expansion',
       label: 'Existing customer buys more seats',
       summary:
-        "Amy's team has run on Crewlo for a year with 23 seats. Her request for seven more went through the demo form to Ben, the mid-market rep, who marks the deal Won on Friday morning. The workspace is set to 30 seats and #wins hears about it. Amy gets no second welcome, the contact goes back to Leo, and Leo gets an email saying why.",
+        "Amy’s team has run on Crewlo for a year with 23 seats. Her request for seven more went through the demo form to Ben, the mid-market rep, who marks the deal Won on Friday morning. The workspace is set to 30 seats and #wins hears about it. Amy gets no second welcome, the contact goes back to Leo, and Leo gets an email saying why.",
       start: at(4, 11, 5),
       contact: {
         firstName: 'Amy',
@@ -676,7 +676,7 @@ export const closedWon: Automation = {
         name: 'Plan',
         key: 'plan',
         type: 'Single line',
-        note: 'The app sends "trial" at signup (02). Before marking Won, the AE sets the plan sold, standard-annual or standard-monthly, the names the app uses in subscription.created (04a); the provisioning call sends it as it is.',
+        note: 'The app sends “trial” at signup (02). Before marking Won, the AE sets the plan sold, standard-annual or standard-monthly, the names the app uses in subscription.created (04a); the provisioning call sends it as it is.',
       },
       {
         name: 'Seats',
@@ -684,18 +684,18 @@ export const closedWon: Automation = {
         type: 'Number',
         note: 'During the trial 03 rewrites it every morning, so the AE sets it right before marking Won: the total seats sold, not the number added, because the provisioning call sets the workspace to this number.',
       },
-      { name: 'Workspace ID', key: 'workspace_id', type: 'Single line', note: "From trial.started (02). Empty for a deal that never trialed; the app then creates the workspace for the admin's email." },
+      { name: 'Workspace ID', key: 'workspace_id', type: 'Single line', note: "From trial.started (02). Empty for a deal that never trialed; the app then creates the workspace for the admin’s email." },
       { name: 'Kickoff Date', key: 'kickoff_date', type: 'Single line', note: 'Written by 05a from {{appointment.start_time}}, so it holds text, not a date. Both waits release on it being filled.' },
       {
         name: 'SMS consent (service)',
         key: 'sms_consent',
         type: 'Checkbox',
-        note: 'The demo form\'s service box, "Text me about my demo and, if I become a customer, account setup and kickoff scheduling." The kickoff nudge is exactly that, with no offer, so it uses this box and not SMS consent (offers).',
+        note: 'The demo form’s service box, “Text me about my demo and, if I become a customer, account setup and kickoff scheduling.” The kickoff nudge is exactly that, with no offer, so it uses this box and not SMS consent (offers).',
       },
     ],
     tags: [
       { name: 'customer', note: 'A paying account. Added here for deals sales closes, and by 04a for trials that pay in the app. The If/Else reads it to spot an expansion, and 04 treats it as its goal' },
-      { name: 'trial', note: "Removed here, so 04's Custom Date Reminder cannot fire for a paying customer" },
+      { name: 'trial', note: "Removed here, so 04’s Custom Date Reminder cannot fire for a paying customer" },
       { name: 'kickoff-booked', note: 'A kickoff is on the calendar. Added here, on time or after the chase' },
     ],
     pipeline: { name: business.pipeline.name, stages: business.pipeline.stages },
@@ -706,12 +706,12 @@ export const closedWon: Automation = {
   },
   build: [
     {
-      title: 'Agree what "won" means',
+      title: 'Agree what “won” means',
       body: 'I sat down with Hana, both AEs and Leo and wrote the hand-off down as three steps for the AE: the order form is signed, Plan and Seats are filled in on the contact, and the deal is marked Won in New Business. That is the last thing sales does by hand. Won means the status: the pipeline has no Closed Won stage, so there is no stage to drag a card into instead, and a won card moves straight to Onboarding. The upgrade, the announcement, the hand-off to Leo and the chase belong to the workflow, and Leo told me what he needs to know on day one, which became his notification.',
     },
     {
       title: 'A provisioning contract with engineering',
-      body: 'One endpoint, POST /workspaces/provision, with a Bearer token saved as the masked key "Crewlo API (workflows)", the same key 04 uses, so nobody can read it back out of GHL and it never appears in a body or a message. The call sets the plan and seat count rather than adding to them, so a retry, a repeat or an expansion all land on the right number. It answers 422 when Plan is still trial or Seats is empty, and the URL is built from the API Base custom value, so pointing the whole workflow at staging for tests is one edit.',
+      body: 'One endpoint, POST /workspaces/provision, with a Bearer token saved as the masked key “Crewlo API (workflows)”, the same key 04 uses, so nobody can read it back out of GHL and it never appears in a body or a message. The call sets the plan and seat count rather than adding to them, so a retry, a repeat or an expansion all land on the right number. It answers 422 when Plan is still trial or Seats is empty, and the URL is built from the API Base custom value, so pointing the whole workflow at staging for tests is one edit.',
     },
     {
       title: 'Trigger and the deal-level settings',
@@ -719,11 +719,11 @@ export const closedWon: Automation = {
     },
     {
       title: 'Order the steps on purpose',
-      body: "The card moves first, so the AE sees the workflow picked it up. The upgrade goes before #wins, so the channel never celebrates a workspace still on a trial. Then one If/Else on the customer tag, before anything adds it. A new customer gets the tag one step before Remove from Workflow: a trial still in 04 lands on 04's Goal Event, so Leo is told to close any open last-day task, and the removal then ends whatever is left of 02 and 04. The trial tag comes off as well, or 04's reminder would still fire for a customer who signed early.",
+      body: "The card moves first, so the AE sees the workflow picked it up. The upgrade goes before #wins, so the channel never celebrates a workspace still on a trial. Then one If/Else on the customer tag, before anything adds it. A new customer gets the tag one step before Remove from Workflow: a trial still in 04 lands on 04’s Goal Event, so Leo is told to close any open last-day task, and the removal then ends whatever is left of 02 and 04. The trial tag comes off as well, or 04’s reminder would still fire for a customer who signed early.",
     },
     {
       title: 'Hand the account to Leo, keep the deal with the AE',
-      body: "Allow different owners for contacts and its opportunities is on in Settings, with the sub-setting that updates the opportunity follower when the contact owner changes. 01 and 03 depend on the same setting and move open cards with Add Owner to Opportunity. Assign To User then moves the contact to Leo, the won deal stays with the AE for win reports, and Leo follows the deal. The #wins post, Leo's notification, his prep task and the welcome email all run before the reassignment, because {{user.name}} still names the AE at that point. An expansion goes back to Leo the same way, since 01 gave the contact to a rep for the demo.",
+      body: "Allow different owners for contacts and its opportunities is on in Settings, with the sub-setting that updates the opportunity follower when the contact owner changes. 01 and 03 depend on the same setting and move open cards with Add Owner to Opportunity. Assign To User then moves the contact to Leo, the won deal stays with the AE for win reports, and Leo follows the deal. The #wins post, Leo’s notification, his prep task and the welcome email all run before the reassignment, because {{user.name}} still names the AE at that point. An expansion goes back to Leo the same way, since 01 gave the contact to a rep for the demo.",
     },
     {
       title: 'Wait for a booking the workflow cannot see',
@@ -731,7 +731,7 @@ export const closedWon: Automation = {
     },
     {
       title: 'The chase, inside the rules',
-      body: "Three days without a booking waits for weekday business hours, then sends a second plain email and gives Leo a call task whose description shows SMS consent. An If/Else on SMS consent (service) and SMS DND decides whether one text goes out, with the business name and the opt-out line. Both paths then wait another week, so a booking the chase brings in still gets the tag and the note. After that Leo's open task is the only follow-up.",
+      body: "Three days without a booking waits for weekday business hours, then sends a second plain email and gives Leo a call task whose description shows SMS consent. An If/Else on SMS consent (service) and SMS DND decides whether one text goes out, with the business name and the opt-out line. Both paths then wait another week, so a booking the chase brings in still gets the tag and the note. After that Leo’s open task is the only follow-up.",
     },
     {
       title: 'Test against staging',
@@ -741,7 +741,7 @@ export const closedWon: Automation = {
   edgeCases: [
     {
       title: 'The provisioning call fails',
-      body: "Depending on the error, GHL retries the Custom Webhook with exponential backoff or marks it failed and skips it. Either way the run moves on, so #wins and the hand-off still happen. The failure lands in the Needs Review tab, and Error Notifications email Hana, at most once every 24 hours, so her runbook starts with Needs Review rather than her inbox. She fixes the cause and provisions the workspace the same day, which keeps the welcome email's 'today' true. Because the endpoint sets rather than adds, a call that did land is not doubled.",
+      body: "Depending on the error, GHL retries the Custom Webhook with exponential backoff or marks it failed and skips it. Either way the run moves on, so #wins and the hand-off still happen. The failure lands in the Needs Review tab, and Error Notifications email Hana, at most once every 24 hours, so her runbook starts with Needs Review rather than her inbox. She fixes the cause and provisions the workspace the same day, which keeps the welcome email’s 'today’ true. Because the endpoint sets rather than adds, a call that did land is not doubled.",
     },
     {
       title: 'Plan or Seats not filled in',
@@ -749,11 +749,11 @@ export const closedWon: Automation = {
     },
     {
       title: 'A signed deal left Open',
-      body: "Only the Won status fires this workflow, and the pipeline deliberately has no Closed Won stage, so the one way to close a deal is the status. An AE who forgets to mark it still leaves the card at Proposal. Hana's Monday check is the New Business board filtered to stage Proposal, status Open and a Last Stage Change Date before last week; marking a signed one Won starts the run the same day.",
+      body: "Only the Won status fires this workflow, and the pipeline deliberately has no Closed Won stage, so the one way to close a deal is the status. An AE who forgets to mark it still leaves the card at Proposal. Hana’s Monday check is the New Business board filtered to stage Proposal, status Open and a Last Stage Change Date before last week; marking a signed one Won starts the run the same day.",
     },
     {
       title: 'An existing customer buys more, or comes back',
-      body: "Expansion requests reach New Business through 01, which also moves the contact to an AE for the demo. The customer tag sends the won deal down the expansion path: the workspace is set to the new total, #wins hears about it, the contact goes back to Leo, and Leo gets an email instead of the customer getting a second welcome. A company coming back after canceling still has the tag, so it takes the same path, and Leo's email tells him to run the kickoff by hand.",
+      body: "Expansion requests reach New Business through 01, which also moves the contact to an AE for the demo. The customer tag sends the won deal down the expansion path: the workspace is set to the new total, #wins hears about it, the contact goes back to Leo, and Leo gets an email instead of the customer getting a second welcome. A company coming back after canceling still has the tag, so it takes the same path, and Leo’s email tells him to run the kickoff by hand.",
     },
     {
       title: 'Two deals at once, or the same deal won twice',
@@ -761,15 +761,15 @@ export const closedWon: Automation = {
     },
     {
       title: 'No SMS consent, SMS DND, or no demo form',
-      body: "The If/Else skips the text, and the call task's description shows SMS consent, so nobody texts from a personal phone. Contacts who signed up in the app never saw the consent box, so they get email and a call only. The consent covers demo texts and, for customers, setup and kickoff texts; anything promotional would need SMS consent (offers).",
+      body: "The If/Else skips the text, and the call task’s description shows SMS consent, so nobody texts from a personal phone. Contacts who signed up in the app never saw the consent box, so they get email and a call only. The consent covers demo texts and, for customers, setup and kickoff texts; anything promotional would need SMS consent (offers).",
     },
   ],
   qa: [
-    "Mark a test deal Won for a contact still in 04: the card moves to Onboarding, customer goes on and trial comes off, 04's goal sends Leo its in-app note, and Enrollment History shows the removal from 02 and 04",
+    "Mark a test deal Won for a contact still in 04: the card moves to Onboarding, customer goes on and trial comes off, 04’s goal sends Leo its in-app note, and Enrollment History shows the removal from 02 and 04",
     'With API Base on staging: the request body matches the contract, the response is 200, and the test workspace shows the plan and seat count',
     'Win a test deal with a wrong key, then one with Plan still trial: the step fails, Needs Review lists it, Hana gets the error email, and the rest of the run carries on',
     'The #wins post shows company, seats, plan, the AE and the source, and no email or phone',
-    "After the reassignment the contact owner is Leo, the deal owner is still the AE, and Leo follows the deal. The welcome email's last line names the AE, and a reply to it lands in Leo's Conversations",
+    "After the reassignment the contact owner is Leo, the deal owner is still the AE, and Leo follows the deal. The welcome email’s last line names the AE, and a reply to it lands in Leo’s Conversations",
     'Book a Kickoff Call as one test contact, have Leo book for a second, and have the AE book for a third before marking Won: Kickoff Date fills, the wait releases (at once for the third), and the tag and note appear',
     'Leave test contacts unbooked with consent, without it, and with SMS DND: the chase arrives in weekday business hours, and the text goes only to the first, carries the opt-out line and stays one segment for a first name of up to 18 characters',
     'Win an expansion deal for a test customer owned by an AE, once while their first run is still waiting and once after it has finished: both provision and post, the contact goes back to Leo, and no second welcome goes out',
@@ -779,7 +779,7 @@ export const closedWon: Automation = {
       title: 'Provisioning request (Custom Webhook, Raw Body)',
       language: 'json',
       code: provisionBody,
-      note: 'Event CUSTOM, Method POST, URL {{custom_values.api_base}}\u200b/workspaces/provision, Authorization Bearer Token with the masked key "Crewlo API (workflows)", Content\u2011Type application/json. Seats goes in as a number, so an empty field fails loudly instead of provisioning zero seats.',
+      note: 'Event CUSTOM, Method POST, URL {{custom_values.api_base}}\u200b/workspaces/provision, Authorization Bearer Token with the masked key “Crewlo API (workflows)”, Content\u2011Type application/json. Seats goes in as a number, so an empty field fails loudly instead of provisioning zero seats.',
     },
     {
       title: '#wins Slack post (Custom Webhook, Raw Body)',
