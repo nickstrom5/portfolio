@@ -5,7 +5,7 @@
  */
 import { DAY, approvalLabel, formatClock, formatDay, formatDue, formatDuration, formatTime, simulate, startTask, type People, type Trace, type TraceStep } from './engine';
 import type { Automation, CaseStudy, Task } from './types';
-import { keepLogInView } from '@/lib/parts';
+import { keepLogInView, showScreen } from '@/lib/parts';
 
 const STEP_MS = 480;
 
@@ -149,8 +149,14 @@ export class Simulator {
         show(views[(i + 1) % views.length].dataset.view!, true);
       });
     });
-    root.querySelector('[data-run]')?.addEventListener('click', () => this.run(false));
-    root.querySelector('[data-instant]')?.addEventListener('click', () => this.run(true));
+    root.querySelector('[data-run]')?.addEventListener('click', () => {
+      this.run(false);
+      showScreen(root);
+    });
+    root.querySelector('[data-instant]')?.addEventListener('click', () => {
+      this.run(true);
+      showScreen(root);
+    });
     root.querySelector('[data-reset]')?.addEventListener('click', () => {
       this.reset();
       // A run scrolls the column down to its log; start again at the samples.

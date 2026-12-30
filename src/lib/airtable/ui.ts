@@ -5,7 +5,7 @@
  */
 import { simulate, formatClock, formatDay, formatDuration, formatTime, previewJson, type Change, type Trace, type TraceStep } from './engine';
 import type { Automation, CaseStudy, Message, Scenario } from './types';
-import { keepLogInView } from '@/lib/parts';
+import { keepLogInView, showScreen } from '@/lib/parts';
 
 const STEP_MS = 520;
 const MIN = 60000;
@@ -118,11 +118,11 @@ export class Simulator {
 
     this.runBtn.addEventListener('click', () => {
       this.run(false);
-      this.showScreen();
+      showScreen(root);
     });
     root.querySelector('[data-instant]')?.addEventListener('click', () => {
       this.run(true);
-      this.showScreen();
+      showScreen(root);
     });
     root.querySelector('[data-reset]')?.addEventListener('click', () => {
       this.reset();
@@ -181,12 +181,6 @@ export class Simulator {
     this.clearEditor();
     if (this.recDot) this.recDot.hidden = true;
     if (this.announce) this.announce.textContent = '';
-  }
-
-  private showScreen() {
-    if (!window.matchMedia('(max-width: 960px)').matches) return;
-    const screen = this.root.querySelector<HTMLElement>('.g-screen');
-    if (screen && screen.getBoundingClientRect().top > window.innerHeight * 0.55) screen.scrollIntoView({ block: 'start', behavior: reduceMotion() ? 'auto' : 'smooth' });
   }
 
   private clearEditor() {

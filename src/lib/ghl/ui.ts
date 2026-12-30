@@ -4,7 +4,7 @@
  */
 import { simulate, startContact, formatClock, formatDay, formatTime, formatDuration, type Trace, type TraceStep } from './engine';
 import type { Automation, CaseStudy, Contact, Scenario, ScenarioEvent } from './types';
-import { keepLogInView } from '@/lib/parts';
+import { keepLogInView, showScreen } from '@/lib/parts';
 
 /** What a simulator needs from its case study: the sample contact, merge env and field labels. */
 export interface SimEnv {
@@ -95,11 +95,11 @@ export class Simulator {
 
     this.runBtn.addEventListener('click', () => {
       this.run(false);
-      this.showScreen();
+      showScreen(root);
     });
     root.querySelector('[data-instant]')?.addEventListener('click', () => {
       this.run(true);
-      this.showScreen();
+      showScreen(root);
     });
     root.querySelector('[data-reset]')?.addEventListener('click', () => {
       this.reset();
@@ -172,15 +172,6 @@ export class Simulator {
     this.clearCanvas();
     if (this.recDot) this.recDot.hidden = true;
     if (this.announce) this.announce.textContent = '';
-  }
-
-  /** On one-column layouts the log sits below the controls: bring it up so Run visibly does something. */
-  private showScreen() {
-    if (!window.matchMedia('(max-width: 960px)').matches) return;
-    const screen = this.root.querySelector<HTMLElement>('.g-screen');
-    if (screen && screen.getBoundingClientRect().top > window.innerHeight * 0.55) {
-      screen.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    }
   }
 
   private clearCanvas() {
