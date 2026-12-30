@@ -8,6 +8,7 @@
 import '@/styles/ghl.css';
 import '@/styles/n8n.css';
 import Base from '@/layouts/Base.astro';
+import KeepPlace from '@/components/KeepPlace.astro';
 import MoreCaseStudies from '@/components/MoreCaseStudies.astro';
 import CaseStudyView from '@/components/n8n/CaseStudy.astro';
 import { cases as allCases } from '@/data/n8n';
@@ -141,10 +142,10 @@ const decoder: [string, string][] = [
   ['Information Extractor, chat model', 'An AI node that pulls the fields you describe out of free text, like years of experience from a résumé, using a language model such as OpenAI’s, attached as a sub-node.'],
   ['Self-hosted', 'Running n8n on your own server instead of n8n Cloud, for control over where data goes.'],
 ];
-const title = `n8n workflow examples: ${all.length} you can run`;
+const title = `n8n workflow examples: ${all.length} to run or download`;
 const description =
   cases.length === 3
-    ? `${all.length} n8n workflows for a coffee roaster, bookkeeping firm and recruiting agency: wholesale inquiries, order routing, onboarding and error handling. Run each one.`
+    ? `${all.length} n8n workflows to run in your browser or download as JSON: wholesale inquiries, order routing, client onboarding, job applications and error handling.`
     : `n8n workflow examples you can run: ${plural(all.length, 'working workflow', 'working workflows')}, test forms and the build notes behind each.`;
 // Contact links carry the topic and this page, as the case-study buttons do (the form reads both).
 const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automation', from: 'n8n' })}`);
@@ -164,7 +165,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
           </div>
           <p class="gx-hero-sub">
             {cases.length === 3
-              ? `I built ${all.length} workflows for three made-up businesses: a coffee roaster on Shopify, a bookkeeping firm and a recruiting agency. Each has a test form you can fill in. Everything runs here in your browser, on test events or on your own answers.`
+              ? `I built ${all.length} workflows for three made-up businesses: a coffee roaster on Shopify, a bookkeeping firm and a recruiting agency. Each has a test form you can fill in. Run the workflows in your browser, on test events or your own answers, or download the JSON for your n8n.`
               : `I built ${all.length} workflows for ${caseWord.toLowerCase()} made-up ${cases.length === 1 ? 'business' : 'businesses'}, each with a test form. Everything runs here in your browser, on test events or on your own answers.`}{' '}
             Need this for your business, or hiring for n8n? <a href={contactHref}>Get&nbsp;in&nbsp;touch</a>.
           </p>
@@ -335,6 +336,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
   </section>
 </Base>
 
+<KeepPlace />
 <script>
   import { initN8nPage } from '@/lib/n8n/page';
   initN8nPage();

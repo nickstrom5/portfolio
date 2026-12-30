@@ -12,7 +12,7 @@
  * The HTML carries the first case in full except its later workflows; the
  * other parts load from /n8n/parts/<case>.json when opened (src/lib/parts.ts).
  */
-import { partsLoader, pressWhenStarted, restoreScroll, submitWhenStarted } from '@/lib/parts';
+import { clearWhenFixed, partsLoader, pressWhenStarted, restoreScroll, submitWhenStarted } from '@/lib/parts';
 import { loadCase } from './load-case';
 import { formatDay, formatTime, previewJson, useWeekOf } from './engine';
 import type { CaseStudy } from './types';
@@ -328,6 +328,8 @@ export function initN8nPage() {
       const d = document.getElementById(target);
       if (d instanceof HTMLDetailsElement) d.open = true;
     }
+    // Where the reader had got to, if this load is a reload or Back (KeepPlace.astro).
+    const place = change ? undefined : document.documentElement.dataset.place;
     const saved = history.state as Saved | null;
     if (saved?.gxCase) {
       // Back or Forward onto a spot this page saved: show the same case and put the scroll back.
@@ -335,11 +337,16 @@ export function initN8nPage() {
       history.replaceState(saved, ''); // go() may have cleared it
       whenReady(shownCase(), () => {
         const n = latest;
-        restoreScroll(saved.y, change && (() => n === latest));
+        restoreScroll(place ? +place : saved.y, change || place ? () => n === latest : undefined);
       });
       return;
     }
-    go(target, true);
+    if (go(target, !place) && place) {
+      whenReady(shownCase(), () => {
+        const n = latest;
+        restoreScroll(+place, () => n === latest);
+      });
+    }
   };
   window.addEventListener('hashchange', fromHash);
   fromHash();
@@ -406,16 +413,7 @@ function initDemo(demo: HTMLElement, study: CaseStudy, sims: Map<string, Simulat
     }
   });
 
-  // A field's red outline goes as soon as it is fixed, and the message once nothing is left to fix.
-  const clearFixed = (e: Event) => {
-    const input = e.target as HTMLInputElement;
-    const v = input.value?.trim() ?? '';
-    if (input.getAttribute('aria-invalid') !== 'true' || !v || (input.type === 'email' && !/^\S+@\S+\.\S+$/.test(v))) return;
-    input.removeAttribute('aria-invalid');
-    if (!form.querySelector('[aria-invalid="true"]')) error.hidden = true;
-  };
-  form.addEventListener('input', clearFixed);
-  form.addEventListener('change', clearFixed);
+  clearWhenFixed(form, error);
 
   demo.querySelector('[data-lp-again]')?.addEventListener('click', () => {
     form.reset();

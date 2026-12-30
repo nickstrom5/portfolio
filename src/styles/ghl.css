@@ -1303,6 +1303,7 @@
   max-width: 65ch;
   margin: 0.75rem 0 0;
   color: var(--text-muted);
+  text-wrap: pretty; /* it ends on a link that must not stand alone on the last line */
 }
 /* The hero's buttons come straight after the lede; the "I built" paragraph follows them. */
 .gx-cta + .gx-hero-sub {
@@ -1425,7 +1426,7 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
-@media (min-width: 1000px) {
+@media (min-width: 62.5em) {
   .gx-journey {
     grid-template-columns: repeat(var(--cols, 7), minmax(0, 1fr));
     gap: 1rem;
@@ -1933,6 +1934,10 @@
   color: inherit;
   text-decoration: underline;
 }
+/* The page around it can be dark; this form never is, so the site's hover blue does not fit here. */
+.lp-fine a:hover {
+  color: var(--lp-primary-dark);
+}
 @media (max-width: 640px) {
   .lp-hero {
     grid-template-columns: 1fr;
@@ -2149,8 +2154,9 @@
     overflow: visible;
     overflow-anchor: auto;
   }
+  /* On a short window (a phone on its side, a zoomed-in laptop) the log ends inside the window, so the newest line shows. */
   .gx-lab-sim .g-log {
-    max-height: 420px;
+    max-height: clamp(150px, 100svh - 185px, 420px);
   }
 }
 

@@ -4,7 +4,7 @@
  */
 import { formatClock, formatDay, formatDuration, formatTime, isFinished, namesOf, simulate, startTask, type Names, type Trace, type TraceStep } from './engine';
 import type { CaseStudy, FieldValue, Process, Scenario, Task, Workspace } from './types';
-import { keepLogInView, showScreen } from '@/lib/parts';
+import { followRun, keepLogInView, showScreen } from '@/lib/parts';
 
 const STEP_MS = 480;
 type Override = { name?: string; fields?: Record<string, FieldValue> };
@@ -16,7 +16,6 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: 
   return e;
 }
 
-const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export class Simulator {
   private root: HTMLElement;
@@ -36,6 +35,8 @@ export class Simulator {
   private override: Override | undefined;
   private prev: Task | undefined;
   private lastDay = -1;
+  /** The diagram step the run last reached: `follow` scrolls to it. */
+  private at: HTMLElement | null = null;
 
   constructor(root: HTMLElement, study: CaseStudy) {
     this.root = root;
@@ -141,6 +142,7 @@ export class Simulator {
     this.elapsed.textContent = 'Not started';
     this.outcome.hidden = true;
     this.lastDay = -1;
+    this.at = null;
     this.prev = undefined;
     this.renderTask(startTask(this.proc, s, this.override), false);
     this.clearCanvas();
@@ -169,6 +171,7 @@ export class Simulator {
     // "Skip to result" is there for anyone who wants it all at once.
     if (instant) {
       trace.steps.forEach((s) => this.apply(s, trace, false));
+      this.follow();
       this.finish(trace);
       return;
     }
@@ -176,6 +179,7 @@ export class Simulator {
     const tick = () => {
       const s = trace.steps[i];
       this.apply(s, trace, true);
+      this.follow();
       keepLogInView(this.root, i > 0);
       i++;
       if (i < trace.steps.length) this.timer = window.setTimeout(tick, s.kind === 'event' ? STEP_MS * 1.4 : STEP_MS);
@@ -206,7 +210,6 @@ export class Simulator {
     }
     li.append(el('time', undefined, formatTime(step.t)), body);
     this.log.append(li);
-    this.log.scrollTop = this.log.scrollHeight;
 
     this.clock.textContent = formatClock(step.t);
     this.elapsed.textContent = step.t === trace.start ? 'Start' : `+${formatDuration(step.t - trace.start)}`;
@@ -228,11 +231,13 @@ export class Simulator {
       node.classList.add('is-done');
     }
     node.classList.add('is-active');
-    const body = c.querySelector<HTMLElement>('.g-canvas-body');
-    if (body && body.scrollHeight > body.clientHeight + 4) {
-      const top = node.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - body.clientHeight / 4;
-      body.scrollTo({ top: Math.max(0, top), behavior: c.classList.contains('is-running') && !reduce() ? 'smooth' : 'auto' });
-    }
+    this.at = node;
+  }
+
+  /** Brings the end of the log and the step just reached into view. "Skip to result" does it once, after its last step. */
+  private follow() {
+    followRun(this.log, this.canvas, this.at, { from: 1 / 4, smooth: true });
+    this.at = null; // a step that marks nothing leaves the diagram where it is
   }
 
   private finish(trace: Trace) {

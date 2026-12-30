@@ -1,6 +1,6 @@
 /**
- * Deferred parts of the platform pages (/ghl/, /n8n/, /clickup/, /asana/,
- * /airtable/). Only one case shows at a time, so the HTML carries the first
+ * Deferred parts of the platform pages (/ghl/, /zapier/, /n8n/, /clickup/,
+ * /asana/, /airtable/). Only one case shows at a time, so the HTML carries the first
  * case in full except its later workflows; every other diagram, simulator,
  * demo and build-notes block is an empty [data-part] slot (Part.astro), filled
  * from <page>/parts/<case>.json when its case or workflow is opened. Each
@@ -102,12 +102,12 @@ export function submitWhenStarted(isStarted: (demo: HTMLElement) => boolean, ens
 }
 
 /**
- * Puts the page back at a saved scroll position, for Back and Forward. Back can come while the
- * jump it undoes is still scrolling, and the last of that movement lands after the first call
- * here, up to about 100px out; so it is set again over the next two frames, for as long as
- * `isCurrent` says no newer jump has come (a quick Forward). Leave `isCurrent` out on page load:
- * the browser then puts the reader back where they had read on to, and setting it again over the
- * next frames would undo that every time.
+ * Puts the page back at a saved scroll position, for Back, Forward and a reload. Back can come
+ * while the jump it undoes is still scrolling, and on a reload the browser is itself scrolling back
+ * to where the reader was; the last of that movement lands after the first call here, 100px out or
+ * more. So it is set again over the next two frames, for as long as `isCurrent` says no newer jump
+ * has come (a quick Forward). Leave `isCurrent` out when a page loads and all that is known is where
+ * a link was pressed: the reader may have read on since, and the browser puts them back there.
  */
 export function restoreScroll(y: number, isCurrent?: () => boolean) {
   const put = () => window.scrollTo({ top: y, behavior: 'instant' }); // html has scroll-behavior: smooth
@@ -118,6 +118,32 @@ export function restoreScroll(y: number, isCurrent?: () => boolean) {
     put();
     requestAnimationFrame(() => isCurrent() && put());
   });
+}
+
+/** A test form after a send that failed: a field's red outline goes as soon as it is fixed, and the message once nothing is left to fix. */
+export function clearWhenFixed(form: HTMLFormElement, error: HTMLElement) {
+  const fixed = (e: Event) => {
+    const input = e.target as HTMLInputElement | HTMLSelectElement;
+    const v = input.value?.trim() ?? '';
+    if (input.getAttribute('aria-invalid') !== 'true' || !v || (input.type === 'email' && !/^\S+@\S+\.\S+$/.test(v))) return;
+    input.removeAttribute('aria-invalid');
+    if (!form.querySelector('[aria-invalid="true"]')) error.hidden = true;
+  };
+  form.addEventListener('input', fixed);
+  form.addEventListener('change', fixed);
+}
+
+/**
+ * Keeps the newest log line and the step a run just reached in view. The log and the capped diagram
+ * scroll, never the page. `from` is how far down the diagram's box the step lands. Reading sizes makes
+ * the browser lay the page out again, so call this once per picture on screen, not once per log line.
+ */
+export function followRun(log: HTMLElement, diagram: HTMLElement | null, step: HTMLElement | null, { from = 1 / 3, smooth = false } = {}) {
+  log.scrollTop = log.scrollHeight;
+  const body = diagram?.querySelector<HTMLElement>('.g-canvas-body');
+  if (!step || !body || body.scrollHeight <= body.clientHeight + 4) return;
+  const top = step.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - body.clientHeight * from;
+  body.scrollTo({ top: Math.max(0, top), behavior: smooth && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
 }
 
 /** One-column layouts: the log sits below the controls, so a press on Run or Skip brings it up and visibly does something. */

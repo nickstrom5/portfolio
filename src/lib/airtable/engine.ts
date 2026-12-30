@@ -82,6 +82,9 @@ function dateText(s: string, withTime: boolean): string {
   return `${date} ${h % 12 === 0 ? 12 : h % 12}:${String(d.getUTCMinutes()).padStart(2, '0')}${h < 12 ? 'am' : 'pm'}`;
 }
 
+/** 1234567 → "1,234,567". A run formats every cell before and after each action, and toLocaleString with options builds a new formatter on every call. */
+const whole = (v: number) => String(v).replace(/\B(?=(\d{3})+$)/g, ',');
+
 /** A cell as Airtable's grid shows it. Links must already be names. */
 export function formatValue(f: Pick<Field, 'type' | 'format'>, v: Value): string {
   if (v === null || v === undefined || v === '' || (Array.isArray(v) && v.length === 0)) return '';
@@ -90,9 +93,9 @@ export function formatValue(f: Pick<Field, 'type' | 'format'>, v: Value): string
   if (f.type === 'Rating' && typeof v === 'number') return '★'.repeat(v);
   const kind = f.format ?? ({ Currency: 'currency', Percent: 'percent', Date: 'date', 'Created time': 'datetime', 'Last modified time': 'datetime' } as Record<string, Field['format']>)[f.type];
   if (typeof v === 'number') {
-    if (kind === 'currency') return `$${v.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: Number.isInteger(v) ? 0 : 2 })}`;
+    if (kind === 'currency') return `$${Number.isSafeInteger(v) ? whole(v) : v.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 })}`;
     if (kind === 'percent') return `${Math.round(v * 1000) / 10}%`;
-    return v.toLocaleString('en-US', { maximumFractionDigits: 2 });
+    return Number.isSafeInteger(v) ? whole(v) : v.toLocaleString('en-US', { maximumFractionDigits: 2 });
   }
   if (typeof v === 'string' && /^\d{4}-\d\d-\d\d/.test(v)) return dateText(v, kind === 'datetime');
   return String(v);

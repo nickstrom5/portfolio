@@ -18,8 +18,10 @@
  * On each platform page it follows a link into another case and checks that
  * Back returns to the earlier case and scroll, and Forward to the jump; Back
  * pressed while the jump is still scrolling must land in the same place, and a
- * quick Forward must still reach the jump. Test forms are also sent before
- * their case has loaded, and with the case failing to load. No form may lack a method: the browser's default puts what
+ * quick Forward must still reach the jump. A reload half-way down a second
+ * business keeps the reader's place. Every workflow is run to its result, and
+ * no text may run past its card on a phone. Test forms are also sent before
+ * their case has loaded, with the case failing to load, and empty. No form may lack a method: the browser's default puts what
  * the visitor typed in the page's address.
  *
  * Exits 1 with a findings list if anything fails. Playwright is a
@@ -267,10 +269,44 @@ for (const [vpName, width, height] of viewports) {
     await ctx.close();
   }
 }
+// Text that runs past the edge of the card or box it sits in: one long word (a merge field, a URL) does
+// it without widening the page, so the overflow check above cannot see it. Looked for after "Skip to
+// result", since a finished run writes text the page did not have.
+const spills = () => {
+  const boxes = new Map();
+  const boxOf = (el) => {
+    if (!el || el === document.body) return null;
+    if (boxes.has(el)) return boxes.get(el);
+    const s = getComputedStyle(el);
+    const paints = s.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(s.borderRightWidth) > 0;
+    const box = s.overflowX !== 'visible' || (paints && s.display !== 'inline') ? { el, r: el.getBoundingClientRect(), skip: /auto|scroll/.test(s.overflowX) || s.textOverflow === 'ellipsis' } : boxOf(el.parentElement);
+    boxes.set(el, box);
+    return box;
+  };
+  const out = [];
+  const range = document.createRange();
+  const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (texts.nextNode()) {
+    const el = texts.currentNode.parentElement;
+    if (!texts.currentNode.nodeValue.trim() || el.closest('script, style, svg, pre, .sr-only, .skip') || el.closest('thead')?.offsetWidth < 2) continue;
+    range.selectNodeContents(texts.currentNode);
+    const rects = [...range.getClientRects()].filter((r) => r.width > 1);
+    const box = rects.length ? boxOf(el) : null;
+    if (box && !box.skip && rects.some((r) => r.right > box.r.right + 1 || r.left < box.r.left - 1)) out.push(`text runs past its box ${box.el.tagName}.${box.el.className}: "${texts.currentNode.nodeValue.trim().slice(0, 50)}"`);
+  }
+  document.querySelectorAll('[data-log]').forEach((l) => l.scrollWidth > l.clientWidth + 1 && out.push(`the run log is cut off by ${l.scrollWidth - l.clientWidth}px`));
+  return [...new Set(out)];
+};
 // Platform pages leave most of each case out of their HTML and load it when the case or workflow
 // is opened (src/lib/parts.ts). Open every case and workflow, so what loads gets the same checks.
-for (const p of pages.filter((p) => existsSync(join(dist, p, 'parts')))) {
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+// Most of the time in this section and the four below is waiting, so the pages are opened three at a time.
+// Not all six: on a slow machine that made the checks with a time limit report faults that were not there.
+const threeAtATime = async (items, check) => {
+  const queue = [...items];
+  await Promise.all([1, 2, 3].map(async () => { while (queue.length) await check(queue.shift()); }));
+};
+await threeAtATime(pages.filter((p) => existsSync(join(dist, p, 'parts'))), async (p) => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   const errs = [];
   page.on('pageerror', (e) => errs.push('pageerror: ' + e.message));
@@ -278,11 +314,21 @@ for (const p of pages.filter((p) => existsSync(join(dist, p, 'parts')))) {
   await page.goto(base + p, { waitUntil: 'load' });
   for (const caseTab of await page.$$('[data-case-tab]')) {
     await caseTab.click();
-    for (const tab of await page.$$('[data-case-panel]:not([hidden]) [data-tab]')) await tab.click();
+    const id = await caseTab.getAttribute('data-case-tab');
+    const tabs = await page.$$('[data-case-panel]:not([hidden]) [data-tab]');
+    for (const tab of tabs) await tab.click();
     await page.waitForLoadState('networkidle');
-    for (const width of [768, 1280]) { // ends at the desktop width the checks below expect
+    for (const width of [768, 1280]) {
       await page.setViewportSize({ width, height: 900 });
-      for (const f of await page.evaluate(scrollers)) findings.push(`parts ${p} ${await caseTab.getAttribute('data-case-tab')} at ${width}px: ${f}`);
+      for (const f of await page.evaluate(scrollers)) findings.push(`parts ${p} ${id} at ${width}px: ${f}`);
+    }
+    for (const tab of tabs) {
+      await tab.click();
+      await page.locator('[data-instant]:visible').first().click();
+      for (const width of [320, 390, 1280]) { // ends at the desktop width the checks below expect
+        await page.setViewportSize({ width, height: 900 });
+        for (const f of await page.evaluate(spills)) findings.push(`parts ${p} ${id}, ${await tab.getAttribute('data-tab')} at ${width}px: ${f}`);
+      }
     }
   }
   const empty = await page.$$eval('[data-part]', (slots) => slots.map((s) => s.dataset.part));
@@ -291,7 +337,7 @@ for (const p of pages.filter((p) => existsSync(join(dist, p, 'parts')))) {
   for (const e of errs) findings.push(`parts ${p}: ${e}`);
   (await page.evaluate(() => [...document.querySelectorAll('a[href^="/"]')].map((a) => a.getAttribute('href')))).forEach((l) => seenLinks.add(l));
   await ctx.close();
-}
+});
 for (const l of seenLinks) {
   const [path0, hash] = l.split('#');
   const path = path0.split('?')[0];
@@ -380,11 +426,8 @@ await ctx.close();
 // three pages a block of JSON whose lines do not wrap), and body hides horizontal overflow, so
 // anything that makes the page wider than the screen is cut off where nobody can reach it.
 const demoCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
-const demoPage = await demoCtx.newPage();
-const demoError = (e) => findings.push('try-it form error: ' + e.message);
-demoPage.on('pageerror', demoError);
 const demoAnswers = { email: 'jennifer.martinez@example.com', tel: '(312) 555-0142', number: '12', url: 'https://example.com', date: '2030-01-15', time: '10:30', 'datetime-local': '2030-01-15T10:30', month: '2030-01', textarea: 'Looking for a quote on a weekly service starting next month.' };
-const sendDemoForm = async (p) => {
+const sendDemoForm = async (demoPage, p) => {
   const demoForm = demoPage.locator('form:visible').first();
   if (!(await demoForm.count())) { findings.push(`/${p}/ try-it form: no form is shown on a phone`); return false; }
   for (const f of await demoForm.locator('input:visible, textarea:visible, select:visible').all()) {
@@ -393,11 +436,16 @@ const sendDemoForm = async (p) => {
     else if (kind === 'checkbox' || kind === 'radio') await f.check();
     else await f.fill(demoAnswers[kind] ?? 'Jennifer Martinez');
   }
+  if (await demoForm.locator('[role=alert]:visible').count()) findings.push(`/${p}/ try-it form: with every field filled in, it still says "${await demoForm.locator('[role=alert]').innerText()}"`);
   await demoForm.locator('button[type=submit]').first().click();
   return true;
 };
-const captured = demoPage.locator('.gx-demo [data-captured], .gx-demo [data-form-result]').first();
-for (const p of ['ghl', 'zapier', 'n8n', 'clickup', 'asana', 'airtable']) {
+const toolPages = ['ghl', 'zapier', 'n8n', 'clickup', 'asana', 'airtable'];
+await threeAtATime(toolPages, async (p) => {
+  const demoPage = await demoCtx.newPage();
+  const demoError = (e) => findings.push(`/${p}/ try-it form error: ${e.message}`);
+  demoPage.on('pageerror', demoError);
+  const captured = demoPage.locator('.gx-demo [data-captured], .gx-demo [data-form-result]').first();
   // A case's data loads as its form comes near the screen. Hold it back, so Send is pressed before the form
   // has started: the answers must stay out of the address and come through once the data is in. Then let
   // it fail: the form has to say so.
@@ -413,7 +461,7 @@ for (const p of ['ghl', 'zapier', 'n8n', 'clickup', 'asana', 'airtable']) {
       return r.continue().catch(() => {});
     });
     if (held === 'failed') demoPage.off('pageerror', demoError);
-    if (await sendDemoForm(p)) {
+    if (await sendDemoForm(demoPage, p)) {
       if (held === 'slow' && !(await demoPage.locator('.gx-demo form[aria-busy=true]').count())) findings.push(`/${p}/ try-it form: sent before its data had loaded, it does not look busy while it waits`);
       release();
       const shown = held === 'slow' ? captured : demoPage.locator('.gx-demo form:visible [role=alert]').first();
@@ -426,7 +474,10 @@ for (const p of ['ghl', 'zapier', 'n8n', 'clickup', 'asana', 'airtable']) {
     if (held === 'failed') demoPage.on('pageerror', demoError);
   }
   await demoPage.goto(`${base}/${p}/`, { waitUntil: 'networkidle' });
-  if (!(await sendDemoForm(p))) continue;
+  // Sent empty it says what is missing; that message has to go once the fields are filled in.
+  await demoPage.locator('form:visible button[type=submit]').first().click();
+  await demoPage.locator('.gx-demo form:visible [role=alert]').first().waitFor({ state: 'visible', timeout: 5000 }).catch(() => findings.push(`/${p}/ try-it form: sent empty, it says nothing`));
+  if (!(await sendDemoForm(demoPage, p))) return;
   await captured.waitFor({ state: 'visible', timeout: 5000 }).catch(() => findings.push(`/${p}/ try-it form: sending it on a phone did not show what was captured`));
   const wide = await demoPage.evaluate(() => {
     const w = document.documentElement.clientWidth;
@@ -435,7 +486,8 @@ for (const p of ['ghl', 'zapier', 'n8n', 'clickup', 'asana', 'airtable']) {
     return `${document.documentElement.scrollWidth}px wide on a ${w}px screen (${past.slice(0, 3).map((el) => el.tagName + '.' + el.className).join(', ')})`;
   });
   if (wide) findings.push(`/${p}/ try-it form: after sending on a phone the page is ${wide}`);
-}
+  await demoPage.close();
+});
 await demoCtx.close();
 
 // Platform pages: a simulator runs on a phone however the visitor reached it. A reloaded or
@@ -445,12 +497,12 @@ await demoCtx.close();
 // motion as well, where Run used to jump to the result.
 for (const reducedMotion of ['no-preference', 'reduce']) {
   const simCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion });
-  const simPage = await simCtx.newPage();
-  simPage.on('pageerror', (e) => findings.push('simulator error: ' + e.message));
-  for (const p of ['ghl', 'zapier', 'n8n', 'clickup', 'asana', 'airtable']) {
+  await threeAtATime(toolPages, async (p) => {
+    const simPage = await simCtx.newPage();
+    simPage.on('pageerror', (e) => findings.push(`/${p}/ simulator error: ${e.message}`));
     await simPage.goto(`${base}/${p}/`, { waitUntil: 'networkidle' });
     const run = simPage.locator('[data-sim] button[data-run]:visible').first();
-    if (!(await run.count())) { findings.push(`/${p}/ simulator: no Run button is shown on a phone`); continue; }
+    if (!(await run.count())) { findings.push(`/${p}/ simulator: no Run button is shown on a phone`); return; }
     await run.evaluate((b) => b.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await run.click();
     const counts = [];
@@ -462,7 +514,11 @@ for (const reducedMotion of ['no-preference', 'reduce']) {
     const how = reducedMotion === 'reduce' ? ' with reduced motion' : '';
     if (counts.length === 1) findings.push(`/${p}/ simulator: on a phone opened at the simulator, Run does nothing${how}`);
     else if (counts.length < 4) findings.push(`/${p}/ simulator: on a phone${how} the run does not step through (log lines seen: ${counts.join(', ')})`);
-  }
+    // On a phone the log sits below the buttons: Run has to bring it up, or the press seems to do nothing.
+    const top = await run.evaluate((b) => Math.round(b.closest('[data-sim]').querySelector('.g-screen').getBoundingClientRect().top));
+    if (top > 844 * 0.55) findings.push(`/${p}/ simulator: after Run on a phone the result starts ${top}px down an 844px screen${how}`);
+    await simPage.close();
+  });
   await simCtx.close();
 }
 
@@ -470,9 +526,7 @@ for (const reducedMotion of ['no-preference', 'reduce']) {
 // case at the same scroll, and Forward returns to the jump. html scrolls smoothly, so every
 // position is read once scrolling has stopped.
 const desk = await browser.newContext({ viewport: { width: 1280, height: 900 } });
-const deskPage = await desk.newPage();
-deskPage.on('pageerror', (e) => findings.push('back/forward error: ' + e.message));
-const settled = async () => {
+const settled = async (deskPage) => {
   let last = -1;
   for (let i = 0; i < 40; i++) {
     const y = Math.round(await deskPage.evaluate(() => scrollY));
@@ -482,10 +536,12 @@ const settled = async () => {
   }
   return last;
 };
-const shownCase = () => deskPage.evaluate(() => [...document.querySelectorAll('[data-case-panel]')].find((p) => !p.hidden)?.dataset.casePanel);
-for (const p of ['ghl', 'zapier', 'n8n', 'clickup', 'asana', 'airtable']) {
+const shownCase = (deskPage) => deskPage.evaluate(() => [...document.querySelectorAll('[data-case-panel]')].find((p) => !p.hidden)?.dataset.casePanel);
+await threeAtATime(toolPages, async (p) => {
+  const deskPage = await desk.newPage();
+  deskPage.on('pageerror', (e) => findings.push(`/${p}/ back/forward error: ${e.message}`));
   await deskPage.goto(`${base}/${p}/`, { waitUntil: 'networkidle' });
-  const start = await shownCase();
+  const start = await shownCase(deskPage);
   // The first visible link in the shown case that opens a different case.
   const link = await deskPage.evaluateHandle((start) => {
     const others = [...document.querySelectorAll('[data-case-panel]')].map((x) => x.dataset.casePanel).filter((c) => c !== start);
@@ -494,43 +550,75 @@ for (const p of ['ghl', 'zapier', 'n8n', 'clickup', 'asana', 'airtable']) {
       return others.some((c) => h === c || h.startsWith(`${c}-`)) && a.getBoundingClientRect().height > 0 && !a.closest('[hidden]');
     });
   }, start);
-  if (!(await link.evaluate((a) => !!a))) { findings.push(`/${p}/ back/forward: no link from ${start} into another case`); continue; }
+  if (!(await link.evaluate((a) => !!a))) { findings.push(`/${p}/ back/forward: no link from ${start} into another case`); return; }
   await link.evaluate((a) => window.scrollTo({ top: a.getBoundingClientRect().top + scrollY - 400, behavior: 'instant' }));
-  const before = await settled();
+  const before = await settled(deskPage);
   await link.click();
-  await settled();
-  const jumped = await shownCase();
+  await settled(deskPage);
+  const jumped = await shownCase(deskPage);
   await deskPage.goBack();
   await deskPage.waitForTimeout(300);
-  const after = await settled();
-  const back = await shownCase();
+  const after = await settled(deskPage);
+  const back = await shownCase(deskPage);
   await deskPage.goForward();
   await deskPage.waitForTimeout(300);
-  await settled();
-  const forward = await shownCase();
+  await settled(deskPage);
+  const forward = await shownCase(deskPage);
   if (jumped === start) findings.push(`/${p}/ back/forward: the link from ${start} did not open another case`);
   else if (back !== start || Math.abs(after - before) > 8) findings.push(`/${p}/ back/forward: Back showed ${back} at ${after}px, expected ${start} at ${before}px`);
   else if (forward !== jumped) findings.push(`/${p}/ back/forward: Forward showed ${forward}, expected ${jumped}`);
   // A quick change of mind: Back while the jump is still scrolling.
   await deskPage.goBack();
   await deskPage.waitForTimeout(300);
-  const from = await settled();
+  const from = await settled(deskPage);
   await link.click();
   await deskPage.waitForFunction((y) => Math.abs(scrollY - y) > 1, from, { timeout: 5000, polling: 'raf' }).catch(() => {});
   await deskPage.waitForTimeout(150);
   await deskPage.goBack();
   await deskPage.waitForTimeout(300);
-  const quick = await settled();
+  const quick = await settled(deskPage);
   if (Math.abs(quick - from) > 8) findings.push(`/${p}/ back/forward: Back pressed while the jump was still scrolling landed at ${quick}px, expected ${from}px`);
   // Back and Forward in quick succession end at the jump, not at the place Back was restoring.
   await deskPage.goForward();
   await deskPage.waitForTimeout(300);
-  const landing = await settled();
+  const landing = await settled(deskPage);
   await deskPage.evaluate(() => { history.back(); window.addEventListener('popstate', () => setTimeout(() => history.forward(), 10), { once: true }); });
   await deskPage.waitForTimeout(600);
-  const again = await settled();
+  const again = await settled(deskPage);
   if (Math.abs(again - landing) > 8) findings.push(`/${p}/ back/forward: Forward pressed right after Back ended at ${again}px, expected the jump at ${landing}px`);
-}
+  await deskPage.close();
+});
+// Reading on in a second business, story or platform and then reloading keeps the reader's place. The
+// address names that view, and opening it as a link does would throw them back up to its heading. The same
+// after following a link inside that business and pressing Back, when the page remembers the link's spot too.
+await threeAtATime([...toolPages, 'apps', 'case-studies'], async (p) => {
+  const page = await desk.newPage();
+  page.on('pageerror', (e) => findings.push(`/${p}/ reload error: ${e.message}`));
+  const readOnAndReload = async (when) => {
+    await page.evaluate(() => window.scrollTo({ top: (document.documentElement.scrollHeight - innerHeight) * 0.9, behavior: 'instant' }));
+    const from = await settled(page);
+    const { hash } = new URL(page.url());
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.waitForTimeout(300);
+    const to = await settled(page);
+    if (!hash) findings.push(`/${p}/ reload: ${when}, the address does not name the view`);
+    else if (Math.abs(to - from) > 100) findings.push(`/${p}/ reload: ${when}, at ${hash}, ${from}px down, a reload moved the reader to ${to}px`);
+  };
+  await page.goto(`${base}/${p}/`, { waitUntil: 'networkidle' });
+  await page.locator('[data-case-tab], button.tile[aria-controls], .tile[data-platform]').nth(1).click();
+  await page.waitForLoadState('networkidle');
+  await settled(page);
+  await readOnAndReload('in the second view');
+  if (toolPages.includes(p)) {
+    await page.locator('[data-case-panel]:not([hidden]) a[data-open-auto]:visible').first().click();
+    await settled(page);
+    await page.goBack();
+    await page.waitForTimeout(300);
+    await settled(page);
+    await readOnAndReload('after a link and Back');
+  }
+  await page.close();
+});
 await desk.close();
 // Demo event dates on days around the holidays: every date ahead of today and within the five weeks the
 // pages promise, in order, and never on a day the venue is shut (see `closed` in public/demos/site.js); the

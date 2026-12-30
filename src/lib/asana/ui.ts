@@ -5,7 +5,7 @@
  */
 import { DAY, approvalLabel, formatClock, formatDay, formatDue, formatDuration, formatTime, simulate, startTask, type People, type Trace, type TraceStep } from './engine';
 import type { Automation, CaseStudy, Task } from './types';
-import { keepLogInView, showScreen } from '@/lib/parts';
+import { followRun, keepLogInView, showScreen } from '@/lib/parts';
 
 const STEP_MS = 480;
 
@@ -114,6 +114,8 @@ export class Simulator {
   private timer: number | undefined;
   private prev: Task | undefined;
   private lastDay = -1;
+  /** The diagram step the run last reached: `follow` scrolls to it. */
+  private at: HTMLElement | null = null;
 
   constructor(root: HTMLElement, study: CaseStudy) {
     this.root = root;
@@ -184,6 +186,7 @@ export class Simulator {
     this.elapsed.textContent = 'Not started';
     this.outcome.hidden = true;
     this.lastDay = -1;
+    this.at = null;
     this.prev = undefined;
     renderTask(this.record, startTask(s, this.auto.automation.project), this.people);
     if (this.recDot) this.recDot.hidden = true;
@@ -210,11 +213,13 @@ export class Simulator {
     // "Skip to result" is there for anyone who wants it all at once.
     if (instant) {
       trace.steps.forEach((s) => this.apply(s, trace, false));
+      this.follow();
       return this.finish(trace);
     }
     let i = 0;
     const tick = () => {
       this.apply(trace.steps[i], trace, true);
+      this.follow();
       keepLogInView(this.root, i > 0);
       i++;
       if (i < trace.steps.length) this.timer = window.setTimeout(tick, STEP_MS);
@@ -230,7 +235,6 @@ export class Simulator {
       this.lastDay = day;
     }
     this.log.append(logLine(step, this.auto.id));
-    this.log.scrollTop = this.log.scrollHeight;
     this.clock.textContent = formatClock(step.t);
     this.elapsed.textContent = step.t === trace.start ? 'Start' : `+${formatDuration(step.t - trace.start)}`;
     const changed = animate && this.prev && JSON.stringify(this.prev) !== JSON.stringify(step.task);
@@ -248,7 +252,7 @@ export class Simulator {
     if (step.node) {
       const node = c.querySelector<HTMLElement>(`[data-node="${CSS.escape(step.node)}"]`);
       node?.classList.add('is-done', 'is-active');
-      if (step.node !== 'trigger') this.scrollCanvas(node);
+      if (step.node !== 'trigger' && node) this.at = node;
     }
     if (step.branch) {
       c.querySelector('[data-node="check"]')?.classList.add('is-done');
@@ -266,11 +270,10 @@ export class Simulator {
     }
   }
 
-  private scrollCanvas(node: HTMLElement | null) {
-    const body = this.canvas?.querySelector<HTMLElement>('.g-canvas-body');
-    if (!node || !body || body.scrollHeight <= body.clientHeight + 4) return;
-    const top = node.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - body.clientHeight / 3;
-    body.scrollTo({ top: Math.max(0, top) });
+  /** Brings the end of the log and the step just reached into view. "Skip to result" does it once, after its last step. */
+  private follow() {
+    followRun(this.log, this.canvas, this.at);
+    this.at = null; // a step that marks nothing leaves the diagram where it is
   }
 
   private finish(trace: Trace) {

@@ -12,7 +12,7 @@
  * The HTML carries the first case in full except its later workflows; the
  * other parts load from /clickup/parts/<case>.json when opened (src/lib/parts.ts).
  */
-import { partsLoader, pressWhenStarted, restoreScroll, submitWhenStarted } from '@/lib/parts';
+import { clearWhenFixed, partsLoader, pressWhenStarted, restoreScroll, submitWhenStarted } from '@/lib/parts';
 import { loadCase } from './load-case';
 import { formatDay, formatTime, useWeekOf } from './engine';
 import type { CaseStudy, FieldValue } from './types';
@@ -303,6 +303,8 @@ export function initClickUpPage() {
       const d = document.getElementById(target);
       if (d instanceof HTMLDetailsElement) d.open = true;
     }
+    // Where the reader had got to, if this load is a reload or Back (KeepPlace.astro).
+    const place = change ? undefined : document.documentElement.dataset.place;
     const saved = history.state as Saved | null;
     if (saved?.gxCase) {
       // Back or Forward onto a spot this page saved: show the same case and put the scroll back.
@@ -310,11 +312,16 @@ export function initClickUpPage() {
       history.replaceState(saved, ''); // go() may have cleared it
       whenReady(shownCase(), () => {
         const n = latest;
-        restoreScroll(saved.y, change && (() => n === latest));
+        restoreScroll(place ? +place : saved.y, change || place ? () => n === latest : undefined);
       });
       return;
     }
-    go(target, true);
+    if (go(target, !place) && place) {
+      whenReady(shownCase(), () => {
+        const n = latest;
+        restoreScroll(+place, () => n === latest);
+      });
+    }
   };
   window.addEventListener('hashchange', fromHash);
   fromHash();
@@ -400,15 +407,7 @@ function initFormDemo(demo: HTMLElement, study: CaseStudy, sims: Map<string, Sim
     }
   });
 
-  const clearFixed = (e: Event) => {
-    const input = e.target as HTMLInputElement | HTMLSelectElement;
-    const v = input.value?.trim() ?? '';
-    if (input.getAttribute('aria-invalid') !== 'true' || !v || (input.type === 'email' && !/^\S+@\S+\.\S+$/.test(v))) return;
-    input.removeAttribute('aria-invalid');
-    if (!formEl.querySelector('[aria-invalid="true"]')) error.hidden = true;
-  };
-  formEl.addEventListener('input', clearFixed);
-  formEl.addEventListener('change', clearFixed);
+  clearWhenFixed(formEl, error);
 
   demo.querySelector('[data-cu-again]')?.addEventListener('click', () => {
     formEl.reset();

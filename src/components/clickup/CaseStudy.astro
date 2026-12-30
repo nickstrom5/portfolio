@@ -98,13 +98,13 @@ const inList = (name: string) => processes.filter((p) => p.location.list === nam
                         <span class="cu-folder-name">{f.name}</span>
                         <ul>
                           {f.lists.map((l) => (
-                            <li class="cu-list">{l}{inList(l).filter((p) => p.location.folder === f.name).map((p) => <a class="cu-tree-proc" href={`#${w.id}-${p.id}`} data-open-auto={`${w.id}-${p.id}`}>{p.number}</a>)}</li>
+                            <li class="cu-list">{l}{inList(l).filter((p) => p.location.folder === f.name).map((p) => <a class="cu-tree-proc" href={`#${w.id}-${p.id}`} data-open-auto={`${w.id}-${p.id}`} aria-label={`${p.number} · ${p.name}`}>{p.number}</a>)}</li>
                           ))}
                         </ul>
                       </li>
                     ))}
                     {s.lists.map((l) => (
-                      <li class="cu-list">{l}{inList(l).filter((p) => !p.location.folder && p.location.space === s.space).map((p) => <a class="cu-tree-proc" href={`#${w.id}-${p.id}`} data-open-auto={`${w.id}-${p.id}`}>{p.number}</a>)}</li>
+                      <li class="cu-list">{l}{inList(l).filter((p) => !p.location.folder && p.location.space === s.space).map((p) => <a class="cu-tree-proc" href={`#${w.id}-${p.id}`} data-open-auto={`${w.id}-${p.id}`} aria-label={`${p.number} · ${p.name}`}>{p.number}</a>)}</li>
                     ))}
                   </ul>
                 </li>

@@ -108,6 +108,7 @@
   background: var(--bg-muted);
 }
 .z-effect-what {
+  overflow-wrap: anywhere; /* an email address is one long word, wider than the log on 320px phones */
   display: block;
   font-weight: 600;
   margin-bottom: 0.2rem;

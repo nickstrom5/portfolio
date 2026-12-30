@@ -7,6 +7,7 @@
  */
 import '@/styles/ghl.css';
 import Base from '@/layouts/Base.astro';
+import KeepPlace from '@/components/KeepPlace.astro';
 import MoreCaseStudies from '@/components/MoreCaseStudies.astro';
 import CaseStudyView from '@/components/ghl/CaseStudy.astro';
 import { cases as allCases } from '@/data/ghl';
@@ -172,10 +173,10 @@ const decoder: [string, string][] = [
   ['Custom Code, webhook', 'Custom Code runs a short script inside a workflow, here to score leads. A webhook is an automatic message from one app to another, like “trial started.”'],
 ];
 // The search result leads with what a searcher is after (workflow examples to try) and the count.
-const title = `GoHighLevel workflow examples: ${all.length} you can test`;
+const title = `GoHighLevel (GHL) workflow examples: ${all.length} to test`;
 const description =
   cases.length === 3
-    ? `${all.length} GoHighLevel workflows for a roofer, a software company and an online coach: speed to lead, missed-call text-back, follow-up and reviews. Test each one.`
+    ? `${all.length} GoHighLevel automations for a roofer, a software company and an online coach: speed to lead, missed-call text-back, follow-up and reviews. Test each one.`
     : `GoHighLevel workflow examples you can test: ${plural(all.length, 'working workflow', 'working workflows')}, working landing pages and the build notes behind each.`;
 // Contact links carry the topic and this page, as the case-study buttons do (the form reads both).
 const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automation', from: 'ghl' })}`);
@@ -188,14 +189,14 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
         <div>
           <span class="eyebrow">GoHighLevel · Workflows and landing pages</span>
           <h1>{all.length}&nbsp;GoHighLevel {all.length === 1 ? 'workflow' : 'workflows'} for {caseWord.toLowerCase()} {cases.length === 1 ? 'business' : 'businesses'}. Try every one yourself.</h1>
-          <p class="lede">GoHighLevel is an all-in-one sales and marketing platform: contacts, landing pages, texts, emails, calendars and a sales board in one place. A workflow is a set of automatic steps inside it. When someone fills in a form or calls, a workflow can email and text them, hand the lead to a salesperson, remind that person to call, and stop the moment the customer replies.</p>
+          <p class="lede">GoHighLevel (GHL or HighLevel) is an all-in-one sales and marketing platform: contacts, landing pages, texts, emails, calendars and a sales board. A workflow is a set of automatic steps inside it. When someone fills in a form or calls, a workflow can email and text them, hand the lead to a salesperson, remind that person to call, and stop the moment the customer replies.</p>
           <div class="gx-cta">
             <a class="btn btn-primary" href={`#${cases[0].business.id}-demo`} data-open-auto={`${cases[0].business.id}-demo`}>Try it: fill in a form</a>
             <a class="btn btn-secondary" href="#cases">See the {caseWord.toLowerCase()} {cases.length === 1 ? 'business' : 'businesses'}</a>
           </div>
           <p class="gx-hero-sub">
             {cases.length === 3
-              ? `I built ${all.length} workflows for three made-up businesses: a roofer, a software company and an online coach. Each one also has a working landing page. Everything runs here in your browser, on sample customers or with your own name.`
+              ? `I built ${all.length} workflows for three made-up businesses: a roofer, a software company and an online coach. Everything runs here in your browser. My client work includes a 2025 contract for GoHighLevel, Zapier and Slack automations.`
               : `I built ${all.length} workflows for ${caseWord.toLowerCase()} made-up ${cases.length === 1 ? 'business' : 'businesses'}, each with a working landing page. Everything runs here in your browser, on sample customers or with your own name.`}{' '}
             Need this for your business, or hiring for GoHighLevel? <a href={contactHref}>Get&nbsp;in&nbsp;touch</a>.
           </p>
@@ -366,6 +367,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
   </section>
 </Base>
 
+<KeepPlace />
 <script>
   import { initGhlPage } from '@/lib/ghl/page';
   initGhlPage();

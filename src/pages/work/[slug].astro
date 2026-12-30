@@ -9,6 +9,7 @@ import Testimonial from '@/components/Testimonial.astro';
 import Shot from '@/components/showcase/Shot.astro';
 import { getImage } from 'astro:assets';
 import testimonials from '@/data/testimonials.json';
+import { operationsLead } from '@/data/experience';
 import { site } from '@/data/site';
 import { url } from '@/lib/url';
 import { shareCard } from '@/lib/share-card';
@@ -72,13 +73,15 @@ const build = ['development', 'mobile', 'web', 'backend'].includes(d.category);
 const cta =
   d.source === 'personal' || build
     ? 'Build something similar'
-    : ({ admin: 'Get support like this', automation: 'Automate something similar' } as Record<string, string>)[d.category] ?? 'Talk about a project like this';
+    : ({ admin: 'Get support like this', automation: 'Automate something similar' } as Record<string, string>)[d.category] ?? 'Talk about a role or project';
 const topic = build
   ? 'Website or app build'
   : /project manager/i.test(d.title)
     ? 'Project management'
   : ({ admin: 'Executive & admin support', operations: 'Operations & systems setup', automation: 'CRM & automation', video: 'Events, webinars & video', consulting: 'Project management' } as Record<string, string>)[d.category];
-const ctaHref = url(`/contact?${new URLSearchParams({ ...(topic ? { about: topic } : {}), from: project.id })}`);
+// The home page's Key roles are read by people hiring, so their button leaves the topic open.
+const keyRole = d.featured || project.id === operationsLead.slug;
+const ctaHref = url(`/contact?${new URLSearchParams({ ...(topic && !keyRole ? { about: topic } : {}), from: project.id })}`);
 // "Remote" alone says nothing a case study doesn't already.
 const platforms = d.platforms.filter((p) => p !== 'Remote').length > 0 ? d.platforms : [];
 const links = [

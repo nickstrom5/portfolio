@@ -385,13 +385,12 @@
   display: inline-block;
   padding: 0.2rem 0.55rem;
   border-radius: 6px;
-  background: var(--st);
+  background: color-mix(in srgb, var(--st) 80%, #000); /* white text needs 4.5:1; three of the status colors alone give only 3.2 to 3.5 */
   color: #fff;
   font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  text-shadow: 0 0 2px rgb(0 0 0 / 0.45);
 }
 .cu-rec-head > div {
   min-width: 0;

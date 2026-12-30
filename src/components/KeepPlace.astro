@@ -1,0 +1,37 @@
+---
+/**
+ * Keeps the reader's place on a page whose address opens one of several views (a tool page's
+ * businesses, an app's story, a platform). Opening such an address scrolls to that view, which is
+ * right for a link but not for a reload, for Back, or for a tab the phone had put away: those should
+ * land where the reader had got to. On such a return this sets data-place, the scroll to go back to,
+ * on <html>; the page's own script reads it. Put it before that script.
+ *
+ * A component, not a module in src/lib: this way it ships inside the page. As a shared module it
+ * would pull the small scripts of Apps and Automation examples out into files of their own.
+ */
+---
+
+<script>
+  const key = `place:${location.pathname}`;
+
+  // Noted whenever the page is left or put in the background: phones can drop a hidden tab without a pagehide.
+  const note = () => {
+    try {
+      sessionStorage.setItem(key, JSON.stringify([location.hash, Math.round(window.scrollY)]));
+    } catch {
+      // No storage: the page opens at the view's heading, as a link does.
+    }
+  };
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && note());
+  window.addEventListener('pagehide', note);
+
+  const [nav] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+  if (location.hash && (nav?.type === 'reload' || nav?.type === 'back_forward')) {
+    try {
+      const [hash, y] = JSON.parse(sessionStorage.getItem(key) ?? '[]') as [string?, number?];
+      if (hash === location.hash) document.documentElement.dataset.place = String(y);
+    } catch {
+      // Nothing to go back to.
+    }
+  }
+</script>

@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import KeepPlace from '@/components/KeepPlace.astro';
 import Phone from '@/components/showcase/Phone.astro';
 import Laptop from '@/components/showcase/Laptop.astro';
 import Duo from '@/components/showcase/Duo.astro';
@@ -58,7 +59,7 @@ const appNodes = projects
   });
 ---
 
-<Base title="AI-built apps and websites" description="What Nick Soderstrom built by directing AI: Eats Ranked, Good Walk, Cartworth, Clam, SignalRig and this site." jsonLd={appNodes}>
+<Base title="Apps and websites built with AI (Claude Code)" description="Apps and sites Nick Soderstrom built by directing Claude Code: Eats Ranked, Good Walk, Cartworth, SignalRig and this site. Clam was built with Claude and Grok." jsonLd={appNodes}>
   <section class="intro">
     <div class="container">
       <span class="eyebrow">AI Projects</span>
@@ -309,6 +310,7 @@ const appNodes = projects
   <CtaBand title="Want something like this?" text="The same process works for a client site, an internal tool or a product. Start with one sentence." />
 </Base>
 
+<KeepPlace />
 <script>
   // Only story tiles switch stories; coming-soon tiles are static or link out.
   const tiles = document.querySelectorAll<HTMLButtonElement>('button.tile[aria-controls]');
@@ -384,7 +386,18 @@ const appNodes = projects
   window.addEventListener('hashchange', () => fromHash(true));
   // A link like /apps/#goodwalk (the home page cards) opens that story and jumps to it;
   // the story is hidden until now, so the browser's own jump can't reach it.
-  fromHash(true, true);
+  // After a reload or Back it is the reader's own place instead (KeepPlace.astro).
+  const { place } = document.documentElement.dataset;
+  fromHash(!place, true);
+  if (place) {
+    // Again in the next two frames: the browser is putting the reader back too, smoothly, and may still be moving.
+    const put = () => window.scrollTo({ top: +place, behavior: 'instant' });
+    put();
+    requestAnimationFrame(() => {
+      put();
+      requestAnimationFrame(put);
+    });
+  }
 
   // The summary hides itself once the list opens; move focus to the list so keyboard
   // and screen-reader users keep their place.

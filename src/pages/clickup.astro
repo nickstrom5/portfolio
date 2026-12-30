@@ -9,6 +9,7 @@
 import '@/styles/ghl.css';
 import '@/styles/clickup.css';
 import Base from '@/layouts/Base.astro';
+import KeepPlace from '@/components/KeepPlace.astro';
 import MoreCaseStudies from '@/components/MoreCaseStudies.astro';
 import CaseStudyView from '@/components/clickup/CaseStudy.astro';
 import { cases as allCases } from '@/data/clickup';
@@ -350,6 +351,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'Project manage
   </section>
 </Base>
 
+<KeepPlace />
 <script>
   import { initClickUpPage } from '@/lib/clickup/page';
   initClickUpPage();
