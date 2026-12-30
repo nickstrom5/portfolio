@@ -251,10 +251,19 @@ const linkedinLive = !site.links.linkedin.includes('REPLACE');
   select {
     appearance: none;
     padding-right: 2.25rem;
+    text-overflow: ellipsis;
     background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23868b93' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 0.8rem center / 12px 8px;
   }
   textarea {
     resize: vertical;
+  }
+  /* An iPhone zooms the page in when a field with text under 16px is tapped, and leaves it zoomed. */
+  @media (pointer: coarse) {
+    input,
+    select,
+    textarea {
+      font-size: max(16px, 1rem);
+    }
   }
   /* Browser default placeholders fall under 4.5:1; the hint carries information. */
   textarea::placeholder {
