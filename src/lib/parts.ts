@@ -120,6 +120,14 @@ export function restoreScroll(y: number, isCurrent?: () => boolean) {
   });
 }
 
+/** One-column layouts: the log sits below the controls, so a press on Run or Skip brings it up and visibly does something. */
+export function showScreen(root: HTMLElement) {
+  if (!window.matchMedia('(max-width: 960px)').matches) return;
+  const screen = root.querySelector<HTMLElement>('.g-screen');
+  if (!screen || screen.getBoundingClientRect().top <= window.innerHeight * 0.55) return;
+  screen.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+
 /** Where keepLogInView last left each simulator's column, to tell its own scrolling from the visitor's. */
 const leftAt = new WeakMap<HTMLElement, number>();
 
