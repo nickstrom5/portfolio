@@ -30,7 +30,7 @@ export const roofingLanding: LandingPage = {
     fine: 'Consent is optional and not a condition of purchase. Privacy Policy · Terms of Service',
   },
   thanks: {
-    title: 'Thanks, {first}. Your request is in.',
+    title: 'Thanks, {first}. Your\u00a0request\u00a0is\u00a0in.',
     body: 'On the live page you would pick an inspection time here. To see what booking does, choose “Book from the link” under Play the customer, then press Watch the workflow run.',
   },
   feeds: 'speed-to-lead',

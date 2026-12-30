@@ -133,7 +133,7 @@ export const paidSeat: Zap = {
       ],
       run: (c) => ({
         write: [{ collection: 'Attendees', row: { Workshop: topic(c), Name: buyer(c), Email: email(c) } }],
-        effects: [{ app: 'Google Sheets', what: 'Row added to Attendees', name: buyer(c), fields: { Workshop: topic(c), Email: email(c), 'Stripe session': str(T(c).ID) } }],
+        effects: [{ app: 'Google Sheets', what: 'Row added to Attendees', name: buyer(c), fields: { Workshop: topic(c), Email: email(c), 'Stripe session': str(T(c).ID), 'Zoom registrant': str(c.out('register')['Registrant ID']) } }],
       }),
     },
     {

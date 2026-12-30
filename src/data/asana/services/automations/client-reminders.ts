@@ -51,7 +51,7 @@ export const clientReminders: Automation = {
     {
       id: 'early',
       label: 'Done early',
-      summary: 'The client connects the bank feeds the same afternoon; nobody is chased.',
+      summary: 'The client connects the bank feeds during the kickoff call; nobody is chased.',
       start: 1 * D + 540,
       task: { name: 'Client: connect bank and card feeds', section: 'Client to-dos', assignee: 'owen', due: 4 },
       events: [{ at: 1 * D + 930, by: 'owen', type: 'complete', note: 'Feeds connected during the kickoff call.' }],

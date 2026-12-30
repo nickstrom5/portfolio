@@ -28,7 +28,7 @@ export const business: Business = {
       wholesale_channel: '#wholesale',
       packing_channel: '#packing',
       ops_channel: '#ops',
-      price_list_file: 'Copperleaf Wholesale Price List 2026.pdf',
+      price_list_file: 'Copperleaf Wholesale Price List.pdf',
       booking_link: 'copperleaf.example/wholesale-call',
     },
   },

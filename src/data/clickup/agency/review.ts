@@ -47,7 +47,7 @@ export const review: Process = {
       trigger: { type: 'status_changes', to: ['Internal review'] },
       actions: [
         { type: 'change_assignees', mode: 'reassign', to: [{ field: 'Reviewer' }] },
-        { type: 'add_comment', body: '@{{field.Reviewer}} {{task.name}} is ready for internal review. Share it with the client and move it to Client review, or to Changes requested with notes.' },
+        { type: 'add_comment', body: '@{{field.Reviewer}} {{task.name}} is ready for internal review. If it can go to the client, make sure it is shared with them, then move it to Client review. If not, move it to Changes requested with notes.' },
       ],
     },
     {
@@ -149,7 +149,6 @@ export const review: Process = {
       start: 840,
       task: { name: 'About page design', status: 'Internal review', assignees: ['priya'], fields: { Designer: 'lena', Reviewer: 'priya', 'Client approver': 'dana', 'Revision round': 'Round 2' } },
       events: [
-        { at: 29, type: 'note', text: 'Priya shares the task with Dana, the client guest, with Edit permission' },
         { at: 30, type: 'status', to: 'Client review', by: 'priya' },
         { at: 3 * D - 840 + 660, type: 'comment', body: 'Sorry, busy week! Can we try a different layout altogether, and add a section on our new location?', by: 'dana' },
         { at: 3 * D - 840 + 665, type: 'status', to: 'Changes requested', by: 'dana' },

@@ -81,7 +81,7 @@ export const documentChase: Automation = {
   problem:
     'Chasing documents was the slowest part of onboarding. Bookkeepers kept their own reminders, some clients were chased three times in a week and others not at all, and “I sent them already” meant opening the folder and comparing it to a list by hand.',
   solution:
-    '01 starts this workflow as a sub-workflow with the client’s details. A Code node picks the document list for the service, and Gmail sends it with the folder link and a link to the Wait node’s resume URL. The Wait node pauses the execution for up to three days, saved in the database, until that link is pressed. No click means one reminder and a second wait of four days. Both paths meet at a Merge, and an If asks the only question left: did they ever press it? If they did, the client lands on a thank-you page, Drive lists the folder, and a Code node compares the files to the list: anything missing gets a friendly “almost there”, and a complete folder moves the ClickUp task to Ready and tells the bookkeeper. If they never did, the bookkeeper is asked to call.',
+    '01 starts this workflow as a sub-workflow with the client’s details. A Code node picks the document list for the service, and Gmail sends it with the folder link and a link to the Wait node’s resume URL. The Wait node pauses the execution for up to three days, saved in the database, until that link is pressed. No click means one reminder and a second wait of four days. Both paths meet at a Merge, and an If asks the only question left: did they ever press it? If they did, the client lands on a thank-you page, Drive lists the folder, and a Code node compares the files to the list: anything missing gets one short email that names it, and a complete folder moves the ClickUp task to Ready and tells the bookkeeper. If they never did, the bookkeeper is asked to call.',
   workflow: {
     name: '02 · Onboarding · Document chase',
     folder: 'Ledgerline / Onboarding',
@@ -505,7 +505,7 @@ export const documentChase: Automation = {
     'Manual test from 01 with pinned data: 02 shows its own execution, and the email’s link holds a resume URL',
     'Press the link: the browser lands on the thank-you page and the execution continues within a second',
     'Let the 3-day limit run out (shortened to 2 minutes in a copy): the reminder goes, the second Wait starts',
-    'Folder empty, partial and complete: “almost there” with all, some or none of the list, and Ready only when complete',
+    'Folder empty: the email lists every document. Partly full: only what is missing. Complete: no email, and the task moves to Ready',
     'Restart the n8n container during a wait: the execution is still Waiting and resumes on time',
     'Call 02 from any workflow other than 01: refused by the caller policy',
   ],

@@ -1674,6 +1674,7 @@
 .gx-captured dt {
   font-size: 0.75rem;
   color: var(--text-muted);
+  text-wrap: balance;
 }
 .gx-captured dd {
   margin: 0;

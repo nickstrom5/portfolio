@@ -52,9 +52,9 @@ export const screenBooked: Automation = {
   kicker: 'Scheduling',
   tagline: 'When a candidate books or cancels a screening call in Calendly, Airtable’s stage follows, the recruiter gets a one-page brief in Google Docs before the call, and a cancellation gets a friendly rebooking link instead of silence.',
   problem:
-    'Calendly put calls on recruiters’ calendars, but Airtable never knew. Stages went stale, recruiters opened three tabs to prepare for each call, and a candidate who canceled was often never contacted again.',
+    'Calendly put calls on recruiters’ calendars, but Airtable never knew. Stages went stale, recruiters opened three tabs to prepare for each call, and a candidate who cancelled was often never contacted again.',
   solution:
-    'The Calendly Trigger fires on two events, booked and canceled. A Filter keeps screening calls only, since recruiters book client meetings through Calendly too. Airtable finds the candidate by email, with Always Output Data on so a stranger still produces an item, and an If sends unknown bookers to the team channel. For candidates on file, a Switch on the event takes over. Booked: Airtable moves the stage, Google Docs gets a brief built from the record and the candidate’s own note, and the recruiter gets a direct message with the link. Canceled: the stage goes back to Strong match and the candidate gets their rebooking link.',
+    'The Calendly Trigger fires on two events, booked and cancelled. A Filter keeps screening calls only, since recruiters book client meetings through Calendly too. Airtable finds the candidate by email, with Always Output Data on so a stranger still produces an item, and an If sends unknown bookers to the team channel. For candidates on file, a Switch on the event takes over. Booked: Airtable moves the stage, Google Docs gets a brief built from the record and the candidate’s own note, and the recruiter gets a direct message with the link. Cancelled: the stage goes back to Strong match and the candidate gets their rebooking link.',
   workflow: {
     name: '02 · Candidates · Screening call booked',
     folder: 'Harrow & Finch / Candidates',
@@ -375,7 +375,7 @@ export const screenBooked: Automation = {
     { title: 'A booking with the wrong recruiter', body: 'The direct message goes to whoever hosts the call in Calendly, not to the recruiter on the record, because that is who will be on the phone.' },
   ],
   qa: [
-    'Booking and canceling a test call: one execution each, stage moved and moved back',
+    'Booking and cancelling a test call: one execution each, stage moved and moved back',
     'A client meeting through the same account: dropped by the Filter, no record touched',
     'An unknown email: one #recruiting post, no record created',
     'The brief’s document holds every field, with the call time in Chicago time',

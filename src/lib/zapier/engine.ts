@@ -8,8 +8,7 @@
  *  - Steps run top to bottom. A Filter whose rules are not met ends the run as
  *    Filtered. A search that finds nothing halts the steps that use its result
  *    and the run shows as Safely halted, unless the step is set to count that
- *    as a success or to create the record. The sample Zaps are built so that
- *    every later step uses that result, so here the run simply ends.
+ *    as a success or to create the record.
  *  - Paths runs every path whose rules are met, left to right; the fallback
  *    runs only when none was; an error in one path does not stop the next.
  *    Nothing follows a Paths step.
@@ -249,19 +248,31 @@ export function simulate(study: Pick<CaseStudy, 'business' | 'world'>, zap: Zap,
     return true;
   };
 
-  /** Runs a list of steps; false once something stops the list. */
+  /** Runs a list of steps; false once something stops the list. After a step that errors or finds nothing, only the steps that use none of its result still run. */
   function runSteps(list: Step[], loop?: Ctx['loop']): boolean {
+    const lost = new Set<string>();
     for (const s of list) {
+      if (lost.size) {
+        if (s.kind !== 'action' && s.kind !== 'filter') return false;
+        if (s.params.some((p) => [...p.v.matchAll(/\{([^{}›]+) › /g)].some((m) => lost.has(m[1])))) {
+          if (s.kind === 'filter') return false;
+          lost.add(s.id);
+          continue;
+        }
+      }
       if (s.kind === 'action') {
-        if (!runAction(s, loop)) return false;
+        if (!runAction(s, loop)) {
+          if (s.onError) return false;
+          lost.add(s.id);
+        }
         continue;
       }
       if (s.kind === 'filter') {
         t += 60;
         if (!s.test(ctx(loop))) {
           visited.push(`${s.id}:stop`);
-          steps.push({ kind: 'stop', t, title: 'Filter: the rules are not met', detail: `Only continue if ${s.rules}. They are not, so nothing after this step runs and the run is recorded as Filtered. A filter uses no task.`, stepId: s.id });
           cur.status = worse(cur.status, 'Filtered');
+          steps.push({ kind: 'stop', t, title: 'Filter: the rules are not met', detail: `Only continue if ${s.rules}. They are not, so nothing after this step runs${cur.status === 'Filtered' ? ' and the run is recorded as Filtered' : ''}. A filter uses no task.`, stepId: s.id });
           return false;
         }
         visited.push(s.id);
@@ -359,7 +370,7 @@ export function simulate(study: Pick<CaseStudy, 'business' | 'world'>, zap: Zap,
       kind: 'notify',
       t,
       title: `Zapier emails ${zap.owner}`,
-      detail: `The run is recorded as Errored and the steps that depend on the failed one did not run; what earlier steps did stays done. ${zap.owner} owns this Zap and gets Zapier’s error email with a link to the run, which can be replayed from the failed step once the cause is fixed.`,
+      detail: `The run is recorded as Errored and the steps that depend on the failed one did not run; what the other steps did stays done. ${zap.owner} owns this Zap and gets Zapier’s error email with a link to the run, which can be replayed once the cause is fixed.`,
     });
   } else {
     steps.push({ kind: 'end', t, title: runs.length > 1 ? `${runs.length} runs finished` : `Run ended · ${cur.status}` });

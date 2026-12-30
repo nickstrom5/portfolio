@@ -141,7 +141,8 @@ export function fillAnswers(list: HTMLElement, rows: [string, string][]) {
       const dt = document.createElement('dt');
       const dd = document.createElement('dd');
       dt.textContent = label;
-      dd.textContent = answer.length > 140 ? `${answer.slice(0, 139)}…` : answer || '(left blank)';
+      const shown = answer.length > 140 ? `${answer.slice(0, 139)}…` : answer || '(left blank)';
+      dd.textContent = shown.replaceAll(' ·', '\u00a0·'); // a line never starts with "·"
       row.append(dt, dd);
       return row;
     }),

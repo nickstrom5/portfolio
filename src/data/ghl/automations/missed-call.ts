@@ -81,7 +81,7 @@ export const missedCall: Automation = {
     'Calls come in while the estimators are on roofs and the office is on the other line. People who reach voicemail rarely leave a message. They call the next roofer on the list, and nobody here even knows they called.',
   evidence: {
     text: 'GHL’s built-in Missed Call Text Back “triggers an SMS notification for every missed call,” even when the same caller tries several times in a short time. GHL’s advice is to use a workflow instead, for example with a Wait step of about 20 minutes. This is that workflow, built out.',
-    source: 'HighLevel Help Center, "Where and How to Configure the Missed Call Text Back Feature"',
+    source: 'HighLevel Help Center, “Where and How to Configure the Missed Call Text Back Feature”',
     href: 'https://help.gohighlevel.com/support/solutions/articles/48001239140-where-and-how-to-configure-the-missed-call-text-back-feature',
   },
   solution:

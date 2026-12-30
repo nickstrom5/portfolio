@@ -86,7 +86,7 @@ export const jobHandoff: Automation = {
     "One workflow starts when a Roofing Sales deal is marked Won, whether an estimator does it in the app or 04 does it when the estimate is signed. It takes the contact out of 04’s follow-up, checks that this card has not been handed off before, and moves it to Job Scheduled. It posts the job to the crew channel in Slack, adds a row to the Roofing Jobs sheet, gives Sam a task to order materials and book the install, and sends the homeowner a welcome email and a text from Sam. Then it waits for the crew to tag the job complete, stamps the date and moves the card to Job Complete, which starts 06 · Reviews & Referrals. A job with no sign-off after 45 days goes to Jordan instead of going quiet.",
   evidence: {
     text: 'GHL’s own Update Opportunity guide uses this trigger as its example, because it “ensures the workflow starts with an opportunity already in context” and so “no extra lookup is required”. With a trigger that is not opportunity-based you need Find Opportunity first; with no opportunity in the workflow, the action is skipped.',
-    source: 'HighLevel Help Center, "Workflow Action - Update Opportunity"',
+    source: 'HighLevel Help Center, “Workflow Action - Update Opportunity”',
     href: 'https://help.gohighlevel.com/support/solutions/articles/155000004753-workflow-action-update-opportunity',
   },
   workflow: {

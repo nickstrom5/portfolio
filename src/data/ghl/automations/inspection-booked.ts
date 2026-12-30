@@ -67,7 +67,7 @@ export const inspectionBooked: Automation = {
     'One workflow for every visit on the Roof Inspection calendar. A booking gets a confirmation and two reminders naming the estimator, and the card moves by itself. Showed starts the estimate task right away; No-show and Cancelled each get a rebook text and a person to follow up. It finds the deal before it updates it, and it is built around the GHL rule that a cancellation ends the reminder run.',
   evidence: {
     text: 'When an appointment moves from New, Confirmed or Showed to Cancelled, Invalid or No-show, GHL treats it as “Cancelled”: “The customer will be pulled out of the workflow, and no further actions will occur.”',
-    source: 'HighLevel Help Center, "Appointment scenarios in Workflow"',
+    source: 'HighLevel Help Center, “Appointment scenarios in Workflow”',
     href: 'https://help.gohighlevel.com/support/solutions/articles/155000002697-appointment-scenarios-in-workflow',
   },
   workflow: {

@@ -221,6 +221,8 @@ for (const study of cases) {
       const sc = { id: `demo-${b.value}`, label: b.label, summary: '', start: 1440 + 615, form: demo.toRecord(answers), setup: b.setup?.(answers), failures: b.failures, expect: { status: 'success' } };
       const trace = simulate(study, fed, sc);
       checkMessages(trace, w);
+      // A choice that breaks a step has to break the run: a wrong step id here would make it do nothing.
+      if (b.failures && trace.status !== 'failed') problems.push(w(`is meant to fail the run, which ended as ${trace.status}`));
     } catch (e) {
       problems.push(w(`threw ${e.message}`));
     }

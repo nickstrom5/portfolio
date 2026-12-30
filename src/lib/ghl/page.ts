@@ -283,13 +283,15 @@ export function initGhlPage() {
         // Remember where the reader is, then give the jump its own history entry so Back returns here.
         history.replaceState({ gxCase: shownCase(), y: window.scrollY } satisfies Saved, '');
         if (location.hash !== `#${target}`) history.pushState(null, '', `#${target}`);
-        go(target, true, true, a.hasAttribute('data-to-run'));
+        runTarget = a.hasAttribute('data-to-run') ? target : undefined;
+        go(target, true, true, target === runTarget);
       }),
     );
   }
 
   // Links last, so a bad hash can never stop the rest of the page from working.
   type Saved = { gxCase: string; y: number };
+  let runTarget: string | undefined; // where a "Run it" link last went, so Forward lands there again
   const shownCase = () => casePanels.find((p) => !p.hidden)?.dataset.casePanel ?? caseIds[0];
   wire(document);
   const fromHash = (change?: HashChangeEvent) => {
@@ -317,7 +319,7 @@ export function initGhlPage() {
       });
       return;
     }
-    if (go(target, !place) && place) {
+    if (go(target, !place, false, target === runTarget) && place) {
       whenReady(shownCase(), () => {
         const n = latest;
         restoreScroll(+place, () => n === latest);

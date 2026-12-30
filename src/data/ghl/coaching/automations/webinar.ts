@@ -305,7 +305,7 @@ export const webinar: Automation = {
                               action: 'send_sms',
                               title: 'Send SMS',
                               label: 'Room is open',
-                              summary: 'Only for people who have not clicked Join yet. Not at 7:00, because 7 PM Central is 8 PM Eastern, the edge of the 8 PM cut-off several states set: this lands at 7:55 PM on the East Coast. It carries the opt-out line because, for someone who registers in the last hour, the 1-hour text was skipped and this is their first text. Skipped for anyone on SMS DND.',
+                              summary: 'Only for people who have not clicked Join yet. Not at 7:00, because 7 PM Central is 8 PM Eastern, the edge of the 8 PM cutoff several states set: this lands at 7:55 PM on the East Coast. It carries the opt-out line because, for someone who registers in the last hour, the 1-hour text was skipped and this is their first text. Skipped for anyone on SMS DND.',
                               message: {
                                 channel: 'sms',
                                 body: '{{location.name}}: the room is open, {{contact.first_name}}. We start in 5 minutes: {{trigger_link.join}} Reply STOP to opt out.',

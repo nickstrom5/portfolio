@@ -169,8 +169,10 @@ for (const study of cases) {
     continue;
   }
   const answers = Object.fromEntries(demo.fields.map((f) => [f.name, f.options?.[0] ?? (f.type === 'number' ? '25' : f.type === 'email' ? 'alex@example.com' : 'Alex Sample')]));
+  const nodeIds = new Set(allNodes(fed.workflow.steps).map((n) => n.id));
   for (const b of demo.behaviors) {
     runs++;
+    for (const id of Object.keys(b.failures ?? {})) if (!nodeIds.has(id)) problems.push(`${business.id}: demo "${b.value}" fails ${id}, which is not a node of ${fed.id}`);
     try {
       const sc = { ...fed.scenarios[0], id: `demo-${b.value}`, input: [demo.toItem(answers, '2026-03-04T10:15:00.000-05:00')], fixtures: b.fixtures ?? {}, failures: b.failures, resume: {} };
       const trace = simulate(study, fed, sc);

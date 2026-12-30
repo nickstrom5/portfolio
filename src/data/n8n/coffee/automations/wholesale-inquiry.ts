@@ -439,7 +439,7 @@ export const wholesaleInquiry: Automation = {
       label: 'Espresso café, 60 lb a week',
       summary: 'Rosa runs a busy espresso bar in Charlotte. She scores 100: a Block Kit post in #wholesale, a new HubSpot contact and a note from Maya with a booking link, all within about two seconds.',
       start: at(0, 9, 41),
-      input: [formItem({ business: 'Ninebark Espresso', name: 'Rosa Delgado', email: 'Rosa@NinebarkEspresso.example ', type: 'Café or coffee shop', lbs: '60', city: 'Charlotte, NC', focus: 'Mostly espresso', note: 'Opening a second shop in May.' }, '2026-03-02T09:41:12.880-05:00')],
+      input: [formItem({ business: 'Ninebark Espresso', name: 'Rosa Delgado', email: 'Rosa@NinebarkEspresso.example ', type: 'Café or coffee shop', lbs: '60', city: 'Charlotte, NC', focus: 'Mostly espresso', note: 'Opening a second shop in two months.' }, '2026-03-02T09:41:12.880-05:00')],
       fixtures: { hubspotId: 90412 },
       expect: { status: 'success', visits: ['clean', 'score', 'hubspot', 'hubspot:0', 'merge', 'route:0', 'slack-priority', 'mail-priority'], skips: ['slack-hubspot', 'drive'] },
     },

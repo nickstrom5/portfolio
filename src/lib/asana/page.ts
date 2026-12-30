@@ -276,6 +276,7 @@ export function initAsanaPage() {
   wire(document);
 
   type Saved = { gxCase: string; y: number };
+  let runTarget: string | undefined; // where a "Run it" link last went, so Forward lands there again
   const shownCase = () => casePanels.find((p) => !p.hidden)?.dataset.casePanel ?? caseIds[0];
   // In-page links that open a case or an automation. Delegated, so links the form demo adds work too.
   document.addEventListener('click', (e) => {
@@ -287,7 +288,8 @@ export function initAsanaPage() {
     // Remember where the reader is, then give the jump its own history entry so Back returns here.
     history.replaceState({ gxCase: shownCase(), y: window.scrollY } satisfies Saved, '');
     if (location.hash !== `#${target}`) history.pushState(null, '', `#${target}`);
-    go(target, true, true, a.hasAttribute('data-to-run'));
+    runTarget = a.hasAttribute('data-to-run') ? target : undefined;
+    go(target, true, true, target === runTarget);
   });
   const fromHash = (change?: HashChangeEvent) => {
     let target = location.hash.slice(1);
@@ -314,7 +316,7 @@ export function initAsanaPage() {
       });
       return;
     }
-    if (go(target, !place) && place) {
+    if (go(target, !place, false, target === runTarget) && place) {
       whenReady(shownCase(), () => {
         const n = latest;
         restoreScroll(+place, () => n === latest);

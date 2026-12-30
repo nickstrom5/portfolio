@@ -172,10 +172,10 @@ export const visitReminder: Zap = {
     {
       id: 'unknown-client',
       label: 'The client is not in the sheet yet',
-      summary: 'A visit was booked before anyone added the client’s row. The lookup finds nothing and the run stops without an error.',
+      summary: 'A visit was booked before anyone added the client’s row. The lookup finds nothing, so no text goes out. That is not an error.',
       start: 3 * 1440 + 13 * 60,
       trigger: visit({ Summary: 'Cleaning · Sam Okonkwo', 'Event Begins': '2026-03-06T13:00:00', 'Event Ends': '2026-03-06T15:00:00', Location: '88 Oakland Park Ave, Columbus, OH 43214', 'Attendee Emails': 'sam.okonkwo@example.com', 'Event ID': 'evt_2b8x5r' }),
-      expect: { status: 'Safely halted', visits: ['is-clean', 'client:none'], skips: ['when', 'text'], tasks: 0 },
+      expect: { status: 'Safely halted', visits: ['is-clean', 'client:none', 'when'], skips: ['text'], tasks: 0 },
     },
     {
       id: 'landline',

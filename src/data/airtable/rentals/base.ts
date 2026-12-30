@@ -170,7 +170,7 @@ export const base: BaseSchema = {
   interfaces: [
     {
       name: 'Warehouse',
-      audience: 'The warehouse crew, invited as interface-only collaborators: they count, check in and report damage, and never see prices or client details.',
+      audience: 'The warehouse crew, invited as interface-only collaborators: they count and check in here, report damage on the Damage report form, and never see prices or client details.',
       pages: [
         { name: 'Returns today', layout: 'List', purpose: 'The check-in bench’s list.', elements: ['Source: Bookings where Return is today and Status is Out', 'Fields: Booking, Assets', 'Button: Mark returned (sets Status to Returned)'] },
         { name: 'Count supplies', layout: 'Record review', purpose: 'Monday and Thursday counts on the tablet.', elements: ['Source: Supplies, sorted by Item', 'Editable: On hand', 'Shown: Reorder point'] },

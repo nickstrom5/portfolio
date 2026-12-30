@@ -92,7 +92,7 @@ export const estimateFollowUp: Automation = {
     'Estimates went out and then nobody followed up. The estimators meant to, but by the next morning they were up on another roof. Homeowners comparing three quotes went with whoever stayed in touch, and the pipeline filled with cards stuck at Estimate Sent.',
   evidence: {
     text: 'GHL’s Goal Event guide says only one Goal Event action can be added per workflow, but “you may configure multiple criteria inside that one Goal Event”. When the goal is met, the contact moves to it “regardless of where they were in the workflow.”',
-    source: 'HighLevel Help Center, "Workflow Action - Goal Event"',
+    source: 'HighLevel Help Center, “Workflow Action - Goal Event”',
     href: 'https://help.gohighlevel.com/support/solutions/articles/155000003328-workflow-action-goal-event',
   },
   solution:

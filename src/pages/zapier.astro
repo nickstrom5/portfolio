@@ -73,7 +73,7 @@ const reliability = [
   },
   {
     title: 'Stop early, for free',
-    body: 'A filter uses no task, and nothing after it runs. So the filter comes before anything is created: a renter, an unpaid checkout or a team meeting ends the run with nothing spent and nothing to clean up.',
+    body: 'A filter uses no task, and nothing after it runs. So the filter comes before anything is created: a renter, an unpaid checkout or a team meeting on the visit calendar ends the run with nothing spent and nothing to clean up.',
     where: ['solar/lead-routing', 'workshops/paid-seat', 'cleaning/visit-reminder'],
   },
   {
@@ -116,7 +116,7 @@ const audit = [
   { title: 'Searches that come up empty', body: 'A search that finds nothing halts by default, and so do the steps that use its result. Steps that use nothing from it still run, which surprises people. I add a filter after the search, or set it to continue or to create what it was looking for.' },
   { title: 'Tasks spent on nothing', body: 'Filters placed after paid steps, and searches doing a job a free lookup table could do. I reorder the steps so the free ones come first.' },
   { title: 'Raw form data everywhere', body: 'Whatever was typed into a form is mapped straight into the CRM. I add Formatter steps at the top and map their output everywhere below.' },
-  { title: 'Delays on Zaps that get switched off', body: 'A run waiting in a delay only continues if the Zap is on when its time comes and its steps have not been changed. I mark every Zap with a delay: never turn it off, and publish step changes only when nothing is waiting.' },
+  { title: 'Delays on Zaps that get switched off', body: 'A run waiting in a delay only continues if the Zap is on when its time comes and its steps have not been changed. I mark every Zap with a delay: never turn it off, and after publishing a step change, check who was still waiting.' },
 ];
 
 const process = [
