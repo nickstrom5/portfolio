@@ -6,6 +6,7 @@
  * Content comes from src/data/caseStudies.ts.
  */
 import Base from '@/layouts/Base.astro';
+import KeepPlace from '@/components/KeepPlace.astro';
 import CtaBand from '@/components/CtaBand.astro';
 import { platforms } from '@/data/caseStudies';
 import { url } from '@/lib/url';
@@ -83,6 +84,7 @@ const howMany = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'e
   <CtaBand />
 </Base>
 
+<KeepPlace />
 <script>
   const tiles = document.querySelectorAll<HTMLButtonElement>('.tile[data-platform]');
   const panels = document.querySelectorAll<HTMLElement>('.panel');
@@ -125,7 +127,18 @@ const howMany = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'e
     show(valid ? id : tiles[0]?.dataset.platform ?? '', scroll && valid, instant);
   }
   window.addEventListener('hashchange', () => fromHash(true));
-  fromHash(true, true);
+  // After a reload or Back it is the reader's own place instead (KeepPlace.astro).
+  const { place } = document.documentElement.dataset;
+  fromHash(!place, true);
+  if (place) {
+    // Again in the next two frames: the browser is putting the reader back too, smoothly, and may still be moving.
+    const put = () => window.scrollTo({ top: +place, behavior: 'instant' });
+    put();
+    requestAnimationFrame(() => {
+      put();
+      requestAnimationFrame(put);
+    });
+  }
 </script>
 
 <style>

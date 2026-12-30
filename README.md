@@ -89,7 +89,8 @@ Every indexable page has a 1200×630 share card, the picture LinkedIn, Slack and
 email show for a link:
 
 - `public/og.png` is the home page's card and the fallback for every other
-  page. It is made by hand; no script writes it.
+  page. `npm run og` draws it too, from the name and role in
+  `src/data/site.ts` and the proof line on the built home page.
 - `public/og/<path>.jpg` is a page's own card, with slashes as hyphens
   (`public/og/work-barbri-video-production.jpg`). `src/lib/share-card.ts`
   picks it up at build time. `npm run og` (`scripts/make-og.mjs`) renders them
@@ -175,7 +176,9 @@ Open Graph image, JSON-LD validity, sitemap coverage) and the interactive
 flows (menu, theme toggle, work filters, Apps tiles, contact form, and the
 tool pages' forms, simulators and Back button). On the tool pages it opens
 every case and workflow, and fails if a list or table there starts to scroll
-sideways at 768px or 1280px. It exits non-zero with a findings list.
+sideways at 768px or 1280px, if text runs past its card after a run, if Run
+on a phone leaves its result too far down the screen, or if a reload loses
+the reader's place. It exits non-zero with a findings list.
 Playwright comes with `npm install`; its browser is a separate download, once
 per machine (`npx playwright install chromium`). `PLAYWRIGHT_MODULE` can point
 at another install.

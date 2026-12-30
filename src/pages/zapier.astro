@@ -9,6 +9,7 @@ import '@/styles/ghl.css';
 import '@/styles/n8n.css';
 import '@/styles/zapier.css';
 import Base from '@/layouts/Base.astro';
+import KeepPlace from '@/components/KeepPlace.astro';
 import MoreCaseStudies from '@/components/MoreCaseStudies.astro';
 import CaseStudyView from '@/components/zapier/CaseStudy.astro';
 import { cases as allCases } from '@/data/zapier';
@@ -177,7 +178,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
           </div>
           <p class="gx-hero-sub">
             {cases.length === 3
-              ? `I built ${all.length} Zaps for three made-up businesses: a home-cleaning company, a solar sales team and a company that runs paid workshops on Zoom. Each has a form you can fill in. Everything runs here in your browser, on test events or on your own answers.`
+              ? `I built ${all.length} Zaps for three made-up businesses: a home-cleaning company, a solar sales team and a company that runs paid workshops on Zoom. Everything runs in your browser. My client work includes a 2025 contract for GoHighLevel, Zapier and Slack automations.`
               : `I built ${all.length} of them for ${caseWord.toLowerCase()} made-up ${cases.length === 1 ? 'business' : 'businesses'}, each with a form. Everything runs here in your browser.`}{' '}
             Need this for your business, or hiring for Zapier? <a href={contactHref}>Get&nbsp;in&nbsp;touch</a>.
           </p>
@@ -348,6 +349,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
   </section>
 </Base>
 
+<KeepPlace />
 <script>
   import { initZapierPage } from '@/lib/zapier/page';
   initZapierPage();

@@ -10,6 +10,7 @@
 import '@/styles/ghl.css';
 import '@/styles/asana.css';
 import Base from '@/layouts/Base.astro';
+import KeepPlace from '@/components/KeepPlace.astro';
 import MoreCaseStudies from '@/components/MoreCaseStudies.astro';
 import CaseStudyView from '@/components/asana/CaseStudy.astro';
 import { cases } from '@/data/asana';
@@ -323,6 +324,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'Project manage
   </section>
 </Base>
 
+<KeepPlace />
 <script>
   import { initAsanaPage } from '@/lib/asana/page';
   initAsanaPage();

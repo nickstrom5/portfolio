@@ -358,6 +358,7 @@ export const projects: Project[] = [
         body: 'The scoring demo ranks eight accounts across five signal types with explicit weights. Flip between ranking by fit and by timing, toggle decay on year-old signals, and watch a 72-fit account with three fresh signals outrank a 95-fit account with none. The other four demos, enrichment, routing, signals and reporting, are wired the same way: real logic on sample data, not a slide.',
         screen: 'image',
         image: '/showcase/signalrig-scoring.jpg',
+        alt: 'SignalRig’s scoring demo: eight sample accounts ranked by timing, with Kestrel first, beside a panel listing the three fresh signals behind its rank',
         frame: 'laptop',
       },
       {
@@ -366,6 +367,7 @@ export const projects: Project[] = [
         body: 'The same task, score a company against an ICP, written two ways side by side. The vague prompt looks fine on ten companies and falls apart on ten thousand. The one that holds uses binary tests with weights, names its disqualifiers, forbids invention and scores unknowns as zero, so every run is auditable and cheap to re-run.',
         screen: 'image',
         image: '/showcase/signalrig-promptlab.jpg',
+        alt: 'SignalRig’s prompt lab: two versions of a company-scoring prompt side by side, one marked Vague and one marked Holds at volume',
         frame: 'laptop',
         flip: true,
       },
@@ -474,6 +476,7 @@ export const projects: Project[] = [
         body: 'With Gmail connected, it found the Upwork contract notifications, pulled contract titles, spotted my longest engagement and wrote the case studies. When a review only arrived as a screenshot, it transcribed it.',
         screen: 'image',
         image: '/showcase/site-clients.jpg',
+        alt: 'This website’s Work page: the heading “Who I’ve worked with”, a line of four proof points, and the start of the Featured clients list',
         frame: 'laptop',
       },
       {
@@ -482,6 +485,7 @@ export const projects: Project[] = [
         body: 'Feedback went in as four words. The dense sidebar resume came out as a clean role list, a downloadable one-page PDF generated from the same data, and a photo cropped from a LinkedIn screenshot.',
         screen: 'image',
         image: '/showcase/site-about.jpg',
+        alt: 'This website’s About page: a portrait, “Hi, I’m Nick Soderstrom.”, a short introduction, and the Connect and Skills cards',
         frame: 'laptop',
         flip: true,
       },

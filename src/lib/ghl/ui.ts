@@ -4,7 +4,7 @@
  */
 import { simulate, startContact, formatClock, formatDay, formatTime, formatDuration, type Trace, type TraceStep } from './engine';
 import type { Automation, CaseStudy, Contact, Scenario, ScenarioEvent } from './types';
-import { keepLogInView, showScreen } from '@/lib/parts';
+import { followRun, keepLogInView, showScreen } from '@/lib/parts';
 
 /** What a simulator needs from its case study: the sample contact, merge env and field labels. */
 export interface SimEnv {
@@ -56,6 +56,8 @@ export class Simulator {
   private timing: { start: number; events: ScenarioEvent[] } | undefined;
   private prev: Contact | undefined;
   private lastDay = -1;
+  /** The diagram step the run last reached: `follow` scrolls to it. */
+  private at: HTMLElement | null = null;
 
   constructor(root: HTMLElement, env: SimEnv) {
     this.root = root;
@@ -167,6 +169,7 @@ export class Simulator {
     this.elapsed.textContent = 'Not started';
     this.outcome.hidden = true;
     this.lastDay = -1;
+    this.at = null;
     this.prev = undefined;
     this.renderRecord(startContact(this.env.contact, s, this.override), false);
     this.clearCanvas();
@@ -198,6 +201,7 @@ export class Simulator {
     // "Skip to result" is there for anyone who wants it all at once.
     if (instant) {
       trace.steps.forEach((s, i) => this.apply(s, trace, i === trace.steps.length - 1, false));
+      this.follow();
       this.finish(trace);
       return;
     }
@@ -205,6 +209,7 @@ export class Simulator {
     const tick = () => {
       const s = trace.steps[i];
       this.apply(s, trace, i === trace.steps.length - 1, true);
+      this.follow();
       keepLogInView(this.root, i > 0);
       i++;
       if (i < trace.steps.length) this.timer = window.setTimeout(tick, s.kind === 'wait' || s.kind === 'hold' ? STEP_MS * 1.4 : STEP_MS);
@@ -213,7 +218,7 @@ export class Simulator {
     tick();
   }
 
-  private apply(step: TraceStep, trace: Trace, _last: boolean, animate: boolean) {
+  private apply(step: TraceStep, trace: Trace, last: boolean, animate: boolean) {
     // Day separator.
     const day = Math.floor(step.t / 1440);
     if (day !== this.lastDay) {
@@ -229,11 +234,11 @@ export class Simulator {
     if (step.message) body.append(this.renderMessage(step.message));
     li.append(time, body);
     this.log.append(li);
-    this.log.scrollTop = this.log.scrollHeight;
 
     this.clock.textContent = formatClock(step.t);
     this.elapsed.textContent = step.t === trace.start ? 'Start' : `+${formatDuration(step.t - trace.start)}`;
-    this.renderRecord(step.contact, animate);
+    // Skipping to the result: only the record after the last step shows.
+    if (animate || last) this.renderRecord(step.contact, animate);
     this.markCanvas(step);
   }
 
@@ -268,12 +273,7 @@ export class Simulator {
     if (step.kind === 'skip') node.classList.add('is-skipped');
     else if (step.kind !== 'hold') node.classList.add('is-done');
     node.classList.add('is-active');
-    // The diagram is capped to one screen: scroll it, never the page, so the active step stays in view.
-    const body = c.querySelector<HTMLElement>('.g-canvas-body');
-    if (body && body.scrollHeight > body.clientHeight + 4) {
-      const top = node.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - body.clientHeight / 3;
-      body.scrollTo({ top: Math.max(0, top), behavior: c.classList.contains('is-running') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
-    }
+    this.at = node;
     if (step.branch) {
       const branch = c.querySelector<HTMLElement>(`[data-branch="${step.branch}"]`);
       if (!branch) return;
@@ -284,6 +284,12 @@ export class Simulator {
         if (b !== branch && !b.classList.contains('is-taken')) b.classList.add('is-dim');
       });
     }
+  }
+
+  /** Brings the end of the log and the step just reached into view. "Skip to result" does it once, after its last step. */
+  private follow() {
+    followRun(this.log, this.canvas, this.at, { smooth: true });
+    this.at = null; // a step that marks nothing leaves the diagram where it is
   }
 
   private finish(trace: Trace) {

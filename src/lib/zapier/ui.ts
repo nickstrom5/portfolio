@@ -5,7 +5,7 @@
  */
 import { simulate, formatClock, formatDay, formatDuration, formatTime, previewJson, type Trace, type TraceStep } from './engine';
 import type { CaseStudy, Effect, Message, RunStatus, Scenario, Zap } from './types';
-import { keepLogInView, showScreen } from '@/lib/parts';
+import { followRun, keepLogInView, showScreen } from '@/lib/parts';
 
 const STEP_MS = 520;
 const MIN = 60000;
@@ -17,7 +17,6 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: 
   return e;
 }
 
-const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const count = (k: number, one: string, many = `${one}s`) => `${k} ${k === 1 ? one : many}`;
 
 /** Log classes from ghl.css and n8n.css. */
@@ -92,6 +91,8 @@ export class Simulator {
   private timer: number | undefined;
   private override: Override | undefined;
   private lastDay = -1;
+  /** The diagram step the run last reached: `follow` scrolls to it. */
+  private at: HTMLElement | null = null;
 
   constructor(root: HTMLElement, study: CaseStudy) {
     this.root = root;
@@ -189,6 +190,7 @@ export class Simulator {
     this.elapsed.textContent = 'Not started';
     this.outcome.hidden = true;
     this.lastDay = -1;
+    this.at = null;
     this.record.replaceChildren(el('p', 'g-log-empty', 'No runs yet. Run the Zap to add one.'));
     this.clearEditor();
     if (this.recDot) this.recDot.hidden = true;
@@ -222,6 +224,7 @@ export class Simulator {
     // "Skip to result" is there for anyone who wants it all at once.
     if (instant) {
       trace.steps.forEach((s) => this.apply(s, trace));
+      this.follow();
       this.finish(trace);
       return;
     }
@@ -229,6 +232,7 @@ export class Simulator {
     const tick = () => {
       const s = trace.steps[i];
       this.apply(s, trace);
+      this.follow();
       keepLogInView(this.root, i > 0);
       i++;
       if (i < trace.steps.length) this.timer = window.setTimeout(tick, s.kind === 'error' ? STEP_MS * 1.5 : STEP_MS);
@@ -259,7 +263,6 @@ export class Simulator {
     }
     li.append(time, body);
     this.log.append(li);
-    this.log.scrollTop = this.log.scrollHeight;
     this.clock.textContent = formatClock(step.t);
     this.elapsed.textContent = step.t === trace.start ? 'Start' : `+${formatDuration(step.t - trace.start)}`;
     this.markEditor(step);
@@ -294,11 +297,7 @@ export class Simulator {
       target.classList.add('is-done');
     }
     target.classList.add('is-active');
-    const body = c.querySelector<HTMLElement>('.g-canvas-body');
-    if (body && body.scrollHeight > body.clientHeight + 4) {
-      const top = target.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - body.clientHeight / 3;
-      body.scrollTo({ top: Math.max(0, top), behavior: c.classList.contains('is-running') && !reduceMotion() ? 'smooth' : 'auto' });
-    }
+    this.at = target;
   }
 
   /** "Run ended · Filtered", or for a loop "3 runs: 2 Successful, 1 Filtered". */
@@ -307,6 +306,12 @@ export class Simulator {
     const by = new Map<RunStatus, number>();
     trace.runs.forEach((r) => by.set(r.status, (by.get(r.status) ?? 0) + 1));
     return `${trace.runs.length} runs: ${[...by].map(([s, k]) => `${k} ${s}`).join(', ')}`;
+  }
+
+  /** Brings the end of the log and the step just reached into view. "Skip to result" does it once, after its last step. */
+  private follow() {
+    followRun(this.log, this.editor, this.at, { smooth: true });
+    this.at = null; // a step that marks nothing leaves the diagram where it is
   }
 
   private finish(trace: Trace) {

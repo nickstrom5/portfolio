@@ -138,7 +138,7 @@ const builds = showcase.flatMap((p) => (buildShots[p.id] ? [{ id: p.id, name: p.
         <li>
           <h3>Build the systems</h3>
           <div>
-            <p>CRM, automation and the tools teams already run on. Each of these is a working example you can run in your browser.</p>
+            <p>CRM, automation and the tools teams already run on. See <a class="in" href={url('/work/zoho-one-admin-association-chapter')}>Zoho One for a client</a>, or run a working example in your browser:</p>
             <p class="does-links tools">{platforms.map((p) => <a href={url(p.href)}>{p.name}</a>)}<a href={url('/case-studies')}>All examples →</a></p>
           </div>
         </li>
@@ -473,6 +473,11 @@ const builds = showcase.flatMap((p) => (buildShots[p.id] ? [{ id: p.id, name: p.
     color: var(--text-muted);
     max-width: 62ch;
     text-wrap: pretty;
+  }
+  .does .in {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
   }
   .does-links {
     display: flex;

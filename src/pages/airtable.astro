@@ -10,6 +10,7 @@ import '@/styles/ghl.css';
 import '@/styles/n8n.css';
 import '@/styles/airtable.css';
 import Base from '@/layouts/Base.astro';
+import KeepPlace from '@/components/KeepPlace.astro';
 import MoreCaseStudies from '@/components/MoreCaseStudies.astro';
 import CaseStudyView from '@/components/airtable/CaseStudy.astro';
 import { cases as allCases } from '@/data/airtable';
@@ -350,6 +351,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
   </section>
 </Base>
 
+<KeepPlace />
 <script>
   import { initAirtablePage } from '@/lib/airtable/page';
   initAirtablePage();
