@@ -28,7 +28,7 @@ const LISTS: Record<string, Doc[]> = {
 
 /** A Wait node that resumed on its webhook outputs the request; one that timed out passes its input on. */
 const clicked = (it: Item | undefined) => !!(it?.json.query as Json | undefined)?.client;
-const resumed = (client: string): Json => ({ headers: { host: 'n8n.ledgerline.example', 'user-agent': 'Mozilla/5.0' }, params: {}, query: { client }, body: {} });
+const resumed = (client: string): Json => ({ headers: { host: 'n8n.ledgerline.example', 'user-agent': 'Mozilla/5.0' }, params: {}, query: { signature: '5f1c…', client }, body: {} });
 
 const listCode = `// Code node, JavaScript, Mode: Run Once for Each Item.
 // The list depends on the service. Each document has a name, which is what
@@ -61,7 +61,7 @@ const firstName = (n: string) => n.split(' ')[0];
 
 const askEmail = (ctx: RunContext, reminder: boolean) => {
   const d = docsOf(ctx);
-  const link = `${business.env.baseUrl}/webhook-waiting/${ctx.executionId}?client=${d.client_id}`;
+  const link = `${business.env.baseUrl}/webhook-waiting/${ctx.executionId}?signature=5f1c…&client=${d.client_id}`;
   return {
     channel: 'email' as const,
     to: d.email,
@@ -146,7 +146,7 @@ export const documentChase: Automation = {
           summary: 'The list, the folder link, and a link to {{ $execution.resumeUrl }} with the client ID added, which resumes this very execution. Reply To is the bookkeeper.',
           params: [
             { k: 'To', v: '{{ $json.email }}' },
-            { k: 'Message', v: '… press this link when you are done: {{ $execution.resumeUrl }}?client={{ $json.client_id }}' },
+            { k: 'Message', v: '… press this link when you are done: {{ $execution.resumeUrl }}&client={{ $json.client_id }}' },
           ],
           run: (items, ctx) => ({ items: items.map(() => item({ id: '18e1f0d71c0b6a55', labelIds: ['SENT'] })), messages: [askEmail(ctx, false)] }),
         },

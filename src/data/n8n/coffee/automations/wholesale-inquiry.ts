@@ -113,7 +113,7 @@ export const wholesaleInquiry: Automation = {
       saveSuccess: true,
       notes: [
         'Timezone America/New_York, the roastery’s, with Use Workflow Timezone on in the form, so submittedAt reads in local time in HubSpot and Slack.',
-        'Save successful production executions is on. At a few inquiries a day the history costs nothing and answers “did this café ever get an email?”',
+        'Save successful production executions is on. At a few inquiries a day the history costs nothing and answers “did this café get its email?” for the past 30 days.',
         'No error workflow: the one external call that can fail, HubSpot, has its own error output. A failure anywhere else shows in Executions, which Sam checks each Monday.',
       ],
     },
@@ -482,7 +482,7 @@ export const wholesaleInquiry: Automation = {
   ],
   dataModel: {
     credentials: [
-      { name: 'Copperleaf HubSpot (app token)', type: 'HubSpot App Token', note: 'A private app with contacts read and write only. Tokens do not expire like OAuth, so it is rotated each January.' },
+      { name: 'Copperleaf HubSpot (app token)', type: 'HubSpot App Token', note: 'A HubSpot service key with contacts read and write only, pasted in as the App Token. It does not expire like OAuth, so it is rotated every six months.' },
       { name: 'Maya’s Gmail (OAuth2)', type: 'Gmail OAuth2', note: 'Connected by Maya herself, so emails come from her and replies reach her.' },
       { name: 'Copperleaf Google (OAuth2)', type: 'Google Drive OAuth2', note: 'Read-only scope is enough to download the price list.' },
       { name: 'Copperleaf Slack (bot)', type: 'Slack OAuth2', note: 'A Copperleaf bot invited to #wholesale, #packing and #ops only.' },
@@ -501,7 +501,7 @@ export const wholesaleInquiry: Automation = {
     { title: 'Start from the form, not the inbox', body: 'An n8n Form Trigger replaced the website contact form for wholesale. Its fields are the questions Maya asked by email anyway, and the answers arrive as one clean item instead of free text. Respond When is Form Is Submitted, so the café never waits on HubSpot or Gmail to see the thank-you page.' },
     { title: 'Rename once, early', body: 'The Form Trigger names each answer after its label, like “Coffee per week (lbs)”. Edit Fields maps them to snake_case keys and types the volume as a Number right after the trigger, so a reworded label later means one edit here, not a broken expression in five nodes.' },
     { title: 'Score in one Code node', body: 'Run Once for Each Item, returning { json }. The weights sit together with comments, and I pinned three test submissions on the trigger to check the tiers before going live: pinned data lets every later node be tested without filling in the form again.' },
-    { title: 'Upsert, and plan for HubSpot failing', body: 'Create or Update matches on email, so a repeat inquiry updates one contact. On Error is Continue (using error output), wired to a Slack post, and both outputs meet at a Merge in Append mode, so the lead is never lost and never left unanswered. No Retry On Fail here: a node that continues on error hands the failure on as an item rather than throwing it, so I do not count on retries for it, and a person adding one lead by hand is cheap.' },
+    { title: 'Upsert, and plan for HubSpot failing', body: 'Create or Update matches on email, so a repeat inquiry updates one contact. On Error is Continue (using error output), wired to a Slack post, and both outputs meet at a Merge in Append mode, so the lead is never lost and never left unanswered. No Retry On Fail here: the error output already puts the lead in front of a person, and adding one by hand is cheap.' },
     { title: 'Reach back with $()', body: 'After HubSpot, the item is HubSpot’s answer (a vid), not the lead. Every later node reads the lead with $(\'Score the fit\').item, which follows n8n’s item pairing back through the Merge to the right submission.' },
     { title: 'One Switch, three answers', body: 'Rules on the tier, with Fallback Output set to Extra Output so anything unexpected still gets the gentle “small” email rather than nothing. The standard path downloads the price list from Drive as binary data and attaches it, so the file has one home.' },
     { title: 'Publish and watch', body: 'The production form URL only works once the workflow is published; the test URL only while the editor is listening. I swapped the link on the website after publishing and read the first week of executions in the Executions list.' },

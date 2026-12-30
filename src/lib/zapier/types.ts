@@ -117,7 +117,7 @@ export interface AppStep extends StepBase {
   /** The action event as Zapier names it: "Create Deal", "Send Channel Message", "Text". */
   event: string;
   icon: IconName;
-  /** Searches only. `halt`: nothing found stops the run (Zapier's default). `continue`: the step counts as a success and the Zap goes on. `create`: the search creates the record. */
+  /** Searches only. `halt`: nothing found stops the steps that use the result (Zapier's default). `continue`: the step counts as a success and the Zap goes on. `create`: the search creates the record. */
   search?: 'halt' | 'continue' | 'create';
   /** Code by Zapier and long bodies. */
   code?: { language: 'javascript' | 'text'; source: string };

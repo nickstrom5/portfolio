@@ -45,7 +45,7 @@ export const errorHandler: Automation = {
       type: 'Error Trigger',
       icon: 'alert',
       tone: 'trigger',
-      summary: 'Runs when a production execution of any workflow that names this one under Settings › Error workflow fails. It does not need to be published. Manual test runs never start it, so it is tested by failing a real execution on purpose.',
+      summary: 'Runs when a production execution of any workflow that names this one under Settings › Error workflow fails. It has to be published like any other workflow, or n8n does not run it. Manual test runs never start it, so it is tested by failing a real execution on purpose.',
     },
     settings: {
       executionOrder: 'v1',

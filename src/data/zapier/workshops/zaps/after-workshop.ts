@@ -92,20 +92,30 @@ export const afterWorkshop: Zap = {
       app: 'Google Sheets',
       event: 'Lookup Spreadsheet Rows (Advanced)',
       icon: 'search',
-      search: 'halt',
+      search: 'continue',
       title: 'Fetch everyone who paid for this workshop',
-      summary: 'Returns every Attendees row for the workshop as one list. A recording with no roster, such as a team meeting, stops the run here.',
+      summary: 'Returns every Attendees row for the workshop as one list. For a recording with no roster, such as a team meeting, the list is empty and the next step ends the run.',
       params: [
         { k: 'Worksheet', v: 'Attendees' },
         { k: 'Lookup Column', v: 'Workshop' },
         { k: 'Lookup Value', v: '{trigger › Topic}' },
         { k: 'Row Count', v: '500' },
+        { k: 'Successful if no search results are found?', v: 'True' },
       ],
       run: (c) => {
         const rows = c.rows('Attendees').filter((r) => str(r.Workshop) === topic(c));
         if (!rows.length) return { found: false, log: `No rows in Attendees for “${topic(c)}”` };
         return { found: true, log: `${rows.length} on the roster`, output: { Names: rows.map((r) => str(r.Name)), Emails: rows.map((r) => str(r.Email)), Count: rows.length } };
       },
+    },
+    {
+      kind: 'filter',
+      id: 'has-roster',
+      title: 'Only if this was a paid workshop',
+      summary: 'Team meetings are recorded on the same Zoom account. With no roster there is nobody to write to, so the run ends here.',
+      rules: 'Emails Exists',
+      params: [{ k: 'Only continue if', v: '{roster › Emails} Exists' }],
+      test: (c) => !!(c.out('roster').Emails as string[] | undefined)?.length,
     },
     {
       kind: 'action',
@@ -118,7 +128,7 @@ export const afterWorkshop: Zap = {
       summary: 'Returns the emails of everyone who joined. If nobody did, the step still counts as a success, so the no-shows get their email.',
       params: [
         { k: 'Meeting or Webinar ID', v: '{trigger › Meeting ID}' },
-        { k: 'Should this step be considered a “success” when nothing is found?', v: 'Yes' },
+        { k: 'Successful if no search results are found?', v: 'True' },
       ],
       run: (c) => {
         const emails = c.rows('Zoom participants').filter((r) => str(r['Webinar ID']) === str(T(c)['Meeting ID'])).map((r) => str(r.Email));
@@ -182,7 +192,7 @@ export const afterWorkshop: Zap = {
       start: 12 * 60 + 5,
       event: 'In Zoom: the recording of “Weekly planning” finishes processing',
       trigger: recording({ Topic: 'Weekly planning', 'Meeting ID': '81133094420', 'Share URL': 'https://zoom.example/rec/share/wp-0302', 'Start Time': '2026-03-02T11:00:00', Duration: '31' }),
-      expect: { status: 'Safely halted', visits: ['roster:none'], skips: ['attended', 'each', 'thanks', 'missed'], tasks: 0 },
+      expect: { status: 'Filtered', visits: ['roster', 'has-roster:stop'], skips: ['attended', 'each', 'thanks', 'missed'], tasks: 1 },
     },
   ],
   fields: [
@@ -192,8 +202,8 @@ export const afterWorkshop: Zap = {
     { app: 'Google Sheets', field: 'Attendees › Workshop, Name, Email', use: 'The roster the loop goes through.' },
   ],
   build: [
-    { title: 'The roster search goes first, and halts', body: 'Any cloud recording on the account starts this Zap. Looking up the roster first, with the search left on “stop if nothing is found”, ends the run for a team meeting before a task is spent.' },
-    { title: 'The participants search is set to continue', body: 'An empty room is a real result, not a reason to stop. That search is set to count as a success when nothing is found, so the people who paid still hear from Fieldnote.' },
+    { title: 'The roster search goes first, then a filter', body: 'Any cloud recording on the account starts this Zap. A search that finds nothing does not stop a Zap by itself: later steps that take nothing from it still run. So the roster lookup is followed by a filter, and a team meeting ends there for one task.' },
+    { title: 'The participants search is set to continue', body: 'An empty room is a real result, not a reason to stop. That search is also set to count as a success when nothing is found, so the people who paid still hear from Fieldnote.' },
     { title: 'Everything after the loop is the loop', body: 'In Zapier, each step after a Looping step runs once per value. The two searches sit before it and run once; putting either after it would repeat it for every person on the roster.' },
     { title: 'Paths inside the loop', body: 'For each person, the first path’s rule asks whether Zoom’s list of participant emails contains that person’s email. The fallback catches everyone else, so nobody on the roster gets no email.' },
     { title: 'Each iteration is its own run', body: 'A workshop of 80 people shows as 80 runs in Zap history, each Successful on its own. If one send fails, that one run errors and the other 79 are unaffected.' },
@@ -204,7 +214,7 @@ export const afterWorkshop: Zap = {
     { title: 'Someone joined with a different email', body: 'Zoom records the email they joined with, so they do not match the roster and get the “missed it” email. It still contains the recording, and the reply address reaches Ama, who sends the certificate.' },
     { title: 'Someone joined for two minutes', body: 'They count as attended. The certificate page asks them to confirm they stayed for the session, which is the honest limit of what an email match can know.' },
     { title: 'Zoom processes the recording twice', body: 'A re-processed recording would start the Zap again and email everyone twice. Recordings are trimmed only after the follow-up has gone out, and the weekly check of Zap history looks for a second run on the same Meeting ID.' },
-    { title: 'A team meeting is recorded to the cloud', body: 'The roster search finds nothing and the run ends as Safely halted, with no error email and no task used.' },
+    { title: 'A team meeting is recorded to the cloud', body: 'The roster search finds nothing and the filter after it ends the run as Filtered, with no error email and one task used.' },
   ],
   qa: [
     'Everyone on the roster for the workshop gets exactly one email.',
@@ -212,7 +222,7 @@ export const afterWorkshop: Zap = {
     'People not in it get the “missed it” email, with no certificate link.',
     'Zap history shows one run per person on the roster.',
     'With an empty participant list, everyone gets the “missed it” email.',
-    'A recording whose topic is not in the Attendees sheet ends as Safely halted.',
+    'A recording whose topic is not in the Attendees sheet ends as Filtered.',
   ],
-  features: ['Instant trigger', 'Search that halts when nothing is found', 'Search set to succeed when nothing is found', 'Looping by Zapier: Create Loop From Line Items', 'Paths inside a loop', 'Fallback path', 'One run per iteration', 'Zoom', 'Google Sheets', 'Gmail'],
+  features: ['Instant trigger', 'Filter by Zapier', 'Search set to succeed when nothing is found', 'Looping by Zapier: Create Loop From Line Items', 'Paths inside a loop', 'Fallback path', 'One run per iteration', 'Zoom', 'Google Sheets', 'Gmail'],
 };

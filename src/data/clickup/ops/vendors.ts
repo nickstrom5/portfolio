@@ -17,7 +17,7 @@ export const vendors: Process = {
   problem:
     'Cedar Row requires every contractor to carry liability insurance and send a certificate each year. The dates lived in a spreadsheet. Twice a plumber was sent to a building with an expired certificate, which would have left the company exposed if anything had gone wrong.',
   solution:
-    'Each vendor is a task in the Vendors List, and its due date is the day their certificate expires. Thirty days before, an Automation marks the vendor Renewal requested and sends the details to the email tool that asks the vendor for a new certificate. If the date arrives with no new certificate, the vendor goes to Do not dispatch and the maintenance channel is told. Moving the due date to the new expiry clears it.',
+    'Each vendor is a task in the Vendors List, and its due date is the day their certificate expires. Thirty days before, an Automation marks the vendor Renewal requested and tells the email tool, which asks the vendor for a new certificate. If the date arrives with no new certificate, the vendor goes to Do not dispatch and the maintenance channel is told. Moving the due date to the new expiry clears it.',
   location: { space: 'Operations', folder: 'Compliance', list: 'Vendors' },
   statuses: [
     { name: 'Onboarding', group: 'not_started', color: '#87909e' },
@@ -50,10 +50,10 @@ export const vendors: Process = {
       actions: [
         { type: 'change_status', to: 'Renewal requested' },
         { type: 'change_assignees', mode: 'reassign', to: ['ana'] },
-        { type: 'call_webhook', url: 'https://hooks.cedarrow.example/coi-renewal', payload: '{\n  "vendor": "{{task.name}}",\n  "email": "{{field.Vendor contact}}",\n  "expires": "{{task.due}}"\n}' },
+        { type: 'call_webhook', url: 'https://hooks.cedarrow.example/coi-renewal', payload: '{\n  "date": "…",\n  "payload": {\n    "id": "868c4n2r7",\n    "name": "{{task.name}}",\n    …\n  }\n}' },
         { type: 'add_comment', body: '@Ana Ruiz the insurance certificate for {{task.name}} expires {{task.due}}. The renewal email has gone to {{field.Vendor contact}}; follow up by phone in two weeks if nothing arrives.' },
       ],
-      note: 'Call webhook hands the vendor’s details to the email tool that sends the request, so the vendor never needs a ClickUp login. The payload carries no insurance data.',
+      note: 'Call webhook sends the task in ClickUp’s own format. The email tool uses the task ID to look up the vendor’s address and expiry, then sends the request, so the vendor never needs a ClickUp login.',
     },
     {
       id: 'lapsed',
@@ -123,7 +123,7 @@ export const vendors: Process = {
   build: [
     { title: 'The due date is the expiry', body: 'Using the task’s own due date means the Calendar view, overdue filters and date Triggers all work without extra fields. The List view renames the column for the team.' },
     { title: 'Thirty days of warning', body: 'Date is Before/After, 30 days before the due date, with a Status Condition so retired vendors are skipped.' },
-    { title: 'A webhook for the email', body: 'Call webhook sends the vendor’s name, email and expiry to the company’s email tool, which sends the request from Ana’s address. Vendors never need a ClickUp login.' },
+    { title: 'A webhook for the email', body: 'Call webhook tells the company’s email tool which task is due. The tool looks up the vendor’s address and expiry by task ID and sends the request from Ana’s address. Vendors never need a ClickUp login.' },
     { title: 'A hard stop', body: 'Due date arrives with the vendor still in Renewal requested moves them to Do not dispatch and posts to #maintenance, the channel the coordinators watch.' },
     { title: 'One action clears it', body: 'Moving the due date to the new expiry is the Trigger to reactivate, so updating the record and clearing the vendor are the same step.' },
   ],
@@ -137,14 +137,14 @@ export const vendors: Process = {
     'A test vendor due in 31 days: Renewal requested at 4 AM the next day, with the webhook call in the Automation’s activity and Ana’s comment.',
     'A test vendor left in Renewal requested past its due date: Do not dispatch, Urgent and the #maintenance message.',
     'Moving the due date in each status: only Renewal requested and Do not dispatch reactivate.',
-    'The webhook receiver logs the payload with the three fields and nothing else.',
+    'The email tool logs the webhook’s task ID, and its lookup returns the right address and expiry.',
   ],
   snippets: [
     {
       title: 'Webhook payload',
       language: 'json',
-      code: '{\n  "vendor": "Northside Plumbing",\n  "email": "office@northsideplumbing.example",\n  "expires": "Thu, Apr 2"\n}',
-      note: 'What the email tool receives. Its template turns it into the renewal request from Ana.',
+      code: '{\n  "auto_id": "…",\n  "trigger_id": "…",\n  "date": "…",\n  "payload": {\n    "id": "868c4n2r7",\n    "name": "Northside Plumbing",\n    …\n  }\n}',
+      note: 'What the email tool receives, shortened: ClickUp fixes the format and sends the whole task. The tool reads payload.id, gets the address and expiry through the ClickUp API, and sends the renewal request from Ana.',
     },
   ],
   features: ['Date is Before/After', 'Due date arrives', 'Due date changes', 'Call webhook', 'Files Custom Field', 'Private Custom Fields', 'Calendar view', 'Forms'],

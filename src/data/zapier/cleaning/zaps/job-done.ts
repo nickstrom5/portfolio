@@ -36,7 +36,7 @@ export const jobDone: Zap = {
     event: 'New or Updated Spreadsheet Row',
     icon: 'sheet',
     type: 'polling',
-    summary: 'Watches the Jobs worksheet. It runs for a new row, and again each time the Status cell of a row changes.',
+    summary: 'Watches the Jobs worksheet. It runs for a new row, and again when the Status cell of a row changes to something new.',
     params: [
       { k: 'Spreadsheet', v: 'Maple & Main Ops' },
       { k: 'Worksheet', v: 'Jobs' },
@@ -48,7 +48,7 @@ export const jobDone: Zap = {
       kind: 'filter',
       id: 'done',
       title: 'Only finished jobs',
-      summary: 'The trigger fires for every change to Status. Scheduled, Rescheduled and the Zap’s own Invoiced all stop here.',
+      summary: 'The trigger fires for each new Status. Scheduled, Rescheduled and the Zap’s own Invoiced all stop here.',
       rules: 'Status (Text) Exactly matches Done',
       params: [{ k: 'Only continue if', v: '{trigger › Status} (Text) Exactly matches Done' }],
       test: (c) => str(T(c).Status) === 'Done',
@@ -170,13 +170,13 @@ export const jobDone: Zap = {
       summary: 'The trigger’s copy of the row is two days old by now. This step fetches the row as it is today, Complaint column included.',
       params: [
         { k: 'Worksheet', v: 'Jobs' },
-        { k: 'Lookup Column', v: 'Job ID' },
-        { k: 'Lookup Value', v: '{trigger › Job ID}' },
+        { k: 'Lookup Column', v: 'Invoice #' },
+        { k: 'Lookup Value', v: '{invoice › Doc Number}' },
       ],
       run: (c) => {
         const complaint = str(c.fixtures.complaint);
-        if (c.fixtures.deleted) return { found: false, log: `No row with Job ID ${str(T(c)['Job ID'])}` };
-        return { found: true, log: complaint ? `Complaint on file: “${complaint}”` : 'No complaint on the row', output: { 'Job ID': T(c)['Job ID'], Status: 'Invoiced', Complaint: complaint } };
+        if (c.fixtures.deleted) return { found: false, log: `No row with Invoice # ${invoiceNo(c)}` };
+        return { found: true, log: complaint ? `Complaint on file: “${complaint}”` : 'No complaint on the row', output: { 'Job ID': T(c)['Job ID'], Email: T(c).Email, Status: 'Invoiced', Complaint: complaint } };
       },
     },
     {
@@ -197,7 +197,7 @@ export const jobDone: Zap = {
       title: 'Ask for a review',
       summary: 'A short note from the owner with one link.',
       params: [
-        { k: 'To', v: '{trigger › Email}' },
+        { k: 'To', v: '{recheck › Email}' },
         { k: 'From Name', v: 'Renee at Maple & Main' },
         { k: 'Subject', v: 'How did we do?' },
       ],
@@ -282,7 +282,7 @@ export const jobDone: Zap = {
     { app: 'QuickBooks Online', field: 'Customer › Email', use: 'How an existing customer is found.' },
   ],
   build: [
-    { title: 'A trigger column, then a filter', body: 'The trigger watches the Status column, so it fires on every change to it. The filter right after lets only Done through. Filters use no tasks, so the many rows that stop here cost nothing.' },
+    { title: 'A trigger column, then a filter', body: 'The trigger watches the Status column, so it fires each time a row’s Status becomes something new. The filter right after lets only Done through. Filters use no tasks, so the many rows that stop here cost nothing.' },
     { title: 'The Zap must survive its own edit', body: 'Step 6 writes Invoiced into the very cell the trigger watches, which starts a second run. Because the filter wants exactly Done, that run ends as Filtered at step 2. Without it the Zap would invoice the same job again and again.' },
     { title: 'Find the customer, or create them', body: 'The search step has “create if it doesn’t exist yet” ticked, so it always hands the next step a customer ID. Searching by email, not name, means two clients called Chris Lee cannot be mixed up.' },
     { title: 'Let QuickBooks send the email', body: 'Send Invoice uses QuickBooks’ own email, with its pay-online button and its record of when the client opened it. A Gmail message with a PDF would have neither.' },
@@ -290,11 +290,11 @@ export const jobDone: Zap = {
     { title: 'Two filters, two meanings', body: 'A run that stops at step 2 was never a finished job. A run that stops at step 9 was billed and then held back from the review request. Both show as Filtered in Zap history, and the step number says which.' },
   ],
   edgeCases: [
-    { title: 'Someone changes Done back to Scheduled and then to Done again', body: 'The trigger fires again and a second invoice would be created. The Jobs sheet protects against the slip: once Invoice # is filled, a data-validation rule stops Status going back to Done without the number being cleared first.' },
-    { title: 'The Amount cell is empty or has text in it', body: 'QuickBooks rejects the invoice and the run errors at step 4. Autoreplay tries again, but a missing number does not fix itself, so Marcus gets the error email. He fills in the cell and replays the run from the failed step.' },
-    { title: 'The Zap is turned off during the two days', body: 'A delayed run only continues if the Zap is on when its time comes. Zaps in this account are paused, never turned off, during maintenance, and the Monday check of Zap history looks for runs still showing Delayed.' },
+    { title: 'Someone changes Done back to Scheduled and then to Done again', body: 'Zapier only reacts to a value it has not seen in that row’s trigger column before, so the second Done should start nothing. The Jobs sheet does not rely on that: once Invoice # is filled, a data-validation rule stops Status going back to Done without the number being cleared first.' },
+    { title: 'The Amount cell is empty or has text in it', body: 'QuickBooks rejects the invoice and the run errors at step 4. Autoreplay tries again, but a missing number does not fix itself, so Marcus gets the error email. A replay uses the trigger’s original data, so filling in the cell is not enough: he also adds the amount to the run’s trigger data and replays the whole run.' },
+    { title: 'The Zap is turned off during the two days', body: 'A delayed run only continues if the Zap is on when its time comes, and it is dropped if steps are added, removed or swapped in the meantime. Zaps in this account are never turned off; after a change to the steps is published, Marcus checks Zap history for the clients who were still Delayed.' },
     { title: 'A client with two email addresses', body: 'If the Jobs row uses an address QuickBooks does not know, a second customer is created. Priya’s month-end review lists customers created by Zapier so duplicates are merged.' },
-    { title: 'The row is deleted before the review request', body: 'The lookup at step 8 finds nothing and the run ends as Safely halted, which is the right result: there is nobody to ask.' },
+    { title: 'The row is deleted before the review request', body: 'The lookup at step 8 finds nothing and the run ends as Safely halted. Zapier would still run a later step that takes nothing from that lookup, so the review email takes its address from it: no row, no email.' },
   ],
   qa: [
     'Changing Status to Done creates exactly one invoice with the row’s service, date and amount.',

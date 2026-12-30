@@ -350,7 +350,7 @@ export class Simulator {
     const end: Record<RunStatus, string> = {
       Successful: 'The run was Successful.',
       Filtered: 'A filter’s rules were not met, so the run stopped there on purpose (Filtered). Nobody is told, and that is the point.',
-      'Safely halted': 'A search found nothing, so the run stopped there on purpose (Safely halted). It is not an error.',
+      'Safely halted': 'A search found nothing, so the steps that needed its result did not run (Safely halted). It is not an error.',
       'Handled error': 'A step errored and its error handler dealt with it, so nothing was dropped (Handled error).',
       Errored: `It errored at ${trace.error?.step}, kept what the earlier steps did, and Zapier emailed ${this.zap.owner}.`,
     };

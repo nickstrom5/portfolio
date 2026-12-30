@@ -92,7 +92,7 @@ const rules = [
   },
   {
     title: 'Guests see their own work, nothing else',
-    body: 'Clients, residents and vendors are guests or Form respondents, never members. A client sees only their project’s Folder, and private Custom Fields (budgets, internal notes) stay hidden from them.',
+    body: 'Clients, residents and vendors are guests or Form respondents, never members. A client sees only the tasks shared with them, and private Custom Fields (budgets, internal notes) stay hidden from them.',
     where: ['agency/review'],
   },
   {
@@ -120,7 +120,7 @@ const audit = [
   { title: 'Guests who can see too much', body: 'A client invited to the Workspace instead of a Folder can browse other clients’ work. I check every guest’s access and move private notes into private fields.' },
   { title: 'Notification overload', body: 'Followers on every task and Automations that comment on everything, so people mute ClickUp. Each comment an Automation posts here mentions one person who has to act.' },
   { title: 'Templates out of date', body: 'A task template with last year’s checklist. Templates get an owner and a review date like any Doc.' },
-  { title: 'Dashboards nobody opens', body: 'Twenty widgets, none of them a decision. A Dashboard earns its place by answering one question in a meeting people already have.' },
+  { title: 'Dashboards nobody opens', body: 'Twenty cards, none of them a decision. A Dashboard earns its place by answering one question in a meeting people already have.' },
 ];
 
 const process = [

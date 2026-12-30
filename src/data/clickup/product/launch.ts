@@ -9,7 +9,7 @@ const milestone = () => ({
   followers: ['grace', 'ines', 'carla'],
   dueDay: 10,
   waitingOn: deps.map((name) => ({ name, done: false })),
-  fields: { 'Launch tier': 'Tier 1: email, blog and press', 'Launch brief': '3.0 launch brief (Doc)' },
+  fields: { 'Launch tier': 'Tier 1: email, blog and press' },
 });
 
 export const launch: Process = {
@@ -32,7 +32,6 @@ export const launch: Process = {
   ],
   fields: [
     { name: 'Launch tier', type: 'Dropdown', options: ['Tier 1: email, blog and press', 'Tier 2: email and blog', 'Tier 3: changelog only'] },
-    { name: 'Launch brief', type: 'Relationship', note: 'Links the milestone to the 3.0 launch brief Doc.' },
     { name: 'Launched on', type: 'Date', note: 'Set by Automation.' },
   ],
   views: [
@@ -43,7 +42,7 @@ export const launch: Process = {
   pieces: [
     { kind: 'Dependency', name: 'The milestone waits on 4 tasks', note: deps.join(', ') + '.' },
     { kind: 'Template', name: 'Folder template: Launch', note: 'Launch plan and Launch content Lists, the milestone with its task type, and these Automations.' },
-    { kind: 'Doc', name: '3.0 launch brief', note: 'Linked to the milestone through the Launch brief Relationship field.' },
+    { kind: 'Doc', name: '3.0 launch brief', note: 'Linked to the milestone as a Doc relationship, so it opens from the task.' },
   ],
   automations: [
     {
@@ -145,5 +144,5 @@ export const launch: Process = {
     'A milestone seven days out in each status: only Waiting on dependencies is flagged.',
     'Launched: date stamped, retro task created and linked, Goal target complete.',
   ],
-  features: ['Milestones (task types)', 'Dependencies', 'Task or subtask unblocked', 'Due date changes', 'Date is Before/After', '@followers in comments', 'Goals with task targets', 'Gantt and Timeline views', 'Relationship fields'],
+  features: ['Milestones (task types)', 'Dependencies', 'Task or subtask unblocked', 'Due date changes', 'Date is Before/After', '@followers in comments', 'Goals with task targets', 'Gantt and Timeline views', 'Docs linked to tasks'],
 };

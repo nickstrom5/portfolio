@@ -22,7 +22,7 @@ export const dailyRoundup: Zap = {
   problem:
     'Managers wanted to know what had been booked each day without reading every line of a busy channel, and the VP of sales, who is rarely in Slack, wanted the same by email. A daily message that says “nothing today” teaches everyone to ignore the daily message.',
   solution:
-    'Every weekday at 5:30 pm the Zap releases the “Consults today” digest that Zap 02 has been adding to. If the digest is empty, a filter ends the run there. Otherwise the list goes to #sales-floor and by email to the VP of sales, and the digest is cleared for tomorrow.',
+    'Every weekday at 5:30 pm the Zap releases the “Consults today” digest that Zap 02 has been adding to. If the digest is empty, a filter ends the run there. Otherwise the list goes by email to the VP of sales and to #sales-floor, and the digest is cleared for tomorrow.',
   folder: 'Sales / Consults',
   trigger: {
     app: 'Schedule by Zapier',
@@ -69,20 +69,6 @@ export const dailyRoundup: Zap = {
     },
     {
       kind: 'action',
-      id: 'post',
-      app: 'Slack',
-      event: 'Send Channel Message',
-      icon: 'slack',
-      title: 'Post the list',
-      summary: 'One message in #sales-floor, where managers plan the next day.',
-      params: [
-        { k: 'Channel', v: '#sales-floor' },
-        { k: 'Message Text', v: 'Consults booked or moved today:\n{release › Final Digest}' },
-      ],
-      run: (c) => ({ messages: [{ channel: 'slack', to: '#sales-floor', body: `Consults booked or moved today:\n${digest(c)}` }] }),
-    },
-    {
-      kind: 'action',
       id: 'mail',
       app: 'Gmail',
       event: 'Send Email',
@@ -98,6 +84,20 @@ export const dailyRoundup: Zap = {
       run: (c) => ({
         messages: [{ channel: 'email', to: 'monica@kettlebrook.example', subject: 'Consults booked or moved today', body: `Hi Monica,\n\nToday’s bookings:\n\n${digest(c)}\n\nEach one is a deal in HubSpot, in the Consult booked stage.\n\nSales ops` }],
       }),
+    },
+    {
+      kind: 'action',
+      id: 'post',
+      app: 'Slack',
+      event: 'Send Channel Message',
+      icon: 'slack',
+      title: 'Post the list',
+      summary: 'One message in #sales-floor, where managers plan the next day.',
+      params: [
+        { k: 'Channel', v: '#sales-floor' },
+        { k: 'Message Text', v: 'Consults booked or moved today:\n{release › Final Digest}' },
+      ],
+      run: (c) => ({ messages: [{ channel: 'slack', to: '#sales-floor', body: `Consults booked or moved today:\n${digest(c)}` }] }),
     },
   ],
   autoreplay: true,
@@ -124,12 +124,12 @@ export const dailyRoundup: Zap = {
     {
       id: 'slack-renamed',
       label: '#sales-floor was renamed',
-      summary: 'The digest has been released and cleared, then the Slack post fails. The list is not lost: it is in this run, ready to replay.',
+      summary: 'The digest has been released and cleared and the email has gone, then the Slack post fails. The list is not lost: it is in this run, ready to replay.',
       start: 2 * 1440 + 17 * 60 + 30,
       trigger: { 'Pretty Date': 'Wednesday at 5:30 PM' },
       fixtures: { entries: BUSY.slice(0, 3) },
       failures: { post: { message: 'Slack: “channel_not_found”. There is no channel called #sales-floor.' } },
-      expect: { status: 'Errored', visits: ['release', 'any'], skips: ['post', 'mail'], tasks: 0 },
+      expect: { status: 'Errored', visits: ['release', 'any', 'mail'], skips: ['post'], tasks: 1 },
     },
   ],
   fields: [
@@ -142,7 +142,7 @@ export const dailyRoundup: Zap = {
     { title: 'Release, then filter', body: 'On a quiet day the release comes back with an empty Final Digest. The filter right after checks that it exists, so nothing is posted when there is nothing to say.' },
     { title: 'Delete on release', body: 'The digest is cleared each time it is released, so tomorrow’s list starts empty and the digest never grows past Zapier’s size limit.' },
     { title: 'Nearly free to run', body: 'The schedule trigger, the Digest step and the filter use no tasks. A quiet day costs nothing; a busy one costs two tasks, however many bookings there were.' },
-    { title: 'Email after Slack', body: 'If the Slack post fails, the run stops before the email. Replaying the run from the failed step then sends both, so the VP never gets a list the team has not seen.' },
+    { title: 'Slack after the email', body: 'Slack is the step most likely to break, so it goes last. If the post fails, the VP already has the list, and replaying the failed step posts it without sending the email twice.' },
   ],
   edgeCases: [
     { title: 'The Slack post fails after the digest is cleared', body: 'The released text is part of this run’s data in Zap history. Once the channel is fixed, replaying from the failed step posts the same list; nothing has to be re-collected.' },
@@ -156,7 +156,7 @@ export const dailyRoundup: Zap = {
     'After a release the digest is empty.',
     'With an empty digest the run ends as Filtered and nothing is sent.',
     'The schedule does not run on Saturday or Sunday.',
-    'With the Slack post failing, no email is sent, and replaying the run sends both.',
+    'With the Slack post failing, the email has already gone, and replaying the failed step posts the list once.',
   ],
   features: ['Schedule by Zapier', 'Digest by Zapier: Release Existing Digest', 'Filter by Zapier', 'Two Zaps sharing one digest', 'Autoreplay', 'Slack', 'Gmail'],
 };

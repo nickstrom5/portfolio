@@ -6,15 +6,18 @@
  *  - An instant trigger starts the run at once; a polling trigger starts it at
  *    Zapier's next check, which depends on the plan.
  *  - Steps run top to bottom. A Filter whose rules are not met ends the run as
- *    Filtered. A search that finds nothing ends it as Safely halted, unless the
- *    step is set to count that as a success or to create the record.
+ *    Filtered. A search that finds nothing halts the steps that use its result
+ *    and the run shows as Safely halted, unless the step is set to count that
+ *    as a success or to create the record. The sample Zaps are built so that
+ *    every later step uses that result, so here the run simply ends.
  *  - Paths runs every path whose rules are met, left to right; the fallback
  *    runs only when none was; an error in one path does not stop the next.
  *    Nothing follows a Paths step.
  *  - Every step after a Looping step runs once per value, and each iteration
  *    is its own run in Zap history. A loop takes at most 500 values.
- *  - A step that errors ends the run as Errored, unless it has an error
- *    handler (Handled error). With Autoreplay on, Zapier tries the step again,
+ *  - A step that errors stops the later steps that use its result, and the run
+ *    shows as Errored, unless the step has an error handler (Handled error).
+ *    With Autoreplay on, Zapier tries the step again,
  *    first after 5 minutes, up to 5 times, and emails nobody until the last
  *    try fails.
  *  - Tasks: one per successful action or search step. Triggers, Filter,
@@ -231,7 +234,7 @@ export function simulate(study: Pick<CaseStudy, 'business' | 'world'>, zap: Zap,
     }
     if (s.search && res.found === false && s.search === 'halt') {
       visited.push(`${s.id}:none`);
-      steps.push({ kind: 'stop', t, title: `${label}: nothing found`, detail: `${res.log ? `${res.log}. ` : ''}The step is set to stop the run when the search comes back empty, so the run ends here as Safely halted. That is not an error: nobody is emailed and no task is used.`, stepId: s.id });
+      steps.push({ kind: 'stop', t, title: `${label}: nothing found`, detail: `${res.log ? `${res.log}. ` : ''}The step is left on Zapier’s default for an empty search, so the steps that use its result do not run and the run is recorded as Safely halted. That is not an error: nobody is emailed and no task is used.`, stepId: s.id });
       cur.status = worse(cur.status, 'Safely halted');
       return false;
     }
@@ -356,7 +359,7 @@ export function simulate(study: Pick<CaseStudy, 'business' | 'world'>, zap: Zap,
       kind: 'notify',
       t,
       title: `Zapier emails ${zap.owner}`,
-      detail: `The run is recorded as Errored and the steps after the failed one did not run; what earlier steps did stays done. ${zap.owner} owns this Zap and gets Zapier’s error email with a link to the run, which can be replayed from the failed step once the cause is fixed.`,
+      detail: `The run is recorded as Errored and the steps that depend on the failed one did not run; what earlier steps did stays done. ${zap.owner} owns this Zap and gets Zapier’s error email with a link to the run, which can be replayed from the failed step once the cause is fixed.`,
     });
   } else {
     steps.push({ kind: 'end', t, title: runs.length > 1 ? `${runs.length} runs finished` : `Run ended · ${cur.status}` });

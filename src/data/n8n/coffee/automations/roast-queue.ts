@@ -446,7 +446,7 @@ export const roastQueue: Automation = {
   ],
   dataModel: {
     credentials: [
-      { name: 'Copperleaf Shopify (access token)', type: 'Shopify Access Token API', note: 'A custom app in the Shopify admin with read_orders and read_products only.' },
+      { name: 'Copperleaf Shopify (access token)', type: 'Shopify Access Token API', note: 'A legacy custom app, made in the Shopify admin before 2026, with read_orders and read_products only. New apps are made in Shopify’s Dev Dashboard.' },
       { name: 'Copperleaf Google (OAuth2)', type: 'Google Sheets OAuth2', note: 'The same Google connection as the price list, with Sheets scope added.' },
       { name: 'Copperleaf Slack (bot)', type: 'Slack OAuth2', note: 'Posts to #packing.' },
     ],

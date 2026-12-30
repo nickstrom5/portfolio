@@ -117,9 +117,9 @@ export const reactivation: Automation = {
   problem:
     'Years of old leads and undecided estimates sat in the CRM, and nobody had time to call through them. Texting the whole list at once would have risked the phone number, reached people who never agreed to offers, and missed opt-outs written as "please stop texting me" instead of STOP.',
   evidence: {
-    text: 'Under the FCC consent-revocation rules in force since April 11, 2025, a consumer can revoke consent to robocalls and robotexts by any reasonable means, and the revocation must be honored within 10 business days. Replies such as "stop", "quit", "end", "revoke", "opt out", "cancel" or "unsubscribe" count as revocation by definition.',
-    source: 'FCC Report and Order FCC 24-24, adopted February 15, 2024 (published in the Federal Register as document 2024-04587)',
-    href: 'https://docs.fcc.gov/public/attachments/FCC-24-24A1.pdf',
+    text: 'Under the FCC consent-revocation rules as amended on November 25, 2026, a sender may name one opt-out method as the only one. A sender that does not must honor a request made by any reasonable means. Either way it must be honored within 10 business days, and replies such as "stop", "quit", "end", "revoke", "opt out", "cancel" or "unsubscribe" count.',
+    source: 'FCC final rule, Federal Register, October 26, 2026 (document 2026-21821)',
+    href: 'https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21821.htm',
   },
   solution:
     'One tag on a cleaned-up Smart List starts it. A start wait lets the first text go out only Monday to Wednesday, so both texts land on weekdays. A Drip then releases 50 contacts every 15 minutes, and the Time Window keeps every send to weekdays, 10 to 6. Contacts who ticked the offers box get two short texts from the estimator they dealt with, and everyone else gets two emails. An AI Decision Maker routes every reply. Interested homeowners go back into the pipeline on a new card, and their estimator is alerted. "Not now" gets a note. An opt-out in plain words gets SMS DND the same minute. Anything unclear goes to a person. In the simulator, keyword rules stand in for the model.',
@@ -610,7 +610,7 @@ export const reactivation: Automation = {
     },
     {
       title: 'Opt-outs handled the same minute',
-      body: 'Standard opt-out keywords such as STOP switch on DND by themselves. "Please stop texting me" does not. Since April 11, 2025, the FCC has required honoring an opt-out made by any reasonable means within 10 business days, so the Opt-out branch turns on SMS DND with Enable/Disable DND, tags the contact and tells Jordan. The branch description tells the model to pick Opt-out whenever it cannot tell whether they want us to stop, and the instructions say "stop by" is a visit.',
+      body: 'Standard opt-out keywords such as STOP switch on DND by themselves. "Please stop texting me" does not. Unless a sender has named one opt-out method as the only one, the FCC requires honoring any reasonable request within 10 business days, so the Opt-out branch turns on SMS DND with Enable/Disable DND, tags the contact and tells Jordan. The branch description tells the model to pick Opt-out whenever it cannot tell whether they want us to stop, and the instructions say "stop by" is a visit.',
     },
     {
       title: 'Test, publish, report',

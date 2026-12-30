@@ -122,6 +122,7 @@ export const paidSeat: Zap = {
         { k: 'Name', v: '{trigger › Customer Details Name}' },
         { k: 'Email', v: '{trigger › Customer Details Email}' },
         { k: 'Stripe session', v: '{trigger › ID}' },
+        { k: 'Zoom registrant', v: '{register › Registrant ID}' },
       ],
       run: (c) => ({
         write: [{ collection: 'Attendees', row: { Workshop: topic(c), Name: buyer(c), Email: email(c) } }],
@@ -138,9 +139,9 @@ export const paidSeat: Zap = {
       summary: 'One line in #registrations, so everyone can see a workshop filling up.',
       params: [
         { k: 'Channel', v: '#registrations' },
-        { k: 'Message Text', v: 'Seat sold: {trigger › Customer Details Name} for {trigger › Metadata Workshop}' },
+        { k: 'Message Text', v: 'Seat sold: {trigger › Customer Details Name} for {trigger › Metadata Workshop}. Registered in Zoom ({register › Registrant ID}) and on the roster.' },
       ],
-      run: (c) => ({ messages: [{ channel: 'slack', to: '#registrations', body: `Seat sold: ${buyer(c)} for ${topic(c)}. Registered in Zoom and on the roster.` }] }),
+      run: (c) => ({ messages: [{ channel: 'slack', to: '#registrations', body: `Seat sold: ${buyer(c)} for ${topic(c)}. Registered in Zoom (${str(c.out('register')['Registrant ID'])}) and on the roster.` }] }),
     },
     {
       kind: 'filter',
@@ -206,7 +207,7 @@ export const paidSeat: Zap = {
       summary: 'A new payment link went live before its row was added to the lookup table. Zoom has no webinar to register for, the run errors, and Jules is emailed.',
       start: 3 * 1440 + 11 * 60 + 14,
       event: 'In Stripe: Kwame pays for “Board reports people read”',
-      trigger: checkout({ ID: 'cs_live_k6Yp1Zs4', 'Customer Details Name': 'Kwame Mensah', 'Customer Details Email': 'kwame.mensah@example.com', 'Amount Total': '14900', 'Metadata Workshop': 'Board reports people read' }),
+      trigger: checkout({ ID: 'cs_live_k6Yp1Zs4', 'Customer Details Name': 'Kwame Mensah', 'Customer Details Email': 'kwame.mensah@example.com', 'Amount Total': '14900', 'Metadata Workshop': 'Board reports people read', 'Consent Promotions': 'opt_out' }),
       expect: { status: 'Errored', visits: ['paid', 'webinar', 'first'], skips: ['register', 'roster', 'tell', 'subscribe'], tasks: 0 },
     },
   ],
@@ -230,7 +231,7 @@ export const paidSeat: Zap = {
     { title: 'Someone buys two seats', body: 'The checkout has one buyer, so one person is registered. The payment links allow a quantity of one; teams are asked to buy a seat each so that every person gets their own link.' },
     { title: 'The same person pays twice by mistake', body: 'Zoom does not register an email twice for one webinar, so the second run adds a second roster row and nothing else. The Attendees sheet highlights repeated emails, and Ama refunds the extra payment.' },
     { title: 'A refund', body: 'Not handled by this Zap. Refunds are rare enough that Ama removes the registrant in Zoom and the row in the sheet by hand, from a checklist.' },
-    { title: 'Zoom is unreachable for a minute', body: 'Autoreplay tries the step again. Nothing after it has run yet, so there is no half-finished registration to clean up.' },
+    { title: 'Zoom is unreachable for a minute', body: 'Autoreplay tries the step again. The roster row and the Slack line both use Zoom’s registrant ID, so they wait for it and nobody is listed without a seat. The newsletter step does not depend on Zoom and may run first.' },
   ],
   qa: [
     'A paid card checkout registers the buyer for the right webinar within a minute.',

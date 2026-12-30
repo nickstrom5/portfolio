@@ -145,7 +145,7 @@ export const dayBefore: Zap = {
     { title: 'One run per person, parked in a delay', body: 'There is no nightly job that works out who needs a reminder. Each registrant’s own run waits in a Delay Until step and wakes at the right time, so a workshop added tomorrow needs no change.' },
     { title: 'Formatter does the date sum', body: 'Delay Until takes a date; it cannot subtract a day from one. A Date / Time step with the expression “-1 day” produces the moment to wait for. Both steps are free.' },
     { title: 'Dates in the past, left on the default', body: 'Delay Until asks what to do when its date has already gone. The default, continue if it is up to one day past, is exactly right here: a same-day registrant gets the email at once.' },
-    { title: 'A delay needs the Zap to stay on', body: 'Runs waiting in a delay only continue if the Zap is on when their time comes. This Zap is edited as a draft and published, never switched off, while registrants are waiting.' },
+    { title: 'A delay needs the Zap to stay on', body: 'Runs waiting in a delay only continue if the Zap is on when their time comes, and adding, removing or swapping a step drops them too. This Zap is never switched off, and changes to its steps are published when no registrants are waiting.' },
     { title: 'Format the time after the wait', body: 'The Format step sits after the delay only so the editor reads in the order things happen. Formatter steps cost nothing wherever they sit.' },
   ],
   edgeCases: [

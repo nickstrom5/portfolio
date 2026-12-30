@@ -424,7 +424,7 @@ export const reviewsReferrals: Automation = {
     },
     {
       title: 'They reply to the review text',
-      body: 'Stop on Response is off, so "thanks, the crew was great" lands in Conversations and they stay in for the check-in. STOP switches SMS DND on automatically. "Please don\'t text me" does not, so the office turns on SMS DND from the conversation that day: since April 11, 2025 the FCC has required honoring an opt-out made by any reasonable means within 10 business days. Nothing later in this workflow is a text either way.',
+      body: 'Stop on Response is off, so "thanks, the crew was great" lands in Conversations and they stay in for the check-in. STOP switches SMS DND on automatically. "Please don\'t text me" does not, so the office turns on SMS DND from the conversation that day: unless a sender has named one opt-out method as the only one, the FCC requires honoring any reasonable request within 10 business days. Nothing later in this workflow is a text either way.',
     },
     {
       title: 'Card moved back and forward',

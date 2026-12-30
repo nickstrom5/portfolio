@@ -103,7 +103,7 @@ for (const study of cases) {
       nodeIds.add(n.id);
       if (n.credential && !(a.dataModel.credentials ?? []).some((c) => c.name === n.credential)) problems.push(where(`node ${n.id} uses credential "${n.credential}", which the data model does not list`));
       if (n.type === 'Wait' && !n.wait) problems.push(where(`Wait ${n.id} has no wait settings`));
-      // A node that continues on error hands the failure on as an item instead of throwing, so retries cannot be relied on.
+      // House rule: a node either retries or hands its failure on, not both.
       if (n.settings?.retryOnFail && n.settings.onError && n.settings.onError !== 'stop') problems.push(where(`node ${n.id} combines Retry On Fail with On Error ${n.settings.onError}`));
       if (n.settings?.retryOnFail && (n.settings.retryOnFail.maxTries < 2 || n.settings.retryOnFail.maxTries > 5 || n.settings.retryOnFail.waitMs > 5000)) problems.push(where(`node ${n.id} Retry On Fail is outside n8n's limits (2 to 5 tries, up to 5000 ms apart)`));
     }
