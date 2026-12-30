@@ -199,7 +199,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
             ))}
           </ol>
           <p class="gx-peek-end">The lead is in the spreadsheet too. All of it took about {noBreak(formatDuration(peekRun.end - t0))} and {noBreak(plural(peekRun.tasks, 'task', 'tasks'))}, with no one at the office touching it.</p>
-          <a class="gx-peek-link" href={`#${peekCase.business.id}-${peekZap.id}`} data-open-auto={`${peekCase.business.id}-${peekZap.id}`}>Run it yourself →</a>
+          <a class="gx-peek-link" data-to-run href={`#${peekCase.business.id}-${peekZap.id}`} data-open-auto={`${peekCase.business.id}-${peekZap.id}`}>Run it yourself →</a>
         </aside>
       </div>
 

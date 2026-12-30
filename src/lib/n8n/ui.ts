@@ -310,7 +310,7 @@ export class Simulator {
       count('email') && n(count('email'), 'email', 'emails'),
       count('slack') && n(count('slack'), 'Slack message', 'Slack messages'),
       count('task') && n(count('task'), 'task or record', 'tasks or records'),
-      count('http') && n(count('http'), 'HTTP response', 'HTTP responses'),
+      count('http') && n(count('http'), 'web reply', 'web replies'),
     ].filter(Boolean) as string[];
     const waited = main.filter((s) => s.kind === 'wait').length;
     const retries = main.filter((s) => s.kind === 'retry').length;
@@ -320,12 +320,12 @@ export class Simulator {
     const handler = trace.steps.filter((s) => s.workflow);
     const handlerMsgs = handler.flatMap((s) => s.messages ?? []).length;
     return [
-      got.length ? `It sent ${got.join(', ')}.` : 'It sent nothing anyone reads.',
+      got.length ? `It sent ${got.join(', ').replace(/, ([^,]*)$/, ' and $1')}.` : 'It sent no messages.',
       waited ? `It waited ${n(waited, 'time', 'times')}, saved in the database meanwhile, and finished ${formatDuration(trace.executions[0].end - trace.start)} after it started.` : '',
       retries ? `${n(retries, 'call failed and was', 'calls failed and were')} tried again.` : '',
       errOut ? 'One call failed, and the workflow carried on around it instead of stopping.' : '',
       empty && trace.status === 'success' ? `${empty.title.split(':')[0]} got no items, so it and what follows did not run, as designed.` : '',
-      trace.status === 'error' ? `It stopped at ${trace.error?.node} (${trace.error?.message}) and was saved as Error.` : 'The execution succeeded.',
+      trace.status === 'error' ? `It stopped at ${trace.error?.node} (${trace.error?.message}) and was saved as Error.` : got.length || waited || empty ? '' : 'It ran to the end.', // the line below says it succeeded
       handler.length ? `The error workflow then ran and sent ${n(handlerMsgs, 'alert', 'alerts')}${handlerMsgs ? ' with a link to the failed execution' : ''}.` : '',
     ]
       .filter(Boolean)

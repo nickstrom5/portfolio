@@ -74,25 +74,26 @@ export function renderTask(target: HTMLElement, t: Task, people: People, prev?: 
     }
     subs.append(li);
   });
-  const extra = el('p', 'g-rec-title', `Comments: ${t.comments.length}`);
-  target.replaceChildren(head, grid, subTitle, subs, extra);
+  target.replaceChildren(head, grid, subTitle, subs);
+  if (t.comments.length) target.append(el('p', 'g-rec-title', `Comments: ${t.comments.length}`));
 }
 
 /** The run in one or two plain sentences, for readers who won't read the log. */
 export function plain(trace: Trace, people: People, auto?: Automation): string {
   const runs = trace.fired.length;
+  const acted = new Set(trace.steps.filter((s) => s.kind === 'action').map((s) => s.auto)).size; // one that ran but matched no path did nothing
   const own = auto ? trace.fired.filter((f) => f === auto.id).length : runs;
-  const others = [...new Set(trace.fired.filter((f) => f !== auto?.id))].length;
-  const acts = trace.steps.filter((s) => s.kind === 'action').length;
+  const others = auto ? new Set(trace.fired.filter((f) => f !== auto.id)).size : 0;
   const t = trace.task;
   const who = t.assignee ? (people[t.assignee]?.name ?? t.assignee) : 'nobody';
   const path = auto ? trace.paths.filter((p) => p.startsWith(`${auto.id}:`)).map((p) => auto.automation.paths?.find((x) => `${auto.id}:${x.id}` === p)?.label) : [];
   return [
-    auto ? (own ? `${auto.number} · ${auto.name} ran ${own === 1 ? 'once' : `${own} times`}${path.length ? `, taking the ${[...new Set(path)].join(' then ')} path` : ', and no path matched, so it did nothing more'}.` : `${auto.number} · ${auto.name} never ran: nothing happened that starts it.`) : `${runs} automation ${runs === 1 ? 'run' : 'runs'}.`,
-    others ? `${others} other ${others === 1 ? 'automation' : 'automations'} in the project ran too.` : '',
-    `${acts} ${acts === 1 ? 'action' : 'actions'} in all.`,
-    `The task ends in ${t.section}, ${t.completed ? 'complete' : 'open'}, with ${who}${t.due !== undefined ? `, due ${formatDue(t.due)}` : ''}.`,
+    auto
+      ? `The task ends in ${t.section}, ${t.completed ? 'complete' : 'open'}, with ${who}${t.due !== undefined ? `, due ${formatDue(t.due)}` : ''}.`
+      : `Your request is now with ${who}${t.due !== undefined ? `, due ${formatDue(t.due)}` : ''}, in the “${t.section}” section.`,
     trace.created.length ? `New ${trace.created.length === 1 ? 'task' : 'tasks'}: ${trace.created.map((c) => `“${c.name}”`).join(', ')}.` : '',
+    auto ? (own ? `${auto.number} · ${auto.name} ran ${own === 1 ? 'once' : `${own} times`}${path.length ? `, taking the ${[...new Set(path)].join(' then ')} path` : ', and no path matched, so it did nothing more'}.` : `${auto.number} · ${auto.name} never ran: nothing happened that starts it.`) : `${acted} ${acted === 1 ? 'automation' : 'automations'} did this in the same minute.`,
+    others ? `${others} other ${others === 1 ? 'automation' : 'automations'} in the project ran too.` : '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -282,10 +283,11 @@ export class Simulator {
     this.canvas?.classList.add('is-ran');
     this.canvas?.querySelectorAll('.is-active').forEach((n) => n.classList.remove('is-active'));
     const text = plain(trace, this.people, this.auto);
+    const acts = trace.steps.filter((s) => s.kind === 'action').length;
     const p = el('span', 'g-outcome-plain');
     p.append(el('strong', undefined, 'What happened: '), document.createTextNode(text));
     const tech = el('span', 'g-outcome-tech');
-    tech.append(el('strong', undefined, 'Run complete'), document.createTextNode(` · ${trace.steps.filter((s) => s.kind === 'action').length} actions · ${trace.end > trace.start ? `over ${formatDuration(trace.end - trace.start)}` : 'all at once'}`));
+    tech.append(el('strong', undefined, 'Run complete'), document.createTextNode(` · ${acts} ${acts === 1 ? 'action' : 'actions'} · ${trace.end > trace.start ? `over ${formatDuration(trace.end - trace.start)}` : 'all at once'}`));
     this.outcome.replaceChildren(p, tech);
     this.outcome.hidden = false;
     if (trace.end === trace.start) this.elapsed.textContent = 'Under a minute';

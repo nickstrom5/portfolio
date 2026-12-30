@@ -31,8 +31,7 @@ export const roofingLanding: LandingPage = {
   },
   thanks: {
     title: 'Thanks, {first}. Your request is in.',
-    body: 'Step 2 of 2: pick a time. On the live page the Roof Inspection calendar sits here, with your details already filled in (GoHighLevel’s Sticky Contact). The times below are a preview only. To see what booking does, choose “Book from the link” under Play the customer, then press Watch the workflow run.',
-    slots: ['Thu 10:00 AM', 'Thu 2:30 PM', 'Fri 9:00 AM'],
+    body: 'On the live page you would pick an inspection time here. To see what booking does, choose “Book from the link” under Play the customer, then press Watch the workflow run.',
   },
   feeds: 'speed-to-lead',
   trigger: 0,

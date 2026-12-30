@@ -1059,7 +1059,7 @@
   gap: 0.7rem;
   margin-bottom: 0.75rem;
 }
-.g-avatar {
+.g-rec-head .g-avatar {
   display: grid;
   place-items: center;
   width: 38px;
@@ -1653,6 +1653,7 @@
   accent-color: var(--accent);
 }
 .gx-captured {
+  scroll-margin-bottom: 1.5rem;
   border: 1px solid var(--accent);
   border-radius: var(--radius);
   padding: 1rem;
@@ -1783,6 +1784,7 @@
   flex: none;
 }
 .lp-card {
+  align-self: start;
   background: #fff;
   border-radius: 14px;
   padding: 1.1rem;
@@ -1899,20 +1901,6 @@
 .lp-thanks .lp-form-title {
   color: var(--lp-primary-dark);
 }
-.lp-slots {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-}
-.lp-slots span {
-  padding: 0.35rem 0.6rem;
-  border-radius: 6px;
-  border: 1px dashed #cfc8b8;
-  font-size: 0.82rem;
-  color: var(--lp-muted);
-  background: transparent;
-}
 .lp-again {
   min-height: 36px;
   padding: 0.3rem 0.9rem;
@@ -1938,14 +1926,6 @@
 .lp-form [aria-invalid='true'] {
   border-color: #b3261e;
   box-shadow: 0 0 0 1px #b3261e;
-}
-.lp-slots-caption {
-  margin: 0 0 0.35rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--lp-muted);
 }
 .lp-fine a {
   color: inherit;

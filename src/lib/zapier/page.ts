@@ -12,10 +12,10 @@
  * The HTML carries the first case in full except its later workflows; the
  * other parts load from /zapier/parts/<case>.json when opened (src/lib/parts.ts).
  */
-import { clearWhenFixed, partsLoader, pressWhenStarted, restoreScroll, submitWhenStarted } from '@/lib/parts';
+import { clearWhenFixed, fillAnswers, partsLoader, pressWhenStarted, restoreScroll, submitWhenStarted, showSent } from '@/lib/parts';
 import { loadCase } from './load-case';
 import { isoAt } from '@/lib/n8n/engine';
-import { formatDay, formatTime, previewJson, useWeekOf } from './engine';
+import { formatDay, formatTime, useWeekOf } from './engine';
 import type { CaseStudy, Json } from './types';
 import { Simulator } from './ui';
 
@@ -205,7 +205,7 @@ export function initZapierPage() {
    * With `focus`, keyboard focus follows (the workflow's heading, or the section).
    * Scrolling waits for the parts that are showing, so nothing loads in above the target afterwards.
    */
-  function go(target: string, scroll: boolean, focus = false) {
+  function go(target: string, scroll: boolean, focus = false, toRun = false) {
     const caseId = caseIds.find((c) => target === c || target.startsWith(`${c}-`));
     if (!caseId) return false;
     selectCase(caseId, false, false);
@@ -215,8 +215,9 @@ export function initZapierPage() {
     else history.replaceState(null, '', `#${target}`);
     const el = document.getElementById(target);
     whenReady(caseId, () => {
-      if (scroll) scrollTo(el);
-      if (focus) focusQuietly(isAutomation ? el?.querySelector<HTMLElement>('[data-panel-heading]') : el);
+      const sim = toRun ? el?.querySelector<HTMLElement>('[data-sim]') : null; // a "Run it" link lands on the samples and the Run button
+      if (scroll) scrollTo(sim ?? el);
+      if (focus) focusQuietly(sim ? sim.querySelector<HTMLElement>('input:checked') : isAutomation ? el?.querySelector<HTMLElement>('[data-panel-heading]') : el);
     });
     return true;
   }
@@ -283,7 +284,7 @@ export function initZapierPage() {
         // Remember where the reader is, then give the jump its own history entry so Back returns here.
         history.replaceState({ gxCase: shownCase(), y: window.scrollY } satisfies Saved, '');
         if (location.hash !== `#${target}`) history.pushState(null, '', `#${target}`);
-        go(target, true, true);
+        go(target, true, true, a.hasAttribute('data-to-run'));
       }),
     );
   }
@@ -335,7 +336,7 @@ function initDemo(demo: HTMLElement, study: CaseStudy, sims: Map<string, Simulat
   const thanks = demo.querySelector<HTMLElement>('[data-lp-thanks]')!;
   const error = demo.querySelector<HTMLElement>('[data-lp-error]')!;
   const captured = demo.querySelector<HTMLElement>('[data-captured]')!;
-  const json = demo.querySelector<HTMLElement>('[data-captured-json]')!;
+  const list = demo.querySelector<HTMLElement>('[data-captured-list]')!;
   const when = demo.querySelector<HTMLElement>('[data-captured-when]')!;
   const sim = () => sims.get(`${caseId}-${d.feeds}`);
   let trigger: Json | undefined;
@@ -377,7 +378,7 @@ function initDemo(demo: HTMLElement, study: CaseStudy, sims: Map<string, Simulat
     useWeekOf(now);
     start = ((now.getDay() + 6) % 7) * DAY + now.getHours() * 60 + now.getMinutes();
     trigger = d.toTrigger(answers, isoAt(start * 60000));
-    json.textContent = previewJson(trigger);
+    fillAnswers(list, d.fields.map((f) => [f.label, answers[f.name]]));
     when.textContent = `Sent ${formatDay(start * 60000).split(',')[0]} at ${formatTime(start * 60000)}, your local time. The button below jumps to the Zap and runs it on these answers.`;
     captured.hidden = false;
     form.hidden = true;
@@ -387,6 +388,7 @@ function initDemo(demo: HTMLElement, study: CaseStudy, sims: Map<string, Simulat
       captured.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' });
     } else {
       thanks.focus({ preventScroll: true });
+      showSent(captured);
     }
   });
 

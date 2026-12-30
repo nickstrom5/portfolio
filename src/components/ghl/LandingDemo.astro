@@ -87,14 +87,6 @@ const titleId = `${caseId}-demo-side-title`;
           <div class="lp-thanks" data-lp-thanks hidden tabindex="-1">
             <p class="lp-form-title" data-lp-thanks-title></p>
             <p>{l.thanks.body}</p>
-            {l.thanks.slots && (
-              <>
-                <p class="lp-slots-caption">Preview only (not clickable)</p>
-                <div class="lp-slots" aria-hidden="true">
-                  {l.thanks.slots.map((s) => <span>{s}</span>)}
-                </div>
-              </>
-            )}
             <button type="button" class="lp-again" data-lp-again>Start over</button>
           </div>
         </div>
@@ -122,7 +114,7 @@ const titleId = `${caseId}-demo-side-title`;
       <p class="gx-captured-note" data-captured-when></p>
       <button type="button" class="btn btn-primary" data-run-demo><Icon name="play" size={16} />Watch the workflow run</button>
     </div>
-    <p class="gx-demo-note">Nothing is sent or stored. The form and the workflow run in your browser. Want to see ad tracking? <a href={`?utm_source=google&utm_medium=cpc&utm_campaign=spring-launch#${caseId}-demo`}>Reload as if you came from a Google ad</a> (this clears the form) and the three ad fields fill in.</p>
+    <p class="gx-demo-note">Nothing is sent or stored. The form and the workflow run in your browser. Want to see ad tracking? <a href={`?utm_source=google&utm_medium=cpc&utm_campaign=spring-launch#${caseId}-demo`}>Reload as if you came from a Google ad</a> (this clears the form), and three ad fields are added to your saved record.</p>
     <p class="gx-demo-note" id={`${caseId}-policies`}>In the live funnel, Privacy Policy and Terms of Service link to the business’s own pages, with an SMS section saying mobile numbers are never shared for marketing. The reviewers for carriers’ texting registration (A2P 10DLC) check both.</p>
   </aside>
 </div>

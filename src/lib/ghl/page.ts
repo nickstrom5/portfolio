@@ -12,7 +12,7 @@
  * only the first case's landing demo and first workflow in full; the other
  * parts load from /ghl/parts/<case>.json when opened (src/lib/parts.ts).
  */
-import { clearWhenFixed, partsLoader, pressWhenStarted, restoreScroll, submitWhenStarted } from '@/lib/parts';
+import { clearWhenFixed, partsLoader, pressWhenStarted, restoreScroll, submitWhenStarted, showSent } from '@/lib/parts';
 import { loadCase } from './load-case';
 import { formatDay, formatTime, nextWindowOpen, useWeekOf } from './engine';
 import type { CaseStudy, Contact } from './types';
@@ -204,7 +204,7 @@ export function initGhlPage() {
    * With `focus`, keyboard focus follows (the workflow's heading, or the section).
    * Scrolling waits for the parts that are showing, so nothing loads in above the target afterwards.
    */
-  function go(target: string, scroll: boolean, focus = false) {
+  function go(target: string, scroll: boolean, focus = false, toRun = false) {
     const caseId = caseIds.find((c) => target === c || target.startsWith(`${c}-`));
     if (!caseId) return false;
     selectCase(caseId, false, false);
@@ -214,8 +214,9 @@ export function initGhlPage() {
     else history.replaceState(null, '', `#${target}`);
     const el = document.getElementById(target);
     whenReady(caseId, () => {
-      if (scroll) scrollTo(el);
-      if (focus) focusQuietly(isAutomation ? el?.querySelector<HTMLElement>('[data-panel-heading]') : el);
+      const sim = toRun ? el?.querySelector<HTMLElement>('[data-sim]') : null; // a "Run it" link lands on the samples and the Run button
+      if (scroll) scrollTo(sim ?? el);
+      if (focus) focusQuietly(sim ? sim.querySelector<HTMLElement>('input:checked') : isAutomation ? el?.querySelector<HTMLElement>('[data-panel-heading]') : el);
     });
     return true;
   }
@@ -282,7 +283,7 @@ export function initGhlPage() {
         // Remember where the reader is, then give the jump its own history entry so Back returns here.
         history.replaceState({ gxCase: shownCase(), y: window.scrollY } satisfies Saved, '');
         if (location.hash !== `#${target}`) history.pushState(null, '', `#${target}`);
-        go(target, true, true);
+        go(target, true, true, a.hasAttribute('data-to-run'));
       }),
     );
   }
@@ -387,7 +388,7 @@ function initLandingDemo(demo: HTMLElement, study: CaseStudy, sims: Map<string, 
     identity = { ...who, fields };
     rows.push(['SMS consent (service)', fields.sms_consent], ['SMS consent (offers)', fields.sms_marketing_consent]);
     const utmLabels = { utm_source: 'Ad source (utm_source)', utm_medium: 'Ad type (utm_medium)', utm_campaign: 'Ad campaign (utm_campaign)' };
-    for (const k of ['utm_source', 'utm_medium', 'utm_campaign'] as const) rows.push([utmLabels[k], utm[k] || 'None (no ad link)']);
+    for (const k of ['utm_source', 'utm_medium', 'utm_campaign'] as const) if (utm[k]) rows.push([utmLabels[k], utm[k]]);
     list.replaceChildren(
       ...rows.map(([k, v]) => {
         const d = document.createElement('div');
@@ -416,6 +417,7 @@ function initLandingDemo(demo: HTMLElement, study: CaseStudy, sims: Map<string, 
       captured.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' });
     } else {
       thanks.focus({ preventScroll: true });
+      showSent(captured);
     }
   });
 

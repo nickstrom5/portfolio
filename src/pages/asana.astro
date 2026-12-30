@@ -180,7 +180,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'Project manage
             ))}
           </ol>
           <p class="gx-peek-end">Before anyone opens the board, the request has an owner, a deadline and its checklist.</p>
-          <a class="gx-peek-link" href={`#${peekCase.org.id}-${peekAuto.id}`} data-open-auto={`${peekCase.org.id}-${peekAuto.id}`}>Run it yourself →</a>
+          <a class="gx-peek-link" data-to-run href={`#${peekCase.org.id}-${peekAuto.id}`} data-open-auto={`${peekCase.org.id}-${peekAuto.id}`}>Run it yourself →</a>
         </aside>
       </div>
 

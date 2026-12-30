@@ -36,9 +36,8 @@ export const landing: LandingPage = {
     fine: 'Consent is optional and not a condition of purchase. Privacy Policy · Terms of Service',
   },
   thanks: {
-    title: 'Thanks, {first}. Pick a time that suits you.',
-    body: 'Step 2 of 2: on the live page, the Product Demo calendar sits here. It shares bookings among the reps (round robin) with Always Book with Assigned User on, so once the workflow has picked your rep, you see their times and book with them. Teams of 1 to 10 never see it: a Conditional Logic rule on the form sends them to a step with the Weekly Live Demo calendar instead. The times below are a preview only.',
-    slots: ['Tue 11:00 AM', 'Wed 2:30 PM', 'Thu 10:00 AM'],
+    title: 'Thanks, {first}. Your request is in.',
+    body: 'On the live page you would pick a demo time here. Teams of 1 to 10 are sent to a weekly group demo instead.',
   },
   feeds: 'demo-request',
   trigger: 0,

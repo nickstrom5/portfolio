@@ -12,9 +12,9 @@
  * first case in full except its later automations; the other parts load from
  * /asana/parts/<case>.json when opened (src/lib/parts.ts).
  */
-import { clearWhenFixed, partsLoader, pressWhenStarted, restoreScroll, submitWhenStarted } from '@/lib/parts';
+import { clearWhenFixed, partsLoader, pressWhenStarted, restoreScroll, showSent, submitWhenStarted } from '@/lib/parts';
 import { loadCase } from './load-case';
-import { DAY, formatDay, simulate } from './engine';
+import { DAY, formatDay, simulate, useWeekOf } from './engine';
 import type { CaseStudy, Scenario } from './types';
 import { Simulator, el, logLine, peopleOf, plain, renderTask } from './ui';
 
@@ -186,7 +186,7 @@ export function initAsanaPage() {
    * Resolves "#case", "#case-automation" and "#case-section" to the right view.
    * Scrolling waits for the parts that are showing, so nothing loads in above the target afterwards.
    */
-  function go(target: string, scroll: boolean, focus = false) {
+  function go(target: string, scroll: boolean, focus = false, toRun = false) {
     const caseId = caseIds.find((c) => target === c || target.startsWith(`${c}-`));
     if (!caseId) return false;
     selectCase(caseId, false, false);
@@ -196,8 +196,9 @@ export function initAsanaPage() {
     else history.replaceState(history.state, '', `#${target}`);
     const dest = document.getElementById(target);
     whenReady(caseId, () => {
-      if (scroll) scrollTo(dest);
-      if (focus) focusQuietly(isAutomation ? dest?.querySelector<HTMLElement>('[data-panel-heading]') : dest);
+      const sim = toRun ? dest?.querySelector<HTMLElement>('[data-sim]') : null; // a "Run it" link lands on the samples and the Run button
+      if (scroll) scrollTo(sim ?? dest);
+      if (focus) focusQuietly(sim ? sim.querySelector<HTMLElement>('input:checked') : isAutomation ? dest?.querySelector<HTMLElement>('[data-panel-heading]') : dest);
     });
     return true;
   }
@@ -286,7 +287,7 @@ export function initAsanaPage() {
     // Remember where the reader is, then give the jump its own history entry so Back returns here.
     history.replaceState({ gxCase: shownCase(), y: window.scrollY } satisfies Saved, '');
     if (location.hash !== `#${target}`) history.pushState(null, '', `#${target}`);
-    go(target, true, true);
+    go(target, true, true, a.hasAttribute('data-to-run'));
   });
   const fromHash = (change?: HashChangeEvent) => {
     let target = location.hash.slice(1);
@@ -386,9 +387,10 @@ function initFormDemo(demo: HTMLElement, study: CaseStudy) {
       if (wrap?.hidden || !v) continue;
       if (q.maps === 'title') name = v;
       else if (q.maps === 'requester') people.you.name = v;
-      else if (q.maps && typeof q.maps === 'object') fields[q.maps.field] = v;
+      else if (q.maps && typeof q.maps === 'object') fields[q.maps.field] = q.type === 'date' ? new Date(v).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : v;
     }
     const now = new Date();
+    useWeekOf(now); // real dates for the visitor's own request; the sample tasks keep the sample month's
     const start = ((now.getDay() + 6) % 7) * DAY + now.getHours() * 60 + now.getMinutes();
     const scenario: Scenario = { id: 'you', label: 'Your submission', summary: '', start, submitted: true, task: { name, section: f.section, assignee: f.defaultAssignee, requester: people.you.name ? 'you' : undefined, collaborators: people.you.name ? ['you'] : [], fields }, events: [], expect: {} };
     const trace = simulate(study.automations, scenario, f.project, people);
@@ -407,6 +409,8 @@ function initFormDemo(demo: HTMLElement, study: CaseStudy) {
     }
     result.hidden = false;
     const text = plain(trace, people);
+    useWeekOf(undefined);
+    demo.querySelector('[data-form-plain]')!.textContent = text;
     if (announce) announce.textContent = `Submitted. ${text}`;
 
     const first_ = people.you.name.split(' ')[0] || 'there';
@@ -416,7 +420,10 @@ function initFormDemo(demo: HTMLElement, study: CaseStudy) {
     if (window.matchMedia('(max-width: 900px)').matches) {
       focusQuietly(result.querySelector<HTMLElement>('.gx-captured-title'));
       result.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
-    } else thanks.focus({ preventScroll: true });
+    } else {
+      thanks.focus({ preventScroll: true });
+      showSent(result);
+    }
   });
 
   demo.querySelector('[data-form-again]')?.addEventListener('click', () => {

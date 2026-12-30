@@ -201,7 +201,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'Project manage
             ))}
           </ol>
           <p class="gx-peek-end">Nobody had to remember any of it. The simulator shows every step, to the end.</p>
-          <a class="gx-peek-link" href={`#${peekCase.workspace.id}-${peekProc.id}`} data-open-auto={`${peekCase.workspace.id}-${peekProc.id}`}>Run it yourself →</a>
+          <a class="gx-peek-link" data-to-run href={`#${peekCase.workspace.id}-${peekProc.id}`} data-open-auto={`${peekCase.workspace.id}-${peekProc.id}`}>Run it yourself →</a>
         </aside>
       </div>
 

@@ -201,7 +201,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
             ))}
           </ol>
           <p class="gx-peek-end">A speaker record is created, the pitch linked to it{linked ? ' and moved into review' : ''}, all in about {noBreak(formatDuration(peekRun.end - t0))}, with no one at Brightwater touching it.</p>
-          <a class="gx-peek-link" href={`#${peekCase.business.id}-${peekAuto.id}`} data-open-auto={`${peekCase.business.id}-${peekAuto.id}`}>Run it yourself →</a>
+          <a class="gx-peek-link" data-to-run href={`#${peekCase.business.id}-${peekAuto.id}`} data-open-auto={`${peekCase.business.id}-${peekAuto.id}`}>Run it yourself →</a>
         </aside>
       </div>
 
