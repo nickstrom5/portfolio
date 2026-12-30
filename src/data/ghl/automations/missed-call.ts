@@ -80,12 +80,12 @@ export const missedCall: Automation = {
   problem:
     'Calls come in while the estimators are on roofs and the office is on the other line. People who reach voicemail rarely leave a message. They call the next roofer on the list, and nobody here even knows they called.',
   evidence: {
-    text: 'GHL\'s built-in Missed Call Text Back "triggers an SMS notification for every missed call," even when the same caller tries several times in a short time. GHL\'s advice is to use a workflow instead, for example with a Wait step of about 20 minutes. This is that workflow, built out.',
-    source: 'HighLevel Help Center, "Where and How to Configure the Missed Call Text Back Feature"',
+    text: 'GHL’s built-in Missed Call Text Back “triggers an SMS notification for every missed call,” even when the same caller tries several times in a short time. GHL’s advice is to use a workflow instead, for example with a Wait step of about 20 minutes. This is that workflow, built out.',
+    source: 'HighLevel Help Center, “Where and How to Configure the Missed Call Text Back Feature”',
     href: 'https://help.gohighlevel.com/support/solutions/articles/48001239140-where-and-how-to-configure-the-missed-call-text-back-feature',
   },
   solution:
-    'Every missed call on the main line gets a text within seconds, day or night, while the caller still has the phone in their hand. New callers get the booking link, a New Lead card, a rep and a call-back task; people who already have a deal with us get a short "your rep will call you back" text instead. Replies go to a person, and one follow-up goes out only if nobody has touched the card, never outside 8 AM to 8 PM.',
+    'Every missed call on the main line gets a text within seconds, day or night, while the caller still has the phone in their hand. New callers get the booking link, a New Lead card, a rep and a call-back task; people who already have a deal with us get a short “your rep will call you back” text instead. Replies go to a person, and one follow-up goes out only if nobody has touched the card, never outside 8 AM to 8 PM.',
   workflow: {
     name: '02 · Lead Intake · Missed-Call Text-Back',
     folder: 'Lead Intake',
@@ -107,7 +107,7 @@ export const missedCall: Automation = {
         },
         {
           event: 'form_submitted',
-          by: 'Filling in the inspection form fires 01 · Speed to Lead, whose first step is Remove from Workflow: 02 and 07. The caller gets 01\'s follow-up instead of both.',
+          by: 'Filling in the inspection form fires 01 · Speed to Lead, whose first step is Remove from Workflow: 02 and 07. The caller gets 01’s follow-up instead of both.',
         },
       ],
       notes: [
@@ -362,7 +362,7 @@ export const missedCall: Automation = {
                               mode: 'time',
                               minutes: 0,
                               window: { start: '08:00', end: '20:00', days: ALL_WEEK },
-                              summary: "No delay, but the Advance Window only resumes between 8 AM and 8 PM in the contact's time zone. The follow-up is not an answer to the call, so it waits.",
+                              summary: "No delay, but the Advance Window only resumes between 8 AM and 8 PM in the contact’s time zone. The follow-up is not an answer to the call, so it waits.",
                             },
                             {
                               id: 'find-new',
@@ -523,7 +523,7 @@ export const missedCall: Automation = {
   build: [
     {
       title: 'Start with the phone, not the workflow',
-      body: "I asked where the main line rings, for how long, and who calls back. It forwards to the estimators' cells, and when a cell's voicemail picks up, Twilio marks the call Completed and this workflow never fires. Call Connect on the main line fixes that: a whisper asks the estimator to press a key, and only a keypress counts as answered. The ring timeout is 20 seconds, the top of GHL's suggested range.",
+      body: "I asked where the main line rings, for how long, and who calls back. It forwards to the estimators’ cells, and when a cell’s voicemail picks up, Twilio marks the call Completed and this workflow never fires. Call Connect on the main line fixes that: a whisper asks the estimator to press a key, and only a keypress counts as answered. The ring timeout is 20 seconds, the top of GHL’s suggested range.",
     },
     {
       title: 'A workflow, not the built-in setting',
@@ -535,7 +535,7 @@ export const missedCall: Automation = {
     },
     {
       title: 'Owner first, then the text, then the CRM work',
-      body: "The first step takes the caller out of 07 · Database Reactivation, so an old lead who rings back is not asked \"is your roof still on your list?\" the next day. Assign To User runs next, only for unassigned contacts, because the customer text names the rep and a notification to the assigned user has nobody to go to without one. After the two lookups, the text-back comes before the card and the tag, while the caller still has the phone in their hand. I treat it as a reply, not a promotion: it answers a call they made seconds ago. No text uses the first name, because a new caller is only a phone number in GHL and \"Hi ,\" is a poor first impression. Add Task takes one named user, so an If/Else on Assigned User gives Maya's callers a task for Maya and Luis's a task for Luis, and a Go To joins the two again.",
+      body: "The first step takes the caller out of 07 · Database Reactivation, so an old lead who calls back is not asked “is your roof still on your list?” the next day. Assign To User runs next, only for unassigned contacts, because the customer text names the rep and a notification to the assigned user has nobody to go to without one. After the two lookups, the text-back comes before the card and the tag, while the caller still has the phone in their hand. I treat it as a reply, not a promotion: it answers a call they made seconds ago. No text uses the first name, because a new caller is only a phone number in GHL and “Hi ,” is a poor first impression. Add Task takes one named user, so an If/Else on Assigned User gives Maya’s callers a task for Maya and Luis’s a task for Luis, and a Go To joins the two again.",
     },
     {
       title: 'A new card for every new inquiry',
@@ -547,7 +547,7 @@ export const missedCall: Automation = {
     },
     {
       title: 'One follow-up, and only if nobody has touched the card',
-      body: "After two hours with no reply, an Advance Window holds the contact to 8 AM to 8 PM, and only then does Find Opportunity check the card is still New Lead and Open, so a rep who got through at 7:50 AM is not undercut at 8. Booking removes them earlier (03's first step), and a card moved to Contacted or marked Lost gets nothing. Two texts at most, under the three-in-24-hours cap in Florida, Oklahoma and Maryland. A new caller has no time zone on file, so GHL uses the account's, Chicago.",
+      body: "After two hours with no reply, an Advance Window holds the contact to 8 AM to 8 PM, and only then does Find Opportunity check the card is still New Lead and Open, so a rep who got through at 7:50 AM is not undercut at 8. Booking removes them earlier (03’s first step), and a card moved to Contacted or marked Lost gets nothing. Two texts at most, under the three-in-24-hours cap in Florida, Oklahoma and Maryland. A new caller has no time zone on file, so GHL uses the account’s, Chicago.",
     },
     {
       title: 'Test with real phones, then hand off',
@@ -558,16 +558,16 @@ export const missedCall: Automation = {
     { title: 'Call at 8:47 PM', body: 'The text-back goes out at once, because it answers a call they just made. The rep alert is in-app, not a text at night. The follow-up is not an answer to anything, so it waits for 8 AM.' },
     {
       title: 'They call twice',
-      body: 'Call Details fires on each status change of a call, and people redial. A contact who is still active is not enrolled again, so on the new-caller path the second call sends nothing new and the first alert and task still stand. The customer path would finish in seconds, so it ends with a 30-minute wait for the same reason. A call after the run has ended starts a fresh one, and their open New Lead card sends it down the customer path: a short "your rep will call" text and no second booking link.',
+      body: 'Call Details fires on each status change of a call, and people redial. A contact who is still active is not enrolled again, so on the new-caller path the second call sends nothing new and the first alert and task still stand. The customer path would finish in seconds, so it ends with a 30-minute wait for the same reason. A call after the run has ended starts a fresh one, and their open New Lead card sends it down the customer path: a short “your rep will call” text and no second booking link.',
     },
     { title: 'A customer calls mid-job', body: 'An open or won deal gets a text naming their own rep, not a booking link for an inspection they already had, and no new card. The alert and the task go to the rep who knows the job.' },
     { title: 'Suppliers, sales calls and wrong numbers', body: 'They get the text-back and a card too; the workflow cannot tell before someone calls. The rep marks the card Lost, and the check before the follow-up sees it. A repeat call from the same number makes another card, because Duplicate Opportunity is on, so for persistent spam the SOP is DND on all channels, and a tag check at the top is the next change if it grows.' },
-    { title: 'Opt-outs in their own words', body: 'STOP and the other standard keywords switch on DND automatically, and the reply branch notes it and warns the rep. "Please stop texting me" does not. Here a person reads every reply, and the reply alert and the SOP say to switch SMS DND on by hand the same day: since April 11, 2025 the FCC has required honoring an opt-out made by any reasonable means, within 10 business days. 07 automates this because it handles far more replies.' },
-    { title: 'Landlines and numbers that cannot take texts', body: "The text fails and Execution Logs shows the error. GHL's DND article lists carrier error codes 30003 to 30006 as a reason it switches DND on, so later texts are skipped too. The rep alert and the call-back task do not depend on the text, so the caller still gets a call back." },
+    { title: 'Opt-outs in their own words', body: 'STOP and the other standard keywords switch on DND automatically, and the reply branch notes it and warns the rep. “Please stop texting me” does not. Here a person reads every reply, and the reply alert and the SOP say to switch SMS DND on by hand the same day: unless a sender has named one opt-out method as the only one, the FCC requires honoring any reasonable request within 10 business days. 07 automates this because it handles far more replies.' },
+    { title: 'Landlines and numbers that cannot take texts', body: "The text fails and Execution Logs shows the error. GHL’s DND article lists carrier error codes 30003 to 30006 as a reason it switches DND on, so later texts are skipped too. The rep alert and the call-back task do not depend on the text, so the caller still gets a call back." },
   ],
   qa: [
     'Let a test call ring out: the text-back arrives from the main line within a minute, a New Lead card with source Missed call appears, and the assigned rep, not the other one, gets the bell notification and a task due now. Repeat for busy and voicemail; an answered call never enters',
-    'Call from a test contact who is in 07: 07\'s Enrollment History shows them removed before the text-back goes out',
+    'Call from a test contact who is in 07: 07’s Enrollment History shows them removed before the text-back goes out',
     "Forward a call to a cell and let its voicemail pick up: with Call Connect on, the workflow still fires",
     'Call from test contacts with an open deal and with a won deal: a short text with no booking link, their own rep alerted, no new card. Find Opportunity shows Found in Execution Logs',
     'Call from a test contact whose only deal is Lost: a second, open New Lead card appears and the lost one is untouched',
@@ -582,7 +582,7 @@ export const missedCall: Automation = {
       title: 'A2P sample messages for this flow',
       language: 'text',
       code: a2pSamples,
-      note: "GHL's registration guide says not to put custom fields or values in sample messages, so each one is written out the way a customer receives it. Reviewers check that the samples match the campaign's use case.",
+      note: "GHL’s registration guide says not to put custom fields or values in sample messages, so each one is written out the way a customer receives it. Reviewers check that the samples match the campaign’s use case.",
     },
   ],
   features: [

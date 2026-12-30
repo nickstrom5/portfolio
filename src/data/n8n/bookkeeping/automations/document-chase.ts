@@ -28,7 +28,7 @@ const LISTS: Record<string, Doc[]> = {
 
 /** A Wait node that resumed on its webhook outputs the request; one that timed out passes its input on. */
 const clicked = (it: Item | undefined) => !!(it?.json.query as Json | undefined)?.client;
-const resumed = (client: string): Json => ({ headers: { host: 'n8n.ledgerline.example', 'user-agent': 'Mozilla/5.0' }, params: {}, query: { client }, body: {} });
+const resumed = (client: string): Json => ({ headers: { host: 'n8n.ledgerline.example', 'user-agent': 'Mozilla/5.0' }, params: {}, query: { signature: '5f1c…', client }, body: {} });
 
 const listCode = `// Code node, JavaScript, Mode: Run Once for Each Item.
 // The list depends on the service. Each document has a name, which is what
@@ -61,7 +61,7 @@ const firstName = (n: string) => n.split(' ')[0];
 
 const askEmail = (ctx: RunContext, reminder: boolean) => {
   const d = docsOf(ctx);
-  const link = `${business.env.baseUrl}/webhook-waiting/${ctx.executionId}?client=${d.client_id}`;
+  const link = `${business.env.baseUrl}/webhook-waiting/${ctx.executionId}?signature=5f1c…&client=${d.client_id}`;
   return {
     channel: 'email' as const,
     to: d.email,
@@ -81,7 +81,7 @@ export const documentChase: Automation = {
   problem:
     'Chasing documents was the slowest part of onboarding. Bookkeepers kept their own reminders, some clients were chased three times in a week and others not at all, and “I sent them already” meant opening the folder and comparing it to a list by hand.',
   solution:
-    '01 starts this workflow as a sub-workflow with the client’s details. A Code node picks the document list for the service, and Gmail sends it with the folder link and a link to the Wait node’s resume URL. The Wait node pauses the execution for up to three days, saved in the database, until that link is pressed. No click means one reminder and a second wait of four days. Both paths meet at a Merge, and an If asks the only question left: did they ever press it? If they did, the client lands on a thank-you page, Drive lists the folder, and a Code node compares the files to the list: anything missing gets a friendly “almost there”, and a complete folder moves the ClickUp task to Ready and tells the bookkeeper. If they never did, the bookkeeper is asked to call.',
+    '01 starts this workflow as a sub-workflow with the client’s details. A Code node picks the document list for the service, and Gmail sends it with the folder link and a link to the Wait node’s resume URL. The Wait node pauses the execution for up to three days, saved in the database, until that link is pressed. No click means one reminder and a second wait of four days. Both paths meet at a Merge, and an If asks the only question left: did they ever press it? If they did, the client lands on a thank-you page, Drive lists the folder, and a Code node compares the files to the list: anything missing gets one short email that names it, and a complete folder moves the ClickUp task to Ready and tells the bookkeeper. If they never did, the bookkeeper is asked to call.',
   workflow: {
     name: '02 · Onboarding · Document chase',
     folder: 'Ledgerline / Onboarding',
@@ -146,7 +146,7 @@ export const documentChase: Automation = {
           summary: 'The list, the folder link, and a link to {{ $execution.resumeUrl }} with the client ID added, which resumes this very execution. Reply To is the bookkeeper.',
           params: [
             { k: 'To', v: '{{ $json.email }}' },
-            { k: 'Message', v: '… press this link when you are done: {{ $execution.resumeUrl }}?client={{ $json.client_id }}' },
+            { k: 'Message', v: '… press this link when you are done: {{ $execution.resumeUrl }}&client={{ $json.client_id }}' },
           ],
           run: (items, ctx) => ({ items: items.map(() => item({ id: '18e1f0d71c0b6a55', labelIds: ['SENT'] })), messages: [askEmail(ctx, false)] }),
         },
@@ -336,12 +336,12 @@ export const documentChase: Automation = {
                           icon: 'mail',
                           tone: 'app',
                           credential: 'Ledgerline Gmail (OAuth2)',
-                          summary: 'Thanks them for what came in and names only what is missing, from the Code node. The bookkeeper is on Reply To and picks it up from here.',
+                          summary: 'Names only what is missing, from the Code node. The bookkeeper is on Reply To and picks it up from here.',
                           run: (items, ctx) => {
                             const d = docsOf(ctx);
                             return {
                               items: [item({ id: '18e2c90a33f1b8e7', labelIds: ['SENT'] })],
-                              messages: [{ channel: 'email', to: d.email, subject: 'Thanks, nearly everything is in', body: `Hi ${d.first_name},\n\nThank you, we have your files. To finish, we still need:\n${items[0].json.missing_text}\n\nSame folder as before: ${d.folder_url}\nReply here if you are not sure where to find them, and ${firstName(d.accountant)} will help.\n\nThe Ledgerline team` }],
+                              messages: [{ channel: 'email', to: d.email, subject: 'What we still need from you', body: `Hi ${d.first_name},\n\nThank you for letting us know. To finish, we still need:\n${items[0].json.missing_text}\n\nSame folder as before: ${d.folder_url}\nReply here if you are not sure where to find them, and ${firstName(d.accountant)} will help.\n\nThe Ledgerline team` }],
                             };
                           },
                         },
@@ -463,7 +463,7 @@ export const documentChase: Automation = {
     {
       id: 'empty',
       label: 'Presses the link with nothing uploaded',
-      summary: 'Lena presses the link straight away, before uploading. Drive finds no files; Always Output Data keeps the run going with one empty item, and she gets the full list back.',
+      summary: 'Lena presses the link right away, before uploading. Drive finds no files; Always Output Data keeps the run going with one empty item, and she gets the full list back.',
       start: at(4, 16, 40),
       input: [input({ client_id: 'LL-2603-5188', first_name: 'Lena', email: 'lena@fischerdesign.example', business_name: 'Fischer Design Studio', service: 'Monthly bookkeeping', accountant: 'Grace Kim' })],
       resume: { 'wait-1': { afterMs: 6 * 60000, json: resumed('LL-2603-5188') } },
@@ -505,7 +505,7 @@ export const documentChase: Automation = {
     'Manual test from 01 with pinned data: 02 shows its own execution, and the email’s link holds a resume URL',
     'Press the link: the browser lands on the thank-you page and the execution continues within a second',
     'Let the 3-day limit run out (shortened to 2 minutes in a copy): the reminder goes, the second Wait starts',
-    'Folder empty, partial and complete: “almost there” with all, some or none of the list, and Ready only when complete',
+    'Folder empty: the email lists every document. Partly full: only what is missing. Complete: no email, and the task moves to Ready',
     'Restart the n8n container during a wait: the execution is still Waiting and resumes on time',
     'Call 02 from any workflow other than 01: refused by the caller policy',
   ],

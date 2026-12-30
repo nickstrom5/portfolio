@@ -91,12 +91,12 @@ export const estimateFollowUp: Automation = {
   problem:
     'Estimates went out and then nobody followed up. The estimators meant to, but by the next morning they were up on another roof. Homeowners comparing three quotes went with whoever stayed in touch, and the pipeline filled with cards stuck at Estimate Sent.',
   evidence: {
-    text: 'GHL\'s Goal Event guide says only one Goal Event action can be added per workflow, but "you may configure multiple criteria inside that one Goal Event". When the goal is met, the contact moves to it "regardless of where they were in the workflow."',
-    source: 'HighLevel Help Center, "Workflow Action - Goal Event"',
+    text: 'GHL’s Goal Event guide says only one Goal Event action can be added per workflow, but “you may configure multiple criteria inside that one Goal Event”. When the goal is met, the contact moves to it “regardless of where they were in the workflow.”',
+    source: 'HighLevel Help Center, “Workflow Action - Goal Event”',
     href: 'https://help.gohighlevel.com/support/solutions/articles/155000003328-workflow-action-goal-event',
   },
   solution:
-    'Moving the card to Estimate Sent starts two weeks of follow-up in the estimator\'s name: an offer to walk through the estimate, a financing email, a text that answers the usual questions, a call task, and a polite "should I close your file?". Texts and emails only go out Monday to Saturday, 9 to 6. Any reply hands the conversation to the estimator. One tag from the estimator, signed or declined, ends the sequence and marks the card Won or Lost. If nobody decides in two weeks, the card is marked Abandoned and tagged for a later reactivation campaign.',
+    'Moving the card to Estimate Sent starts two weeks of follow-up in the estimator’s name: an offer to walk through the estimate, a financing email, a text that answers the usual questions, a call task, and a polite “should I close your file?”. Texts and emails only go out Monday to Saturday, 9 to 6. Any reply hands the conversation to the estimator. One tag from the estimator, signed or declined, ends the sequence and marks the card Won or Lost. If nobody decides in two weeks, the card is marked Abandoned and tagged for a later reactivation campaign.',
   workflow: {
     name: '04 · Sales · Estimate Follow-Up',
     folder: 'Sales',
@@ -198,7 +198,7 @@ export const estimateFollowUp: Automation = {
                 action: 'send_email',
                 title: 'Send Email',
                 label: 'Financing',
-                summary: 'Financing through a trigger link, so a click shows who is weighing the cost. No price in the email: estimates get revised, and last week\'s number in an automated email does more harm than none. No rate or payment amount either: those are Regulation Z triggering terms, so they stay on the financing page with the lender\'s disclosures. The footer carries the postal address; the sub-account adds the unsubscribe link.',
+                summary: 'Financing through a trigger link, so a click shows who is weighing the cost. No price in the email: estimates get revised, and last week’s number in an automated email does more harm than none. No rate or payment amount either: those are Regulation Z triggering terms, so they stay on the financing page with the lender’s disclosures. The footer carries the postal address; the sub-account adds the unsubscribe link.',
                 message: {
                   channel: 'email',
                   subject: 'Your roof estimate, and spreading the cost',
@@ -451,7 +451,7 @@ export const estimateFollowUp: Automation = {
     },
     {
       title: 'Trigger on the stage they already move',
-      body: 'Pipeline Stage Changed, filtered to In Pipeline Roofing Sales, Pipeline Stage Estimate Sent, Status Open. Moving the card is already part of the estimator\'s day, so the follow-up starts without a new habit. GHL\'s help doc says the trigger fires on manual moves, and again when a card comes back to the stage, so the settings below decide what a second move does.',
+      body: 'Pipeline Stage Changed, filtered to In Pipeline Roofing Sales, Pipeline Stage Estimate Sent, Status Open. Moving the card is already part of the estimator’s day, so the follow-up starts without a new habit. GHL’s help doc says the trigger fires on manual moves, and again when a card comes back to the stage, so the settings below decide what a second move does.',
     },
     {
       title: 'Settings that decide behavior',
@@ -459,15 +459,15 @@ export const estimateFollowUp: Automation = {
     },
     {
       title: 'Start clean, copy the amount once',
-      body: 'With re-entry on, the first step removes the three decision tags, so an old estimate-signed cannot turn this estimate into a Won. Update Opportunity then sets the card value to {{contact.estimate_amount}}, which GHL\'s Update Opportunity guide allows with a merge field. An If/Else in front catches a blank amount and alerts the estimator, and a Go To puts that contact back on the same sequence.',
+      body: 'With re-entry on, the first step removes the three decision tags, so an old estimate-signed cannot turn this estimate into a Won. Update Opportunity then sets the card value to {{contact.estimate_amount}}, which GHL’s Update Opportunity guide allows with a merge field. An If/Else in front catches a blank amount and alerts the estimator, and a Go To puts that contact back on the same sequence.',
     },
     {
       title: 'Give each touch one job',
-      body: 'A walk-through offer, financing through the Financing trigger link, a text that answers the three questions homeowners always ask (how long, soft decking, warranty), a call task on day seven, then a polite close. No message quotes the price. Estimates get revised, and an automated email with last week\'s number does more harm than none. Every text is about the estimate they asked for, with no offers, so it falls under the service consent from the form, not the offers box 07 needs.',
+      body: 'A walk-through offer, financing through the Financing trigger link, a text that answers the three questions homeowners always ask (how long, soft decking, warranty), a call task on day seven, then a polite close. No message quotes the price. Estimates get revised, and an automated email with last week’s number does more harm than none. Every text is about the estimate they asked for, with no offers, so it falls under the service consent from the form, not the offers box 07 needs.',
     },
     {
       title: 'One Goal Event, two criteria',
-      body: 'GHL allows one Goal Event per workflow, so it holds both tags and either one meets it. A tag added during any wait pulls the contact straight to the decision. I left out the User Replied goal type: an estimator\'s own text would send the contact to the decision step, which marks an open card Abandoned. If Harbor & Pine sent estimates as GHL Documents & Contracts, the Document Status goal (Signed) could replace the tag. They use their own estimating software, so the estimator\'s tag is the signal.',
+      body: 'GHL allows one Goal Event per workflow, so it holds both tags and either one meets it. A tag added during any wait pulls the contact straight to the decision. I left out the User Replied goal type: an estimator’s own text would send the contact to the decision step, which marks an open card Abandoned. If Harbor & Pine sent estimates as GHL Documents & Contracts, the Document Status goal (Signed) could replace the tag. They use their own estimating software, so the estimator’s tag is the signal.',
     },
     {
       title: 'Let the decision drive the pipeline',
@@ -475,23 +475,23 @@ export const estimateFollowUp: Automation = {
     },
     {
       title: 'Test, publish, hand off',
-      body: 'Five test contacts, one per scenario above, on cards moved by hand, including a Saturday-evening move to confirm the texts wait until Monday. Checked in Execution Logs and Enrollment History before publishing. The close-out rules went on a one-page SOP pinned next to the estimate template.',
+      body: 'Six test contacts, one per scenario above, on cards moved by hand, including a Saturday-evening move to confirm the texts wait until Monday. Checked in Execution Logs and Enrollment History before publishing. The close-out rules went on a one-page SOP pinned next to the estimate template.',
     },
   ],
   edgeCases: [
     { title: 'Estimate goes out Saturday evening', body: 'The text falls outside the Time Window, so GHL holds it until Monday at 9 AM. Nothing goes out on Sunday. The waits after it count from when it actually sent, so the rest of the sequence moves back too.' },
     { title: 'They reply with a question', body: 'Stop on Response ends the workflow on any reply to its messages, text or email, and the estimator picks up the conversation. The card stays open at Estimate Sent, and a tag added later does nothing because the workflow has let go. The SOP says so: once they have replied, the estimator marks the card Won or Lost by hand, and Won fires 05 the same way.' },
-    { title: 'Yes or no on the phone', body: 'The estimator adds estimate-signed or estimate-declined. The Goal Event pulls the contact out of whatever wait they are in, so nobody gets "should I close your file?" after they have signed, and the card goes Won or Lost.' },
-    { title: 'Card closed by hand instead of tagged', body: 'GHL\'s Goal Event guide lists no opportunity-status goal, so a status change cannot pull the contact out from inside this workflow. Marking the card Won fires 05, and marking it Lost fires the one-action helper 04a; both start with Remove from Workflow for this one. Abandoned has no helper, because it is the workflow\'s own ending: if a rep sets it early, the remaining messages go, and the decision step adds a note and leaves the card as the rep set it instead of overwriting it.' },
-    { title: 'Second estimate for the same homeowner', body: 'A revised quote, a repeat customer, or a stalled lead that 07 brought back on a new card. Re-entry and multiple opportunities are on, so the new card gets its own two weeks. The first step clears the old decision tags, so last year\'s estimate-signed cannot mark this one Won. The one gap: if one homeowner has two open estimates at once, a tag closes both runs, so the estimator marks those cards by hand.' },
-    { title: 'No text consent, or SMS DND', body: 'Anyone without text consent on file is on SMS DND before they get here: 01 switches it on for a form lead who did not tick the box, and 03 does it at booking for anyone else with no consent recorded (the calendar form\'s box, or a yes to the office on the phone). So this workflow relies on DND instead of repeating a consent branch. GHL does not send a text to a contact on SMS DND, and the test list checks in Execution Logs that the run goes on to the email and the call task. The decision step still closes the card after two weeks.' },
+    { title: 'Yes or no on the phone', body: 'The estimator adds estimate-signed or estimate-declined. The Goal Event pulls the contact out of whatever wait they are in, so nobody gets “should I close your file?” after they have signed, and the card goes Won or Lost.' },
+    { title: 'Card closed by hand instead of tagged', body: 'GHL’s Goal Event guide lists no opportunity-status goal, so a status change cannot pull the contact out from inside this workflow. Marking the card Won fires 05, and marking it Lost fires the one-action helper 04a; both start with Remove from Workflow for this one. Abandoned has no helper, because it is the workflow’s own ending: if a rep sets it early, the remaining messages go, and the decision step adds a note and leaves the card as the rep set it instead of overwriting it.' },
+    { title: 'Second estimate for the same homeowner', body: 'A revised quote, a repeat customer, or a stalled lead that 07 brought back on a new card. Re-entry and multiple opportunities are on, so the new card gets its own two weeks. The first step clears the old decision tags, so last year’s estimate-signed cannot mark this one Won. The one gap: if one homeowner has two open estimates at once, a tag closes both runs, so the estimator marks those cards by hand.' },
+    { title: 'No text consent, or SMS DND', body: 'Anyone without text consent on file is on SMS DND before they get here: 01 switches it on for a form lead who did not tick the box, and 03 does it at booking for anyone else with no consent recorded (the calendar form’s box, or a yes to the office on the phone). So this workflow relies on DND instead of repeating a consent branch. GHL does not send a text to a contact on SMS DND, and the test list checks in Execution Logs that the run goes on to the email and the call task. The decision step still closes the card after two weeks.' },
   ],
   qa: [
     'Move test cards to Estimate Sent at 4:30 PM on a weekday and on Saturday afternoon: the first text shows as waiting in Execution Logs and sends at 9 AM on the next open day, never on a Sunday',
     'Reply to the text on one contact and to the email on another: both leave the workflow, and the conversation sits with the assigned estimator',
     'Add estimate-signed during a wait on one contact and estimate-declined on another: both jump to the goal, one card goes Won and 05 starts, the other goes Lost',
     'Let one run the full two weeks: card Abandoned, tag estimate-no-decision, nothing sent after the close-out text',
-    'Mark a card Won by hand mid-sequence: 05 starts and this workflow\'s Enrollment History shows "Removed by External Workflow Action". Mark another Lost: 04a removes it the same way and nothing else is sent. Mark a third Abandoned: at the end it is still Abandoned, with a note',
+    'Mark a card Won by hand mid-sequence: 05 starts and this workflow’s Enrollment History shows “Removed by External Workflow Action”. Mark another Lost: 04a removes it the same way and nothing else is sent. Mark a third Abandoned: at the end it is still Abandoned, with a note',
     'Contact on SMS DND with a blank Estimate Amount: the texts show as skipped, the estimator gets the blank-amount alert, and the email and the task still happen',
     'Contact with an old estimate-signed tag and a second card: the tag is removed at the start and the new card gets its own run',
     'One test estimate for Maya and one for Luis: each day-seven call task goes to the estimator who owns the contact',

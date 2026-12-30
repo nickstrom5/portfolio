@@ -332,12 +332,12 @@ export class Simulator {
     const sent = [emails && n(emails, 'email', 'emails'), slack && n(slack, 'Slack message', 'Slack messages')].filter(Boolean) as string[];
     const wrote = [created && `created ${n(created, 'record', 'records')}`, updated && `updated ${n(updated, 'record', 'records')}`].filter(Boolean) as string[];
     return [
-      sent.length ? `It sent ${sent.join(' and ')}.` : 'It sent nothing anyone reads.',
-      wrote.length ? `It ${wrote.join(' and ')}, and every lookup, rollup and formula that reads them updated too.` : '',
-      branches.length ? `The conditional group took the ${branches.join(' and ')} branch.` : '',
+      sent.length ? `It sent ${sent.join(' and ')}.` : 'It sent no messages.',
+      wrote.length ? `It ${wrote.join(' and ')}, and the fields calculated from them updated too.` : '',
+      branches.length ? `It followed the ${branches.join(' and ')} ${branches.length === 1 ? 'branch' : 'branches'}.` : '',
       skipped ? 'No branch of the conditional group matched, so it did nothing.' : '',
       emptyList ? 'The repeating group had no items, so it did nothing.' : '',
-      trace.status === 'failed' ? `It failed at ${trace.error?.step}, kept what the earlier steps did, and Airtable emailed the owner.` : 'The run succeeded.',
+      trace.status === 'failed' ? `It failed at ${trace.error?.step}, kept what the earlier steps did, and Airtable emailed the owner.` : '', // the line below says it succeeded
     ]
       .filter(Boolean)
       .join(' ');

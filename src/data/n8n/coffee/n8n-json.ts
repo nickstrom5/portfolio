@@ -150,7 +150,7 @@ export const coffeeSpecs: Record<string, Specs> = {
       type: 'n8n-nodes-base.googleDrive',
       typeVersion: 3,
       credentialType: 'googleDriveOAuth2Api',
-      parameters: { operation: 'download', fileId: rl('1CopperleafPriceList2026', 'list', v.price_list_file), options: { binaryPropertyName: 'data' } },
+      parameters: { operation: 'download', fileId: rl('1CopperleafWholesalePriceList', 'list', v.price_list_file), options: { binaryPropertyName: 'data' } },
     },
     'mail-standard': gmail(
       'Copperleaf wholesale prices',

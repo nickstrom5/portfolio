@@ -20,7 +20,7 @@ export const launch: Process = {
     { name: 'Ready', group: 'active', color: '#1090e0' },
     { name: 'In progress', group: 'active', color: '#5f55ee' },
     { name: 'Live', group: 'done', color: '#008844' },
-    { name: 'Cancelled', group: 'closed', color: '#656f7d' },
+    { name: 'Canceled', group: 'closed', color: '#656f7d' },
   ],
   fields: [
     { name: 'Launch owner', type: 'People', note: 'The developer who runs go-live.' },

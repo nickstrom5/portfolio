@@ -29,7 +29,7 @@ export const servicesOrg: Org = {
       'conflict-check': 'Nobody sends a proposal until the conflict check is clear; a possible conflict goes to the managing partner.',
       'engaged': 'A signed engagement starts onboarding: the request list by service, and a task to spin up the project.',
       'client-reminders': 'Two days before a client to\u2011do is due, the coordinator sends a friendly nudge.',
-      'overdue-escalation': 'Overdue work is labelled by who is holding it up, and the right person is pulled in.',
+      'overdue-escalation': 'Overdue work is labeled by who is holding it up, and the right person is pulled in.',
     },
   },
   fields: [
@@ -39,7 +39,7 @@ export const servicesOrg: Org = {
     { key: 'Referral source', name: 'Referral source', type: 'single-select', options: ['Client referral', 'Website', 'Bank or lawyer', 'Other'] },
     { key: 'Conflict check', name: 'Conflict check', type: 'single-select', options: ['Clear', 'Flagged'], note: 'Set by the coordinator after the searches. The gate before any proposal.' },
     { key: 'Monthly fee', name: 'Monthly fee', type: 'number', note: 'Dollars. Summed per section in List view, which is the firm’s pipeline report.' },
-    { key: 'Waiting on', name: 'Waiting on', type: 'single-select', options: ['Client', 'Us'], note: 'Set when something goes overdue, so the portfolio shows whose move it is.' },
+    { key: 'Waiting on', name: 'Waiting on', type: 'single-select', options: ['Client', 'Us'], note: 'Set when something goes overdue, so a chart on the portfolio’s Dashboard shows whose move it is.' },
     { key: 'Effort', name: 'Effort', type: 'number', note: 'Points, 1 per half day, for Workload.' },
   ],
   projects: [
@@ -49,7 +49,7 @@ export const servicesOrg: Org = {
       purpose: 'Every prospective client, from first inquiry to a signed engagement letter or a polite no.',
       sections: ['Inquiries', 'Discovery call', 'Conflict check', 'Proposal', 'Engagement letter', 'Engaged', 'Not a fit'],
       fields: ['Service', 'Entity type', 'Revenue band', 'Referral source', 'Conflict check', 'Monthly fee'],
-      views: ['Board', 'List', 'Workflow', 'Dashboard'],
+      views: ['Board', 'List', 'Dashboard'],
       defaultView: 'Board',
       status: 'On track',
       owner: 'sam',
@@ -129,7 +129,7 @@ export const servicesOrg: Org = {
       { title: 'No default assignee', body: 'Routing is automation 01’s job. The form only collects; one place holds the logic.' },
     ],
   },
-  portfolio: { name: 'Client onboardings · Q4', owner: 'sam', note: 'Every client in their first 30 days. Each project’s status and its Waiting on field show the partners where to look.' },
+  portfolio: { name: 'Client onboardings · Q4', owner: 'sam', note: 'Every client in their first 30 days. Each project’s status, and a Dashboard chart of open tasks by Waiting on, show the partners where to look.' },
   goals: [
     {
       name: 'Grow recurring revenue to $180k a month by year end',
@@ -150,7 +150,7 @@ export const servicesOrg: Org = {
     author: 'sam',
     date: 'Thursday, week 1',
     status: 'At risk',
-    summary: 'Bank feeds are connected, but the statement upload is overdue and Books received can’t land until it does. Owen is chasing; first close is at risk by two days.',
+    summary: 'Bank feeds are connected, but the statements are not in yet, and Books received can’t land until they are. Owen is chasing; first close is at risk by two days.',
     sections: [
       { heading: 'Done', items: ['Engagement signed and kickoff held.', 'Bank and card feeds connected.'] },
       { heading: 'Waiting on the client', items: ['Twelve months of statements, due Friday. One reminder sent, one call booked for Monday.'] },

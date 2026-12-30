@@ -73,7 +73,7 @@ const reliability = [
   },
   {
     title: 'Stop early, for free',
-    body: 'A filter uses no task, and nothing after it runs. So the filter comes before anything is created: a renter, an unpaid checkout or a team meeting ends the run with nothing spent and nothing to clean up.',
+    body: 'A filter uses no task, and nothing after it runs. So the filter comes before anything is created: a renter, an unpaid checkout or a team meeting on the visit calendar ends the run with nothing spent and nothing to clean up.',
     where: ['solar/lead-routing', 'workshops/paid-seat', 'cleaning/visit-reminder'],
   },
   {
@@ -83,7 +83,7 @@ const reliability = [
   },
   {
     title: 'The important step\u00a0first, the fragile one last',
-    body: 'A step that fails stops the run but does not undo the steps before it. So the customer’s email, the invoice or the seat comes first, and the Slack post, the step most likely to break, comes last.',
+    body: 'A step that fails takes down every later step that uses its result, and does not undo the steps before it. So the customer’s email, the invoice or the seat comes first, and the Slack post, the step most likely to break, comes last.',
     where: ['cleaning/quote-request', 'solar/consult-booked', 'workshops/paid-seat'],
   },
   {
@@ -113,10 +113,10 @@ const audit = [
   { title: 'Errors nobody reads', body: 'Error emails going to an old inbox while a Zap fails for weeks. I point notifications at a named person and turn on Autoreplay where trying again can help.' },
   { title: 'A Zap that triggers itself', body: 'A Zap that edits the very row or record its trigger watches, running in circles and using up tasks. I add a filter that only the first run can pass, or change the trigger column.' },
   { title: 'Paths used as if-else', body: 'Two paths whose rules overlap, so some runs take both and customers get two emails. I make the rules exclusive, or turn the catch-all into a fallback path.' },
-  { title: 'Searches that stop the run', body: 'A search that finds nothing halts by default, taking the steps after it down too. Where those steps should run anyway, I set the search to continue or to create what it was looking for.' },
+  { title: 'Searches that come up empty', body: 'A search that finds nothing halts by default, and so do the steps that use its result. Steps that use nothing from it still run, which surprises people. I add a filter after the search, or set it to continue or to create what it was looking for.' },
   { title: 'Tasks spent on nothing', body: 'Filters placed after paid steps, and searches doing a job a free lookup table could do. I reorder the steps so the free ones come first.' },
   { title: 'Raw form data everywhere', body: 'Whatever was typed into a form is mapped straight into the CRM. I add Formatter steps at the top and map their output everywhere below.' },
-  { title: 'Delays on Zaps that get switched off', body: 'A run waiting in a delay only continues if the Zap is on when its time comes. I mark every Zap with a delay as one to edit as a draft, never to turn off.' },
+  { title: 'Delays on Zaps that get switched off', body: 'A run waiting in a delay only continues if the Zap is on when its time comes and its steps have not been changed. I mark every Zap with a delay: never turn it off, and after publishing a step change, check who was still waiting.' },
 ];
 
 const process = [
@@ -138,12 +138,12 @@ const decoder: [string, string][] = [
   ['Trigger', 'What starts a Zap: an event in another app, such as a form being sent, a payment going through or a row changing. A trigger never uses a task.'],
   ['Instant and polling triggers', 'With an instant trigger, the app tells Zapier the moment something happens. With a polling trigger, Zapier asks the app for anything new on a schedule: every 15 minutes on the Free plan, every 2 on Professional, every minute on Team and Enterprise.'],
   ['Action', 'A step that does something in an app: add a row, send an email, create an invoice, update a deal.'],
-  ['Search', 'A step that looks something up in an app. If it finds nothing it can stop the run (the default), carry on anyway, or create the thing it was looking for, which Zapier calls “find or create”.'],
+  ['Search', 'A step that looks something up in an app. If it finds nothing it can stop the steps that use its result (the default), carry on anyway, or create the thing it was looking for, which Zapier calls “find or create”.'],
   ['Mapped value', 'A value from an earlier step used in a later one. Zapier shows it as the step’s number and the field’s name, like “3. Output”. Shown here as a pill.'],
   ['Task', 'What Zapier’s plans count. One task for each action or search that succeeds. Triggers, filters, paths, formatting, delays, loops and digests use none.'],
   ['Filter', 'A step with rules. If they are not met, the run stops there on purpose and is recorded as Filtered.'],
   ['Paths', 'A step that splits a Zap into branches, each with its own rules. Every path whose rules are met runs, one after the other, left to right. Nothing can come after a Paths step.'],
-  ['Fallback path', 'A path that runs only when no other path’s rules are met.'],
+  ['Fallback path', 'A path that runs only when no other path’s rules are met. Zapier always calls it “Fallback”; the names here say what each one is for.'],
   ['Formatter', 'Zapier’s tool for tidying data: capitalize a name, put a phone number in one format, reword a date, look a value up in a table.'],
   ['Lookup table', 'A Formatter tool that swaps one value for another, such as a home size for a price or a state for a person, with a fallback for values it does not know.'],
   ['Delay', 'A step that pauses the run for a set time (Delay For) or until a date (Delay Until), for up to 30 days. The run shows as Delayed until then.'],
@@ -152,8 +152,8 @@ const decoder: [string, string][] = [
   ['Autoreplay', 'A setting that tries a failed step again, up to 5 times over about ten and a half hours, before anyone is emailed.'],
   ['Error handler', 'Steps attached to one step that run only if that step fails, in place of the rest of the Zap. The run is recorded as Handled error.'],
   ['Zap history', 'The list of every run, with its status: Successful, Filtered, Safely halted, Handled error or Errored, and others, such as Delayed, while a run is waiting.'],
-  ['Safely halted', 'A run that stopped on purpose, usually because a search found nothing. It is not an error and nobody is emailed.'],
-  ['Classic and Next Gen Zaps', 'These are Classic Zaps, built step by step in the Zap editor. In 2026 Zapier also began offering Next Gen Zaps, in early access, which can be built by describing a workflow to an AI tool.'],
+  ['Safely halted', 'A run in which a step stopped on purpose, usually a search that found nothing. The steps that use its result do not run. It is not an error and nobody is emailed.'],
+  ['Classic and Next Gen Zaps', 'These are Classic Zaps, built step by step in the Zap editor, and the limits on this page are theirs. In 2026 Zapier added Next Gen Zaps, which can be built by describing a workflow to an AI tool and follow different limits.'],
 ];
 const title = `Zapier automation examples: ${all.length} Zaps you can run`;
 const description =
@@ -199,7 +199,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
             ))}
           </ol>
           <p class="gx-peek-end">The lead is in the spreadsheet too. All of it took about {noBreak(formatDuration(peekRun.end - t0))} and {noBreak(plural(peekRun.tasks, 'task', 'tasks'))}, with no one at the office touching it.</p>
-          <a class="gx-peek-link" href={`#${peekCase.business.id}-${peekZap.id}`} data-open-auto={`${peekCase.business.id}-${peekZap.id}`}>Run it yourself →</a>
+          <a class="gx-peek-link" data-to-run href={`#${peekCase.business.id}-${peekZap.id}`} data-open-auto={`${peekCase.business.id}-${peekZap.id}`}>Run it yourself →</a>
         </aside>
       </div>
 

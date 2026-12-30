@@ -72,9 +72,15 @@ export function formatTime(t: number) {
 }
 
 export const weekday = (d: number) => DAYS[((d % 7) + 7) % 7];
-export const formatDay = (t: number) => `${weekday(dayOf(t))} · day ${dayOf(t) + 1}`;
+/** Monday of the visitor's week, while the form demo shows real dates; otherwise days are counted from the sample month's first. */
+let monday: number | undefined;
+export const useWeekOf = (date: Date | undefined) => {
+  monday = date && Date.UTC(date.getFullYear(), date.getMonth(), date.getDate() - ((date.getDay() + 6) % 7));
+};
+const dayLabel = (d: number) => (monday === undefined ? `day ${d + 1}` : new Date(monday + d * 86400000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }));
+export const formatDay = (t: number) => `${weekday(dayOf(t))}${monday === undefined ? ' ·' : ','} ${dayLabel(dayOf(t))}`;
 export const formatClock = (t: number) => `${weekday(dayOf(t)).slice(0, 3)} ${formatTime(t)} · day ${dayOf(t) + 1}`;
-export const formatDue = (d: number | undefined) => (d === undefined ? 'No due date' : `${weekday(d).slice(0, 3)}, day ${d + 1}`);
+export const formatDue = (d: number | undefined) => (d === undefined ? 'No due date' : `${weekday(d).slice(0, 3)}, ${dayLabel(d)}`);
 
 export function formatDuration(mins: number) {
   if (mins < 60) return `${Math.max(1, Math.round(mins))} min`;

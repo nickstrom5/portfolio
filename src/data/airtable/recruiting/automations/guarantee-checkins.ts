@@ -5,7 +5,7 @@ import { fx, shortDate } from '@/lib/airtable/engine';
 const due = (c: Ctx) => c.out('find-due').records as string[];
 const overdue = (c: Ctx) => c.out('find-overdue').records as string[];
 
-/** The check-in loop; it ends both branches, since nothing can follow a group. */
+/** The check-in loop; it ends both branches, since nothing can follow a conditional group. */
 const checkins = (id: string, email: string, mark: string): Repeat => ({
   kind: 'repeat',
   id,
@@ -174,7 +174,7 @@ export const guaranteeCheckins: Automation = {
     { title: 'Send, then tick, per item', body: 'The repeating group sends one check-in and ticks Check-in sent for that placement before moving to the next, so a failure partway leaves the sent ones ticked and the rest due tomorrow.' },
     { title: 'Daily, but each client once', body: 'The run is daily so nothing waits a week; Check-in sent makes sure a client is asked only once.' },
     { title: 'Overdue list only when needed', body: 'The email to Leo is in the branch for a non-empty overdue list, so most mornings he gets nothing.' },
-    { title: 'Why the loop appears twice', body: 'In Airtable nothing can follow a conditional group or a repeating group, so the check-in loop cannot come after the overdue check. Both branches end with the same loop instead: Invoices overdue, then Otherwise.' },
+    { title: 'Why the loop appears twice', body: 'The overdue email goes first, because steps after a loop run only if every item in it succeeded. Nothing can follow a conditional group, so both branches end with the same loop: Invoices overdue, then Otherwise.' },
   ],
   edgeCases: [
     { title: 'The client contact changed', body: 'Change it on the Clients record; the lookup reads the new address on the next run.' },

@@ -1,12 +1,19 @@
 /** 01 · Paid seat: a completed Stripe checkout becomes a Zoom registration, a roster row and, with consent, a Mailchimp subscriber. */
 import type { Ctx, Json, Zap } from '@/lib/zapier/types';
 import { firstName, formatter, niceTime, str } from '../../helpers';
+import { shiftDates } from '@/lib/n8n/engine';
 import { WORKSHOPS } from '../business';
 
 const T = (c: Ctx) => c.trigger;
 const topic = (c: Ctx) => str(T(c)['Metadata Workshop']);
 const buyer = (c: Ctx) => str(T(c)['Customer Details Name']);
 const email = (c: Ctx) => str(T(c)['Customer Details Email']);
+
+/** When the workshop starts: this week's, or next week's for a seat bought after it began. */
+const startOf = (c: Ctx) => {
+  const starts = shiftDates(WORKSHOPS[topic(c)].starts);
+  return starts > c.iso ? starts : new Date(Date.parse(`${starts}Z`) + 7 * 86400000).toISOString().slice(0, 19);
+};
 
 const checkout = (o: Partial<Json>): Json => ({
   ID: 'cs_live_a1Qx7Lm2',
@@ -91,7 +98,7 @@ export const paidSeat: Zap = {
       run: (c) => {
         const id = str(c.out('webinar').Output);
         if (!id) return { error: 'Zoom: “Webinar does not exist.” (3001)' };
-        const starts = WORKSHOPS[topic(c)].starts;
+        const starts = startOf(c);
         return {
           log: `Registered for webinar ${id}`,
           output: { 'Registrant ID': 'rg_5Tq2', 'Join URL': `https://zoom.example/w/${id}?tk=rg_5Tq2`, 'Start Time': starts },
@@ -122,10 +129,11 @@ export const paidSeat: Zap = {
         { k: 'Name', v: '{trigger › Customer Details Name}' },
         { k: 'Email', v: '{trigger › Customer Details Email}' },
         { k: 'Stripe session', v: '{trigger › ID}' },
+        { k: 'Zoom registrant', v: '{register › Registrant ID}' },
       ],
       run: (c) => ({
         write: [{ collection: 'Attendees', row: { Workshop: topic(c), Name: buyer(c), Email: email(c) } }],
-        effects: [{ app: 'Google Sheets', what: 'Row added to Attendees', name: buyer(c), fields: { Workshop: topic(c), Email: email(c), 'Stripe session': str(T(c).ID) } }],
+        effects: [{ app: 'Google Sheets', what: 'Row added to Attendees', name: buyer(c), fields: { Workshop: topic(c), Email: email(c), 'Stripe session': str(T(c).ID), 'Zoom registrant': str(c.out('register')['Registrant ID']) } }],
       }),
     },
     {
@@ -138,9 +146,9 @@ export const paidSeat: Zap = {
       summary: 'One line in #registrations, so everyone can see a workshop filling up.',
       params: [
         { k: 'Channel', v: '#registrations' },
-        { k: 'Message Text', v: 'Seat sold: {trigger › Customer Details Name} for {trigger › Metadata Workshop}' },
+        { k: 'Message Text', v: 'Seat sold: {trigger › Customer Details Name} for {trigger › Metadata Workshop}. Registered in Zoom ({register › Registrant ID}) and on the roster.' },
       ],
-      run: (c) => ({ messages: [{ channel: 'slack', to: '#registrations', body: `Seat sold: ${buyer(c)} for ${topic(c)}. Registered in Zoom and on the roster.` }] }),
+      run: (c) => ({ messages: [{ channel: 'slack', to: '#registrations', body: `Seat sold: ${buyer(c)} for ${topic(c)}. Registered in Zoom (${str(c.out('register')['Registrant ID'])}) and on the roster.` }] }),
     },
     {
       kind: 'filter',
@@ -165,9 +173,9 @@ export const paidSeat: Zap = {
         { k: 'Status', v: 'Subscribed' },
         { k: 'Update Existing', v: 'Yes' },
         { k: 'First Name', v: '{first › Output}' },
-        { k: 'Tag(s)', v: 'Attended: {trigger › Metadata Workshop}' },
+        { k: 'Tag(s)', v: 'Bought: {trigger › Metadata Workshop}' },
       ],
-      run: (c) => ({ effects: [{ app: 'Mailchimp', what: 'Subscriber added or updated', name: email(c), fields: { 'First name': firstName(buyer(c)), Tag: `Attended: ${topic(c)}` } }] }),
+      run: (c) => ({ effects: [{ app: 'Mailchimp', what: 'Subscriber added or updated', name: email(c), fields: { 'First name': firstName(buyer(c)), Tag: `Bought: ${topic(c)}` } }] }),
     },
   ],
   autoreplay: true,
@@ -206,7 +214,7 @@ export const paidSeat: Zap = {
       summary: 'A new payment link went live before its row was added to the lookup table. Zoom has no webinar to register for, the run errors, and Jules is emailed.',
       start: 3 * 1440 + 11 * 60 + 14,
       event: 'In Stripe: Kwame pays for “Board reports people read”',
-      trigger: checkout({ ID: 'cs_live_k6Yp1Zs4', 'Customer Details Name': 'Kwame Mensah', 'Customer Details Email': 'kwame.mensah@example.com', 'Amount Total': '14900', 'Metadata Workshop': 'Board reports people read' }),
+      trigger: checkout({ ID: 'cs_live_k6Yp1Zs4', 'Customer Details Name': 'Kwame Mensah', 'Customer Details Email': 'kwame.mensah@example.com', 'Amount Total': '14900', 'Metadata Workshop': 'Board reports people read', 'Consent Promotions': 'opt_out' }),
       expect: { status: 'Errored', visits: ['paid', 'webinar', 'first'], skips: ['register', 'roster', 'tell', 'subscribe'], tasks: 0 },
     },
   ],
@@ -230,7 +238,7 @@ export const paidSeat: Zap = {
     { title: 'Someone buys two seats', body: 'The checkout has one buyer, so one person is registered. The payment links allow a quantity of one; teams are asked to buy a seat each so that every person gets their own link.' },
     { title: 'The same person pays twice by mistake', body: 'Zoom does not register an email twice for one webinar, so the second run adds a second roster row and nothing else. The Attendees sheet highlights repeated emails, and Ama refunds the extra payment.' },
     { title: 'A refund', body: 'Not handled by this Zap. Refunds are rare enough that Ama removes the registrant in Zoom and the row in the sheet by hand, from a checklist.' },
-    { title: 'Zoom is unreachable for a minute', body: 'Autoreplay tries the step again. Nothing after it has run yet, so there is no half-finished registration to clean up.' },
+    { title: 'Zoom is unreachable for a minute', body: 'Autoreplay tries the step again. The roster row and the Slack line both use Zoom’s registrant ID, so they wait for it and nobody is listed without a seat. The newsletter step does not depend on Zoom and may run first.' },
   ],
   qa: [
     'A paid card checkout registers the buyer for the right webinar within a minute.',

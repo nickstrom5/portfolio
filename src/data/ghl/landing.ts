@@ -30,9 +30,8 @@ export const roofingLanding: LandingPage = {
     fine: 'Consent is optional and not a condition of purchase. Privacy Policy · Terms of Service',
   },
   thanks: {
-    title: 'Thanks, {first}. Your request is in.',
-    body: 'Step 2 of 2: pick a time. On the live page the Roof Inspection calendar sits here, with your details already filled in (GoHighLevel’s Sticky Contact). The times below are a preview only. To see what booking does, choose “Book from the link” under Play the customer, then press Watch the workflow run.',
-    slots: ['Thu 10:00 AM', 'Thu 2:30 PM', 'Fri 9:00 AM'],
+    title: 'Thanks, {first}. Your\u00a0request\u00a0is\u00a0in.',
+    body: 'On the live page you would pick an inspection time here. To see what booking does, choose “Book from the link” under Play the customer, then press Watch the workflow run.',
   },
   feeds: 'speed-to-lead',
   trigger: 0,
@@ -55,7 +54,7 @@ export const roofingLanding: LandingPage = {
   steps: [
     'GoHighLevel creates your contact, or updates it if your email or phone is already on file. Name, phone and email go in the standard fields, and the roof answers in custom fields. Hidden fields also record which ad or link brought you (UTM tags), if any.',
     'That starts workflow 01 · Speed to lead. Its trigger is Form Submitted.',
-    'A rep is assigned and alerted, you get an email straight away, and a text if you ticked the first box, but never after 8 PM your time.',
+    'A rep is assigned and alerted, you get an email right away, and a text if you ticked the first box, but never after 8 PM your time.',
   ],
   notesSummary: 'In short: one goal and no menu, a six-question form, separate unticked boxes for service texts and for offers, hidden fields that record which ad brought the visitor, and the booking calendar on the thank-you page.',
   notes: [

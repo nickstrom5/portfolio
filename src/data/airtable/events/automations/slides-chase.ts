@@ -180,9 +180,9 @@ export const slidesChase: Automation = {
   build: [
     { title: 'The rule lives in a view', body: 'Find records reads the view “Missing slides · next 14 days” instead of repeating its filters. Hannah works from the same view, so what she sees and what the automation chases cannot differ.' },
     { title: 'Quiet when nothing is missing', body: 'Everything after Find records sits in one conditional group branch that needs a non-empty list. On a Monday with every slide in, no branch matches, and the run succeeds having sent nothing.' },
-    { title: 'The loop is the last step of the branch', body: 'Airtable lets nothing follow a repeating group or a conditional group, so the order is fixed: digest first, then the loop of reminders, both inside the one branch.' },
+    { title: 'The loop is the last step of the branch', body: 'Inside a branch nothing can follow a repeating group, so the order is fixed: digest first, then the loop of reminders.' },
     { title: 'A repeating group for the nudges', body: 'The repeating group runs its Send email once per record in the list, with Current item tokens, so each speaker gets their own title and date instead of a group email.' },
-    { title: 'Script only for what actions cannot do', body: 'Grouping a list by event is the one thing the built-in actions do not do. The script takes the record IDs as an input variable, reads only the four fields it needs, and hands back two outputs. It stays well inside the 30-second limit for scripts in automations.' },
+    { title: 'Script only for what actions cannot do', body: 'Grouping a list by event is the one thing the built-in actions do not do. The script takes the record IDs as an input variable, reads only the four fields it needs, and hands back two outputs. It stays well inside the 180 seconds a script in an automation gets on the Team plan.' },
     { title: 'Mondays at 8 AM Pacific', body: 'The schedule names its timezone, so it does not drift when someone on the team changes theirs. Monday gives speakers a working week before most deadlines.' },
   ],
   edgeCases: [

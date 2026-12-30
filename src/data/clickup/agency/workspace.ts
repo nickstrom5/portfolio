@@ -28,7 +28,7 @@ export const workspace: Workspace = {
     { space: 'Sales & Intake', note: 'Requests and proposals. Members only; no guests.', folders: [], lists: ['Project Requests', 'Proposals'] },
     {
       space: 'Client Delivery',
-      note: 'One Folder per client project, created from the Folder template “Website project”. Clients are guests with access to their own Folder only.',
+      note: 'One Folder per client project, created from the Folder template “Website project”. Clients are guests who see only the tasks shared with them.',
       folders: [
         { name: 'Juniper Dental · Website', lists: ['Deliverables', 'Launch plan'] },
         { name: 'Copperleaf Bakery · Brand', lists: ['Deliverables'] },

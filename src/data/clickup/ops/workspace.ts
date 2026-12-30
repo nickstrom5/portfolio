@@ -63,7 +63,7 @@ export const workspace: Workspace = {
     },
   ],
   docs: [
-    { name: 'Maintenance handbook', note: 'What counts as an emergency, entry rules, the on-call rota.' },
+    { name: 'Maintenance handbook', note: 'What counts as an emergency, entry rules, the on-call schedule.' },
     { name: 'Inspections SOP', note: 'One page per inspection type, with photos of what “pass” looks like. Linked from each recurring task.' },
     { name: 'Vendor handbook', note: 'Insurance requirements, the renewal email template, and who may approve a new vendor.' },
   ],

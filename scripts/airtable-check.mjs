@@ -9,10 +9,10 @@
  * computed fields hold no typed values, form views list real, writable
  * fields, and every cell of every sample record computes.
  *
- * Automations: steps follow Airtable's layout rules (a conditional or
- * repeating group is the last step of its list, only a group's last branch
- * may be Otherwise, no repeating group inside another, at most two levels of
- * groups); every test event runs through the simulator and must end as its
+ * Automations: steps follow Airtable's layout rules (a conditional group is
+ * the last step of its list, and so is a repeating group in a branch, which
+ * is where every one here sits; only a group's last branch may be Otherwise,
+ * no repeating group inside another, at most two levels of groups); every test event runs through the simulator and must end as its
  * `expect` block says (status, steps reached or not, emails sent); every
  * action must run in some test event, every branch must be taken, a group
  * with no Otherwise must also be seen matching nothing, and every repeating
@@ -221,6 +221,8 @@ for (const study of cases) {
       const sc = { id: `demo-${b.value}`, label: b.label, summary: '', start: 1440 + 615, form: demo.toRecord(answers), setup: b.setup?.(answers), failures: b.failures, expect: { status: 'success' } };
       const trace = simulate(study, fed, sc);
       checkMessages(trace, w);
+      // A choice that breaks a step has to break the run: a wrong step id here would make it do nothing.
+      if (b.failures && trace.status !== 'failed') problems.push(w(`is meant to fail the run, which ended as ${trace.status}`));
     } catch (e) {
       problems.push(w(`threw ${e.message}`));
     }

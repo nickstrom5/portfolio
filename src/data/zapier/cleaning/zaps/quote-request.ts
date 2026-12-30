@@ -283,7 +283,7 @@ export const quoteRequest: Zap = {
     { app: 'Google Sheets', field: 'Leads worksheet', use: 'One row per request, with the price that was quoted.' },
   ],
   build: [
-    { title: 'Clean the data once, at the top', body: 'The three Formatter steps come straight after the trigger, and every later step maps their Output, never the raw form field. Formatter steps use no tasks, so tidying costs nothing.' },
+    { title: 'Clean the data once, at the top', body: 'The three Formatter steps come right after the trigger, and every later step maps their Output, never the raw form field. Formatter steps use no tasks, so tidying costs nothing.' },
     { title: 'Prices in a lookup table, not in the email', body: 'The email maps one field, the lookup’s Output. When prices change, Marcus edits the table in one step. The Fallback Value means a new home-size option on the form cannot produce an email with a hole in it.' },
     { title: 'Log before Paths', body: 'Nothing can follow a Paths step, so anything every lead needs happens first. The row is written before the split, which is why an outside-the-area lead is still counted.' },
     { title: 'Paths are not if-else', body: 'Zapier runs every path whose rules are met. That is used on purpose here: an in-area lead who wants recurring service runs both the first and second path. The second path repeats the ZIP rule so it cannot fire for someone the crews cannot reach.' },

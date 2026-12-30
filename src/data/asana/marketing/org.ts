@@ -47,7 +47,7 @@ export const marketingOrg: Org = {
       purpose: 'The team’s single front door. Every request comes in through the form and leaves as delivered work.',
       sections: ['New requests', 'Needs info', 'Queued', 'In progress', 'In review', 'Approved', 'Delivered'],
       fields: ['Request type', 'Rush', 'Priority', 'Requesting team', 'Needed by', 'Effort'],
-      views: ['List', 'Board', 'Calendar', 'Workflow', 'Dashboard'],
+      views: ['List', 'Board', 'Calendar', 'Dashboard'],
       defaultView: 'Board',
       status: 'On track',
       owner: 'ava',
@@ -153,8 +153,8 @@ export const marketingOrg: Org = {
     summary: 'Launch day holds, but the hero video sign-off moved two days, which leaves no slack before Creative locked.',
     sections: [
       { heading: 'What went well', items: ['Positioning and offer locked on time.', 'Landing page build is a day ahead.'] },
-      { heading: 'Risks and blockers', items: ['Hero video color grade needs a second pass. Theo is on it; sign-off moves to Wednesday.', 'If sign-off slips past Thursday, the email series starts a day late. The dependency on Timeline shows it.'] },
-      { heading: 'Next week', items: ['Both sign-offs by Thursday.', 'Creative locked milestone on Friday.'] },
+      { heading: 'Risks and blockers', items: ['Hero video color grade needs a second pass. Theo is on it; sign-off moves to Wednesday.', 'If sign-off slips past Wednesday, the email series starts a day late. The dependency on Timeline shows it.'] },
+      { heading: 'Next week', items: ['Both sign-offs by Wednesday.', 'Creative locked milestone on Thursday.'] },
     ],
   },
   workload: {

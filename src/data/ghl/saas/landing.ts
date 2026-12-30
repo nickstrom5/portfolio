@@ -36,15 +36,14 @@ export const landing: LandingPage = {
     fine: 'Consent is optional and not a condition of purchase. Privacy Policy · Terms of Service',
   },
   thanks: {
-    title: 'Thanks, {first}. Pick a time that suits you.',
-    body: 'Step 2 of 2: on the live page, the Product Demo calendar sits here. It shares bookings among the reps (round robin) with Always Book with Assigned User on, so once the workflow has picked your rep, you see their times and book with them. Teams of 1 to 10 never see it: a Conditional Logic rule on the form sends them to a step with the Weekly Live Demo calendar instead. The times below are a preview only.',
-    slots: ['Tue 11:00 AM', 'Wed 2:30 PM', 'Thu 10:00 AM'],
+    title: 'Thanks, {first}. Your\u00a0request\u00a0is\u00a0in.',
+    body: 'On the live page you would pick a demo time here. Teams of 1 to 10 are sent to a weekly group demo instead.',
   },
   feeds: 'demo-request',
   trigger: 0,
   textWindow: { start: '08:00', end: '20:00', days: [0, 1, 2, 3, 4, 5, 6] },
   demoNote: 'It runs at your local time. 01 answers by email, from the rep the routing picks, whatever the hour.',
-  textsNote: 'You ticked the SMS box. 01 sends email only; the consent is saved for the demo calendar\'s reminders and, if you buy, setup texts.',
+  textsNote: 'You ticked the SMS box. 01 sends email only; the consent is saved for the demo calendar’s reminders and, if you buy, setup texts.',
   behaviors: [
     {
       value: 'books',
@@ -73,7 +72,7 @@ export const landing: LandingPage = {
   notes: [
     { title: 'Qualify with the form, not a call', body: 'Team size and role are the two questions routing needs, so the form asks exactly those. Company size ranges match the Custom Code thresholds, word for word.' },
     { title: 'Work email, optional phone', body: 'B2B buyers expect email. The phone is optional and texting is opt-in with its own consent box, so nobody gets a text they did not ask for.' },
-    { title: 'Round-robin calendar on the thank-you step', body: 'The Product Demo calendar is round robin across the reps, with Always Book with Assigned User on, the form first in the widget and Allow Staff Selection off, so the booking lands with the rep the routing chose. A Conditional Logic v2 rule (Redirect to URL) sends teams of 1 to 10 to a step with the Weekly Live Demo calendar, so one-to-one time goes to bigger teams. Booking straight after the form catches people while they still care.' },
+    { title: 'Round-robin calendar on the thank-you step', body: 'The Product Demo calendar is round robin across the reps, with Always Book with Assigned User on, the form first in the widget and Allow Staff Selection off, so the booking lands with the rep the routing chose. A Conditional Logic v2 rule (Redirect to URL) sends teams of 1 to 10 to a step with the Weekly Live Demo calendar, so one-to-one time goes to bigger teams. Booking right after the form catches people while they still care.' },
     { title: 'Fast, even on a site full of scripts', body: 'Optimize JavaScript defers the chat widget and analytics until the page is interactive, and the hero is a compressed screenshot, not a video.' },
     { title: 'Source you can trust', body: 'UTM hidden fields plus GHL’s own First and Latest Attribution. The Custom Webhook to Slack includes the source, so reps know whether they are talking to a Google ad click or a referral.' },
     { title: 'One page per audience', body: 'Paid campaigns for HVAC, plumbing and cleaning companies each get a split-test variation of the headline and screenshot, measured by opt-in rate in the Stats tab.' },

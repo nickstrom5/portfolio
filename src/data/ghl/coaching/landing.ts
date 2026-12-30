@@ -43,8 +43,7 @@ export const landing: LandingPage = {
   },
   thanks: {
     title: 'You are in, {first}.',
-    body: 'Step 2 of 2: the confirmation page. On the live page it shows the workshop time in your time zone, add-to-calendar buttons and a short welcome video from Morgan. The buttons below are a preview only.',
-    slots: ['Add to Google Calendar', 'Add to Outlook'],
+    body: 'On the live page this shows the workshop time in your time zone, buttons to add it to your calendar and a short welcome video from Morgan.',
   },
   feeds: 'webinar',
   trigger: 0,

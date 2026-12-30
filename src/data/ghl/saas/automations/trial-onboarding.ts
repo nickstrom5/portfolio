@@ -103,12 +103,12 @@ export const trialOnboarding: Automation = {
       exits: [
         {
           event: 'opportunity_won',
-          by: "05 · Sales · Closed-Won to Onboarding, when a New Business deal is marked Won: right after it adds customer, its Remove from Workflow step takes the contact out of 02 and 04, so a signed customer gets Leo's kickoff instead of trial nudges. A self-serve payment (04a) does not remove anyone from 02.",
+          by: "05 · Sales · Closed-Won to Onboarding, when a New Business deal is marked Won: right after it adds customer, its Remove from Workflow step takes the contact out of 02 and 04, so a signed customer gets Leo’s kickoff instead of trial nudges. A self-serve payment (04a) does not remove anyone from 02.",
         },
       ],
       notes: [
         'Allow Re-entry on: a company that comes back for a second trial gets a new workspace and should get onboarding again. GHL does not let a contact re-enter while still active. This trigger starts without a contact, so the test plan checks that a repeated trial.started during a run does not start a second one.',
-        'Stop on Response off: a reply like "do my techs need a smartphone?" is a question for Leo, not a reason to drop the rest of onboarding. If Leo takes someone over by hand, he removes them from this workflow himself: the one Goal Event is spent on activation, so a User Replied goal cannot do it for him.',
+        'Stop on Response off: a reply like “do my techs need a smartphone?” is a question for Leo, not a reason to drop the rest of onboarding. If Leo takes someone over by hand, he removes them from this workflow himself: the one Goal Event is spent on activation, so a User Replied goal cannot do it for him.',
         'No workflow Time Window: the welcome email has to go the minute they sign up. The later emails wait inside their own Advance Windows.',
         'Timezone: Contact. A contact the webhook creates may have no time zone, and GHL then falls back to the account time zone.',
         'Sender Details: From Name Leo Park, From Email leo@crewlo.example, so every reply reaches the person who can help.',
@@ -149,7 +149,7 @@ export const trialOnboarding: Automation = {
         kind: 'action',
         action: 'remove_tag',
         title: 'Remove Contact Tag',
-        label: "Last trial's tags",
+        label: "Last trial’s tags",
         summary:
           'activated, pql-alerted, pql-tip-sent, trial-extended and trial-expired each describe one trial. Clearing them here means this trial has to earn them again: the goal below can fire, 03 can alert sales, and 04 can offer the extension.',
         run: ({ contact }) => {
@@ -195,7 +195,7 @@ export const trialOnboarding: Automation = {
                 minutes: DAY,
                 window: { start: '08:00', end: '18:00', days: ALL_WEEK },
                 summary:
-                  "One day, then an Advance Window: Resume Between Hours 8 AM to 6 PM, any day, in the contact's time zone. The trial clock runs on weekends, so these emails do too.",
+                  "One day, then an Advance Window: Resume Between Hours 8 AM to 6 PM, any day, in the contact’s time zone. The trial clock runs on weekends, so these emails do too.",
               },
               {
                 id: 'email-invite',
@@ -257,7 +257,7 @@ export const trialOnboarding: Automation = {
                 summary:
                   'Assign To Leo Park, Due In 1 day, Skip Weekends on. The description has the workspace ID and phone, and says what to check before calling: a reply in Conversations, the activated and customer tags, and whether an account executive owns an open deal.',
                 run: ({ contact, now }) => ({
-                  log: `Task for Leo Park, due ${dueDate(now)}: "Trial not activated: ${contact.fields.company}". Workspace ${contact.fields.workspace_id} has not sent a job to a tech yet, and the set-up offer email goes out now. Before calling ${contact.phone}, check Conversations for a reply and the record for the activated and customer tags. If an account executive owns an open deal, the call is theirs.`,
+                  log: `Task for Leo Park, due ${dueDate(now)}: “Trial not activated: ${contact.fields.company}”. Workspace ${contact.fields.workspace_id} has not sent a job to a tech yet, and the set-up offer email goes out now. Before calling ${contact.phone}, check Conversations for a reply and the record for the activated and customer tags. If an account executive owns an open deal, the call is theirs.`,
                 }),
               },
               {
@@ -335,7 +335,7 @@ export const trialOnboarding: Automation = {
               summary:
                 'None of the onboarding emails could send, so a person takes over on day 0. Assign To Leo Park, Due In 1 day, Skip Weekends on. The description says to call unless calls are on DND too, and to change DND only if the contact asks.',
               run: ({ contact, now }) => ({
-                log: `Task for Leo Park, due ${dueDate(now)}: "New trial, email is off: ${contact.firstName} ${contact.lastName}, ${contact.fields.company}". Email DND is on, so no onboarding email will send. Call ${contact.phone} to welcome them and offer the set-up session, unless calls are on DND too. Change DND only if they ask, and note that they did.`,
+                log: `Task for Leo Park, due ${dueDate(now)}: “New trial, email is off: ${contact.firstName} ${contact.lastName}, ${contact.fields.company}”. Email DND is on, so no onboarding email will send. Call ${contact.phone} to welcome them and offer the set-up session, unless calls are on DND too. Change DND only if they ask, and note that they did.`,
               }),
             },
           ],
@@ -414,7 +414,7 @@ export const trialOnboarding: Automation = {
       id: 'second-trial',
       label: 'Second trial, old tags',
       summary:
-        "Owen trialed last spring and never bought, so he still carries that trial's activated, pql-tip-sent and trial-expired tags. They come off at entry, so his new activation counts. He signs up on Sunday night, so the day-1 email waits for Tuesday morning.",
+        "Owen trialed last spring and never bought, so he still carries that trial’s activated, pql-tip-sent and trial-expired tags. They come off at entry, so his new activation counts. He signs up on Sunday night, so the day-1 email waits for Tuesday morning.",
       start: at(6, 20, 15),
       contact: {
         firstName: 'Owen',
@@ -432,10 +432,10 @@ export const trialOnboarding: Automation = {
   ],
   dataModel: {
     customFields: [
-      { name: 'Company Name', key: 'company_name', type: 'Standard field', note: "From the payload's company. Merges as {{contact.company_name}}, the same field the demo form's Company fills" },
+      { name: 'Company Name', key: 'company_name', type: 'Standard field', note: "From the payload’s company. Merges as {{contact.company_name}}, the same field the demo form’s Company fills" },
       { name: 'Plan', key: 'plan', type: 'Single line', note: 'trial here, from trial.started. Once paid, 04a (self-serve) or the AE before marking Won (05) writes standard-monthly or standard-annual. Single line, so a new plan name never fails a dropdown match.' },
       { name: 'Trial Ends', key: 'trial_end', type: 'Date', note: 'Sent as MM-DD-YYYY, a format GHL documents for writing values into Date fields. 04 counts back from it' },
-      { name: 'Workspace ID', key: 'workspace_id', type: 'Single line', note: "The app's ID for the workspace. Workflows that call the app back send it." },
+      { name: 'Workspace ID', key: 'workspace_id', type: 'Single line', note: "The app’s ID for the workspace. Workflows that call the app back send it." },
     ],
     tags: [
       { name: 'trial', note: 'Has started a trial. Added here; 04 filters on it, and 04a (self-serve payment) or 05 (sales win) removes it' },
@@ -454,7 +454,7 @@ export const trialOnboarding: Automation = {
   build: [
     {
       title: 'Activation, defined once',
-      body: "Hana and Crewlo's product team agreed on one rule: the first job dispatched to a technician's phone. The app owns that rule and sends workspace.activated once per workspace. GHL allows one Goal Event per workflow and none of its goal types is a webhook, so 02a · Product · Workspace Activated takes the event, finds the contact with Create/Update Contact and adds the activated tag. The goal here listens for that tag.",
+      body: "Hana and Crewlo’s product team agreed on one rule: the first job dispatched to a technician’s phone. The app owns that rule and sends workspace.activated once per workspace. GHL allows one Goal Event per workflow and none of its goal types is a webhook, so 02a · Product · Workspace Activated takes the event, finds the contact with Create/Update Contact and adds the activated tag. The goal here listens for that tag.",
     },
     {
       title: 'A payload contract, in writing',
@@ -462,7 +462,7 @@ export const trialOnboarding: Automation = {
     },
     {
       title: 'Trigger and mapping',
-      body: "Inbound Webhook, then a test event from the app's staging environment, Test Trigger, and that request saved as the Mapping Reference. GHL opens Create/Update Contact after the trigger, and I mapped each field from the Inbound Webhook Trigger group in the picker. The developers' runbook has the article's two rules: pick the Mapping Reference again when the payload changes, and if the URL leaks, delete the trigger and add a new one, which issues a new URL.",
+      body: "Inbound Webhook, then a test event from the app’s staging environment, Test Trigger, and that request saved as the Mapping Reference. GHL opens Create/Update Contact after the trigger, and I mapped each field from the Inbound Webhook Trigger group in the picker. The developers’ runbook has the article’s two rules: pick the Mapping Reference again when the payload changes, and if the URL leaks, delete the trigger and add a new one, which issues a new URL.",
     },
     {
       title: 'Data model and deduplication',
@@ -470,11 +470,11 @@ export const trialOnboarding: Automation = {
     },
     {
       title: 'One trial, one set of tags',
-      body: 'activated, pql-alerted, pql-tip-sent, trial-extended and trial-expired each describe one trial, and 02, 03 and 04 all read them. Remove Contact Tag takes more than one tag, so one step clears all five at entry. The Goal Event FAQ says a contact who has met a goal is not evaluated for it again "within that workflow". I read that as per enrollment, and the test plan proves it on a re-entered contact before a second trial depends on it.',
+      body: 'activated, pql-alerted, pql-tip-sent, trial-extended and trial-expired each describe one trial, and 02, 03 and 04 all read them. Remove Contact Tag takes more than one tag, so one step clears all five at entry. The Goal Event FAQ says a contact who has met a goal is not evaluated for it again “within that workflow”. I read that as per enrollment, and the test plan proves it on a re-entered contact before a second trial depends on it.',
     },
     {
       title: 'Emails with one job each',
-      body: 'Log in and load real jobs, invite the techs, connect QuickBooks and Google Calendar, then an offer to set it up together. All from Leo, so replies reach someone who can help. The welcome gives access to what they signed up for, so it is transactional. The four after it teach and offer help, and like 03 and 04 I treat them as commercial: postal address and unsubscribe link in the footer. They follow the trial clock, weekends included, between 8 AM and 6 PM, and the hand-off to Leo waits for a weekday. No texts: the app signup asks for no text consent, so the phone is for Leo\'s calls.',
+      body: 'Log in and load real jobs, invite the techs, connect QuickBooks and Google Calendar, then an offer to set it up together. All from Leo, so replies reach someone who can help. The welcome gives access to what they signed up for, so it is transactional. The four after it teach and offer help, and like 03 and 04 I treat them as commercial: postal address and unsubscribe link in the footer. They follow the trial clock, weekends included, between 8 AM and 6 PM, and the hand-off to Leo waits for a weekday. No texts: the app signup asks for no text consent, so the phone is for Leo’s calls.',
     },
     {
       title: 'Settings on purpose',
@@ -482,17 +482,17 @@ export const trialOnboarding: Automation = {
     },
     {
       title: 'Test before publishing',
-      body: 'I sent staging events for each scenario below, and ran a test copy of the workflow with the waits cut to minutes. Execution Logs had to show the goal jump, the skipped nudges and the day-5 task. Then I walked Leo through the two tasks he will get.',
+      body: 'I sent staging events for each scenario above, and ran a test copy of the workflow with the waits cut to minutes. Execution Logs had to show the goal jump, the skipped nudges and the day-5 task. Then I walked Leo through the two tasks he will get.',
     },
   ],
   edgeCases: [
     {
       title: 'Activates mid-sequence',
-      body: "The tag lands while the contact is waiting, and the Goal Event pulls them straight to the activated path, so nobody is asked to invite a team they already invited. If it lands after Leo's day-5 task, the task is already in his list, which is why it says to check for the activated tag before calling.",
+      body: "The tag lands while the contact is waiting, and the Goal Event pulls them straight to the activated path, so nobody is asked to invite a team they already invited. If it lands after Leo’s day-5 task, the task is already in his list, which is why it says to check for the activated tag before calling.",
     },
     {
       title: 'Second trial, old tags',
-      body: 'A returning company still carries last trial\'s tags. An old activated would block the goal, which reacts to the tag being added, not to it being there. An old pql-alerted would keep 03 from alerting sales, and an old trial-extended would skip the extension offer in 04. The first steps clear all five, and re-entry is on so the new trial gets onboarding again.',
+      body: 'A returning company still carries last trial’s tags. An old activated would block the goal, which reacts to the tag being added, not to it being there. An old pql-alerted would keep 03 from alerting sales, and an old trial-extended would skip the extension offer in 04. The first steps clear all five, and re-entry is on so the new trial gets onboarding again.',
     },
     {
       title: 'Email DND, at signup or later',
@@ -504,7 +504,7 @@ export const trialOnboarding: Automation = {
     },
     {
       title: 'Signs during the trial',
-      body: "A deal marked Won fires 05 · Sales · Closed-Won to Onboarding, which adds customer and then takes the contact out of 02 and 04 with Remove from Workflow, so Leo's kickoff replaces the trial emails. A self-serve payment does not: 04a · Product · Subscription Created only adds customer and removes trial, because a team that has paid but not dispatched a job still needs the invite and set-up help, and gets no kickoff from 05. Leo's day-5 task says to check for the customer tag first.",
+      body: "A deal marked Won fires 05 · Sales · Closed-Won to Onboarding, which adds customer and then takes the contact out of 02 and 04 with Remove from Workflow, so Leo’s kickoff replaces the trial emails. A self-serve payment does not: 04a · Product · Subscription Created only adds customer and removes trial, because a team that has paid but not dispatched a job still needs the invite and set-up help, and gets no kickoff from 05. Leo’s day-5 task says to check for the customer tag first.",
     },
     {
       title: 'New contact, no time zone',
@@ -526,7 +526,7 @@ export const trialOnboarding: Automation = {
       title: 'trial.started payload',
       language: 'json',
       code: payload,
-      note: "POSTed by the app to this workflow's Inbound Webhook URL when a workspace is created. JSON is the only format the trigger accepts. trial_end carries the trial's last day as MM-DD-YYYY, and event_id lets a run be traced back to the app's own logs.",
+      note: "POSTed by the app to this workflow’s Inbound Webhook URL when a workspace is created. JSON is the only format the trigger accepts. trial_end carries the trial’s last day as MM-DD-YYYY, and event_id lets a run be traced back to the app’s own logs.",
     },
     {
       title: 'Create/Update Contact mapping',
@@ -538,7 +538,7 @@ export const trialOnboarding: Automation = {
       title: 'workspace.activated payload (feeds 02a)',
       language: 'json',
       code: activationPayload,
-      note: "02a · Product · Workspace Activated has its own Inbound Webhook URL. It runs Create/Update Contact on the email, then Add Contact Tag: activated. That tag is what this workflow's goal listens for.",
+      note: "02a · Product · Workspace Activated has its own Inbound Webhook URL. It runs Create/Update Contact on the email, then Add Contact Tag: activated. That tag is what this workflow’s goal listens for.",
     },
   ],
   features: [

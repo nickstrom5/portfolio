@@ -46,14 +46,14 @@ export const fieldQa: Automation = {
     settings: {
       triggeredByOthers: false,
       runsOn: 'tasks',
-      notes: ['Two triggers that read the section to know which moment it is: just uploaded, or completed while in QA.', 'A task completed anywhere else (a cancelled survey marked done in Planned) takes no path, so it isn’t published by accident.'],
+      notes: ['Two triggers that read the section to know which moment it is: just uploaded, or completed while in QA.', 'A task completed anywhere else (a canceled survey marked done in Planned) takes no path, so it isn’t published by accident.'],
     },
   },
   scenarios: [
     {
       id: 'clean',
       label: 'Clean data',
-      summary: 'Luis uploads the Cedar Fork run; Hana’s checks pass on Thursday.',
+      summary: 'Luis uploads the Cedar Fork run; Hana’s checks pass on Friday.',
       start: 1 * D + 540,
       task: { name: 'Cedar Fork: water quality run', section: 'In the field', assignee: 'luis', due: 2, fields: { Site: 'Cedar Fork', Status: 'On track' } },
       events: [{ at: 2 * D + 1020, by: 'luis', type: 'move', section: 'Data uploaded' }, { at: 4 * D + 690, by: 'hana', type: 'complete', note: 'All three checks ticked.' }],
@@ -75,8 +75,8 @@ export const fieldQa: Automation = {
     },
     {
       id: 'cancelled',
-      label: 'A cancelled survey',
-      summary: 'A survey is cancelled for high water and marked complete in Planned.',
+      label: 'A canceled survey',
+      summary: 'A survey is canceled for high water and marked complete in Planned.',
       start: 0 * D + 540,
       task: { name: 'Alder Run: drone imagery', section: 'Planned', assignee: 'luis', due: 3, fields: { Site: 'Alder Run' } },
       events: [{ at: 1 * D + 700, by: 'luis', type: 'complete', note: 'River too high to fly; rescheduled as a new task.' }],

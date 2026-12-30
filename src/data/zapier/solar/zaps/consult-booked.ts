@@ -250,7 +250,7 @@ export const consultBooked: Zap = {
   ],
   edgeCases: [
     { title: 'Two homeowners with the same name', body: 'They would share a deal name, and the second booking would find the first person’s deal. It has not happened yet; if it does, the search moves to a custom property holding the Calendly invitee ID.' },
-    { title: 'A booking is cancelled', body: 'This Zap does not hear about it: cancellations are a different Calendly trigger. The deal stays in Consult booked until the rep moves it, which the weekly pipeline review catches.' },
+    { title: 'A booking is canceled', body: 'This Zap does not hear about it: cancellations are a different Calendly trigger. The deal stays in Consult booked until the rep moves it, which the weekly pipeline review catches.' },
     { title: 'The host is not a HubSpot user', body: 'Update Deal would fail on the owner and the run would error. Every Calendly host is checked against HubSpot’s users when they are added to the team account.' },
     { title: 'Slack is down or the channel is gone', body: 'HubSpot and the digest are already updated. Autoreplay tries the post again; if it never works, Darius gets the error email and replays the run once the channel is fixed.' },
     { title: 'An event type is renamed', body: 'The filter looks for “solar consult” in the name, so “Home solar consult (60 min)” still passes. Renaming it to something without those words would silently stop the Zap, which is why the name is in the handoff guide.' },

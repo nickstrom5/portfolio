@@ -84,7 +84,7 @@ export const reportApproval: Automation = {
   edgeCases: [
     { title: 'Rejected', body: 'There’s no path for it on purpose, as in the third sample: a person reads the situation.' },
     { title: 'Approved, then a typo found', body: 'Grace fixes it before submitting and notes it on the submission task. A second approval for a typo would slow the work for nothing.' },
-    { title: 'Rosa is travelling', body: 'Ben covers approvals while she’s away: the approval is reassigned to him, and his decision triggers the automation the same way.' },
+    { title: 'Rosa is traveling', body: 'Ben covers approvals while she’s away: the approval is reassigned to him, and his decision triggers the automation the same way.' },
   ],
   qa: [
     'Approve moves the review to Ready to submit and creates one submission task for Grace due tomorrow.',

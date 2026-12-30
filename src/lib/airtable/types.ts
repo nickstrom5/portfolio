@@ -290,9 +290,9 @@ export interface Group {
 }
 
 /**
- * A repeating group: its steps run once for each item in a list. Like a
- * conditional group, it is the last step of its list; a conditional group
- * may sit inside it, another repeating group may not.
+ * A repeating group: its steps run once for each item in a list. Inside a
+ * branch it is the last step; a conditional group may sit inside it, another
+ * repeating group may not.
  */
 export interface Repeat {
   kind: 'repeat';

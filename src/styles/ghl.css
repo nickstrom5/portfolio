@@ -1059,7 +1059,7 @@
   gap: 0.7rem;
   margin-bottom: 0.75rem;
 }
-.g-avatar {
+.g-rec-head .g-avatar {
   display: grid;
   place-items: center;
   width: 38px;
@@ -1653,6 +1653,7 @@
   accent-color: var(--accent);
 }
 .gx-captured {
+  scroll-margin-bottom: 1.5rem;
   border: 1px solid var(--accent);
   border-radius: var(--radius);
   padding: 1rem;
@@ -1673,6 +1674,7 @@
 .gx-captured dt {
   font-size: 0.75rem;
   color: var(--text-muted);
+  text-wrap: balance;
 }
 .gx-captured dd {
   margin: 0;
@@ -1783,6 +1785,7 @@
   flex: none;
 }
 .lp-card {
+  align-self: start;
   background: #fff;
   border-radius: 14px;
   padding: 1.1rem;
@@ -1831,6 +1834,23 @@
   outline: 2px solid var(--lp-primary);
   outline-offset: 1px;
   border-color: var(--lp-primary);
+}
+/* Every sample form on the six tool pages. Without appearance: none, Safari on a Mac ignores a select's
+   height and padding, so it would not match the inputs (the contact form does the same). */
+.gx-demo form select {
+  appearance: none;
+  padding-right: 1.75rem;
+  text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23767b84' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 12px 8px;
+}
+/* An iPhone zooms the page in when a field with text under 16px is tapped, and leaves it zoomed. */
+@media (pointer: coarse) {
+  .gx-demo form :is(input:not([type='checkbox']), select, textarea) {
+    font-size: max(16px, 1rem);
+  }
 }
 .lp-form .lp-check {
   display: grid;
@@ -1882,20 +1902,6 @@
 .lp-thanks .lp-form-title {
   color: var(--lp-primary-dark);
 }
-.lp-slots {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-}
-.lp-slots span {
-  padding: 0.35rem 0.6rem;
-  border-radius: 6px;
-  border: 1px dashed #cfc8b8;
-  font-size: 0.82rem;
-  color: var(--lp-muted);
-  background: transparent;
-}
 .lp-again {
   min-height: 36px;
   padding: 0.3rem 0.9rem;
@@ -1921,14 +1927,6 @@
 .lp-form [aria-invalid='true'] {
   border-color: #b3261e;
   box-shadow: 0 0 0 1px #b3261e;
-}
-.lp-slots-caption {
-  margin: 0 0 0.35rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--lp-muted);
 }
 .lp-fine a {
   color: inherit;

@@ -185,7 +185,7 @@ export const onboarding: Automation = {
         {
           event: 'tag_added',
           value: 'access-paused',
-          by: '04 · Billing · Failed Payment Recovery pauses course access on day 10 of an unpaid installment, tags access-paused and removes the contact from this workflow, so no "log in" nudge reaches someone who cannot. This run is over about two weeks after purchase and the second installment is due a month in, so it is a guard rather than a path anyone takes today.',
+          by: '04 · Billing · Failed Payment Recovery pauses course access on day 10 of an unpaid installment, tags access-paused and removes the contact from this workflow, so no “log in” nudge reaches someone who cannot. This run is over about two weeks after purchase and the second installment is due a month in, so it is a guard rather than a path anyone takes today.',
         },
       ],
       notes: [
@@ -302,13 +302,13 @@ export const onboarding: Automation = {
                       title: 'Update Opportunity',
                       label: 'Customer, Won',
                       summary:
-                        'Enrollment › Customer, status Won, Opportunity Value $497, Opportunity Name "{{contact.name}} · Career Pivot Blueprint". The Find filter keeps coaching stages out, so the move is always forward or in place and Allow Opportunity to Move to Any Previous Stage stays off. A card 02 already won gets the same values again.',
+                        'Enrollment › Customer, status Won, Opportunity Value $497, Opportunity Name “{{contact.name}} · Career Pivot Blueprint”. The Find filter keeps coaching stages out, so the move is always forward or in place and Allow Opportunity to Move to Any Previous Stage stays off. A card 02 already won gets the same values again.',
                       run: ({ contact }) => {
                         const stage = contact.opportunity?.stage ?? '';
                         const name = `${contact.firstName} ${contact.lastName} · ${COURSE}`;
                         return {
                           effect: { opportunity: { stage: 'Customer', status: 'won', value: 497, name } },
-                          log: stage === 'Customer' ? `Already at Customer, so only the values are written again: Won, $497, "${name}".` : `Enrollment › Customer, moved from ${stage}. Status Won, $497, renamed "${name}".`,
+                          log: stage === 'Customer' ? `Already at Customer, so only the values are written again: Won, $497, “${name}”.` : `Enrollment › Customer, moved from ${stage}. Status Won, $497, renamed “${name}”.`,
                         };
                       },
                     },
@@ -442,7 +442,7 @@ export const onboarding: Automation = {
                                             action: 'send_email',
                                             title: 'Send Email',
                                             label: 'Stuck on the inventory?',
-                                            summary: 'From Jules. Two practical tips and an offer of a worked example, instead of "just checking in".',
+                                            summary: 'From Jules. Two practical tips and an offer of a worked example, instead of “just checking in”.',
                                             message: {
                                               channel: 'email',
                                               subject: 'Stuck on the skills inventory?',
@@ -455,7 +455,7 @@ export const onboarding: Automation = {
                                             action: 'add_tag',
                                             title: 'Add Contact Tag',
                                             label: 'course-stalled',
-                                            summary: 'For Jules’s "Stalled" Smart List. Started, but no skills inventory a week later. 06 removes it when they finish.',
+                                            summary: 'For Jules’s “Stalled” Smart List. Started, but no skills inventory a week later. 06 removes it when they finish.',
                                             effect: { addTags: ['course-stalled'] },
                                           },
                                         ],
@@ -502,7 +502,7 @@ export const onboarding: Automation = {
                                             title: 'Send SMS',
                                             label: 'Your login page',
                                             summary:
-                                              'A course notice, not an offer, so the service box is the gate: it reads "if I enroll, course and billing notices". SMS consent (offers) is never read here. From Jules, one link, and the opt-out line.',
+                                              'A course notice, not an offer, so the service box is the gate: it reads “if I enroll, course and billing notices”. SMS consent (offers) is never read here. From Jules, one link, and the opt-out line.',
                                             message: {
                                               channel: 'sms',
                                               body: "Hi {{contact.first_name}}, it's {{user.first_name}} from {{location.name}}. Your {{custom_values.course_name}} login page is {{custom_values.course_login}} (first time? use Forgot Password). Lesson 1 takes about 12 minutes. Stuck? Reply here. Reply STOP to opt out.",
@@ -585,7 +585,7 @@ export const onboarding: Automation = {
                                                   action: 'add_tag',
                                                   title: 'Add Contact Tag',
                                                   label: 'course-not-started',
-                                                  summary: 'For Jules’s "Not started" Smart List. She works it every Monday, while the 14-day guarantee still applies.',
+                                                  summary: 'For Jules’s “Not started” Smart List. She works it every Monday, while the 14-day guarantee still applies.',
                                                   effect: { addTags: ['course-not-started'] },
                                                 },
                                               ],
@@ -615,13 +615,13 @@ export const onboarding: Automation = {
                     title: 'Create Opportunity',
                     label: 'Won course card',
                     summary:
-                      'Enrollment › Customer, status Won, Opportunity Value $497, named "{{contact.name}} · Career Pivot Blueprint". Duplicate Opportunity on, with Allow Multiple Opportunities per Contact on in Sub-Account Settings › Objects › Opportunities, so a contact whose only card is a coaching deal still gets a course card. It only runs when Find came back empty, so it never makes a second course card, and nothing later updates it, so there is no second Find.',
+                      'Enrollment › Customer, status Won, Opportunity Value $497, named “{{contact.name}} · Career Pivot Blueprint”. Duplicate Opportunity on, with Allow Multiple Opportunities per Contact on in Sub-Account Settings › Objects › Opportunities, so a contact whose only card is a coaching deal still gets a course card. It only runs when Find came back empty, so it never makes a second course card, and nothing later updates it, so there is no second Find.',
                     run: ({ contact }) => {
                       const prev = contact.opportunity;
                       const name = `${contact.firstName} ${contact.lastName} · ${COURSE}`;
                       return {
                         effect: { opportunity: { pipeline: 'Enrollment', stage: 'Customer', status: 'won', value: 497, name } },
-                        log: `New card "${name}", Enrollment › Customer, Won, $497.${prev ? ` The ${prev.stage} card (${prev.status}) stays as it is for Devon.` : ''}`,
+                        log: `New card “${name}”, Enrollment › Customer, Won, $497.${prev ? ` The ${prev.stage} card (${prev.status}) stays as it is for Devon.` : ''}`,
                       };
                     },
                   },
@@ -747,13 +747,13 @@ export const onboarding: Automation = {
       { name: 'Purchase', key: 'purchase', type: 'Single line', note: 'Career Pivot Blueprint. Written here; 01 and 05 read it to keep the course pitch away from students' },
       { name: 'Payment Plan', key: 'payment_plan', type: 'Dropdown (single)', note: 'Yes · No. Written here from the Order Total; shown in the Slack post and in Sasha’s notifications from 04' },
       { name: 'Course Progress', key: 'course_progress', type: 'Dropdown (single)', note: 'Not started · Started · Skills inventory done · Completed. 03 writes the first three, 06 writes Completed' },
-      { name: 'SMS consent (service)', key: 'sms_consent', type: 'Checkbox', note: 'The reminders box: "workshop reminders and, if I enroll, course and billing notices". Unticked by default and optional. With no SMS DND, the only thing that allows the nudge text' },
+      { name: 'SMS consent (service)', key: 'sms_consent', type: 'Checkbox', note: 'The reminders box: “workshop reminders and, if I enroll, course and billing notices”. Unticked by default and optional. With no SMS DND, the only thing that allows the nudge text' },
     ],
     tags: [
       { name: 'course-started', note: 'Added by 03a on Product Started. The first two waits release on it' },
       { name: 'skills-inventory-done', note: 'Added by 03b on Lesson Completed for lesson 4 only. The last wait releases on it' },
-      { name: 'course-stalled', note: 'Started, but no skills inventory a week later. Jules’s "Stalled" Smart List; 06 removes it' },
-      { name: 'course-not-started', note: 'Nothing opened about a week after purchase. Jules’s "Not started" Smart List; 06 removes it' },
+      { name: 'course-stalled', note: 'Started, but no skills inventory a week later. Jules’s “Stalled” Smart List; 06 removes it' },
+      { name: 'course-not-started', note: 'Nothing opened about a week after purchase. Jules’s “Not started” Smart List; 06 removes it' },
       { name: 'checkout-started', note: 'From 02. Removed here the moment they pay' },
       { name: 'cart-abandoned', note: 'From an earlier run of 02. Also removed here, so a student never lands in a cart Smart List' },
     ],
@@ -794,7 +794,7 @@ export const onboarding: Automation = {
     },
     {
       title: 'Nudge with consent, then a person',
-      body: 'After three days without a start: an Advance Window of 10 AM to 7 PM, then an If/Else on SMS consent (service) and SMS DND. The reminders box on the workshop form covers "if I enroll, course and billing notices", so an access nudge fits it; SMS consent (offers) is not the gate. Then one email that asks for 12 minutes and a video task for Jules. A second wait catches late starters and sends them to the week-one path with Go To.',
+      body: 'After three days without a start: an Advance Window of 10 AM to 7 PM, then an If/Else on SMS consent (service) and SMS DND. The reminders box on the workshop form covers “if I enroll, course and billing notices”, so an access nudge fits it; SMS consent (offers) is not the gate. Then one email that asks for 12 minutes and a video task for Jules. A second wait catches late starters and sends them to the week-one path with Go To.',
     },
     {
       title: 'Test with a real test student',

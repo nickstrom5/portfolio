@@ -117,7 +117,7 @@ const shots = screenshots[o.id] ?? [];
     <div class="container">
       <span class="eyebrow">The projects</span>
       <h3 class="gx-h3">The same tasks, in the view each person needs</h3>
-      <p class="lede">A view is just a way of looking at a project’s tasks: a list, a board of columns, a timeline, a calendar, or the Workflow view that shows where work comes in and which automations run in each section. Pick a project, then a view.</p>
+      <p class="lede">A view is just a way of looking at a project’s tasks: a list, a board of columns, a timeline or a calendar. The Automation map is drawn for this page: it shows where work comes in and which automations run in each section. Pick a project, then a view.</p>
       {inFull(index) ? <ProjectViews study={study} /> : <Part id={`${o.id}/projects`} what="the projects" />}
     </div>
   </div>
@@ -146,7 +146,7 @@ const shots = screenshots[o.id] ?? [];
     <div class="container">
       <span class="eyebrow">The automations</span>
       <h3 class="gx-h3">Pick an automation, pick a sample task, press Run</h3>
-      <p class="lede">Each tab below is one automation (Asana called these rules until recently). Read The problem and What I built for the short version. Then pick a sample task and press Run automation: the run history shows what people do to the task, which automations run, and every action they take, and the builder card ticks off each step.</p>
+      <p class="lede">Each tab below is one automation (Asana used to call these rules). Read The problem and What I built for the short version. Then pick a sample task and press Run automation: the run history shows what people do to the task, which automations run, and every action they take, and the builder card ticks off each step.</p>
       <details class="gx-notes-more gx-sim-rules">
         <summary>How the simulator follows Asana’s rules <span class="g-count">(for Asana admins)</span></summary>
         <p class="gx-builder-note">Any trigger starts the automation, actions run before the Check if, the first matching path runs (or No other path is matching), changes made by an automation start others only where “Can be triggered by other automations” is on, and date triggers fire between midnight and 1 AM for open tasks only. <a href="#decoder">New to the words? Open the decoder.</a></p>

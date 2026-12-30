@@ -117,7 +117,7 @@ ${zones.map((z) => `<article class="feature"><div class="feature-art">${zoneArt(
 <article class="feature"><div class="feature-art">${zoneArt('cafe', 'A cup of coffee and a cookie')}</div><div><span class="tag bg-sun">For the grown-⁠ups</span><h2>The Perch Café</h2><p>Proper espresso and a seat with a clear view of the whole play floor.</p><ul class="ticks"><li>Local roast coffee, tea and fresh pastries</li><li>Kids’ lunch boxes, fruit&nbsp;pots and grilled cheese</li><li>Nut-free kitchen, with gluten-⁠free options every day</li></ul></div></article>
 </div></section>
 <section class="sec bg-pink"><div class="wrap"><div class="sec-head"><p class="eyebrow">Good to know</p><h2>House rules, the short version</h2></div>
-<div class="grid g4"><div class="quote"><h3>Socks on</h3><p>Kids and grown-⁠ups. Grip socks are $3 at the desk.</p></div><div class="quote"><h3>Stay close</h3><p>A grown-up stays with their children for the whole visit.</p></div><div class="quote"><h3>Step-free</h3><p>Ramp entry, an elevator to every floor and an accessible restroom.</p></div><div class="quote"><h3>Feeling ill?</h3><p>Stay home and we’ll move your booking for free.</p></div></div></div></section>
+<div class="grid g4"><div class="quote"><h3>Socks on</h3><p>Kids and grown-⁠ups. Grip socks are $3 at the desk.</p></div><div class="quote"><h3>Stay close</h3><p>A grown-up stays with their children for the whole visit.</p></div><div class="quote"><h3>Step-free</h3><p>Ramp entry, an elevator to every floor and an accessible restroom.</p></div><div class="quote"><h3>Feeling sick?</h3><p>Stay home and we’ll move your booking for free.</p></div></div></div></section>
 ${band('Ready to play?', 'Walk in any day. Sign the waiver ahead of time and skip the line.', 'Check prices', 'pricing/')}`,
   },
   {
@@ -178,7 +178,7 @@ ${band('Got a date in mind?', 'Saturdays book up about six weeks out. Send us a 
     desc: 'Find Wiggle Room at 240 Juniper Street, Brightwater. Opening hours, parking, directions and a contact form.',
     hero: ['bg-mint', 'Visit', 'Come and say hi', 'We are on Juniper Street next to Fountain Park, with free parking right&nbsp;outside.'],
     body: `<section class="sec"><div class="wrap grid g2">
-<div><h2>Send us a message</h2><p class="lead" style="margin-bottom:24px">Party dates, memberships, lost shoes. We answer within one working day.</p>
+<div><h2>Send us a message</h2><p class="lead" style="margin-bottom:24px">Party dates, memberships, lost shoes. We answer within one business day.</p>
 <form class="form" data-demo-form method="dialog">
 <label>Your name<input type="text" name="name" autocomplete="name" required></label>
 <label>Email<input type="email" name="email" autocomplete="email" required></label>

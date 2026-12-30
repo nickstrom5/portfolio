@@ -18,7 +18,7 @@
 import { build } from 'esbuild';
 
 const out = await build({
-  stdin: { contents: "export { cases } from './src/data/n8n/index.ts'; export { simulate, allNodes, splitId } from './src/lib/n8n/engine.ts'; export { specs } from './src/data/n8n/specs.ts'; export { toN8nJson, exportNodes } from './src/lib/n8n/export.ts';", resolveDir: process.cwd(), loader: 'ts' },
+  stdin: { contents: "export { cases } from './src/data/n8n/index.ts'; export { simulate, allNodes, splitId, useWeekOf } from './src/lib/n8n/engine.ts'; export { specs } from './src/data/n8n/specs.ts'; export { toN8nJson, exportNodes } from './src/lib/n8n/export.ts';", resolveDir: process.cwd(), loader: 'ts' },
   bundle: true,
   platform: 'node',
   format: 'esm',
@@ -103,7 +103,7 @@ for (const study of cases) {
       nodeIds.add(n.id);
       if (n.credential && !(a.dataModel.credentials ?? []).some((c) => c.name === n.credential)) problems.push(where(`node ${n.id} uses credential "${n.credential}", which the data model does not list`));
       if (n.type === 'Wait' && !n.wait) problems.push(where(`Wait ${n.id} has no wait settings`));
-      // A node that continues on error hands the failure on as an item instead of throwing, so retries cannot be relied on.
+      // House rule: a node either retries or hands its failure on, not both.
       if (n.settings?.retryOnFail && n.settings.onError && n.settings.onError !== 'stop') problems.push(where(`node ${n.id} combines Retry On Fail with On Error ${n.settings.onError}`));
       if (n.settings?.retryOnFail && (n.settings.retryOnFail.maxTries < 2 || n.settings.retryOnFail.maxTries > 5 || n.settings.retryOnFail.waitMs > 5000)) problems.push(where(`node ${n.id} Retry On Fail is outside n8n's limits (2 to 5 tries, up to 5000 ms apart)`));
     }
@@ -169,8 +169,10 @@ for (const study of cases) {
     continue;
   }
   const answers = Object.fromEntries(demo.fields.map((f) => [f.name, f.options?.[0] ?? (f.type === 'number' ? '25' : f.type === 'email' ? 'alex@example.com' : 'Alex Sample')]));
+  const nodeIds = new Set(allNodes(fed.workflow.steps).map((n) => n.id));
   for (const b of demo.behaviors) {
     runs++;
+    for (const id of Object.keys(b.failures ?? {})) if (!nodeIds.has(id)) problems.push(`${business.id}: demo "${b.value}" fails ${id}, which is not a node of ${fed.id}`);
     try {
       const sc = { ...fed.scenarios[0], id: `demo-${b.value}`, input: [demo.toItem(answers, '2026-03-04T10:15:00.000-05:00')], fixtures: b.fixtures ?? {}, failures: b.failures, resume: {} };
       const trace = simulate(study, fed, sc);
@@ -180,6 +182,16 @@ for (const study of cases) {
     }
   }
 }
+
+// In the browser every run is dated in the visitor's week. Run them all again in a September week: a date
+// from the sample week (March; its records go back to October and on to May) is one the page forgot to move.
+mod.useWeekOf(new Date(2026, 8, 7));
+for (const study of cases)
+  for (const a of study.automations)
+    for (const sc of a.scenarios) {
+      const left = JSON.stringify(simulate(study, a, sc)).match(/\b(Jan|Feb|Mar|Apr|May) \d+|\b2026-0[1-5]-\d\d/);
+      if (left) problems.push(`${study.business.id}/${a.id}: test event ${sc.id}: "${left[0]}" stays in the sample week`);
+    }
 
 if (problems.length) {
   console.log('n8n check FAILED:\n' + problems.map((p) => '  - ' + p).join('\n'));

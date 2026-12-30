@@ -26,7 +26,7 @@ export const demo: DemoForm = {
   ],
   note: 'Try a big espresso café and then a four-pound office to see the Switch pick a different email. Choose “HubSpot is down” to watch the error output keep the lead moving.',
   notes: [
-    { title: 'Field labels are the keys', body: 'The Form Trigger outputs each answer under its label, plus submittedAt and formMode. Edit Fields renames them straight away.' },
+    { title: 'Field labels are the keys', body: 'The Form Trigger outputs each answer under its label, plus submittedAt and formMode. Edit Fields renames them right away.' },
     { title: 'Respond When: Form Is Submitted', body: 'The thank-you page shows at once. With Workflow Finishes, a slow HubSpot would keep the café staring at a spinner, and a failure would show them an error.' },
     { title: 'Test URL and production URL', body: 'The test URL works while the editor listens for a test event, and the submission appears on the canvas. The production URL works once the workflow is published, and its runs appear under Executions.' },
     { title: 'Ignore Bots, no attribution', body: 'Ignore Bots skips link previewers and crawlers. Append n8n Attribution is off, so the page carries Copperleaf’s name only.' },

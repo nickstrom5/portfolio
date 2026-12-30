@@ -142,7 +142,7 @@ export const sprint: Process = {
     },
   ],
   build: [
-    { title: 'Sprints ClickApp', body: 'A Sprint Folder with two-week Sprint Lists, Sprint Points, and unfinished tasks moving to the next Sprint when one ends. Burndown and velocity come from the Sprint widgets. These Automations are created on the Sprints Folder, so each new Sprint List has them from day one.' },
+    { title: 'Sprints ClickApp', body: 'A Sprint Folder with two-week Sprint Lists, Sprint Points, and unfinished tasks moving to the next Sprint when one ends. Burndown and velocity come from the Sprint cards. These Automations are created on the Sprints Folder, so each new Sprint List has them from day one.' },
     { title: 'People fields for every role', body: 'Developer, Reviewer and QA owner are set at sprint planning. Each hand-off Automation reassigns from a field, so one set of rules serves the whole team.' },
     { title: 'Status as the hand-off', body: 'Moving a card is the only thing anyone does. The Automation changes the assignee and posts the comment with the pull request link, which notifies the next person.' },
     { title: 'A bounce is a specific move', body: 'The failed-QA rule triggers only on QA to In progress, so a developer pausing their own work does not get tagged.' },
@@ -160,5 +160,5 @@ export const sprint: Process = {
     'A ticket in Code review for 25 hours at 9:30: one comment and the stale-review tag; the next morning, nothing.',
     'Closing a Sprint with unfinished tasks: they move to the next Sprint and the Automations still fire there.',
   ],
-  features: ['Sprints ClickApp', 'Sprint Points', 'People Custom Fields', 'Status changes with from and to', 'Every… Trigger', 'Time in Status Condition', 'Sprint widgets on Dashboards', 'Me mode'],
+  features: ['Sprints ClickApp', 'Sprint Points', 'People Custom Fields', 'Status changes with from and to', 'Every… Trigger', 'Time in Status Condition', 'Sprint cards on Dashboards', 'Me mode'],
 };

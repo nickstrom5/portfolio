@@ -12,7 +12,7 @@
  * The HTML carries the first case in full except its later workflows; the
  * other parts load from /clickup/parts/<case>.json when opened (src/lib/parts.ts).
  */
-import { clearWhenFixed, partsLoader, pressWhenStarted, restoreScroll, submitWhenStarted } from '@/lib/parts';
+import { clearWhenFixed, partsLoader, pressWhenStarted, restoreScroll, submitWhenStarted, showSent } from '@/lib/parts';
 import { loadCase } from './load-case';
 import { formatDay, formatTime, useWeekOf } from './engine';
 import type { CaseStudy, FieldValue } from './types';
@@ -204,7 +204,7 @@ export function initClickUpPage() {
    * With `focus`, keyboard focus follows (the workflow's heading, or the section).
    * Scrolling waits for the parts that are showing, so nothing loads in above the target afterwards.
    */
-  function go(target: string, scroll: boolean, focus = false) {
+  function go(target: string, scroll: boolean, focus = false, toRun = false) {
     const caseId = caseIds.find((c) => target === c || target.startsWith(`${c}-`));
     if (!caseId) return false;
     selectCase(caseId, false, false);
@@ -214,8 +214,9 @@ export function initClickUpPage() {
     else history.replaceState(null, '', `#${target}`);
     const el = document.getElementById(target);
     whenReady(caseId, () => {
-      if (scroll) scrollTo(el);
-      if (focus) focusQuietly(isAutomation ? el?.querySelector<HTMLElement>('[data-panel-heading]') : el);
+      const sim = toRun ? el?.querySelector<HTMLElement>('[data-sim]') : null; // a "Run it" link lands on the samples and the Run button
+      if (scroll) scrollTo(sim ?? el);
+      if (focus) focusQuietly(sim ? sim.querySelector<HTMLElement>('input:checked') : isAutomation ? el?.querySelector<HTMLElement>('[data-panel-heading]') : el);
     });
     return true;
   }
@@ -282,13 +283,15 @@ export function initClickUpPage() {
         // Remember where the reader is, then give the jump its own history entry so Back returns here.
         history.replaceState({ gxCase: shownCase(), y: window.scrollY } satisfies Saved, '');
         if (location.hash !== `#${target}`) history.pushState(null, '', `#${target}`);
-        go(target, true, true);
+        runTarget = a.hasAttribute('data-to-run') ? target : undefined;
+        go(target, true, true, target === runTarget);
       }),
     );
   }
 
   // Links last, so a bad hash can never stop the rest of the page from working.
   type Saved = { gxCase: string; y: number };
+  let runTarget: string | undefined; // where a "Run it" link last went, so Forward lands there again
   const shownCase = () => casePanels.find((p) => !p.hidden)?.dataset.casePanel ?? caseIds[0];
   wire(document);
   const fromHash = (change?: HashChangeEvent) => {
@@ -316,7 +319,7 @@ export function initClickUpPage() {
       });
       return;
     }
-    if (go(target, !place) && place) {
+    if (go(target, !place, false, target === runTarget) && place) {
       whenReady(shownCase(), () => {
         const n = latest;
         restoreScroll(+place, () => n === latest);
@@ -404,6 +407,7 @@ function initFormDemo(demo: HTMLElement, study: CaseStudy, sims: Map<string, Sim
       captured.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' });
     } else {
       thanks.focus({ preventScroll: true });
+      showSent(captured);
     }
   });
 

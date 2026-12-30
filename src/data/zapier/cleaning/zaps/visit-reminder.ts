@@ -57,12 +57,12 @@ export const visitReminder: Zap = {
       icon: 'search',
       search: 'halt',
       title: 'Look the client up',
-      summary: 'Finds the client’s row by the email invited to the visit, for their mobile number and first name. If there is no row, the run stops here.',
+      summary: 'Finds the client’s row by the email invited to the visit, for their mobile number and first name. If there is no row, no text goes out.',
       params: [
         { k: 'Worksheet', v: 'Clients' },
         { k: 'Lookup Column', v: 'Email' },
         { k: 'Lookup Value', v: '{trigger › Attendee Emails}' },
-        { k: 'Should this step be considered a “success” when nothing is found?', v: 'No (the default)' },
+        { k: 'Successful if no search results are found?', v: 'False (the default)' },
       ],
       run: (c) => {
         const email = str(T(c)['Attendee Emails']).trim().toLowerCase();
@@ -172,10 +172,10 @@ export const visitReminder: Zap = {
     {
       id: 'unknown-client',
       label: 'The client is not in the sheet yet',
-      summary: 'A visit was booked before anyone added the client’s row. The lookup finds nothing and the run stops without an error.',
+      summary: 'A visit was booked before anyone added the client’s row. The lookup finds nothing, so no text goes out. That is not an error.',
       start: 3 * 1440 + 13 * 60,
       trigger: visit({ Summary: 'Cleaning · Sam Okonkwo', 'Event Begins': '2026-03-06T13:00:00', 'Event Ends': '2026-03-06T15:00:00', Location: '88 Oakland Park Ave, Columbus, OH 43214', 'Attendee Emails': 'sam.okonkwo@example.com', 'Event ID': 'evt_2b8x5r' }),
-      expect: { status: 'Safely halted', visits: ['is-clean', 'client:none'], skips: ['when', 'text'], tasks: 0 },
+      expect: { status: 'Safely halted', visits: ['is-clean', 'client:none', 'when'], skips: ['text'], tasks: 0 },
     },
     {
       id: 'landline',
@@ -196,7 +196,7 @@ export const visitReminder: Zap = {
   build: [
     { title: 'The calendar is the schedule', body: 'The office already kept visits in Google Calendar. Event Start with “1 day before” turns every visit into a reminder without a second list to maintain.' },
     { title: 'A naming rule the filter can rely on', body: 'Visits are named “Cleaning · client name”. The filter checks that the event’s name starts with Cleaning, so meetings and van services on the same calendar never text anybody.' },
-    { title: 'A search that stops the run', body: 'The lookup is left on Zapier’s default: when nothing is found, the run ends as Safely halted. Sending a text with an empty number would only produce an error to chase.' },
+    { title: 'A search left on its default', body: 'The lookup is left on Zapier’s default: when nothing is found, the text that needs the number does not go out and the run shows as Safely halted. Sending a text with an empty number would only produce an error to chase.' },
     { title: 'An error handler on the one step that can fail for a good reason', body: 'A landline is not a fault in the Zap; it is a fact about the client. The handler on the Twilio step sends the same reminder by email and asks the office for a mobile number, and the run is recorded as Handled error.' },
     { title: 'Autoreplay is off here', body: 'A Zap with an error handler does not use Autoreplay, and that suits this one: replaying a text to a landline five times would fail five times. For a brief Twilio outage the handler’s email is the better outcome anyway.' },
     { title: 'Format the date once', body: 'Formatter turns the calendar’s timestamp into “Thu, Mar 5 at 9:00 AM” in the business’s time zone, and both the text and the fallback email map that one field.' },

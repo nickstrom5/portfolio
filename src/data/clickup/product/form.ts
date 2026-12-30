@@ -17,7 +17,7 @@ export const form: FormDemo = {
   thanks: 'Thanks. Triage happens twice a day; S1 reports reach the on-call engineer immediately.',
   feeds: 'triage',
   behaviors: [
-    { value: 'triaged', label: 'The engineering lead triages it straight away', scenario: 'major' },
+    { value: 'triaged', label: 'The engineering lead triages it right away', scenario: 'major' },
     { value: 'info', label: 'Engineering needs more detail first', scenario: 'vague' },
     { value: 'outage', label: 'It turns out to be an outage', scenario: 'outage' },
   ],

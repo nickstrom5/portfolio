@@ -61,11 +61,11 @@ export const rl = (value: string, mode: 'list' | 'id' | 'name' | 'url' | 'userna
 });
 
 /** OpenAI chat model sub-node for the AI root nodes. */
-export const openAiModel = (credential: string, model = 'gpt-4.1-mini') => ({
+export const openAiModel = (credential: string, model = 'gpt-6-luna') => ({
   name: 'OpenAI Chat Model',
   type: '@n8n/n8n-nodes-langchain.lmChatOpenAi',
   typeVersion: 1.2,
-  parameters: { model: rl(model, 'list', model), options: { temperature: 0 } },
+  parameters: { model: rl(model, 'list', model), options: {} },
   credentialType: 'openAiApi',
   credential,
 });

@@ -63,15 +63,15 @@ const titleId = `${caseId}-demo-side-title`;
     <p class="gx-demo-feeds">The form starts <a href={`#${caseId}-${d.feeds}`} data-open-auto={`${caseId}-${d.feeds}`}>{feedsName}</a> through its “{triggerType}” trigger. {d.note}</p>
 
     <fieldset class="gx-next">
-      <legend>Play the rest of the world: what happens on this run?</legend>
+      <legend>What should happen on this run?</legend>
       {d.behaviors.map((b, i) => (
         <label><input type="radio" name={`${caseId}-next`} value={b.value} checked={i === 0} /> {b.label}</label>
       ))}
     </fieldset>
 
     <div class="gx-captured" data-captured hidden>
-      <p class="gx-captured-title">The new record, as the form creates it</p>
-      <pre class="n-json" data-captured-json></pre>
+      <p class="gx-captured-title">The record your answers&nbsp;created</p>
+      <dl data-captured-list></dl>
       <p class="gx-captured-note" data-captured-when></p>
       <button type="button" class="btn btn-primary" data-run-demo><Icon name="play" size={16} />Watch the automation run</button>
     </div>

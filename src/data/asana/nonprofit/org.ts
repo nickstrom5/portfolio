@@ -40,7 +40,7 @@ export const nonprofitOrg: Org = {
     { key: 'Status', name: 'Status', type: 'single-select', options: ['On track', 'At risk', 'Blocked'], note: 'Per task. Leads update it; the automation reacts.' },
     { key: 'Blocker', name: 'Blocker', type: 'text', note: 'One line on why, filled in with Status.' },
     { key: 'Report type', name: 'Report type', type: 'single-select', options: ['Funder report', 'Board report', 'Permit report'] },
-    { key: 'Grant', name: 'Grant', type: 'single-select', options: ['Salmon Habitat Fund', 'State restoration grant', 'Unrestricted'], note: 'Library field on every program project, so the portfolio can filter by funder.' },
+    { key: 'Grant', name: 'Grant', type: 'single-select', options: ['Salmon Habitat Fund', 'State restoration grant', 'Unrestricted'], note: 'Library field on every program project, so a chart on the portfolio’s Dashboard can filter by funder.' },
     { key: 'Effort', name: 'Effort', type: 'number', note: 'Points, 1 per half day, for Workload.' },
   ],
   projects: [
@@ -124,7 +124,7 @@ export const nonprofitOrg: Org = {
       { title: 'Field mapping', body: 'Data type, Sensitive locations, Organization type and Site map to fields. The Site field is the same library field the field season uses, so requests and surveys can be compared.' },
     ],
   },
-  portfolio: { name: 'Salmon Habitat Program', owner: 'ben', note: 'Field season, data requests, grant reporting and the Cedar Fork restoration, each with an owner and a status. The board reads this, not the projects.' },
+  portfolio: { name: 'Salmon Habitat Program', owner: 'ben', note: 'Field season, data requests and grant reporting, each with an owner and a status. The board reads this, not the projects.' },
   goals: [
     {
       name: 'Restore 12 miles of spawning habitat by the end of 2027',

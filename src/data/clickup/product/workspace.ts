@@ -38,8 +38,8 @@ export const workspace: Workspace = {
     name: 'Product health',
     note: 'Opened at the start of sprint planning and the Friday demo.',
     widgets: [
-      { title: 'Sprint burndown', type: 'Sprint widget', note: 'Sprint Points remaining in the current Sprint against the ideal line.' },
-      { title: 'Velocity', type: 'Sprint widget', note: 'Points completed in the last six Sprints, for planning the next.' },
+      { title: 'Sprint burndown', type: 'Sprint card', note: 'Sprint Points remaining in the current Sprint against the ideal line.' },
+      { title: 'Velocity', type: 'Sprint card', note: 'Points completed in the last six Sprints, for planning the next.' },
       { title: 'Open bugs by severity', type: 'Bar chart', note: 'Bug Inbox and the current Sprint, grouped by Severity.' },
       { title: 'Reviews waiting', type: 'Task List', note: 'Status Code review, with time in status, longest first.' },
       { title: 'Most-requested features', type: 'Table', note: 'Feature Requests sorted by the Customer requests field.' },

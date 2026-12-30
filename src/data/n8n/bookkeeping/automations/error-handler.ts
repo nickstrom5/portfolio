@@ -45,7 +45,7 @@ export const errorHandler: Automation = {
       type: 'Error Trigger',
       icon: 'alert',
       tone: 'trigger',
-      summary: 'Runs when a production execution of any workflow that names this one under Settings › Error workflow fails. It does not need to be published. Manual test runs never start it, so it is tested by failing a real execution on purpose.',
+      summary: 'Runs when a production execution of any workflow that names this one under Settings › Error workflow fails. It has to be published like any other workflow, or n8n does not run it. Manual test runs never start it, so it is tested by failing a real execution on purpose.',
     },
     settings: {
       executionOrder: 'v1',
@@ -203,7 +203,7 @@ export const errorHandler: Automation = {
     {
       id: 'internal',
       label: 'A monthly report failed',
-      summary: 'The 1st-of-the-month P&L pack could not read QuickBooks after a token expired. Internal, so #ops gets a plain post for the morning and no task.',
+      summary: 'The monthly P&L pack could not read QuickBooks after a token expired. Internal, so #ops gets a plain post for the morning and no task.',
       start: at(6, 5, 0),
       from: 'from 05 · Reports · Monthly P&L pack',
       input: [failure({ workflowId: 'monthly-pnl', workflow: '05 · Reports · Monthly P&L pack', exec: '6188', node: 'Get profit and loss', message: 'Authorization failed - please check your credentials (401 Unauthorized)', mode: 'trigger' })],
@@ -240,7 +240,7 @@ export const errorHandler: Automation = {
   edgeCases: [
     { title: 'Slack is the thing that is down', body: 'The alert itself fails, and n8n does not run an error workflow for a failure in the error workflow. Tom’s weekly look at the Executions list, filtered to Error, is the backstop.' },
     { title: 'A trigger fails, not a node', body: 'For example, a Schedule Trigger whose credential was revoked. The item has no execution id or URL, so the message links to the workflow instead, and the If still works from the name.' },
-    { title: 'Two different failures in the same hour', body: 'Different nodes or workflows make different keys, so both alert. Only the same failure repeating is quietened.' },
+    { title: 'Two different failures in the same hour', body: 'Different nodes or workflows make different keys, so both alert. Only the same failure repeating is silenced.' },
     { title: 'Someone tests 01 by hand and it fails', body: 'No alert. Manual executions do not start the error workflow, which keeps testing noise out of #ops.' },
   ],
   qa: [

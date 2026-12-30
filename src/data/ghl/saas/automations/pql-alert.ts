@@ -23,11 +23,11 @@ const DEMO_REP: Record<string, string> = { enterprise: 'aisha', 'mid-market': 'b
 function cardOwner(c: Contact, who: 'aisha' | 'ben') {
   const name = users[who].name;
   if (c.opportunity?.status !== 'open') {
-    return { log: `No card in context yet, so GHL skips this step. Create Opportunity below gives the new card the contact's owner, ${name}.` };
+    return { log: `No card in context yet, so GHL skips this step. Create Opportunity below gives the new card the contact’s owner, ${name}.` };
   }
   const was = DEMO_REP[String(c.fields.segment ?? '')];
   if (was === who) {
-    return { log: `The card is already ${name}'s, since 01 gave it to the rep for its segment, so nothing changes. The step is there for cards that are not, like a small team's card from Priya's live demo.` };
+    return { log: `The card is already ${name}’s, since 01 gave it to the rep for its segment, so nothing changes. The step is there for cards that are not, like a small team’s card from Priya’s live demo.` };
   }
   return { log: `Card owner changes${was ? ` from ${users[was].name}` : ''} to ${name}, the same as the contact. Assign To User alone would have left it where it was.` };
 }
@@ -216,9 +216,9 @@ export const pqlAlert: Automation = {
       notes: [
         'Allow Re-entry on: every trial sends a snapshot every day, and each one has to be scored. The pql-alerted tag, not this setting, is what stops a second alert.',
         'Stop on Response off: the only message to the contact is the last step of its branch, so there is nothing left for a reply to stop.',
-        "Time Window 9 AM to 5 PM in the contact's time zone. GHL documents that it holds communication actions such as emails, and not tags, field updates or opportunities. So the tag, the owner, the card and the Slack post happen at about 7 AM when the snapshot lands, and the AE has read the numbers before the prospect sees the email. The test plan confirms the Custom Webhook is not held.",
+        "Time Window 9 AM to 5 PM in the contact’s time zone. GHL documents that it holds communication actions such as emails, and not tags, field updates or opportunities. So the tag, the owner, the card and the Slack post happen at about 7 AM when the snapshot lands, and the AE has read the numbers before the prospect sees the email. The test plan confirms the Custom Webhook is not held.",
         'Include Days is every day, not weekdays only. Field-service owners run crews and do their admin on Saturdays, and the trial clock runs through the weekend. It also keeps holds short: GHL does not let a contact re-enter while still active, so a warm trial held from Saturday to Monday could miss the snapshot that makes it a PQL. The test plan checks how a second snapshot behaves during a hold.',
-        "Sender Details: From Name Leo Park, From Email leo@crewlo.example, for the tip email. The AE email overrides both with the assigned user's name and email.",
+        "Sender Details: From Name Leo Park, From Email leo@crewlo.example, for the tip email. The AE email overrides both with the assigned user’s name and email.",
         'Inbound Webhook, Custom Code and Custom Webhook are premium, billed per execution: two per trial per day, plus one Slack post per alert. Find Opportunity and Add Owner to Opportunity are standard actions.',
       ],
     },
@@ -252,7 +252,7 @@ export const pqlAlert: Automation = {
           const { parts, out } = score(snapshotOf(contact, now), contact.fields.seats);
           return {
             vars: out,
-            log: `Output pql_score ${out.pql_score} (team ${parts.team}, jobs ${parts.jobs}, integrations ${parts.integrations}, active days ${parts.habit}), seats ${out.seats}, annual_value ${out.annual_value} and weakest "${out.weakest}".`,
+            log: `Output pql_score ${out.pql_score} (team ${parts.team}, jobs ${parts.jobs}, integrations ${parts.integrations}, active days ${parts.habit}), seats ${out.seats}, annual_value ${out.annual_value} and weakest “${out.weakest}”.`,
           };
         },
         code: { language: 'javascript', source: scoreCode },
@@ -270,7 +270,7 @@ export const pqlAlert: Automation = {
           const tip = vars.weakest === 'none' ? 'says there are no gaps left' : `holds the ${vars.weakest} tip`;
           return {
             effect: { fields: { pql_score: vars.pql_score, seats: vars.seats, trial_usage: vars.trial_usage, next_step: vars.next_step } },
-            log: `Product Score ${vars.pql_score}${was('pql_score')}, Seats ${vars.seats}${was('seats')}, Trial Usage "${vars.trial_usage}". Next Step ${tip}.`,
+            log: `Product Score ${vars.pql_score}${was('pql_score')}, Seats ${vars.seats}${was('seats')}, Trial Usage “${vars.trial_usage}”. Next Step ${tip}.`,
           };
         },
       },
@@ -289,7 +289,7 @@ export const pqlAlert: Automation = {
                 kind: 'end',
                 title: 'End',
                 summary:
-                  "The branch ends here, with a Sticky Note saying why: sales already has this trial. Today's numbers are on the contact, so the AE's view stays current, and nothing else runs: no second Slack post, no second deal, no email.",
+                  "The branch ends here, with a Sticky Note saying why: sales already has this trial. Today’s numbers are on the contact, so the AE’s view stays current, and nothing else runs: no second Slack post, no second deal, no email.",
               },
             ],
           },
@@ -376,7 +376,7 @@ export const pqlAlert: Automation = {
                                     label: 'Aisha Rahman',
                                     summary: 'Enterprise AE, one named user. Only Apply to Unassigned Contacts is off, so an account sitting with the SDR moves to the AE.',
                                     run: ({ contact }) => {
-                                      if (contact.assignedTo === 'aisha') return { log: "Already Aisha Rahman's from the demo, so the owner stays the same." };
+                                      if (contact.assignedTo === 'aisha') return { log: "Already Aisha Rahman’s from the demo, so the owner stays the same." };
                                       const prev = contact.assignedTo && users[contact.assignedTo]?.name;
                                       return { effect: { assignTo: 'aisha' }, log: `Assigned to Aisha Rahman${prev ? `, taking over from ${prev}` : ''}.` };
                                     },
@@ -396,7 +396,7 @@ export const pqlAlert: Automation = {
                                     kind: 'goto',
                                     title: 'Go To',
                                     target: 'slack',
-                                    summary: "Joins Ben's path at the #pql post, so the post, the deal check and the email are built once and read the same for both AEs.",
+                                    summary: "Joins Ben’s path at the #pql post, so the post, the deal check and the email are built once and read the same for both AEs.",
                                   },
                                 ],
                               },
@@ -413,7 +413,7 @@ export const pqlAlert: Automation = {
                                   summary:
                                     'Mid-market AE, and the owner for self-serve trials that never filled in the demo form. Only Apply to Unassigned Contacts is off here too, so a small team that Priya sent to the live demo moves to Ben once it grows.',
                                   run: ({ contact }) => {
-                                    if (contact.assignedTo === 'ben') return { log: "Already Ben Carter's, so the owner stays the same." };
+                                    if (contact.assignedTo === 'ben') return { log: "Already Ben Carter’s, so the owner stays the same." };
                                     const prev = contact.assignedTo && users[contact.assignedTo]?.name;
                                     return { effect: { assignTo: 'ben' }, log: `Assigned to Ben Carter${prev ? `, taking over from ${prev}` : ''}.` };
                                   },
@@ -425,7 +425,7 @@ export const pqlAlert: Automation = {
                                   title: 'Add Owner to Opportunity',
                                   label: 'Ben Carter',
                                   summary:
-                                    "User Ben Carter, Only Apply to Unassigned Opportunities off. A small team's card from Priya's live demo moves to Ben with the contact; a mid-market card is already his. With no card in context, GHL skips it.",
+                                    "User Ben Carter, Only Apply to Unassigned Opportunities off. A small team’s card from Priya’s live demo moves to Ben with the contact; a mid-market card is already his. With no card in context, GHL skips it.",
                                   run: ({ contact }) => cardOwner(contact, 'ben'),
                                 },
                                 {
@@ -474,7 +474,7 @@ export const pqlAlert: Automation = {
                                         title: 'Create Opportunity',
                                         label: 'Trial Sales-Assist deal',
                                         summary:
-                                          "New Business › Trial Sales-Assist, named after the company and seat count, source PQL, Opportunity Value from the code's annual_value (seats × $29 × 12). It runs after Assign To User, so the new card starts with the AE as its owner. Duplicate Opportunity is on here on purpose: this step only runs when there is no open card, and with it off an old Lost card would block the new one.",
+                                          "New Business › Trial Sales-Assist, named after the company and seat count, source PQL, Opportunity Value from the code’s annual_value (seats × $29 × 12). It runs after Assign To User, so the new card starts with the AE as its owner. Duplicate Opportunity is on here on purpose: this step only runs when there is no open card, and with it off an old Lost card would block the new one.",
                                         run: ({ contact, vars }) => {
                                           const company = String(contact.fields.company ?? `${contact.firstName} ${contact.lastName}`);
                                           const value = Number(vars.annual_value);
@@ -482,7 +482,7 @@ export const pqlAlert: Automation = {
                                           const old = contact.opportunity ? ` The ${contact.opportunity.status} card from before stays as it is.` : '';
                                           return {
                                             effect: { opportunity: { pipeline: 'New Business', stage: 'Trial Sales-Assist', status: 'open', value, name } },
-                                            log: `New deal "${name}" in New Business › Trial Sales-Assist, value ${money(value)} (${vars.seats} seats × $29 × 12), owner ${ownerOf(contact)}.${old}`,
+                                            log: `New deal “${name}” in New Business › Trial Sales-Assist, value ${money(value)} (${vars.seats} seats × $29 × 12), owner ${ownerOf(contact)}.${old}`,
                                           };
                                         },
                                       },
@@ -493,7 +493,7 @@ export const pqlAlert: Automation = {
                                         title: 'Send Email',
                                         label: 'Hello from the AE',
                                         summary:
-                                          "Only for a trial with no open deal, usually a self-serve signup nobody in sales has talked to. From Name and From Email set to the assigned user, so it comes from Aisha or Ben and the reply reaches them. Plain text, one link, no ask beyond 'reply if it helps'. The Time Window holds it until 9 AM, contact time.",
+                                          "Only for a trial with no open deal, usually a self-serve signup nobody in sales has talked to. From Name and From Email set to the assigned user, so it comes from Aisha or Ben and the reply reaches them. Plain text, one link, no ask beyond 'reply if it helps’. The Time Window holds it until 9 AM, contact time.",
                                         message: {
                                           channel: 'email',
                                           subject: 'Your Crewlo trial, and a quick hello',
@@ -529,7 +529,7 @@ export const pqlAlert: Automation = {
                       action: 'add_tag',
                       title: 'Add Contact Tag',
                       label: 'pql-tip-sent',
-                      summary: "One tip per trial, tagged before the email so a failed send cannot lead to a second one. Tomorrow's snapshot for a trial still in the 40s, 50s or 60s falls through to Nothing today instead of getting another email.",
+                      summary: "One tip per trial, tagged before the email so a failed send cannot lead to a second one. Tomorrow’s snapshot for a trial still in the 40s, 50s or 60s falls through to Nothing today instead of getting another email.",
                       effect: { addTags: ['pql-tip-sent'] },
                     },
                     {
@@ -556,7 +556,7 @@ export const pqlAlert: Automation = {
                     kind: 'end',
                     title: 'End',
                     summary:
-                      "The branch ends here, with a Sticky Note saying why: below 40, or 40 to 69 with the tip already sent. No alert and no email today. The onboarding emails in 02 cover this stage, and tomorrow's snapshot scores the trial again.",
+                      "The branch ends here, with a Sticky Note saying why: below 40, or 40 to 69 with the tip already sent. No alert and no email today. The onboarding emails in 02 cover this stage, and tomorrow’s snapshot scores the trial again.",
                   },
                 ],
               },
@@ -571,7 +571,7 @@ export const pqlAlert: Automation = {
       id: 'enterprise',
       label: 'Demo-led trial crosses 70',
       summary:
-        "Carlos had his demo with Aisha last week and started a trial the next day. Tuesday's snapshot scores 90. Find Opportunity finds her deal at Demo Held, which stays there, the contact and the card are already hers, and #pql hears at 7:02 AM. No intro email goes out: she has already met him.",
+        "Carlos had his demo with Aisha last week and started a trial the next day. Tuesday’s snapshot scores 90. Find Opportunity finds her deal at Demo Held, which stays there, the contact and the card are already hers, and #pql hears at 7:02 AM. No intro email goes out: she has already met him.",
       start: at(1, 7, 2),
       contact: {
         firstName: 'Carlos',
@@ -606,7 +606,7 @@ export const pqlAlert: Automation = {
       id: 'self-serve',
       label: 'Self-serve trial on a Saturday',
       summary:
-        "Megan signed up on her own on Monday and had invited 11 of her plumbers by Friday. Saturday's snapshot scores 80. She has no deal and no segment, so she goes to Ben: the #pql post and a new card in Trial Sales-Assist at 7:04 AM, and his email waits for the 9 AM window.",
+        "Megan signed up on her own on Monday and had invited 11 of her plumbers by Friday. Saturday’s snapshot scores 80. She has no deal and no segment, so she goes to Ben: the #pql post and a new card in Trial Sales-Assist at 7:04 AM, and his email waits for the 9 AM window.",
       start: at(5, 7, 4),
       contact: {
         firstName: 'Megan',
@@ -630,7 +630,7 @@ export const pqlAlert: Automation = {
       id: 'tip',
       label: 'Warming, but nobody invited',
       summary:
-        "Derek has scheduled 64 jobs himself and connected QuickBooks, but none of his techs are on Crewlo yet. Monday's snapshot scores 55, so Leo's tip is about inviting the team. It waits for the 9 AM window.",
+        "Derek has scheduled 64 jobs himself and connected QuickBooks, but none of his techs are on Crewlo yet. Monday’s snapshot scores 55, so Leo’s tip is about inviting the team. It waits for the 9 AM window.",
       start: at(0, 7, 3),
       contact: {
         firstName: 'Derek',
@@ -648,7 +648,7 @@ export const pqlAlert: Automation = {
     {
       id: 'cold',
       label: 'Early days, below 40',
-      summary: "Sofia is three days in with one helper invited and 18 jobs on the board. Thursday's snapshot scores 23: the numbers are saved and the run ends quietly.",
+      summary: "Sofia is three days in with one helper invited and 18 jobs on the board. Thursday’s snapshot scores 23: the numbers are saved and the run ends quietly.",
       start: at(3, 7, 5),
       contact: {
         firstName: 'Sofia',
@@ -667,7 +667,7 @@ export const pqlAlert: Automation = {
       id: 'repeat',
       label: 'Next morning, already alerted',
       summary:
-        "Wednesday's snapshot for Carlos's workspace: more people invited and both integrations connected, so the score reaches 100. The fields update for Aisha; the guard ends the run before anything else happens.",
+        "Wednesday’s snapshot for Carlos’s workspace: more people invited and both integrations connected, so the score reaches 100. The fields update for Aisha; the guard ends the run before anything else happens.",
       start: at(2, 7, 1),
       contact: {
         firstName: 'Carlos',
@@ -723,15 +723,15 @@ export const pqlAlert: Automation = {
   build: [
     {
       title: 'Define a PQL with sales and product',
-      body: "Hana, both AEs and Crewlo's product team agreed on four signals the app already counts: people invited, jobs scheduled, integrations connected and days active. Team size carries the most weight, because a sales call only pays for itself on a team big enough to need one, and the bar is 70 out of 100. With nobody invited the most a trial can score is 65, so solo operators never page sales. The weights live in one Custom Code step, so changing them is an edit in GHL, not a release of the app.",
+      body: "Hana, both AEs and Crewlo’s product team agreed on four signals the app already counts: people invited, jobs scheduled, integrations connected and days active. Team size carries the most weight, because a sales call only pays for itself on a team big enough to need one, and the bar is 70 out of 100. With nobody invited the most a trial can score is 65, so solo operators never page sales. The weights live in one Custom Code step, so changing them is an edit in GHL, not a release of the app.",
     },
     {
       title: 'One snapshot a day, totals to date',
-      body: "The app posts usage.snapshot for every trial workspace at about 7 AM, workspace time. It sends totals for the trial so far rather than the day's change, so a failed snapshot loses nothing: the next one catches up. Once a day is enough for a sales alert, and the premium trigger and Custom Code are billed per execution, so the app does not send one per click.",
+      body: "The app posts usage.snapshot for every trial workspace at about 7 AM, workspace time. It sends totals for the trial so far rather than the day’s change, so a failed snapshot loses nothing: the next one catches up. Once a day is enough for a sales alert, and the premium trigger and Custom Code are billed per execution, so the app does not send one per click.",
     },
     {
       title: 'Trigger, Mapping Reference, contact',
-      body: "Inbound Webhook, one staging event, Test Trigger, then that request saved as the Mapping Reference. GHL then opens Create/Update Contact, which finds the owner by email and refreshes Plan and Workspace ID. That step matters more than it looks: an Inbound Webhook run starts without a contact, and Create Opportunity cannot make a deal without one. The four counts and the plan go into Custom Code as properties, picked from the Inbound Webhook trigger's Body values, plus the contact's current Seats.",
+      body: "Inbound Webhook, one staging event, Test Trigger, then that request saved as the Mapping Reference. GHL then opens Create/Update Contact, which finds the owner by email and refreshes Plan and Workspace ID. That step matters more than it looks: an Inbound Webhook run starts without a contact, and Create Opportunity cannot make a deal without one. The four counts and the plan go into Custom Code as properties, picked from the Inbound Webhook trigger’s Body values, plus the contact’s current Seats.",
     },
     {
       title: 'Score, then save before deciding',
@@ -747,21 +747,21 @@ export const pqlAlert: Automation = {
     },
     {
       title: 'Emails a person would send',
-      body: "Only a trial without an open deal gets the AE email. Anyone with a card has asked for a demo and talked to someone in sales, so the AE writes to them in person from the #pql post; an automated hello would read as one. The email sets From Name and From Email to the assigned user, is plain text with one link, and asks for nothing. The tip email comes from Leo, like the onboarding emails in 02, with the tip merged from Next Step. The workflow Time Window holds both to 9 AM to 5 PM in the contact's time zone. Both end with Crewlo's full postal address from {{location.full_address}}, and the sub-account's unsubscribe link stays on.",
+      body: "Only a trial without an open deal gets the AE email. Anyone with a card has asked for a demo and talked to someone in sales, so the AE writes to them in person from the #pql post; an automated hello would read as one. The email sets From Name and From Email to the assigned user, is plain text with one link, and asks for nothing. The tip email comes from Leo, like the onboarding emails in 02, with the tip merged from Next Step. The workflow Time Window holds both to 9 AM to 5 PM in the contact’s time zone. Both end with Crewlo’s full postal address from {{location.full_address}}, and the sub-account’s unsubscribe link stays on.",
     },
     {
       title: 'Test with staging payloads',
-      body: 'I posted a staging snapshot for each scenario below and read Execution Logs for the branch taken, the saved fields and the skipped steps. Then I sent the same payload twice, and a higher one the next morning, to prove the guard: one post in #pql, one deal, one email. A test contact with a card owned by Priya proved that Add Owner to Opportunity moves the card, not only the contact.',
+      body: 'I posted a staging snapshot for each scenario above and read Execution Logs for the branch taken, the saved fields and the skipped steps. Then I sent the same payload twice, and a higher one the next morning, to prove the guard: one post in #pql, one deal, one email. A test contact with a card owned by Priya proved that Add Owner to Opportunity moves the card, not only the contact.',
     },
   ],
   edgeCases: [
     {
-      title: "Tomorrow's snapshot, same trial",
+      title: "Tomorrow’s snapshot, same trial",
       body: 'Re-entry is on, so it runs and the numbers update. The pql-alerted guard then ends the run before anything reaches sales or the contact. The tag goes on first, so even a failed Slack post cannot lead to a second alert.',
     },
     {
       title: 'The trial already has a deal',
-      body: "A demo-led trial has a card from 01 · Inbound · Demo Request. Find Opportunity picks it up, and Update Opportunity moves it to Trial Sales-Assist only from an earlier stage, so a card at Demo Held or Proposal stays put, value and all. Owners are decoupled in this sub-account, so after a small team moves from Priya to Ben, Assign To User alone would leave the card with Priya and her name on the win in 05. Add Owner to Opportunity moves it to Ben. No intro email goes out, because they have already talked to sales; the #pql post is the AE's cue to write in person.",
+      body: "A demo-led trial has a card from 01 · Inbound · Demo Request. Find Opportunity picks it up, and Update Opportunity moves it to Trial Sales-Assist only from an earlier stage, so a card at Demo Held or Proposal stays put, value and all. Owners are decoupled in this sub-account, so after a small team moves from Priya to Ben, Assign To User alone would leave the card with Priya and her name on the win in 05. Add Owner to Opportunity moves it to Ben. No intro email goes out, because they have already talked to sales; the #pql post is the AE’s cue to write in person.",
     },
     {
       title: 'Email DND',
@@ -769,7 +769,7 @@ export const pqlAlert: Automation = {
     },
     {
       title: 'A big team that skipped the demo form',
-      body: "Segment only comes from the demo form, so a large self-serve trial routes to Ben. The Slack post shows the seat count, and when it is Aisha's kind of account Ben hands it over by changing the owner on the contact and on the card, since owners are decoupled here. The rule stays simple on purpose.",
+      body: "Segment only comes from the demo form, so a large self-serve trial routes to Ben. The Slack post shows the seat count, and when it is Aisha’s kind of account Ben hands it over by changing the owner on the contact and on the card, since owners are decoupled here. The rule stays simple on purpose.",
     },
     {
       title: 'Slack is down, or the webhook URL is revoked',
@@ -782,7 +782,7 @@ export const pqlAlert: Automation = {
   ],
   qa: [
     'Staging snapshot with known numbers: Product Score, Seats, Trial Usage and Next Step match a hand calculation',
-    "Score 70+, no segment, no deal: owner Ben, Add Owner to Opportunity skipped, a card owned by Ben in Trial Sales-Assist valued at Seats × $348, one #pql post at 7 AM (not held by the Time Window), and Ben's email held until 9 AM",
+    "Score 70+, no segment, no deal: owner Ben, Add Owner to Opportunity skipped, a card owned by Ben in Trial Sales-Assist valued at Seats × $348, one #pql post at 7 AM (not held by the Time Window), and Ben’s email held until 9 AM",
     'Segment enterprise with an open Demo Held card: Aisha owns the contact and the card, the card stays in Demo Held with its value, no second card, a #pql post and no email',
     'Segment small with an open Demo Booked card owned by Priya: the contact and the card both move to Ben, the card moves to Trial Sales-Assist, and no email goes out',
     'Only a Lost card on the record: a new open card appears in Trial Sales-Assist next to it',
@@ -795,13 +795,13 @@ export const pqlAlert: Automation = {
       title: 'usage.snapshot payload',
       language: 'json',
       code: payload,
-      note: "POSTed by the app to this workflow's Inbound Webhook URL once a day per trial workspace. Counts are totals for the trial so far. Create/Update Contact maps email, plan and workspace_id; the counts only feed the Custom Code step.",
+      note: "POSTed by the app to this workflow’s Inbound Webhook URL once a day per trial workspace. Counts are totals for the trial so far. Create/Update Contact maps email, plan and workspace_id; the counts only feed the Custom Code step.",
     },
     {
       title: 'Product score (Custom Code step)',
       language: 'javascript',
       code: scoreCode,
-      note: "Properties are read as inputData.<key>: five from the trigger's Body values and the contact's current Seats. The object assigned to output becomes the step output that Update Contact Field and Create Opportunity map with Dynamic Values.",
+      note: "Properties are read as inputData.<key>: five from the trigger’s Body values and the contact’s current Seats. The object assigned to output becomes the step output that Update Contact Field and Create Opportunity map with Dynamic Values.",
     },
     {
       title: '#pql Slack post (Custom Webhook body)',

@@ -638,7 +638,7 @@ export function simulate(proc: Process, sc: Scenario, ws: Workspace, override?: 
     fire(happen(e, t), t, e.by);
   }
   const last = steps[steps.length - 1].t;
-  log(last, 'end', task.archived ? 'Task archived' : `Run ends: ${task.status}`, isFinished(proc, task.status) ? 'The task is in a Done or Closed status.' : 'The task is still open; the next person picks it up from here.');
+  log(last, 'end', task.archived ? 'Task archived' : `Run ends: ${task.status}`, isFinished(proc, task.status) ? 'ClickUp counts this status as finished in this List.' : 'The task is still open; the next person picks it up from here.');
   return { start: sc.start, end: last, steps, task, fired, blocked, chains };
 }
 

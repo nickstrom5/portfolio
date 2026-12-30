@@ -212,6 +212,9 @@ function domChecks({ vpName }) {
     document.querySelectorAll('a, button').forEach((el) => { const b = el.getBoundingClientRect(); if (b.width === 0 || b.height === 0) return; if (el.closest('.skip')) return; if (el.tagName === 'A' && getComputedStyle(el, '::after').position === 'absolute') return; /* stretched link: the whole card is the target */ if (b.height < 32 && !el.closest('nav, footer, .tags, .foot, .links, .c-meta, .edu, .more, .what, .roles, figcaption, .caption, .note, p')) small.push(`${el.tagName}:${(el.textContent || '').trim().slice(0, 20)} ${Math.round(b.width)}x${Math.round(b.height)}`); });
     if (small.length) out.push('small tap targets: ' + small.slice(0, 6).join(' | '));
     const tiny = [...document.querySelectorAll('body *')].filter((el) => el.children.length === 0 && el.textContent.trim() && parseFloat(getComputedStyle(el).fontSize) < 11 && getComputedStyle(el).visibility !== 'hidden');
+    // An iPhone zooms the page in when a field with text under 16px is tapped, and leaves it zoomed.
+    const zooms = [...document.querySelectorAll('input:not([type=hidden], [type=checkbox], [type=radio], [type=range], .honeypot), select, textarea')].filter((el) => parseFloat(getComputedStyle(el).fontSize) < 16);
+    if (zooms.length) out.push(`fields an iPhone would zoom in on (text under 16px): ${zooms.length}, first ${zooms[0].tagName}[name=${zooms[0].name}] ${getComputedStyle(zooms[0]).fontSize}`);
     if (tiny.length) out.push('text < 11px: ' + tiny.slice(0, 4).map((el) => el.tagName + '.' + el.className + ' ' + getComputedStyle(el).fontSize).join(' | '));
   }
   // A `sizes` hint that promises less than the picture's width on screen gets the visitor too small a file.
@@ -640,6 +643,15 @@ for (const today of ['2026-12-21T09:00:00', '2026-12-25T09:00:00', '2027-06-27T0
     if (count && +count !== rows.length) findings.push(`demo dates on ${today.slice(0, 10)}: ${path} says ${count} events and shows ${rows.length}`);
     await p.context().close();
   }
+}
+// The "Open now" line on the same holidays: shut all day, and the next opening skips a holiday.
+for (const [today, want] of [['2027-01-01T12:00:00', 'Closed now, opens tomorrow at 9am'], ['2027-12-23T21:00:00', 'Closed now, opens Sunday at 10am'], ['2027-07-06T12:00:00', 'Open now until 6pm']]) {
+  const p = await (await browser.newContext()).newPage();
+  await p.clock.setFixedTime(new Date(today));
+  await p.goto(`${base}/demos/wiggle-room/`, { waitUntil: 'load' });
+  const said = await p.locator('[data-hours]').first().innerText();
+  if (said !== want) findings.push(`demo hours on ${today}: "${said}", expected "${want}"`);
+  await p.context().close();
 }
 
 await browser.close();

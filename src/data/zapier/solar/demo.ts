@@ -35,7 +35,7 @@ export const demo: DemoForm = {
       label: 'You asked for an estimate last year (same email)',
       world: (a) => ({ 'HubSpot contacts': [{ Id: '29871', Email: a.email, 'First Name': a.name.trim().split(/\s+/)[0], 'Last Name': a.name.trim().split(/\s+/).slice(1).join(' '), State: a.state, 'Contact Owner': 'Tom Whitaker', 'Lead Status': 'Attempted to contact' }] }),
     },
-    { value: 'limit', label: 'HubSpot is over its rate limit for a moment', failures: { contact: { message: 'HubSpot: “You have reached your secondly limit.” (429)', replays: 1 } } },
+    { value: 'limit', label: 'Slack is unreachable for a moment', failures: { 'call-now': { message: 'Slack: “Service unavailable.” (503)', replays: 1 } } },
   ],
   note: 'Answer No to owning your home and the run ends at the filter. Choose “asked last year” and Paths takes its fallback: your record keeps its owner and gets a note.',
   notes: [

@@ -14,7 +14,7 @@ export const business: Business = {
   intro:
     'Harrow & Finch places accountants, controllers and operations managers with mid-size companies, about 25 open searches at a time. Six recruiters, and each role draws 80 to 200 applications. The founder wanted strong candidates to hear back the same day instead of next week, recruiters to stop retyping résumés into Airtable, and clients to get a pipeline update every Monday without a recruiter losing their morning to it. Recruiters make every hiring call; n8n only sorts, files and reminds.',
   disclaimer: 'Harrow & Finch Recruiting is a fictional agency. The people, candidates, clients, roles and links are samples.',
-  hosting: 'n8n Cloud, Pro plan: no server to run, and execution history long enough to answer “when did we email this candidate?” months later.',
+  hosting: 'n8n Cloud, Pro plan: no server to run, and 30 days of execution history to answer “did that email go out?”. Airtable is the record after that.',
   stack: ['Careers page (webhook)', 'OpenAI', 'Airtable (candidates and jobs)', 'Calendly', 'Google Docs', 'Gmail', 'Slack'],
   team: [
     { name: 'Dana Whitlock', role: 'Founder and managing partner' },

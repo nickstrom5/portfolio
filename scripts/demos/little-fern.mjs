@@ -95,7 +95,7 @@ const pages = [
 <section class="sec"><div class="wrap"><div class="sec-head"><p class="eyebrow">Programs</p><h2>A week with room to <em>wander</em></h2><p>Come for open play, stay for a class, or let us host the birthday.</p></div>
 <div class="grid g3">${programs.slice(0, 3).map((p) => `<article class="program"><div class="arch">${art[p.key]}</div><span class="tag" style="align-self:flex-start">${p.age}</span><h3>${p.name}</h3><p>${p.short}</p></article>`).join('')}</div>
 <div class="btns"><a class="btn btn-line" href="${base}programs/">All programs and the timetable</a></div></div></section>
-<section class="sec bg-forest"><div class="wrap"><blockquote class="pull"><p>“It is the one place my daughter slows down. She spent forty minutes pouring water between two jugs and came out glowing.”</p><footer>Hannah, parent of a three-⁠year-⁠old</footer></blockquote></div></section>
+<section class="sec bg-forest"><div class="wrap"><blockquote class="pull"><p>“It is the one place my daughter slows down. She spent forty minutes pouring water between two pitchers and came out glowing.”</p><footer>Hannah, parent of a three-⁠year-⁠old</footer></blockquote></div></section>
 <section class="sec"><div class="wrap"><div class="sec-head"><p class="eyebrow">Coming up</p><h2>Next at the playhouse</h2></div>
 <ul class="events" data-limit="3">${upcoming(events, 3).map(eventRow).join('')}</ul>
 <div class="btns"><a class="btn btn-line" href="${base}events/">See every event</a></div></div></section>
@@ -137,7 +137,7 @@ ${cta('Not sure where to start?', 'Your first Open Play session is on us. Come a
 <ul class="ticks" style="font-size:1.1rem"><li>A play host for the whole party</li><li>Table styling with seasonal flowers</li><li>Fruit, juice and tea for the grown-⁠ups</li><li>Add a craft activity for $60</li></ul></div></section>
 <section class="sec"><div class="wrap"><div class="sec-head center"><h2>Before you ask</h2></div>
 <div class="faq">
-<details><summary>Can I try it before joining?</summary><p>Yes. Your first Open Play session is free. Book a first visit from the Contact page and we will find a quiet time to show you round.</p></details>
+<details><summary>Can I try it before joining?</summary><p>Yes. Your first Open Play session is free. Book a first visit from the Contact page and we will find a quiet time to show you around.</p></details>
 <details><summary>What if we miss a session?</summary><p>Cancel up to two hours before and the session goes back on your account. Unused membership sessions roll over for one month.</p></details>
 <details><summary>Can I pause my membership?</summary><p>Any time, for as long as you need. There is no joining fee and no contract, so you can also stop altogether with a week’s notice.</p></details>
 <details><summary>Do grandparents or nannies need their own pass?</summary><p>No. The price covers one child and whichever grown-up brings them that day. A second adult is always welcome at no charge.</p></details>
@@ -154,7 +154,7 @@ ${cta('Start with a free session', 'Tell us your child’s age and a day that su
 <div class="tabs" data-tabs role="group" aria-label="Filter events"><button type="button" data-tab="all" aria-pressed="true">All events</button><button type="button" data-tab="workshop" aria-pressed="false">Workshops</button><button type="button" data-tab="family" aria-pressed="false">Family</button><button type="button" data-tab="grownups" aria-pressed="false">For grown-⁠ups</button></div>
 <ul class="events">${upcoming(events).map(eventRow).join('')}</ul>
 <p class="count" aria-live="polite">Showing <span data-count>${on}</span> <span data-count-noun>${on === 1 ? 'event' : 'events'}</span> over the next five weeks.</p></div></section>
-<section class="sec bg-sage"><div class="wrap grid g2" style="align-items:center"><div><p class="eyebrow">Host your own</p><h2>Borrow the studio</h2><p class="lead">Baby showers, playgroup meetups, a class of your own. The studio is for hire on Sundays and most evenings.</p><div class="btns"><a class="btn" href="${base}contact/">Ask about hiring</a></div></div>
+<section class="sec bg-sage"><div class="wrap grid g2" style="align-items:center"><div><p class="eyebrow">Host your own</p><h2>Borrow the studio</h2><p class="lead">Baby showers, playgroup meetups, a class of your own. The studio is for rent on Sundays and most evenings.</p><div class="btns"><a class="btn" href="${base}contact/">Ask about renting</a></div></div>
 <ul class="ticks" style="font-size:1.1rem"><li>Room for 30 adults, or 12 children with their grown-⁠ups</li><li>Kitchenette, sound system and a projector</li><li>Step-free, with stroller parking inside</li></ul></div></section>`,
   },
   {
@@ -170,7 +170,7 @@ ${cta('Start with a free session', 'Tell us your child’s age and a day that su
 <button class="btn" type="submit">Request a first visit</button></form>
 <div class="thanks" data-thanks hidden tabindex="-1"><h2>Thank you</h2><p>On a live site this would reach the studio and you would hear back with two or three times to choose from. This is a concept site, so nothing was sent.</p></div></div>
 <div class="info-card"><p><span class="pill" data-hours="${hours}">Open Monday to Saturday</span></p>
-<h2>Opening hours</h2><table class="hours"><tbody><tr><td>Monday to Friday</td><td>8:30am to 5pm</td></tr><tr><td>Saturday</td><td>9am to 3pm</td></tr><tr><td>Sunday</td><td>Private hire only</td></tr></tbody></table>
+<h2>Opening hours</h2><table class="hours"><tbody><tr><td>Monday to Friday</td><td>8:30am to 5pm</td></tr><tr><td>Saturday</td><td>9am to 3pm</td></tr><tr><td>Sunday</td><td>Private events only</td></tr></tbody></table>
 <h2>Find us</h2><p>18 Orchard Lane, Alder Bay<br><a href="tel:+15550174410">(555) 017-4410</a><br><a href="mailto:hello@littlefern.example">hello@littlefern.example</a></p>
 <h2>Getting here</h2><p>We are the green door beside the orchard gate. There are ten parking spaces behind the studio, and the number 7 bus stops at the end of the lane.</p></div>
 </div></section>`,

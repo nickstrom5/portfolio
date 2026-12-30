@@ -362,7 +362,7 @@ export class Simulator {
                 ? `After “${exitEvent.title}”, ${takeover ? `workflow ${takeover}` : 'another workflow'} took over and took ${trace.contact.firstName || 'them'} out of this one.`
                 : `${who} left this workflow early because another workflow took over. The last line of the log says which.`
               : last?.title === 'Pulled out of this run'
-                ? 'The appointment was cancelled or missed, so this run ended.'
+                ? 'The appointment was canceled or missed, so this run ended.'
                 : last?.title === 'Goal not met: End this workflow'
                   ? `${who} never did what the workflow was waiting for, so it ended as designed.`
                   : last?.title === 'Still waiting on the goal'

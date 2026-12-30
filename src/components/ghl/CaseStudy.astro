@@ -65,7 +65,7 @@ const steps = automations.reduce((n, a) => n + countSteps(a.workflow.steps), 0);
     <div class="container">
       <span class="eyebrow">The system</span>
       <h3 class="gx-h3">One pipeline, one customer journey</h3>
-      <p class="lede">Each workflow does one job and hands the customer to the next. The orange text with the lightning bolt on each card is its trigger: the event that starts it. The grey chips are the stages of the sales board (GoHighLevel calls it a pipeline), where each customer’s card moves from left to right. Pick a card to open that workflow below.</p>
+      <p class="lede">Each workflow does one job and hands the customer to the next. The orange text with the lightning bolt on each card is its trigger: the event that starts it. The gray chips are the stages of the sales board (GoHighLevel calls it a pipeline), where each customer’s card moves from left to right. Pick a card to open that workflow below.</p>
       <p class="gx-pipe gx-pipe-lg"><span class="gx-pipe-name">{b.pipeline.name}</span>{b.pipeline.stages.map((st) => <span class="gx-stage">{st}</span>)}</p>
       <ol class="gx-journey" data-count={automations.length}>
         {automations.map((a) => (

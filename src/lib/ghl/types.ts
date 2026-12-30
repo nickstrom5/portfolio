@@ -449,7 +449,7 @@ export interface LandingPage {
   fields: LandingField[];
   consent: { transactional: string; marketing: string; fine: string };
   /** `{first}` is replaced with the visitor's first name. */
-  thanks: { title: string; body: string; slots?: string[] };
+  thanks: { title: string; body: string };
   /** Automation id the form triggers. */
   feeds: string;
   /** Trigger index of that automation for this form. */

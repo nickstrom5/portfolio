@@ -51,7 +51,7 @@ export const clientReminders: Automation = {
     {
       id: 'early',
       label: 'Done early',
-      summary: 'The client connects the bank feeds on day one; nobody is chased.',
+      summary: 'The client connects the bank feeds during the kickoff call; nobody is chased.',
       start: 1 * D + 540,
       task: { name: 'Client: connect bank and card feeds', section: 'Client to-dos', assignee: 'owen', due: 4 },
       events: [{ at: 1 * D + 930, by: 'owen', type: 'complete', note: 'Feeds connected during the kickoff call.' }],
@@ -70,7 +70,7 @@ export const clientReminders: Automation = {
   build: [
     { title: 'Trigger', body: 'Due date is approaching, 2 days before. Set in the template so every onboarding project has it.' },
     { title: 'Check if', body: 'Section is Client to-dos. Only the client’s own homework gets a reminder.' },
-    { title: 'Actions', body: 'Comment to Owen with the reminder to send, and set Waiting on to Client so the portfolio shows whose move it is.' },
+    { title: 'Actions', body: 'Comment to Owen with the reminder to send, and set Waiting on to Client so the portfolio’s chart shows whose move it is.' },
     { title: 'The message itself', body: 'Owen sends it from his own email with a saved template, and logs a one-line comment on the task, so the history of every chase is in one place.' },
   ],
   edgeCases: [

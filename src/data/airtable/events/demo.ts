@@ -39,7 +39,7 @@ export const demo: DemoForm = {
       label: 'You spoke here last year (same email)',
       setup: (a) => ({ by: 'You are already in Speakers from last year', create: [{ table: 'Speakers', fields: { Name: a.name, Email: a.email, Company: a.company || null } }] }),
     },
-    { value: 'slack', label: 'Slack has been disconnected', failures: { slack: 'The Slack account for this action needs to be reconnected.' } },
+    { value: 'slack', label: 'Slack has been disconnected', failures: { 'slack-new': 'The Slack account for this action needs to be reconnected.', 'slack-known': 'The Slack account for this action needs to be reconnected.' } },
   ],
   note: 'Try it once as a newcomer, then again as a returning speaker, and watch which conditional group runs. Choose “Slack has been disconnected” to see a run fail without undoing the steps before it.',
   notes: [

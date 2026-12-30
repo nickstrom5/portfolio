@@ -444,10 +444,6 @@
   font-weight: 600;
   cursor: pointer;
 }
-.gx-captured .n-json {
-  max-height: 220px;
-  margin-bottom: 0.6rem;
-}
 
 /* ---------- The same workflow in n8n ---------- */
 

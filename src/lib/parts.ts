@@ -133,6 +133,33 @@ export function clearWhenFixed(form: HTMLFormElement, error: HTMLElement) {
   form.addEventListener('change', fixed);
 }
 
+/** A test form's answers, as a readable list of question and answer. */
+export function fillAnswers(list: HTMLElement, rows: [string, string][]) {
+  list.replaceChildren(
+    ...rows.map(([label, answer]) => {
+      const row = document.createElement('div');
+      const dt = document.createElement('dt');
+      const dd = document.createElement('dd');
+      dt.textContent = label;
+      const shown = answer.length > 140 ? `${answer.slice(0, 139)}…` : answer || '(left blank)';
+      dd.textContent = shown.replaceAll(' ·', '\u00a0·'); // a line never starts with "·"
+      row.append(dt, dd);
+      return row;
+    }),
+  );
+}
+
+/**
+ * Two columns: a sent form shrinks to its thank-you card, so the result beside it can end up above or
+ * below the screen. Brings the result into view, and leaves the page alone when it is already there.
+ */
+export function showSent(result: HTMLElement) {
+  const { top, bottom, height } = result.getBoundingClientRect();
+  const fits = height <= window.innerHeight - 96; // the header (80px) and a little air
+  if (top >= 80 && (fits ? bottom <= window.innerHeight : top <= window.innerHeight / 2)) return;
+  result.scrollIntoView({ block: fits && top >= 80 ? 'end' : 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+
 /**
  * Keeps the newest log line and the step a run just reached in view. The log and the capped diagram
  * scroll, never the page. `from` is how far down the diagram's box the step lands. Reading sizes makes

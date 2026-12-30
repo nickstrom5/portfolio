@@ -171,7 +171,7 @@ export interface CustomField {
   note?: string;
 }
 
-export type ViewName = 'List' | 'Board' | 'Timeline' | 'Calendar' | 'Workflow' | 'Dashboard' | 'Overview' | 'Files' | 'Messages' | 'Workload';
+export type ViewName = 'List' | 'Board' | 'Timeline' | 'Calendar' | 'Automation map' | 'Dashboard' | 'Overview' | 'Files' | 'Messages' | 'Workload';
 
 /** A task drawn in the project views. Days count from Monday of the sample week. */
 export interface SampleTask {

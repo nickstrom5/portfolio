@@ -183,7 +183,7 @@ export const applicationIntake: Automation = {
           id: 'extract',
           name: 'Read the résumé',
           type: 'Information Extractor',
-          operation: 'Model: OpenAI Chat Model (gpt-4.1-mini, temperature 0)',
+          operation: 'Model: OpenAI Chat Model (gpt-6-luna)',
           icon: 'ai',
           tone: 'ai',
           credential: 'Harrow & Finch OpenAI',
@@ -477,7 +477,7 @@ export const applicationIntake: Automation = {
   },
   build: [
     { title: 'Answer the candidate first', body: 'The Webhook responds Immediately with 202, so the careers page can say “thanks, we have it” before anything else runs.' },
-    { title: 'Let the AI read, not decide', body: 'An Information Extractor turns free-form résumés into five fields, with Generate From JSON Example so the shape never changes and temperature 0 so the same résumé reads the same way twice. The system prompt and the schema keep it to job-related facts.' },
+    { title: 'Let the AI read, not decide', body: 'An Information Extractor turns free-form résumés into five fields, with Generate From JSON Example so the shape never changes. The system prompt and the schema keep it to job-related facts.' },
     { title: 'Rules from the posting, in one place', body: 'A Code node holds each search’s hard requirements and nice-to-haves, copied from the job posting. A recruiter changing a posting changes one object here. The score only orders the review queue.' },
     { title: 'One candidate, many applications', body: 'Airtable Create or Update matches on email, so a candidate who applies to two searches is one record. Retry On Fail covers Airtable’s occasional 429.' },
     { title: 'A person can always step in', body: 'Candidates missing a hard requirement wait two days in a Not yet view. The workflow then gets the record again and only declines if nobody changed the Stage. Every decline names the requirement, so it is useful to the candidate.' },

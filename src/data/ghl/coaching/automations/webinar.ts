@@ -58,7 +58,7 @@ Apply             1:1 Pivot Coaching application               Offer email
 
 Insert each one with the Trigger Links picker in the email or SMS editor.
 A raw URL, or the custom value on its own, sends people to the same page
-but records no click, and both Join waits and both Replay waits read that click.`;
+but records no click, and helper 01a and both Replay waits read that click.`;
 
 export const webinar: Automation = {
   id: 'webinar',
@@ -67,7 +67,7 @@ export const webinar: Automation = {
   kicker: 'Workshop',
   tagline: 'Every registrant gets a confirmation and reminders pinned to Thursday at 7 PM, and after the session the workflow sends the offer to people who joined and the replay to people who did not.',
   problem:
-    'Workshop reminders went out by hand from Morgan’s inbox, when there was time. Show-up was thin, people who missed the session heard nothing until the next promo, and people who had sat through the whole hour got the same "sorry we missed you" email as everyone else.',
+    'Workshop reminders went out by hand from Morgan’s inbox, when there was time. Show-up was thin, people who missed the session heard nothing until the next promo, and people who had sat through the whole hour got the same “sorry we missed you” email as everyone else.',
   solution:
     'One run per registration. Event Start Date pins every reminder to the Thursday session, and texts go only to people who ticked the reminders box. From the 1-hour text until 8:15 PM, one signal, a click on the Join trigger link, decides what comes next: the offer with the price and refund policy, or the replay for 48 hours with one text nudge. Replay viewers get the same offer, current students get their login instead, and anyone who never watches is invited to next week.',
   workflow: {
@@ -87,7 +87,7 @@ export const webinar: Automation = {
       ],
       notes: [
         'Allow Re-entry on: the workshop runs every week. GHL lets a contact back in only after their current run has finished, so a double submit never starts a second run.',
-        'Stop on Response off: "see you Thursday" or a question about the replay must not cancel the reminders or the replay. Replies land in Conversations for a person, and STOP still turns on SMS DND by itself.',
+        'Stop on Response off: “see you Thursday” or a question about the replay must not cancel the reminders or the replay. Replies land in Conversations for a person, and STOP still turns on SMS DND by itself.',
         'Timezone: Contact. Event Start Date ignores this and always uses the account time zone, Central, which is what a live session needs. The contact zone only drives the Advance Window after a replay click.',
         'No workflow Time Window: it would also hold the 8:15 PM follow-up emails. The texts are pinned to the session instead, and the latest one lands at 7:55 PM Eastern. In Atlantic Canada that is 8:55 PM, five minutes before a session that starts at 9 PM there, and a reminder they asked for.',
         'Sender Details: From Name Morgan Hale, From Email morgan@trailheadcareers.example. Emails are signed with the Founder First Name custom value, not the name of the assigned user, because the assigned user changes when Devon picks up an application.',
@@ -140,7 +140,7 @@ export const webinar: Automation = {
                 action: 'dnd',
                 title: 'Enable/Disable DND',
                 label: 'Texts back on',
-                summary: 'Disable DND, SMS only, direction Outbound. Last time they left the box unticked and this workflow switched texts off; this time they ticked it, which is a new opt-in. Logged as "DND Disabled by Workflows".',
+                summary: 'Disable DND, SMS only, direction Outbound. Last time they left the box unticked and this workflow switched texts off; this time they ticked it, which is a new opt-in. Logged as “DND Disabled by Workflows”.',
                 effect: { dnd: { sms: false } },
               },
               {
@@ -192,7 +192,7 @@ export const webinar: Automation = {
                         action: 'send_email',
                         title: 'Send Email',
                         label: 'You are registered',
-                        summary: 'Straight away, day or night: it answers the form they just sent. The Join link, what the hour covers, the replay promise, and a request to reply.',
+                        summary: 'Right away, day or night: it answers the form they just sent. The Join link, what the hour covers, the replay promise, and a request to reply.',
                         message: {
                           channel: 'email',
                           subject: 'You are in: {{custom_values.workshop_title}}, Thursday at 7 PM Central',
@@ -215,7 +215,7 @@ export const webinar: Automation = {
                         action: 'send_email',
                         title: 'Send Email',
                         label: 'Day before',
-                        summary: 'The Join link again, and two things to have ready so the hour is worth their time. It names the day instead of saying "tomorrow", so it reads right whenever it lands.',
+                        summary: 'The Join link again, and two things to have ready so the hour is worth their time. It names the day instead of saying “tomorrow”, so it reads right whenever it lands.',
                         message: {
                           channel: 'email',
                           subject: 'Thursday at 7 PM Central: two things to have ready',
@@ -230,7 +230,7 @@ export const webinar: Automation = {
                         mode: 'before_appointment',
                         offset: 60,
                         ifPassed: 'skip_outbound',
-                        summary: 'An upcoming appointment or booking: 1 hour before. 6 PM Central is 7 PM Eastern and 4 PM Pacific. It is also the next wait, so it ends the skip for a Thursday registrant. If this date has already passed: Skip all outbound communication actions till next wait or event start date action, so "starts in 1 hour" can never go out after 6 PM.',
+                        summary: 'An upcoming appointment or booking: 1 hour before. 6 PM Central is 7 PM Eastern and 4 PM Pacific. It is also the next wait, so it ends the skip for a Thursday registrant. If this date has already passed: Skip all outbound communication actions till next wait or event start date action, so “starts in 1 hour” can never go out after 6 PM.',
                       },
                       {
                         id: 'sms-1h',
@@ -273,7 +273,7 @@ export const webinar: Automation = {
                         mode: 'before_appointment',
                         offset: 5,
                         ifPassed: 'skip_outbound',
-                        summary: 'An upcoming appointment or booking: 5 minutes before the Event Start Date, 6:55 PM Central, for everyone, however late they registered. If this date has already passed: Skip all outbound communication actions till next wait or event start date action, so someone who registers at 6:58 PM never gets "we start in 5 minutes".',
+                        summary: 'An upcoming appointment or booking: 5 minutes before the Event Start Date, 6:55 PM Central, for everyone, however late they registered. If this date has already passed: Skip all outbound communication actions till next wait or event start date action, so someone who registers at 6:58 PM never gets “we start in 5 minutes”.',
                       },
                       {
                         id: 'in-room',
@@ -305,7 +305,7 @@ export const webinar: Automation = {
                               action: 'send_sms',
                               title: 'Send SMS',
                               label: 'Room is open',
-                              summary: 'Only for people who have not clicked Join yet. Not at 7:00, because 7 PM Central is 8 PM Eastern, the edge of the strictest state quiet-hours window: this lands at 7:55 PM on the East Coast. It carries the opt-out line because, for someone who registers in the last hour, the 1-hour text was skipped and this is their first text. Skipped for anyone on SMS DND.',
+                              summary: 'Only for people who have not clicked Join yet. Not at 7:00, because 7 PM Central is 8 PM Eastern, the edge of the 8 PM cutoff several states set: this lands at 7:55 PM on the East Coast. It carries the opt-out line because, for someone who registers in the last hour, the 1-hour text was skipped and this is their first text. Skipped for anyone on SMS DND.',
                               message: {
                                 channel: 'sms',
                                 body: '{{location.name}}: the room is open, {{contact.first_name}}. We start in 5 minutes: {{trigger_link.join}} Reply STOP to opt out.',
@@ -319,7 +319,7 @@ export const webinar: Automation = {
                               mode: 'after_appointment',
                               offset: 75,
                               ifPassed: 'continue',
-                              summary: 'An upcoming appointment or booking: 1 hour 15 minutes after the Event Start Date. The hour plus Q&A, so nobody gets the offer while Morgan is still answering questions. If this date has already passed: Continue to next action, so a Join click at 8:15 on the dot still gets the offer straight away.',
+                              summary: 'An upcoming appointment or booking: 1 hour 15 minutes after the Event Start Date. The hour plus Q&A, so nobody gets the offer while Morgan is still answering questions. If this date has already passed: Continue to next action, so a Join click at 8:15 on the dot still gets the offer right away.',
                             },
                             {
                               id: 'joined',
@@ -346,7 +346,7 @@ export const webinar: Automation = {
                                       action: 'add_tag',
                                       title: 'Add Contact Tag',
                                       label: 'workshop-attended',
-                                      summary: 'For the "attended, not bought" Smart List and the show-up report.',
+                                      summary: 'For the “attended, not bought” Smart List and the show-up report.',
                                       effect: { addTags: ['workshop-attended'] },
                                     },
                                     {
@@ -387,7 +387,7 @@ export const webinar: Automation = {
                                                       kind: 'end',
                                                       title: 'End',
                                                       summary:
-                                                        'The branch ends here, with a Sticky Note saying why: this student’s course access is paused while 04 · Billing · Failed Payment Recovery waits for an installment, so a "pick up where you left off" link would open nothing, and an offer for a course they own would be worse. 04’s emails already say how to restore access.',
+                                                        'The branch ends here, with a Sticky Note saying why: this student’s course access is paused while 04 · Billing · Failed Payment Recovery waits for an installment, so a “pick up where you left off” link would open nothing, and an offer for a course they own would be worse. 04’s emails already say how to restore access.',
                                                     },
                                                   ],
                                                 },
@@ -615,7 +615,7 @@ export const webinar: Automation = {
                       action: 'create_opportunity',
                       title: 'Create Opportunity',
                       label: 'Registered',
-                      summary: 'Enrollment › Registered, status Open, named "{{contact.name}} · Workshop", source Workshop page. Duplicate Opportunity on, because a contact whose only card is a coaching deal from 05 still needs a course card. It only runs when Find came back empty, so nobody gets two course cards.',
+                      summary: 'Enrollment › Registered, status Open, named “{{contact.name}} · Workshop”, source Workshop page. Duplicate Opportunity on, because a contact whose only card is a coaching deal from 05 still needs a course card. It only runs when Find came back empty, so nobody gets two course cards.',
                       run: ({ contact }) => {
                         const prev = contact.opportunity;
                         return {
@@ -646,7 +646,7 @@ export const webinar: Automation = {
               action: 'dnd',
               title: 'Enable/Disable DND',
               label: 'Texts off',
-              summary: 'Enable DND, SMS only, direction Outbound. GHL then skips every Send SMS below for this contact, and their own texts still reach us. Logged as "DND Enabled by Workflows", so nobody mistakes it for a STOP.',
+              summary: 'Enable DND, SMS only, direction Outbound. GHL then skips every Send SMS below for this contact, and their own texts still reach us. Logged as “DND Enabled by Workflows”, so nobody mistakes it for a STOP.',
               effect: { dnd: { sms: true } },
             },
             {
@@ -784,7 +784,7 @@ export const webinar: Automation = {
   ],
   dataModel: {
     customFields: [
-      { name: 'SMS consent (service)', key: 'sms_consent', type: 'Checkbox', note: 'The service box on the form: "workshop reminders and, if I enroll, course and billing notices". Unticked by default, not required. Not Yes means SMS DND on here' },
+      { name: 'SMS consent (service)', key: 'sms_consent', type: 'Checkbox', note: 'The service box on the form: “workshop reminders and, if I enroll, course and billing notices”. Unticked by default, not required. Not Yes means SMS DND on here' },
       { name: 'SMS consent (offers)', key: 'sms_marketing_consent', type: 'Checkbox', note: 'A separate box. Not read here: this workflow sends no marketing texts' },
       { name: 'Workshop Date', key: 'workshop_date', type: 'Date', note: 'Current Date, written at 6 PM on the session day' },
       { name: 'Attended Live', key: 'attended', type: 'Dropdown (single)', note: 'Yes · No. Reset to No on the session day, Yes on a Join click' },
@@ -811,7 +811,7 @@ export const webinar: Automation = {
   },
   build: [
     {
-      title: 'Agree what "attended" means',
+      title: 'Agree what “attended” means',
       body: 'Before building, I agreed one signal with Morgan: a click on the Join trigger link between the 1-hour text and 8:15 PM. It means they tried to join, not that they stayed, which is good enough to choose between the offer and the replay. A click before Thursday at 6 PM does not count, so testing the link on Tuesday is not attendance. The Zoom attendee report stays the source of truth for show-up numbers. We also set a budget: texts are reminders only, never more than three in 24 hours, and nothing is sold by text.',
     },
     {
@@ -820,7 +820,7 @@ export const webinar: Automation = {
     },
     {
       title: 'One clock: Event Start Date',
-      body: 'Event Start Date sets Thursday at 7 PM as the reference, and three waits of the type An upcoming appointment or booking count from it: a day before, an hour before and 75 minutes after. GHL documents that this action uses the account time zone even when the workflow runs on contact time, which suits a live session. Each wait sets "If this date has already passed" on purpose: both before-waits use Skip all outbound communication actions till next wait or event start date action, so a Thursday-afternoon registrant gets no day-before email and no "starts in 1 hour" text can go out late, and the 8:15 PM wait uses Continue to next action, so a late joiner still gets the offer.',
+      body: 'Event Start Date sets Thursday at 7 PM as the reference, and four waits of the type An upcoming appointment or booking count from it: a day before, an hour before, 5 minutes before and 75 minutes after. GHL documents that this action uses the account time zone even when the workflow runs on contact time, which suits a live session. Each wait sets “If this date has already passed” on purpose: the three before-waits use Skip all outbound communication actions till next wait or event start date action, so a Thursday-afternoon registrant gets no day-before email and no “starts in 1 hour” text can go out late, and the 8:15 PM wait uses Continue to next action, so a late joiner still gets the offer.',
     },
     {
       title: 'Reading the Join click',
@@ -840,7 +840,7 @@ export const webinar: Automation = {
     },
     {
       title: 'Settings on purpose, then test against the calendar',
-      body: 'Allow Re-entry on, because the workshop is weekly. Stop on Response off, because a reply like "see you Thursday" must not cancel the replay. No Time Window, because it would hold the 8:15 PM emails. Paying fires 03, whose first step removes the contact from this workflow. Then one test contact per scenario above (the Thursday-afternoon one included), plus a Friday registration to check that Event Start Date moves to the following Thursday in Execution Logs. Morgan gets the schedule below: who hears what, and when, without opening the builder.',
+      body: 'Allow Re-entry on, because the workshop is weekly. Stop on Response off, because a reply like “see you Thursday” must not cancel the replay. No Time Window, because it would hold the 8:15 PM emails. Paying fires 03, whose first step removes the contact from this workflow. Then one test contact per scenario above (the Thursday-afternoon one included), plus a Friday registration to check that Event Start Date moves to the following Thursday in Execution Logs. Morgan gets the schedule below: who hears what, and when, without opening the builder.',
     },
   ],
   edgeCases: [
@@ -872,7 +872,7 @@ export const webinar: Automation = {
   qa: [
     'Register on a Monday, on a Thursday at 4 PM and on a Friday: Execution Logs show Event Start Date as this Thursday, this Thursday and next Thursday at 7 PM',
     'Register on Thursday afternoon: no day-before email, and the 1-hour and doors-open texts still send',
-    'Leave the texts box unticked: the contact shows SMS DND "Enabled by Workflows", Outbound only, and the sms-off-no-consent tag, and both texts show as skipped while every email arrives. Register the same contact again with the box ticked: "DND Disabled by Workflows", the tag is gone and the 1-hour text arrives',
+    'Leave the texts box unticked: the contact shows SMS DND “Enabled by Workflows”, Outbound only, and the sms-off-no-consent tag, and both texts show as skipped while every email arrives. Register the same contact again with the box ticked: “DND Disabled by Workflows”, the tag is gone and the 1-hour text arrives',
     'Reply STOP to the 1-hour text, then register again with the box ticked: SMS DND stays on and no text goes out',
     'Click Join from the 1-hour text at 6:05 PM: no doors-open text, and at 8:15 PM the card is in Attended, Attended Live is Yes, the tag is there and the offer’s checkout link opens the order form',
     'Click nothing: the replay email at 8:15 PM, one text on Friday at 2:15 PM, the invitation on Saturday at 8:15 PM and the workshop-no-show tag. Click Join at 8:30 PM on a second test contact: nothing changes, because the replay waits count only the Replay link',
@@ -882,7 +882,7 @@ export const webinar: Automation = {
     'Every trigger link records a click on the activity timeline, every merge field renders in Gmail, Outlook and on a phone, each text stays within two segments with an 11-letter first name and the real trigger-link URL, and every email carries the unsubscribe link and the Chicago mailing address',
   ],
   snippets: [
-    { title: 'Who hears what, and when', language: 'text', code: schedule, note: 'Goes to Morgan and the team with the SOP, so anyone can answer "did they get a reminder?" without opening the builder.' },
+    { title: 'Who hears what, and when', language: 'text', code: schedule, note: 'Goes to Morgan and the team with the SOP, so anyone can answer “did they get a reminder?” without opening the builder.' },
     { title: 'Trigger links', language: 'text', code: triggerLinks, note: 'Created once in Marketing › Trigger Links. The Join link’s URL is a custom value, so a new Zoom room is a one-field change.' },
   ],
   features: [

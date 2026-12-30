@@ -17,7 +17,7 @@ export const form: FormDemo = {
   thanks: 'Thanks. Sam will reply within one business day.',
   feeds: 'intake',
   behaviors: [
-    { value: 'fast', label: 'Sam replies the same morning and you sign', scenario: 'website-fast' },
+    { value: 'fast', label: 'Sam replies in two hours and you sign', scenario: 'website-fast' },
     { value: 'slow', label: 'Nobody replies for a day', scenario: 'brand-friday' },
     { value: 'no', label: 'It turns out not to be a fit', scenario: 'small' },
   ],

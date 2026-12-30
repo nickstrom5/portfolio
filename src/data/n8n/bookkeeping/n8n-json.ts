@@ -178,14 +178,14 @@ export const bookkeepingSpecs: Record<string, Specs> = {
     ask: gmail(
       ex('{{ $json.email }}'),
       ex('The documents we need from {{ $json.business_name }}'),
-      ex("Hi {{ $json.first_name }},\n\nTo start your books, {{ $json.accountant.split(' ')[0] }} needs these, for the last three months:\n{{ $json.docs_text }}\n\nUpload them to your private folder: https://drive.google.com/drive/folders/{{ $json.folder_id }}\nWhen you are done, press this link so we know: {{ $execution.resumeUrl }}?client={{ $json.client_id }}\n\nPDFs or photos are both fine.\n\nThe Ledgerline team"),
+      ex("Hi {{ $json.first_name }},\n\nTo start your books, {{ $json.accountant.split(' ')[0] }} needs these, for the last three months:\n{{ $json.docs_text }}\n\nUpload them to your private folder: https://drive.google.com/drive/folders/{{ $json.folder_id }}\nWhen you are done, press this link so we know: {{ $execution.resumeUrl }}&client={{ $json.client_id }}\n\nPDFs or photos are both fine.\n\nThe Ledgerline team"),
     ),
     'wait-1': wait(3, '7c1d2e3f-4a5b-4c6d-8e9f-docchase0001'),
     'first-click': { type: 'n8n-nodes-base.if', typeVersion: 2.2, parameters: clicked() },
     remind: gmail(
       ex(`{{ ${d}.email }}`),
       ex(`Reminder: documents for {{ ${d}.business_name }}`),
-      ex(`Hi {{ ${d}.first_name }},\n\nA quick nudge on the documents for your first month. We still need:\n{{ ${d}.docs_text }}\n\nDrop them in your folder, then press this link so we know: {{ $execution.resumeUrl }}?client={{ ${d}.client_id }}\n\nThe Ledgerline team`),
+      ex(`Hi {{ ${d}.first_name }},\n\nA quick nudge on the documents for your first month. We still need:\n{{ ${d}.docs_text }}\n\nDrop them in your folder, then press this link so we know: {{ $execution.resumeUrl }}&client={{ ${d}.client_id }}\n\nThe Ledgerline team`),
     ),
     'wait-2': wait(4, '7c1d2e3f-4a5b-4c6d-8e9f-docchase0002'),
     either: { type: 'n8n-nodes-base.merge', typeVersion: 3.2, parameters: {} },
@@ -201,8 +201,8 @@ export const bookkeepingSpecs: Record<string, Specs> = {
     complete: { type: 'n8n-nodes-base.if', typeVersion: 2.2, parameters: ifParams([cond(ex('{{ $json.missing }}'), { type: 'array', operation: 'notEmpty' })]) },
     almost: gmail(
       ex(`{{ ${d}.email }}`),
-      'Thanks, nearly everything is in',
-      ex(`Hi {{ ${d}.first_name }},\n\nThank you, we have your files. To finish, we still need:\n{{ $json.missing_text }}\n\nSame folder as before. Reply here if you are not sure where to find them.\n\nThe Ledgerline team`),
+      'What we still need from you',
+      ex(`Hi {{ ${d}.first_name }},\n\nThank you for letting us know. To finish, we still need:\n{{ $json.missing_text }}\n\nSame folder as before. Reply here if you are not sure where to find them.\n\nThe Ledgerline team`),
     ),
     ready: {
       type: 'n8n-nodes-base.clickUp',

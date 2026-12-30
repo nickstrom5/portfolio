@@ -348,19 +348,18 @@ export class Simulator {
     const loop = trace.runs.length > 1 || trace.steps.some((s) => s.kind === 'iteration');
     const has = (k: TraceStep['kind']) => trace.steps.some((s) => s.kind === k);
     const end: Record<RunStatus, string> = {
-      Successful: 'The run was Successful.',
+      Successful: '', // the line below says it
       Filtered: 'A filter’s rules were not met, so the run stopped there on purpose (Filtered). Nobody is told, and that is the point.',
-      'Safely halted': 'A search found nothing, so the run stopped there on purpose (Safely halted). It is not an error.',
+      'Safely halted': 'A search found nothing, so the steps that needed its result did not run (Safely halted). It is not an error.',
       'Handled error': 'A step errored and its error handler dealt with it, so nothing was dropped (Handled error).',
-      Errored: `It errored at ${trace.error?.step}, kept what the earlier steps did, and Zapier emailed ${this.zap.owner}.`,
+      Errored: `It errored at ${trace.error?.step}, kept what the other steps did, and Zapier emailed ${this.zap.owner}.`,
     };
     return [
-      sent.length ? `It sent ${sent.join(', ').replace(/, ([^,]*)$/, ' and $1')}.` : 'It sent nothing anyone reads.',
+      sent.length ? `It sent ${sent.join(', ').replace(/, ([^,]*)$/, ' and $1')}.` : 'It sent no messages.',
       trace.effects.length ? `It made ${count(trace.effects.length, 'change')} in the connected apps.` : '',
-      !loop && paths.length ? `Paths took ${paths.join(' and ')}.` : '',
+      !loop && paths.length ? `It followed the ${paths.join(' and ')} ${paths.length === 1 ? 'path' : 'paths'}.` : '',
       has('replay') && trace.status !== 'Errored' ? 'One step failed the first time; Autoreplay tried it again 5 minutes later and it worked.' : '',
       loop ? `The loop ran ${count(trace.runs.length, 'time')}, each as its own run: ${this.headline(trace).replace(/^.*?: /, '')}.` : end[trace.status],
-      `It used ${count(trace.tasks, 'task')}.`,
     ]
       .filter(Boolean)
       .join(' ');

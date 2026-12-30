@@ -8,10 +8,11 @@
  * and synced fields cannot be written to; a "matches conditions" trigger fires
  * only when a record starts to match; actions run top to bottom, a conditional
  * group runs the first of its branches whose conditions are met (or its
- * Otherwise branch), a repeating group runs its steps once per item, and
- * either kind of group is the last step of its list; and a failed action
- * stops the run, keeps what the earlier actions did, and emails the
- * automation's owner. Time is simulated.
+ * Otherwise branch) and is the last step of its list, a repeating group runs
+ * its steps once per item (Airtable allows steps after one that is not in a
+ * branch; no automation here needs that); and a failed action stops the run,
+ * keeps what the earlier actions did, and emails the automation's owner. Time
+ * is simulated.
  *
  * Dates and the sample week are shared with /n8n/'s engine.
  */
@@ -92,6 +93,7 @@ export function formatValue(f: Pick<Field, 'type' | 'format'>, v: Value): string
   if (f.type === 'Checkbox') return v ? '✓' : '';
   if (f.type === 'Rating' && typeof v === 'number') return '★'.repeat(v);
   const kind = f.format ?? ({ Currency: 'currency', Percent: 'percent', Date: 'date', 'Created time': 'datetime', 'Last modified time': 'datetime' } as Record<string, Field['format']>)[f.type];
+  if (f.type === 'Autonumber') return String(v);
   if (typeof v === 'number') {
     if (kind === 'currency') return `$${Number.isSafeInteger(v) ? whole(v) : v.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 })}`;
     if (kind === 'percent') return `${Math.round(v * 1000) / 10}%`;

@@ -40,7 +40,7 @@ export const newApplication: Automation = {
   kicker: 'Form → one candidate, thanked',
   tagline: 'However someone types their email, they end up as one candidate with every application they have made, and they hear back in a minute.',
   problem: 'Each role had its own spreadsheet, so someone who applied for two roles, or came back a year later, was a stranger every time. “Jamie.Ortiz@” and “jamie.ortiz@” were two people. Applicants heard nothing until a recruiter got to them.',
-  solution: 'Every role has an Apply link that opens the Airtable form with the role filled in and hidden. When an application arrives, a short script looks the applicant up by email, ignoring capitals and spaces, links the application to the existing candidate or creates one, and reports whether they are returning. The applicant gets an acknowledgement, and a returning applicant is flagged to the desk on Slack.',
+  solution: 'Every role has an Apply link that opens the Airtable form with the role filled in and hidden. When an application arrives, a short script looks the applicant up by email, ignoring capitals and spaces, links the application to the existing candidate or creates one, and reports whether they are returning. The applicant gets an acknowledgment, and a returning applicant is flagged to the desk on Slack.',
   trigger: {
     type: 'When a form is submitted',
     table: 'Applications',
@@ -185,7 +185,7 @@ export const newApplication: Automation = {
   qa: [
     'A new email creates one candidate, stored lower-case, and links it.',
     'An email with different capitals or spaces matches the existing candidate.',
-    'The acknowledgement names the role and its recruiter.',
+    'The acknowledgment names the role and its recruiter.',
     'Only returning applicants are posted to #desk.',
     'The Apply link opens the form with the role filled in and hidden.',
   ],

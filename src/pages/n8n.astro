@@ -68,7 +68,7 @@ const reliability = [
   },
   {
     title: 'Retries only where they help',
-    body: 'Retry On Fail, two to five tries up to five seconds apart, on calls that are safe to repeat: reads, upserts, rate-limited APIs. Not on a 400, which will fail the same way every time, and not on a node set to continue on error, which hands its failure on as an item instead of throwing it.',
+    body: 'Retry On Fail, two to five tries up to five seconds apart, on calls that are safe to repeat: reads, upserts, rate-limited APIs. Not on a 400, which will fail the same way every time, and not where the error output already hands the job to a person.',
     where: ['coffee/stock-check', 'bookkeeping/client-onboarding', 'recruiting/client-pipeline'],
   },
   {
@@ -186,7 +186,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'CRM & automati
             ))}
           </ol>
           <p class="gx-peek-end">The café is scored, in HubSpot and answered in about {noBreak(formatDuration(peekRun.end - peekRun.start))}, with no one at Copperleaf touching it.</p>
-          <a class="gx-peek-link" href={`#${peekCase.business.id}-${peekAuto.id}`} data-open-auto={`${peekCase.business.id}-${peekAuto.id}`}>Run it yourself →</a>
+          <a class="gx-peek-link" data-to-run href={`#${peekCase.business.id}-${peekAuto.id}`} data-open-auto={`${peekCase.business.id}-${peekAuto.id}`}>Run it yourself →</a>
         </aside>
       </div>
 

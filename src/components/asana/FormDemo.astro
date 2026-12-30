@@ -63,6 +63,7 @@ const autos = study.automations.filter((a) => a.automation.project === f.project
       <li><strong>{autos.length} {autos.length === 1 ? 'automation runs' : 'automations run'}</strong> on Task added to this project: {autos.map((a) => `${a.number} · ${a.name}`).join(' and ')}.</li>
     </ol>
     <div class="a-result" data-form-result hidden>
+      <p><strong>What happened:</strong> <span data-form-plain></span></p>
       <p class="gx-captured-title">The task Asana made</p>
       <div class="g-record" data-form-record></div>
       <p class="gx-captured-title">Run history</p>

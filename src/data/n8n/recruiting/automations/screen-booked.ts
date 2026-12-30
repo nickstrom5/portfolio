@@ -316,7 +316,7 @@ export const screenBooked: Automation = {
       id: 'booked',
       label: 'Elena books her call',
       summary: 'Elena, the strong match from 01, books Wednesday at 9 AM and mentions a 30-day notice period. Airtable moves her to Screen booked, a brief is written, and Marcus has it in Slack a second later.',
-      start: at(1, 8, 2),
+      start: at(1, 10, 2),
       input: [calendly({ event: 'invitee.created', name: 'Elena Kowalski', email: 'elena.kowalski@example.com', start: '2026-03-04T15:00:00.000000Z', host: 'marcus@harrowfinch.example', note: 'Happy where I am, but open to it. 30-day notice.' })],
       fixtures: { record: candidate({ Name: 'Elena Kowalski', Email: 'elena.kowalski@example.com', Role: 'Controller (Milwaukee, WI)', Stage: 'Strong match', 'Most recent title': 'Assistant Controller', Years: 10, Skills: ['CPA', 'NetSuite', 'audit', 'team leadership'], Recruiter: 'Marcus Lee' }) },
       expect: { status: 'success', visits: ['only-screens', 'find', 'known:0', 'which:0', 'stage-booked', 'brief', 'brief-text', 'dm'], skips: ['stage-back', 'stranger'] },

@@ -68,7 +68,7 @@ const principles = [
   },
   {
     title: 'Fields hold facts; sections hold stages',
-    body: 'A section says where the work is. A custom field says what it is: its type, its priority, whose move it is. Automations read fields and move sections, never the other way round.',
+    body: 'A section says where the work is. A custom field says what it is: its type, its priority, whose move it is. Automations read fields and move sections, never the other way around.',
     where: ['services/conflict-check', 'nonprofit/blocked'],
   },
   {
@@ -129,7 +129,7 @@ const decoder: [string, string][] = [
   ['Task, subtask', 'A task is one piece of work with an owner (the assignee) and usually a due date. Subtasks are the smaller steps inside it.'],
   ['Project, section', 'A project holds the tasks for one stream of work. Sections divide it into stages, like New requests, In review and Delivered; on a board they are the columns.'],
   ['Custom field', 'An extra column on every task in a project, like Priority or Request type. Library fields are shared across projects so reports can compare them.'],
-  ['Views: List, Board, Timeline, Calendar, Workflow', 'Different ways of looking at the same tasks: a list, columns of cards, bars across dates, a month grid, or a map of where work comes in and what happens in each section.'],
+  ['Views', 'Different ways of looking at the same tasks: List, Board (columns of cards), Timeline (bars across dates) and Calendar (a month grid).'],
   ['Form', 'A web form attached to a project. Each submission becomes a task, and answers can fill in custom fields. People outside the company can use it.'],
   ['Automation (rule)', 'An automatic “when this happens, do that” inside a project, like “when a task moves to In review, assign it to the brand manager”. Asana used to call these rules.'],
   ['Trigger, action', 'The trigger is the event that starts an automation. Actions are what it does: assign, move, set a field, add subtasks, comment, post to Slack.'],
@@ -180,7 +180,7 @@ const contactHref = url(`/contact?${new URLSearchParams({ about: 'Project manage
             ))}
           </ol>
           <p class="gx-peek-end">Before anyone opens the board, the request has an owner, a deadline and its checklist.</p>
-          <a class="gx-peek-link" href={`#${peekCase.org.id}-${peekAuto.id}`} data-open-auto={`${peekCase.org.id}-${peekAuto.id}`}>Run it yourself →</a>
+          <a class="gx-peek-link" data-to-run href={`#${peekCase.org.id}-${peekAuto.id}`} data-open-auto={`${peekCase.org.id}-${peekAuto.id}`}>Run it yourself →</a>
         </aside>
       </div>
 

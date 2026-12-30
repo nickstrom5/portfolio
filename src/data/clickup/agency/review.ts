@@ -47,20 +47,19 @@ export const review: Process = {
       trigger: { type: 'status_changes', to: ['Internal review'] },
       actions: [
         { type: 'change_assignees', mode: 'reassign', to: [{ field: 'Reviewer' }] },
-        { type: 'add_comment', body: '@{{field.Reviewer}} {{task.name}} is ready for internal review. Move it to Client review to send it, or to Changes requested with notes.' },
+        { type: 'add_comment', body: '@{{field.Reviewer}} {{task.name}} is ready for internal review. If it can go to the client, make sure it is shared with them, then move it to Client review. If not, move it to Changes requested with notes.' },
       ],
     },
     {
       id: 'client',
-      name: 'Client review: share it and start the clock',
+      name: 'Client review: hand it over and start the clock',
       trigger: { type: 'status_changes', to: ['Client review'] },
       actions: [
-        { type: 'share_task', with: 'dana', permission: 'Edit' },
         { type: 'change_assignees', mode: 'reassign', to: [{ field: 'Client approver' }] },
         { type: 'change_due_date', daysAfter: 3 },
         { type: 'add_comment', body: '@{{field.Client approver}} {{task.name}} is ready for you. Leave feedback as comments here, then press Approved or Changes requested. We’d love your answer by {{task.due}}.' },
       ],
-      note: 'The client guest sees only tasks shared with them, so internal tasks in the same List stay internal. Edit permission lets them comment and change the status themselves; Internal notes is a private field, so they still never see it.',
+      note: 'Whoever sends the task shares it with the client guest first, by hand: ClickUp’s Share task Action works only on tasks created from a Form. The guest sees only tasks shared with them, so internal tasks in the same List stay internal. Edit permission lets them comment and change the status themselves; Internal notes is a private field, so they still never see it.',
     },
     {
       id: 'changes',
@@ -116,6 +115,7 @@ export const review: Process = {
       task: { name: 'Homepage design', status: 'In progress', assignees: ['lena'], dueDay: 4, fields: { Designer: 'lena', Reviewer: 'priya', 'Client approver': 'dana', 'Revision round': 'Round 1' } },
       events: [
         { at: 60, type: 'status', to: 'Internal review', by: 'lena' },
+        { at: 299, type: 'note', text: 'Priya shares the task with Dana, the client guest, with Edit permission' },
         { at: 300, type: 'status', to: 'Client review', by: 'priya' },
         { at: D + 75, type: 'comment', body: 'Love it. The photo of the front desk is perfect. Approved!', by: 'dana' },
         { at: D + 80, type: 'status', to: 'Approved', by: 'dana' },
@@ -131,6 +131,7 @@ export const review: Process = {
       task: { name: 'Services page design', status: 'In progress', assignees: ['lena'], fields: { Designer: 'lena', Reviewer: 'priya', 'Client approver': 'dana', 'Revision round': 'Round 1' } },
       events: [
         { at: 30, type: 'status', to: 'Internal review', by: 'lena' },
+        { at: 119, type: 'note', text: 'Priya shares the task with Dana, the client guest, with Edit permission' },
         { at: 120, type: 'status', to: 'Client review', by: 'priya' },
         { at: D + 290, type: 'comment', body: 'Can the hero photo show the team instead? And a bigger Book now button.', by: 'dana' },
         { at: D + 300, type: 'status', to: 'Changes requested', by: 'dana' },
@@ -160,7 +161,7 @@ export const review: Process = {
   build: [
     { title: 'People fields, not fixed names', body: 'Designer, Reviewer and Client approver are People fields set once per task, so one set of Automations works for every designer and every client. Change assignees can point at a People field.' },
     { title: 'Statuses say whose turn it is', body: 'Internal review, Client review and Changes requested each have exactly one owner. The Board then reads as a to-do list by person.' },
-    { title: 'Guests on tasks, not Folders', body: 'The client guest gets each deliverable through Share task with Edit permission when it reaches Client review, so drafts in progress and internal tasks stay internal.' },
+    { title: 'Guests on tasks, not Folders', body: 'Priya shares each deliverable with the client guest, with Edit permission, as she sends it to Client review, so drafts in progress and internal tasks stay internal.' },
     { title: 'One clock, reset on each hand-off', body: 'Client review sets a three-day due date; Changes requested sets two days. Due date arrives only nags when the status is still Client review, so a late designer never triggers a client reminder.' },
     { title: 'Rounds as a field', body: 'The project manager sets Revision round when feedback comes back. The “Out of scope” value is the Trigger for the change-order Automation, so counting stays a human judgment and the follow-up does not.' },
     { title: 'Saved in the Folder template', body: 'The whole setup is part of the Website project Folder template, so a new client Folder comes with these Automations already on.' },
@@ -170,7 +171,7 @@ export const review: Process = {
     { title: 'What if the designer is late with changes?', body: 'The due date arrives while the status is Changes requested, so the client reminder Condition is false and nothing goes to the client. The late task shows on the Board and in Jo’s overdue filter instead.' },
     { title: 'What if two people at the client want to approve?', body: 'Only the Client approver is assigned and asked. Others can be shared on the task to comment; the handbook says who has the final word.' },
     { title: 'What if Priya sends it back before the client sees it?', body: 'Internal review to Changes requested is covered by the same Automation: back to the designer, revision tag, two days.' },
-    { title: 'What if the task is reopened after approval?', body: 'Moving it back to Client review shares and assigns it again and sets a new date. The old approval date stays in the field until the new approval overwrites it.' },
+    { title: 'What if the task is reopened after approval?', body: 'Moving it back to Client review assigns it again and sets a new date; the client still has access. The old approval date stays in the field until the new approval overwrites it.' },
   ],
   qa: [
     'A test task through every status, checking the assignee after each move.',
@@ -179,5 +180,5 @@ export const review: Process = {
     'A task left in Changes requested over its due date: no client reminder.',
     'Revision round set to Round 2 does nothing; Out of scope fires the change-order comment.',
   ],
-  features: ['Custom statuses', 'People Custom Fields', 'Change assignees from a People field', 'Share task with a guest', 'Private Custom Fields', 'Due date arrives with Conditions', 'Folder templates', 'Board and Calendar views'],
+  features: ['Custom statuses', 'People Custom Fields', 'Change assignees from a People field', 'Tasks shared with a guest', 'Private Custom Fields', 'Due date arrives with Conditions', 'Folder templates', 'Board and Calendar views'],
 };

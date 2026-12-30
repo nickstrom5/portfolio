@@ -21,7 +21,7 @@ const NAMES = { maya: 'Maya Ortiz', luis: 'Luis Grant' } as const;
 const noshowTask = 'Due In 1 day, Skip Weekends on. The homeowner gets a text they can answer in their own time and a call from the person who drove out.';
 const noshowLog = (c: Contact) => `call ${c.firstName} to rebook, due in one business day.`;
 const estimateTask = 'Due In 1 day. Moving the card to Estimate Sent afterward starts 04 · Estimate Follow-Up.';
-const estimateLog = (c: Contact) => `send ${c.firstName}'s estimate within 24 hours, then move the card to Estimate Sent (that starts 04).`;
+const estimateLog = (c: Contact) => `send ${c.firstName}’s estimate within 24 hours, then move the card to Estimate Sent (that starts 04).`;
 
 /** One Add Task per estimator. */
 const task = (id: string, key: keyof typeof NAMES, label: string, summary: string, log: (c: Contact) => string): ActionNode => ({
@@ -64,10 +64,10 @@ export const inspectionBooked: Automation = {
   problem:
     'Homeowners booked an inspection and forgot about it. Estimators drove out to empty driveways, nobody chased the no-shows, and cards sat in Inspection Booked long after the visit.',
   solution:
-    'One workflow for every visit on the Roof Inspection calendar. A booking gets a confirmation and two reminders naming the estimator, and the card moves by itself. Showed starts the estimate task straight away; No-show and Cancelled each get a rebook text and a person to follow up. It finds the deal before it updates it, and it is built around the GHL rule that a cancellation ends the reminder run.',
+    'One workflow for every visit on the Roof Inspection calendar. A booking gets a confirmation and two reminders naming the estimator, and the card moves by itself. Showed starts the estimate task right away; No-show and Cancelled each get a rebook text and a person to follow up. It finds the deal before it updates it, and it is built around the GHL rule that a cancellation ends the reminder run.',
   evidence: {
-    text: 'When an appointment moves from New, Confirmed or Showed to Cancelled, Invalid or No-show, GHL treats it as "Cancelled": "The customer will be pulled out of the workflow, and no further actions will occur."',
-    source: 'HighLevel Help Center, "Appointment scenarios in Workflow"',
+    text: 'When an appointment moves from New, Confirmed or Showed to Cancelled, Invalid or No-show, GHL treats it as “Cancelled”: “The customer will be pulled out of the workflow, and no further actions will occur.”',
+    source: 'HighLevel Help Center, “Appointment scenarios in Workflow”',
     href: 'https://help.gohighlevel.com/support/solutions/articles/155000002697-appointment-scenarios-in-workflow',
   },
   workflow: {
@@ -89,7 +89,7 @@ export const inspectionBooked: Automation = {
       timezone: 'contact',
       notes: [
         'Allow Re-entry on: every new appointment gets its own run whatever this says, but GHL says a rescheduled appointment re-enters only with it on, and the No-show and Cancelled runs are also a second entry for an appointment that already had one.',
-        'Stop on Response off: a reply like "see you Tuesday" must not cancel the reminders. Replies still land in Conversations.',
+        'Stop on Response off: a reply like “see you Tuesday” must not cancel the reminders. Replies still land in Conversations.',
         'No workflow Time Window: it would hold the booking confirmation too. The two rebook texts have their own 8 AM to 8 PM Advance Window.',
         'Cancelled and No-show end the run a booking started (GHL rule), so triggers 3 and 4 start a new run on the rebook path.',
       ],
@@ -101,7 +101,7 @@ export const inspectionBooked: Automation = {
         action: 'remove_from_workflow',
         title: 'Remove from Workflow',
         label: 'Stop lead follow-up',
-        summary: 'Another Workflow: 01 · Speed to Lead, 02 · Missed\u2011Call Text\u2011Back and 07 · Database Reactivation, before anything else runs. Nobody with an inspection on the calendar gets a "still interested?" text.',
+        summary: 'Another Workflow: 01 · Speed to Lead, 02 · Missed\u2011Call Text\u2011Back and 07 · Database Reactivation, before anything else runs. Nobody with an inspection on the calendar gets a “still interested?” text.',
         run: ({ contact }) => ({ vars: { owner: contact.assignedTo ?? '' } }),
       },
       {
@@ -111,7 +111,7 @@ export const inspectionBooked: Automation = {
         label: 'Let the record settle',
         mode: 'time',
         minutes: 1,
-        summary: "One minute, as GHL's race-condition guide advises. The calendar saves the appointment, its status and the estimator it assigns in the same second the trigger fires, and every step below reads them.",
+        summary: "One minute, as GHL’s race-condition guide advises. The calendar saves the appointment, its status and the estimator it assigns in the same second the trigger fires, and every step below reads them.",
       },
       {
         id: 'consent',
@@ -213,7 +213,7 @@ export const inspectionBooked: Automation = {
                               action: 'update_opportunity',
                               title: 'Update Opportunity',
                               label: 'Back to Contacted',
-                              summary: 'Roofing Sales › Contacted, with Allow Opportunity to Move to Any Previous Stage on. Safe because only first inspections go on this calendar. The card now says "needs rebooking", not "booked".',
+                              summary: 'Roofing Sales › Contacted, with Allow Opportunity to Move to Any Previous Stage on. Safe because only first inspections go on this calendar. The card now says “needs rebooking”, not “booked”.',
                               effect: { opportunity: { stage: 'Contacted', status: 'open' } },
                             },
                             {
@@ -222,7 +222,7 @@ export const inspectionBooked: Automation = {
                               action: 'add_tag',
                               title: 'Add Contact Tag',
                               label: 'inspection-no-show',
-                              summary: 'For the "missed and not rebooked" smart list. Removed again when they book.',
+                              summary: 'For the “missed and not rebooked” smart list. Removed again when they book.',
                               effect: { addTags: ['inspection-no-show'] },
                             },
                             {
@@ -252,7 +252,7 @@ export const inspectionBooked: Automation = {
                                     mode: 'time',
                                     minutes: 0,
                                     window: { start: '08:00', end: '20:00', days: ALL_WEEK },
-                                    summary: "No delay, but the Advance Window resumes only between 8 AM and 8 PM in the contact's time zone. A status set at 9 PM gets its text at 8 AM.",
+                                    summary: "No delay, but the Advance Window resumes only between 8 AM and 8 PM in the contact’s time zone. A status set at 9 PM gets its text at 8 AM.",
                                   },
                                   {
                                     id: 'sms-noshow',
@@ -315,7 +315,7 @@ export const inspectionBooked: Automation = {
                               mode: 'time',
                               minutes: 0,
                               window: { start: '08:00', end: '20:00', days: ALL_WEEK },
-                              summary: "No delay, but the Advance Window resumes only between 8 AM and 8 PM in the contact's time zone. A cancellation at 10 PM gets its text at 8 AM.",
+                              summary: "No delay, but the Advance Window resumes only between 8 AM and 8 PM in the contact’s time zone. A cancellation at 10 PM gets its text at 8 AM.",
                             },
                             {
                               id: 'sms-cancel',
@@ -341,7 +341,7 @@ export const inspectionBooked: Automation = {
                             action: 'remove_tag',
                             title: 'Remove Contact Tag',
                             label: 'Clear rebook tags',
-                            summary: 'Removes inspection-no-show and inspection-canceled, so those tags always mean "still needs rebooking".',
+                            summary: 'Removes inspection-no-show and inspection-canceled, so those tags always mean “still needs rebooking”.',
                             effect: { removeTags: ['inspection-no-show', 'inspection-canceled'] },
                           },
                           {
@@ -359,7 +359,7 @@ export const inspectionBooked: Automation = {
                             action: 'send_sms',
                             title: 'Send SMS',
                             label: 'Booking confirmed',
-                            summary: 'Goes straight away, day or night: it answers a booking they just made. Carries the reschedule link, not the cancel link.',
+                            summary: 'Goes right away, day or night: it answers a booking they just made. Carries the reschedule link, not the cancel link.',
                             message: {
                               channel: 'sms',
                               body: "Hi {{contact.first_name}}, you're booked: free roof inspection on {{appointment.only_start_date}} at {{appointment.only_start_time}} with {{user.first_name}} from Harbor & Pine Roofing. Need a different time? {{appointment.reschedule_link}} Reply STOP to opt out.",
@@ -371,7 +371,7 @@ export const inspectionBooked: Automation = {
                             action: 'send_email',
                             title: 'Send Email',
                             label: 'What to expect',
-                            summary: "The details in writing, with an Add to Google Calendar link. The calendar's own booking email is off, so this is the only one.",
+                            summary: "The details in writing, with an Add to Google Calendar link. The calendar’s own booking email is off, so this is the only one.",
                             message: {
                               channel: 'email',
                               subject: 'Your roof inspection: {{appointment.only_start_date}} at {{appointment.only_start_time}}',
@@ -385,7 +385,7 @@ export const inspectionBooked: Automation = {
                             label: '24 hours before',
                             mode: 'before_appointment',
                             offset: DAY,
-                            summary: 'An upcoming appointment or booking, Type Appointment / Calendar Event, Before 1 day. If this date has already passed: Skip all outbound communication actions till next wait, so a booking made for tomorrow morning gets no "tomorrow" text.',
+                            summary: 'An upcoming appointment or booking, Type Appointment / Calendar Event, Before 1 day. If this date has already passed: Skip all outbound communication actions till next wait, so a booking made for tomorrow morning gets no “tomorrow” text.',
                             ifPassed: 'skip_outbound',
                           },
                           {
@@ -564,7 +564,7 @@ export const inspectionBooked: Automation = {
     {
       id: 'shows',
       label: 'Books online, shows up',
-      summary: "Books Monday evening from the link in 01's first text and answers the confirmation, which does not stop the reminders. Maya marks Showed at the end of the Wednesday visit.",
+      summary: "Books Monday evening from the link in 01’s first text and answers the confirmation, which does not stop the reminders. Maya marks Showed at the end of the Wednesday visit.",
       start: 19 * 60 + 42,
       trigger: 0,
       appointment: { at: 2 * DAY + 10 * 60 - (19 * 60 + 42) },
@@ -604,7 +604,7 @@ export const inspectionBooked: Automation = {
     {
       id: 'no-show-late',
       label: 'No-show set from home at 8:40 PM',
-      summary: "Luis's 3 PM Saturday visit. He forgets the status until the evening, so the task is created at once and the rebook text waits for 8 AM on Sunday.",
+      summary: "Luis’s 3 PM Saturday visit. He forgets the status until the evening, so the task is created at once and the rebook text waits for 8 AM on Sunday.",
       start: at(5, 20, 40),
       trigger: 2,
       appointment: { at: at(5, 15) - at(5, 20, 40) },
@@ -615,7 +615,7 @@ export const inspectionBooked: Automation = {
     {
       id: 'cancels',
       label: 'Cancels at 10 PM',
-      summary: "Cancels Tuesday's visit from the calendar invite on Sunday night. The estimator hears now; the rebook text waits for 8 AM.",
+      summary: "Cancels Tuesday’s visit from the calendar invite on Sunday night. The estimator hears now; the rebook text waits for 8 AM.",
       start: 6 * DAY + 22 * 60 + 12,
       trigger: 3,
       appointment: { at: 8 * DAY + 13 * 60 - (6 * DAY + 22 * 60 + 12) },
@@ -694,7 +694,7 @@ export const inspectionBooked: Automation = {
   build: [
     {
       title: 'Calendar first',
-      body: "Roof Inspection is a Round Robin calendar for Maya and Luis: 45-minute visits, Monday to Saturday, 9 AM to 5 PM. Assign Contacts to Their Respective Calendar Team Members is on, so the estimator named in every message is the one who is coming (01's round robin picks who calls; the calendar picks who visits), and a contact's future appointments stay with that estimator. Cancellation and rescheduling are allowed, so both links ride in the calendar invite. The calendar's own emails to the homeowner are off, so they hear from one place. Only first inspections go on this calendar; estimate walk-throughs use the estimators' own calendars.",
+      body: "Roof Inspection is a Round Robin calendar for Maya and Luis: 45-minute visits, Monday to Saturday, 9 AM to 5 PM. Assign Contacts to Their Respective Calendar Team Members is on, so the estimator named in every message is the one who is coming (01’s round robin picks who calls; the calendar picks who visits), and a contact’s future appointments stay with that estimator. Cancellation and rescheduling are allowed, so both links ride in the calendar invite. The calendar’s own emails to the homeowner are off, so they hear from one place. Only first inspections go on this calendar; estimate walk-throughs use the estimators’ own calendars.",
     },
     {
       title: 'Four triggers, one workflow',
@@ -710,7 +710,7 @@ export const inspectionBooked: Automation = {
     },
     {
       title: 'Reminders tied to the appointment',
-      body: 'Both reminders use the "An upcoming appointment or booking" wait, Type Appointment / Calendar Event. "If this date has already passed" is set to Skip all outbound communication actions till next wait or event start date action, so a booking made less than a day ahead gets its confirmation and the 1-hour reminder, not two texts a minute apart. The wait after the visit is set to Continue to next action, so a booking entered after the fact still reaches the status check.',
+      body: 'Both reminders use the “An upcoming appointment or booking” wait, Type Appointment / Calendar Event. “If this date has already passed” is set to Skip all outbound communication actions till next wait or event start date action, so a booking made less than a day ahead gets its confirmation and the 1-hour reminder, not two texts a minute apart. The wait after the visit is set to Continue to next action, so a booking entered after the fact still reaches the status check.',
     },
     {
       title: 'One Goal Event, spent on Showed',
@@ -718,7 +718,7 @@ export const inspectionBooked: Automation = {
     },
     {
       title: 'Settings and consent',
-      body: 'Allow Re-entry on, for reschedules and for the second run a No-show or Cancelled starts. Stop on Response off, because "see you Tuesday" should not cancel the reminders. No workflow time window, because it would hold the booking confirmation too; the rebook texts get their own 8 AM to 8 PM window. Every text is about a visit the homeowner booked, with no offers. Texts need consent on file. The calendar\'s booking form carries the same unticked, optional SMS consent (service) box as the landing page, the office asks "can we text you about the visit?" on the phone and ticks the field on a yes, and 03 checks the field before anything else: no consent means SMS DND on, with an sms-off-no-consent tag as the receipt, so 03 and every later workflow send email only. A tick on a later booking is a new opt-in, so 03 lifts a DND that carries the receipt; a STOP never does. The first text carries the opt-out line.',
+      body: 'Allow Re-entry on, for reschedules and for the second run a No-show or Cancelled starts. Stop on Response off, because “see you Tuesday” should not cancel the reminders. No workflow time window, because it would hold the booking confirmation too; the rebook texts get their own 8 AM to 8 PM window. Every text is about a visit the homeowner booked, with no offers. Texts need consent on file. The calendar’s booking form carries the same unticked, optional SMS consent (service) box as the landing page, the office asks “can we text you about the visit?” on the phone and ticks the field on a yes, and 03 checks the field before anything else: no consent means SMS DND on, with an sms-off-no-consent tag as the receipt, so 03 and every later workflow send email only. A tick on a later booking is a new opt-in, so 03 lifts a DND that carries the receipt; a STOP never does. The first text carries the opt-out line.',
     },
     {
       title: 'Test with real bookings',
@@ -728,11 +728,11 @@ export const inspectionBooked: Automation = {
   edgeCases: [
     {
       title: 'Cancels during the reminders',
-      body: 'GHL ends the booking run the moment the status changes, so no reminder follows a cancellation. The Cancelled trigger starts a new run: the card goes back to Contacted, the estimator is told at once, and the rebook text waits for 8 AM if they cancelled at night. Invalid, for spam bookings, ends the run the same way and sends nothing.',
+      body: 'GHL ends the booking run the moment the status changes, so no reminder follows a cancellation. The Cancelled trigger starts a new run: the card goes back to Contacted, the estimator is told at once, and the rebook text waits for 8 AM if they canceled at night. Invalid, for spam bookings, ends the run the same way and sends nothing.',
     },
     {
       title: 'Reschedules instead',
-      body: "GHL's Appointment Status FAQ says a rescheduled appointment is treated as a new one and re-enters from the beginning, so it gets a fresh confirmation and new reminders. An office reschedule matches trigger 2. A homeowner's reschedule is Modified By Customer, which trigger 2 skips on purpose, so it relies on Customer Booked Appointment firing for it. That is the first item on the test list; if it does not fire, trigger 2 also gets Modified By Customer and a new link booking is re-tested for a double entry.",
+      body: "GHL’s Appointment Status FAQ says a rescheduled appointment is treated as a new one and re-enters from the beginning, so it gets a fresh confirmation and new reminders. An office reschedule matches trigger 2. A homeowner’s reschedule is Modified By Customer, which trigger 2 skips on purpose, so it relies on Customer Booked Appointment firing for it. That is the first item on the test list; if it does not fire, trigger 2 also gets Modified By Customer and a new link booking is re-tested for a double entry.",
     },
     {
       title: 'Books for tomorrow morning',
@@ -747,19 +747,19 @@ export const inspectionBooked: Automation = {
       body: 'Three hours after the start, a notification asks for Showed or No-show, and No-show set later still sends the rebook text. A wrong No-show is worse: the homeowner is texted within a minute, and changing it to Showed starts nothing because the booking run has ended. The SOP says to check before tapping, and the card is then fixed by hand.',
     },
     {
-      title: 'Texts are off, or the reply is "Cancel"',
-      body: 'A contact on SMS DND gets every email and no texts; the confirmation email has an Add to Google Calendar link so their own calendar does the reminding. A homeowner who answers a reminder with just "Cancel" ends up there too: CANCEL is a carrier opt-out keyword, so SMS DND goes on and the visit stays booked. That is why no message asks for a reply to cancel. The reply still shows in the estimator\'s Conversations, so they can call.',
+      title: 'Texts are off, or the reply is “Cancel”',
+      body: 'A contact on SMS DND gets every email and no texts; the confirmation email has an Add to Google Calendar link so their own calendar does the reminding. A homeowner who answers a reminder with just “Cancel” ends up there too: CANCEL is a carrier opt-out keyword, so SMS DND goes on and the visit stays booked. That is why no message asks for a reply to cancel. The reply still shows in the estimator’s Conversations, so they can call.',
     },
   ],
   qa: [
-    'Book through the link: one text, one email and one run in Enrollment History; the text names the estimator on the appointment, and replying "see you then" does not stop the reminders',
+    'Book through the link: one text, one email and one run in Enrollment History; the text names the estimator on the appointment, and replying “see you then” does not stop the reminders',
     'Book on the calendar as staff: the same messages through the Appointment Status trigger, and still one run',
     'Book less than 24 hours ahead: no day-before text, and the 1-hour reminder still sends',
     'Cancel from the invite mid-reminders: the booking run shows as removed, a new Cancelled run starts and is not removed with it, and a 10 PM cancel gets its rebook text at 8 AM',
     'Reschedule from the link and from the calendar: the old run ends, and the new time gets a fresh confirmation and reminders',
     'Set No-show on one booking and Showed on another, one for each estimator: Contacted, tag, task and one rebook text for the first; Inspected and an estimate task due in a day for the second, each task with the estimator on the appointment',
     'A contact with no opportunity and one with only a Won card: exactly one new card each, created at Inspection Booked, and moved to Inspected by the second Find after Showed',
-    'Mark a test card Lost, then set Showed: the second Find takes Not Found, the card stays Lost and the estimator gets the "no open card" alert, not an estimate task',
+    'Mark a test card Lost, then set Showed: the second Find takes Not Found, the card stays Lost and the estimator gets the “no open card” alert, not an estimate task',
     'Every appointment merge field (date, time, reschedule link, Add to Google Calendar) renders on a real phone and in Gmail and Outlook',
   ],
   snippets: [

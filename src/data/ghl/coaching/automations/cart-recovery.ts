@@ -140,13 +140,13 @@ export const cartRecovery: Automation = {
         },
       ],
       notes: [
-        "Time Window (Specific Time) 8 AM to 8 PM in the contact's time zone, every day: it holds both emails and the text overnight, and GHL does not hold internal steps like the card update or the tag. The text's wait also has a 10 AM to 7 PM Advance Window, because 8 AM on a Saturday is legal but not kind.",
+        "Time Window (Specific Time) 8 AM to 8 PM in the contact’s time zone, every day: it holds both emails and the text overnight, and GHL does not hold internal steps like the card update or the tag. The text’s wait also has a 10 AM to 7 PM Advance Window, because 8 AM on a Saturday is legal but not kind.",
         'Stop on Response off: a reply is usually a question about refunds or the plan, and Devon answers it from Conversations. The run has to keep going so a non-buyer still ends tagged cart-abandoned, and the one email left after the text reads fine after a conversation. STOP still switches on SMS DND by itself.',
         'Allow Re-entry on: someone who abandons again after a later workshop gets the recovery again. GHL does not let a contact re-enter while still active, so a double submit of step 1 changes nothing.',
         'One Goal Event per workflow is a GHL limit. It sits near the end of the text path. GHL moves a buyer to it from wherever they are waiting, email-only path included, and a non-buyer on that path reaches it through the Go To.',
-        '03 · Students · Course Onboarding runs on the same payment and removes the contact from 02 in its first step. The steps after this goal write exactly what 03 writes (both cart tags off; the course card at Customer, Won, $497, named "{{contact.name}} · Career Pivot Blueprint"), so the contact ends up the same whichever workflow gets there first.',
-        'A coaching applicant who scores under 70 stays in 02: 05’s "not yet" email recommends the same course, so the two do not disagree. At 70 or more, 05 takes them out of 02 (see the exits).',
-        'Texts need SMS consent (offers). Someone who ticked only the offers box on the workshop form has SMS DND from 01 (tag sms-off-no-consent), and 02 does not switch it off. The case\'s rule: a tick next to a reminders box they left unticked on the same form is not consent to reminders, and lifting DND would let 01\'s reminders through. They get the emails and no text. A later, separate opt-in is different: if they tick the texts box on the coaching application, 05 lifts the DND.',
+        '03 · Students · Course Onboarding runs on the same payment and removes the contact from 02 in its first step. The steps after this goal write exactly what 03 writes (both cart tags off; the course card at Customer, Won, $497, named “{{contact.name}} · Career Pivot Blueprint”), so the contact ends up the same whichever workflow gets there first.',
+        'A coaching applicant who scores under 70 stays in 02: 05’s “not yet” email recommends the same course, so the two do not disagree. At 70 or more, 05 takes them out of 02 (see the exits).',
+        'Texts need SMS consent (offers). Someone who ticked only the offers box on the workshop form has SMS DND from 01 (tag sms-off-no-consent), and 02 does not switch it off. The case’s rule: a tick next to a reminders box they left unticked on the same form is not consent to reminders, and lifting DND would let 01’s reminders through. They get the emails and no text. A later, separate opt-in is different: if they tick the texts box on the coaching application, 05 lifts the DND.',
         'Sender Details left blank: GHL then sends automated email from the assigned user, and 02 assigns Devon before the first email, so the From line matches the {{user.name}} signature. Every email ends with the business name and {{location.full_address}}, and Include Unsubscribe Link (Business Profile › General) stays on.',
         'One opportunity model across the case: the course card moves Registered, Attended, Checkout Started, Customer, and 03 marks it Won at Customer for $497; a coaching deal is a separate card that 05 creates at Applied, then Call Booked and Coaching Client. This workflow moves the course card to Checkout Started, or creates it there, and on payment writes what 03 writes. Allow Multiple Opportunities per Contact is on in Sub-Account Settings › Objects › Opportunities, so a contact whose only card is closed or a coaching deal still gets a course card here.',
       ],
@@ -318,13 +318,13 @@ export const cartRecovery: Automation = {
                                 title: 'Update Opportunity',
                                 label: 'Customer, Won',
                                 summary:
-                                  'Enrollment › Customer, status Won, Opportunity Value $497, Opportunity Name "{{contact.name}} · Career Pivot Blueprint": the values 03 writes, so the card ends the same whichever workflow runs first. The Find right before it is what puts the card in context; a card Create Opportunity made at the top is not.',
+                                  'Enrollment › Customer, status Won, Opportunity Value $497, Opportunity Name “{{contact.name}} · Career Pivot Blueprint”: the values 03 writes, so the card ends the same whichever workflow runs first. The Find right before it is what puts the card in context; a card Create Opportunity made at the top is not.',
                                 run: ({ contact }) => {
                                   const stage = contact.opportunity?.stage ?? '';
                                   const name = `${contact.firstName} ${contact.lastName} · ${COURSE}`;
                                   return {
                                     effect: { opportunity: { stage: 'Customer', status: 'won', value: 497, name } },
-                                    log: `Enrollment › Customer, moved from ${stage || 'no stage'}. Status Won, $497, named "${name}", as in 03.`,
+                                    log: `Enrollment › Customer, moved from ${stage || 'no stage'}. Status Won, $497, named “${name}”, as in 03.`,
                                   };
                                 },
                               },
@@ -389,7 +389,7 @@ export const cartRecovery: Automation = {
               title: 'Create Opportunity',
               label: 'New course card',
               summary:
-                'Enrollment › Checkout Started, status Open, Opportunity Value $497, named "{{contact.name}} · Career Pivot Blueprint", Opportunity Source Checkout. Duplicate Opportunity on: a contact whose only cards are closed or a coaching deal still gets one, and the old cards stay as history.',
+                'Enrollment › Checkout Started, status Open, Opportunity Value $497, named “{{contact.name}} · Career Pivot Blueprint”, Opportunity Source Checkout. Duplicate Opportunity on: a contact whose only cards are closed or a coaching deal still gets one, and the old cards stay as history.',
               run: ({ contact }) => {
                 const prev = contact.opportunity;
                 return {
@@ -476,7 +476,7 @@ export const cartRecovery: Automation = {
     {
       id: 'closed-then-pays',
       label: 'Says no, then pays anyway',
-      summary: 'Starts checkout on a Wednesday morning after the replay. Answers the FAQ email with "not for me right now", so Devon closes the card as Lost. Buys on Saturday morning after the last email.',
+      summary: 'Starts checkout on a Wednesday morning after the replay. Answers the FAQ email with “not for me right now”, so Devon closes the card as Lost. Buys on Saturday morning after the last email.',
       start: at(2, 9, 20),
       contact: registrant('Attended', { current_role: 'Manager', goal: 'A new role', sms_consent: 'Yes', sms_marketing_consent: 'No' }),
       events: [
@@ -499,7 +499,7 @@ export const cartRecovery: Automation = {
   ],
   dataModel: {
     customFields: [
-      { name: 'SMS consent (offers)', key: 'sms_marketing_consent', type: 'Checkbox', note: 'From the workshop form: "Also text me about future workshops and offers." Unticked and optional. The only consent that allows the cart text, and only without SMS DND.' },
+      { name: 'SMS consent (offers)', key: 'sms_marketing_consent', type: 'Checkbox', note: 'From the workshop form: “Also text me about future workshops and offers.” Unticked and optional. The only consent that allows the cart text, and only without SMS DND.' },
       { name: 'SMS consent (service)', key: 'sms_consent', type: 'Checkbox', note: 'Workshop reminders and course and billing notices. Not consent to a sales text, so this workflow never reads it.' },
     ],
     tags: [
@@ -542,7 +542,7 @@ export const cartRecovery: Automation = {
     },
     {
       title: 'Share the purchase with 03',
-      body: 'The same payment fires Order Submitted, and 03 removes the contact from 02 in its first step. I cannot choose which runs first, so the steps after 02’s goal write exactly what 03 writes: both cart tags off, and the course card at Customer, Won, $497, named "{{contact.name}} · Career Pivot Blueprint". Both workflows find that card with the same stage filter. The Checkout Started update leaves Status out, so even a late run can never reopen a Won card.',
+      body: 'The same payment fires Order Submitted, and 03 removes the contact from 02 in its first step. I cannot choose which runs first, so the steps after 02’s goal write exactly what 03 writes: both cart tags off, and the course card at Customer, Won, $497, named “{{contact.name}} · Career Pivot Blueprint”. Both workflows find that card with the same stage filter. The Checkout Started update leaves Status out, so even a late run can never reopen a Won card.',
     },
     {
       title: 'Settings, then test with test cards',
@@ -568,7 +568,7 @@ export const cartRecovery: Automation = {
     },
     {
       title: 'Devon closed the card, then they paid',
-      body: 'A clear "not for me" gets the card closed as Lost. If they buy anyway, the Find after the goal looks for an open card, finds none and tells Devon in-app instead of reopening it. 03 runs on the same payment, finds the card by stage and marks it Customer, Won, so the end result is the same.',
+      body: 'A clear “not for me” gets the card closed as Lost. If they buy anyway, the Find after the goal looks for an open card, finds none and tells Devon in-app instead of reopening it. 03 runs on the same payment, finds the card by stage and marks it Customer, Won, so the end result is the same.',
     },
     {
       title: 'They reply with a question',

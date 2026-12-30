@@ -69,7 +69,7 @@ export const conflictCheck: Automation = {
       start: 2 * D + 540,
       task: { name: 'Larkspur Bakery LLC', section: 'Discovery call', assignee: 'sam', due: 2, fields: { Service: 'Bookkeeping', 'Entity type': 'LLC', 'Revenue band': 'Under $1M' } },
       events: [
-        { at: 2 * D + 900, by: 'sam', type: 'move', section: 'Conflict check', note: 'Straight after the discovery call.' },
+        { at: 2 * D + 900, by: 'sam', type: 'move', section: 'Conflict check', note: 'Right after the discovery call.' },
         { at: 3 * D + 640, by: 'owen', type: 'field', key: 'Conflict check', value: 'Clear' },
       ],
       expect: { section: 'Proposal', assignee: 'sam', paths: ['p-start', 'p-clear'] },
@@ -95,7 +95,7 @@ export const conflictCheck: Automation = {
       task: { name: 'Ridgeway Physical Therapy', section: 'Discovery call', assignee: 'marcus', due: 3, fields: { Service: 'Tax', 'Entity type': 'S corp', 'Revenue band': '$1M–$5M' } },
       events: [
         { at: 3 * D + 700, by: 'marcus', type: 'move', section: 'Proposal' },
-        { at: 3 * D + 760, by: 'sam', type: 'move', section: 'Conflict check', note: 'Sam’s Monday review: Proposal holds a task with no Conflict check value. He moves it back.' },
+        { at: 7 * D + 540, by: 'sam', type: 'move', section: 'Conflict check', note: 'Sam’s Monday review: Proposal holds a task with no Conflict check value. He moves it back.' },
       ],
       expect: { section: 'Conflict check', assignee: 'owen', paths: ['p-start'] },
     },
