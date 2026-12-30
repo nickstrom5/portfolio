@@ -18,7 +18,7 @@
 import { build } from 'esbuild';
 
 const out = await build({
-  stdin: { contents: "export { cases } from './src/data/n8n/index.ts'; export { simulate, allNodes, splitId } from './src/lib/n8n/engine.ts'; export { specs } from './src/data/n8n/specs.ts'; export { toN8nJson, exportNodes } from './src/lib/n8n/export.ts';", resolveDir: process.cwd(), loader: 'ts' },
+  stdin: { contents: "export { cases } from './src/data/n8n/index.ts'; export { simulate, allNodes, splitId, useWeekOf } from './src/lib/n8n/engine.ts'; export { specs } from './src/data/n8n/specs.ts'; export { toN8nJson, exportNodes } from './src/lib/n8n/export.ts';", resolveDir: process.cwd(), loader: 'ts' },
   bundle: true,
   platform: 'node',
   format: 'esm',
@@ -180,6 +180,16 @@ for (const study of cases) {
     }
   }
 }
+
+// In the browser every run is dated in the visitor's week. Run them all again in a September week: a date
+// from the sample week (March; its records go back to October and on to May) is one the page forgot to move.
+mod.useWeekOf(new Date(2026, 8, 7));
+for (const study of cases)
+  for (const a of study.automations)
+    for (const sc of a.scenarios) {
+      const left = JSON.stringify(simulate(study, a, sc)).match(/\b(Jan|Feb|Mar|Apr|May) \d+|\b2026-0[1-5]-\d\d/);
+      if (left) problems.push(`${study.business.id}/${a.id}: test event ${sc.id}: "${left[0]}" stays in the sample week`);
+    }
 
 if (problems.length) {
   console.log('n8n check FAILED:\n' + problems.map((p) => '  - ' + p).join('\n'));

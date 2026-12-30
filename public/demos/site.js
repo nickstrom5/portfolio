@@ -17,6 +17,14 @@
     });
   }
 
+  // The days the venues are shut: Christmas Eve and Day, New Year's Eve and Day, July 4 and Thanksgiving.
+  // Matches `closed` in scripts/demos/shared.mjs.
+  const closed = (d) => {
+    const m = d.getMonth();
+    const n = d.getDate();
+    return (m === 11 && (n === 24 || n === 25 || n === 31)) || (m === 0 && n === 1) || (m === 6 && n === 4) || (m === 10 && d.getDay() === 4 && n >= 22 && n <= 28);
+  };
+
   // "Open now" pill. data-hours is [open, close] per weekday, Sunday first; null means closed.
   const hour = (h) => `${((Math.floor(h) + 11) % 12) + 1}${h % 1 ? ':30' : ''}${h < 12 ? 'am' : 'pm'}`;
   const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -25,7 +33,7 @@
     const now = new Date();
     const day = now.getDay();
     const t = now.getHours() + now.getMinutes() / 60;
-    const today = hours[day];
+    const today = !closed(now) && hours[day];
     if (today && t >= today[0] && t < today[1]) {
       el.textContent = `Open now until ${hour(today[1])}`;
       el.classList.add('is-open');
@@ -33,7 +41,7 @@
     }
     if (today && t < today[0]) { el.textContent = `Opens today at ${hour(today[0])}`; return; }
     for (let i = 1; i <= 7; i++) {
-      const next = hours[(day + i) % 7];
+      const next = !closed(new Date(now.getFullYear(), now.getMonth(), now.getDate() + i)) && hours[(day + i) % 7];
       if (next) {
         el.textContent = `Closed now, opens ${i === 1 ? 'tomorrow' : days[(day + i) % 7]} at ${hour(next[0])}`;
         return;
@@ -45,13 +53,8 @@
   // after today, plus that many weeks, so a list never shows a date that has passed. The HTML carries
   // the dates from the day the pages were generated (eventDate in scripts/demos/shared.mjs, the same
   // sum); this replaces them and puts each list back in date order. The venue is shut on the big
-  // holidays, so an event that falls on one is off that week (data-off hides it), and a list with
-  // data-limit shows only that many of the events that are on. `closed` matches shared.mjs.
-  const closed = (d) => {
-    const m = d.getMonth();
-    const n = d.getDate();
-    return (m === 11 && (n === 24 || n === 25 || n === 31)) || (m === 0 && n === 1) || (m === 6 && n === 4) || (m === 10 && d.getDay() === 4 && n >= 22 && n <= 28);
-  };
+  // holidays (`closed`, above), so an event that falls on one is off that week (data-off hides it), and
+  // a list with data-limit shows only that many of the events that are on.
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const lists = new Set();
   $$('[data-when]').forEach((row) => {

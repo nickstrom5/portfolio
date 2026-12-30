@@ -1,12 +1,19 @@
 /** 01 · Paid seat: a completed Stripe checkout becomes a Zoom registration, a roster row and, with consent, a Mailchimp subscriber. */
 import type { Ctx, Json, Zap } from '@/lib/zapier/types';
 import { firstName, formatter, niceTime, str } from '../../helpers';
+import { shiftDates } from '@/lib/n8n/engine';
 import { WORKSHOPS } from '../business';
 
 const T = (c: Ctx) => c.trigger;
 const topic = (c: Ctx) => str(T(c)['Metadata Workshop']);
 const buyer = (c: Ctx) => str(T(c)['Customer Details Name']);
 const email = (c: Ctx) => str(T(c)['Customer Details Email']);
+
+/** When the workshop starts: this week's, or next week's for a seat bought after it began. */
+const startOf = (c: Ctx) => {
+  const starts = shiftDates(WORKSHOPS[topic(c)].starts);
+  return starts > c.iso ? starts : new Date(Date.parse(`${starts}Z`) + 7 * 86400000).toISOString().slice(0, 19);
+};
 
 const checkout = (o: Partial<Json>): Json => ({
   ID: 'cs_live_a1Qx7Lm2',
@@ -91,7 +98,7 @@ export const paidSeat: Zap = {
       run: (c) => {
         const id = str(c.out('webinar').Output);
         if (!id) return { error: 'Zoom: “Webinar does not exist.” (3001)' };
-        const starts = WORKSHOPS[topic(c)].starts;
+        const starts = startOf(c);
         return {
           log: `Registered for webinar ${id}`,
           output: { 'Registrant ID': 'rg_5Tq2', 'Join URL': `https://zoom.example/w/${id}?tk=rg_5Tq2`, 'Start Time': starts },

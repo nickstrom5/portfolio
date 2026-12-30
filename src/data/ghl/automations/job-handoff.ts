@@ -46,7 +46,7 @@ const slackPayload = `{
   ]
 }`;
 
-const sheetColumns = `Jobs 2026 › worksheet "Sold", columns A to I
+const sheetColumns = `Roofing Jobs › worksheet "Sold", columns A to I
 
 A  Sold on        {{right_now.middle_endian_date}}   the day the deal was marked Won
 B  Customer       {{contact.name}}
@@ -83,7 +83,7 @@ export const jobHandoff: Automation = {
   problem:
     'A sold job reached production by text message, if it reached it at all. Sam heard about sales days late, materials went on order late, homeowners called to ask what happens next, and finished jobs sat in Job Scheduled, so nobody ever asked those customers for a review.',
   solution:
-    "One workflow starts when a Roofing Sales deal is marked Won, whether an estimator does it in the app or 04 does it when the estimate is signed. It takes the contact out of 04's follow-up, checks that this card has not been handed off before, and moves it to Job Scheduled. It posts the job to the crew channel in Slack, adds a row to the Jobs 2026 sheet, gives Sam a task to order materials and book the install, and sends the homeowner a welcome email and a text from Sam. Then it waits for the crew to tag the job complete, stamps the date and moves the card to Job Complete, which starts 06 · Reviews & Referrals. A job with no sign-off after 45 days goes to Jordan instead of going quiet.",
+    "One workflow starts when a Roofing Sales deal is marked Won, whether an estimator does it in the app or 04 does it when the estimate is signed. It takes the contact out of 04's follow-up, checks that this card has not been handed off before, and moves it to Job Scheduled. It posts the job to the crew channel in Slack, adds a row to the Roofing Jobs sheet, gives Sam a task to order materials and book the install, and sends the homeowner a welcome email and a text from Sam. Then it waits for the crew to tag the job complete, stamps the date and moves the card to Job Complete, which starts 06 · Reviews & Referrals. A job with no sign-off after 45 days goes to Jordan instead of going quiet.",
   evidence: {
     text: 'GHL\'s own Update Opportunity guide uses this trigger as its example, because it "ensures the workflow starts with an opportunity already in context" and so "no extra lookup is required". With a trigger that is not opportunity-based you need Find Opportunity first; with no opportunity in the workflow, the action is skipped.',
     source: 'HighLevel Help Center, "Workflow Action - Update Opportunity"',
@@ -169,10 +169,10 @@ export const jobHandoff: Automation = {
                 kind: 'action',
                 action: 'google_sheets',
                 title: 'Google Sheets',
-                label: 'Add to Jobs 2026',
-                summary: 'Premium. Create Spreadsheet Row in Jobs 2026 › Sold, columns A to I. Install date and crew stay blank for Sam.',
+                label: 'Add to Roofing Jobs',
+                summary: 'Premium. Create Spreadsheet Row in Roofing Jobs › Sold, columns A to I. Install date and crew stay blank for Sam.',
                 run: ({ contact, now }) => ({
-                  log: `New row in Jobs 2026 › Sold: ${sheetDate(now)} | ${contact.firstName} ${contact.lastName} | ${contact.phone} | ${contact.address ?? ''} | ${contact.fields.service_needed} | ${contact.fields.estimate_amount} | ${estimator(contact)}. Install date and crew are left blank for Sam.`,
+                  log: `New row in Roofing Jobs › Sold: ${sheetDate(now)} | ${contact.firstName} ${contact.lastName} | ${contact.phone} | ${contact.address ?? ''} | ${contact.fields.service_needed} | ${contact.fields.estimate_amount} | ${estimator(contact)}. Install date and crew are left blank for Sam.`,
                 }),
               },
               {
@@ -457,7 +457,7 @@ export const jobHandoff: Automation = {
     },
     {
       title: 'The job sheet Sam already uses',
-      body: "Google Sheets, Create Spreadsheet Row: I connected the office's Google account, picked Jobs 2026 and the Sold worksheet, clicked Refresh Headers and mapped columns A to I. The date comes from {{right_now.middle_endian_date}} and the amount goes into a currency column so the sheet can total it. Install date and crew stay blank, because Sam fills those in when he books the crew.",
+      body: "Google Sheets, Create Spreadsheet Row: I connected the office's Google account, picked Roofing Jobs and the Sold worksheet, clicked Refresh Headers and mapped columns A to I. The date comes from {{right_now.middle_endian_date}} and the amount goes into a currency column so the sheet can total it. Install date and crew stay blank, because Sam fills those in when he books the crew.",
     },
     {
       title: 'Premium steps only where they earn it',
@@ -503,7 +503,7 @@ export const jobHandoff: Automation = {
     },
   ],
   qa: [
-    'Mark a test deal Won while it is still in 04: 04\'s Enrollment History shows "Removed by External Workflow Action", the card moves to Job Scheduled, #production gets one post with a 200 in Execution Logs, Jobs 2026 gets one row, and Sam gets one task due the next business day',
+    'Mark a test deal Won while it is still in 04: 04\'s Enrollment History shows "Removed by External Workflow Action", the card moves to Job Scheduled, #production gets one post with a 200 in Execution Logs, Roofing Jobs gets one row, and Sam gets one task due the next business day',
     'Mark Won after 8 PM: Slack, the sheet and the task happen now; the email and the SMS show as waiting and send at 8 AM',
     "Reply to Sam's text: the contact stays in the workflow, Sam gets the follower alert in the app, and the estimator is still the assigned user",
     'Contact with SMS DND: the SMS step shows as skipped and the email still sends',
@@ -515,7 +515,7 @@ export const jobHandoff: Automation = {
   ],
   snippets: [
     { title: 'Slack post (Custom Webhook raw body)', language: 'json', code: slackPayload, note: 'Posted to a Slack incoming webhook for #production. "text" is what shows in the phone notification; the blocks lay the job out as fields.' },
-    { title: 'Jobs 2026 column map (Google Sheets)', language: 'text', code: sheetColumns, note: 'Refresh Headers after any change to row 1, or the mapping shifts one column.' },
+    { title: 'Roofing Jobs column map (Google Sheets)', language: 'text', code: sheetColumns, note: 'Refresh Headers after any change to row 1, or the mapping shifts one column.' },
     { title: 'Crew sign-off card (SOP)', language: 'text', code: crewSop, note: 'The whole hand-off hangs on one tag, so the SOP is about that tag.' },
   ],
   features: [

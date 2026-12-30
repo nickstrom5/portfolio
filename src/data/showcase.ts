@@ -182,7 +182,7 @@ export const projects: Project[] = [
     tone: 'light',
     hero: {
       title: 'Every dog deserves a good walk.',
-      sub: 'Good Walk is a dog walking app for iPhone. A daily walk target for your dog, one tap from the reminder, and their photo on everything. No collar, no map, no account. On the App Store since November 8.',
+      sub: 'Good Walk is a dog walking app for iPhone. A daily walk target for your dog, one tap from the reminder, and their photo on everything. No collar, no map, no account. On the App Store since November 2026.',
       screen: 'image',
       image: '/showcase/goodwalk-iphone-home.jpg',
       alt: 'Good Walk on iPhone, the home screen: “Rex wants more. 35 min to fill today’s ring”, a ring around the dog’s picture at 25 of 60 minutes, a 30-day streak, the Start a walk and Quick log a walk buttons, and this week’s bars',
@@ -222,7 +222,7 @@ export const projects: Project[] = [
       { title: 'Pick the idea', ai: 'Turned one sentence into a concept: a daily walk streak for your dog, nothing else.', me: '“A dog walk tracker. Keep it simple.”' },
       { title: 'Design the loop', ai: 'Worked out the reminder, the one-tap answer and what the streak screen shows.', me: 'Insisted on no collar, no map and no account.' },
       { title: 'Build the site first', ai: 'Wrote the landing page, three guides, FAQ, privacy and terms, then served a preview from the Mac.', me: 'Reviewed it in the browser pane, bought getgoodwalk.app and set the prices.' },
-      { title: 'Build the app and launch', ai: 'Wrote the SwiftUI app, its widget and its tests, then prepared the App Store listing and the launch checklist.', me: 'Shipped the app. Good Walk went live on the App Store on November 8.' },
+      { title: 'Build the app and launch', ai: 'Wrote the SwiftUI app, its widget and its tests, then prepared the App Store listing and the launch checklist.', me: 'Shipped the app. Good Walk went live on the App Store on November 8, 2026.' },
     ],
     links: [
       { label: 'Get Good Walk on the App Store', href: 'https://apps.apple.com/us/app/good-walk-dog-walk-streak/id6814555254', primary: true },
@@ -244,7 +244,7 @@ export const projects: Project[] = [
     tone: 'light',
     hero: {
       title: 'Which store near you is actually cheaper?',
-      sub: 'Cartworth searches the grocery stores around any US ZIP code at the same time, converts every price to the same unit, and shows where an item is cheapest right now. Every price is read from the store’s own published listing and labelled shelf, online or weekly ad. No account, no tracking. On the App Store since November 6, with a free web version.',
+      sub: 'Cartworth searches the grocery stores around any US ZIP code at the same time, converts every price to the same unit, and shows where an item is cheapest right now. Every price is read from the store’s own published listing and labelled shelf, online or weekly ad. No account, no tracking. On the App Store since November 2026, with a free web version.',
       screen: 'image',
       image: '/showcase/cartworth-iphone-compare.jpg',
       alt: 'Cartworth on iPhone: the best price per pound for basmati rice and the cheapest match at each nearby store',
@@ -292,7 +292,7 @@ export const projects: Project[] = [
       { title: 'Web app first', ai: 'Built the price search: the stores near a ZIP code, searched at once, every price converted to one unit and labelled by where it came from.', me: 'The idea: which store near me is actually cheaper for the thing I’m buying today.' },
       { title: 'Then the iPhone app', ai: 'Wrote the SwiftUI app with search, weekly ads, a priced shopping list, trip planning, recipe scanning and price watches, plus tests that keep it in step with the web version.', me: 'Ran the builds on my Mac and reviewed the results.' },
       { title: 'Real renders, not mockups', ai: 'Drove the real app in the simulator to capture unretouched screenshots, on iPhone and on the iPhone Duo’s folded cover screen, and wrote down what was and wasn’t ready to ship.', me: 'Picked the shots worth showing.' },
-      { title: 'Site and launch', ai: 'Built cartworth.app with its privacy, terms and support pages, the App Store listing copy and a launch checklist.', me: 'Put cartworth.app live and shipped the app. Cartworth went live on the App Store on November 6.' },
+      { title: 'Site and launch', ai: 'Built cartworth.app with its privacy, terms and support pages, the App Store listing copy and a launch checklist.', me: 'Put cartworth.app live and shipped the app. Cartworth went live on the App Store on November 6, 2026.' },
     ],
     links: [
       { label: 'Get Cartworth on the App Store', href: 'https://apps.apple.com/us/app/cartworth-grocery-prices/id6816954374', primary: true },

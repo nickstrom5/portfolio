@@ -1,16 +1,17 @@
 /** 03 · Daily roundup: at 5:30 on weekdays, the day's bookings in one Slack post and one email, or nothing at all. */
 import type { Ctx, Zap } from '@/lib/zapier/types';
-import { str } from '../../helpers';
+import { niceTime, str } from '../../helpers';
 
 const digest = (c: Ctx) => str(c.out('release')['Final Digest']);
 
+/** The day's entries, as Zap 02 wrote them. Their times are ISO so they move with the sample week; the release step writes them out. */
 const BUSY = [
-  'New consult: Carla Jimenez with Elena Park · Thu, Mar 5 at 4:00 PM',
-  'Consult moved: Priya Shah with Elena Park · Fri, Mar 6 at 11:00 AM',
-  'New consult: Owen Hart with Tom Whitaker · Mon, Mar 9 at 9:30 AM',
-  'New consult: Dale Kim with Sofia Marin · Fri, Mar 6 at 2:00 PM',
-  'New consult: Ruth Abara with Tom Whitaker · Thu, Mar 5 at 10:00 AM',
-  'New consult: Gil Navarro with Elena Park · Tue, Mar 10 at 3:30 PM',
+  'New consult: Carla Jimenez with Elena Park · 2026-03-05T16:00:00',
+  'Consult moved: Priya Shah with Elena Park · 2026-03-06T11:00:00',
+  'New consult: Owen Hart with Tom Whitaker · 2026-03-09T09:30:00',
+  'New consult: Dale Kim with Sofia Marin · 2026-03-06T14:00:00',
+  'New consult: Ruth Abara with Tom Whitaker · 2026-03-05T10:00:00',
+  'New consult: Gil Navarro with Elena Park · 2026-03-10T15:30:00',
 ];
 
 export const dailyRoundup: Zap = {
@@ -50,7 +51,7 @@ export const dailyRoundup: Zap = {
         { k: 'Delete Digest on Release', v: 'Yes' },
       ],
       run: (c) => {
-        const entries = (c.fixtures.entries as string[] | undefined) ?? [];
+        const entries = ((c.fixtures.entries as string[] | undefined) ?? []).map((e) => e.replace(/\S+$/, niceTime));
         return {
           log: entries.length ? `${entries.length} entries released` : 'The digest is empty',
           output: { 'Final Digest': entries.join('\n') },

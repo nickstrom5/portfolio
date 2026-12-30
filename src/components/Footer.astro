@@ -3,7 +3,6 @@ import { site, footerNav } from '@/data/site';
 import { url } from '@/lib/url';
 import { tieLast } from '@/lib/keep-whole';
 
-const year = new Date().getFullYear();
 const social = [
   { label: 'Upwork', href: site.links.upwork },
   { label: 'LinkedIn', href: site.links.linkedin },
@@ -35,7 +34,7 @@ const social = [
       </nav>
     )}
   </div>
-  <div class="container copy muted">© {year} {site.name}. All rights reserved.</div>
+  <div class="container copy muted">© {site.name}. All rights reserved.</div>
 </footer>
 
 <script>

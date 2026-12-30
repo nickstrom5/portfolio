@@ -1,5 +1,5 @@
 import type { Automation, Item, Json } from '@/lib/n8n/types';
-import { dayKey, item } from '@/lib/n8n/engine';
+import { dayKey, item, shiftDates } from '@/lib/n8n/engine';
 
 const DAY = 1440;
 const at = (day: number, h: number, m = 0) => day * DAY + h * 60 + m;
@@ -125,7 +125,7 @@ export const clientPipeline: Automation = {
                   ],
                   run: (_items, ctx) => {
                     const missing = ctx.fixtures.missingEmail as string | undefined;
-                    const out = JOBS.map((j) => item(j.client === missing ? { ...j, contact_email: '' } : j));
+                    const out = shiftDates(JOBS).map((j) => item(j.client === missing ? { ...j, contact_email: '' } : j));
                     return { items: out, log: `${out.length} open searches.` };
                   },
                 },

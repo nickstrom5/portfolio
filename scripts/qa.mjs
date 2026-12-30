@@ -644,6 +644,15 @@ for (const today of ['2026-12-21T09:00:00', '2026-12-25T09:00:00', '2027-06-27T0
     await p.context().close();
   }
 }
+// The "Open now" line on the same holidays: shut all day, and the next opening skips a holiday.
+for (const [today, want] of [['2027-01-01T12:00:00', 'Closed now, opens tomorrow at 9am'], ['2027-12-23T21:00:00', 'Closed now, opens Sunday at 10am'], ['2027-07-06T12:00:00', 'Open now until 6pm']]) {
+  const p = await (await browser.newContext()).newPage();
+  await p.clock.setFixedTime(new Date(today));
+  await p.goto(`${base}/demos/wiggle-room/`, { waitUntil: 'load' });
+  const said = await p.locator('[data-hours]').first().innerText();
+  if (said !== want) findings.push(`demo hours on ${today}: "${said}", expected "${want}"`);
+  await p.context().close();
+}
 
 await browser.close();
 server.close();

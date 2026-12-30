@@ -475,7 +475,7 @@ export const wholesaleInquiry: Automation = {
       label: 'Same café writes again',
       summary: 'Rosa fills in the form again a week later, now at 80 pounds. Create or Update finds her by email and updates the same HubSpot contact, so there is still one record; Maya’s note goes out again, which is what Rosa asked for.',
       start: at(4, 8, 15),
-      input: [formItem({ business: 'Ninebark Espresso', name: 'Rosa Delgado', email: 'rosa@ninebarkespresso.example', type: 'Café or coffee shop', lbs: '80', city: 'Charlotte, NC', focus: 'Mostly espresso', note: 'Second shop opens May 4. Can we talk this week?' }, '2026-03-06T08:15:09.630-05:00')],
+      input: [formItem({ business: 'Ninebark Espresso', name: 'Rosa Delgado', email: 'rosa@ninebarkespresso.example', type: 'Café or coffee shop', lbs: '80', city: 'Charlotte, NC', focus: 'Mostly espresso', note: 'Second shop opens in two months. Can we talk this week?' }, '2026-03-06T08:15:09.630-05:00')],
       fixtures: { hubspotId: 90412, hubspotNew: false },
       expect: { status: 'success', visits: ['hubspot:0', 'route:0', 'mail-priority'] },
     },

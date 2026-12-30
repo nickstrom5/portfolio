@@ -11,9 +11,8 @@
  *
  * Automations: steps follow Airtable's layout rules (a conditional group is
  * the last step of its list, and so is a repeating group in a branch, which
- * is where every one here sits; only a group's last branch
- * may be Otherwise, no repeating group inside another, at most two levels of
- * groups); every test event runs through the simulator and must end as its
+ * is where every one here sits; only a group's last branch may be Otherwise,
+ * no repeating group inside another, at most two levels of groups); every test event runs through the simulator and must end as its
  * `expect` block says (status, steps reached or not, emails sent); every
  * action must run in some test event, every branch must be taken, a group
  * with no Otherwise must also be seen matching nothing, and every repeating
