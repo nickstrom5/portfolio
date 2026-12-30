@@ -70,7 +70,7 @@ export const clientReminders: Automation = {
   build: [
     { title: 'Trigger', body: 'Due date is approaching, 2 days before. Set in the template so every onboarding project has it.' },
     { title: 'Check if', body: 'Section is Client to-dos. Only the client’s own homework gets a reminder.' },
-    { title: 'Actions', body: 'Comment to Owen with the reminder to send, and set Waiting on to Client so the portfolio shows whose move it is.' },
+    { title: 'Actions', body: 'Comment to Owen with the reminder to send, and set Waiting on to Client so the portfolio’s chart shows whose move it is.' },
     { title: 'The message itself', body: 'Owen sends it from his own email with a saved template, and logs a one-line comment on the task, so the history of every chase is in one place.' },
   ],
   edgeCases: [

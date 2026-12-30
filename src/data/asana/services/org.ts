@@ -39,7 +39,7 @@ export const servicesOrg: Org = {
     { key: 'Referral source', name: 'Referral source', type: 'single-select', options: ['Client referral', 'Website', 'Bank or lawyer', 'Other'] },
     { key: 'Conflict check', name: 'Conflict check', type: 'single-select', options: ['Clear', 'Flagged'], note: 'Set by the coordinator after the searches. The gate before any proposal.' },
     { key: 'Monthly fee', name: 'Monthly fee', type: 'number', note: 'Dollars. Summed per section in List view, which is the firm’s pipeline report.' },
-    { key: 'Waiting on', name: 'Waiting on', type: 'single-select', options: ['Client', 'Us'], note: 'Set when something goes overdue, so the portfolio shows whose move it is.' },
+    { key: 'Waiting on', name: 'Waiting on', type: 'single-select', options: ['Client', 'Us'], note: 'Set when something goes overdue, so a chart on the portfolio’s Dashboard shows whose move it is.' },
     { key: 'Effort', name: 'Effort', type: 'number', note: 'Points, 1 per half day, for Workload.' },
   ],
   projects: [
@@ -49,7 +49,7 @@ export const servicesOrg: Org = {
       purpose: 'Every prospective client, from first inquiry to a signed engagement letter or a polite no.',
       sections: ['Inquiries', 'Discovery call', 'Conflict check', 'Proposal', 'Engagement letter', 'Engaged', 'Not a fit'],
       fields: ['Service', 'Entity type', 'Revenue band', 'Referral source', 'Conflict check', 'Monthly fee'],
-      views: ['Board', 'List', 'Workflow', 'Dashboard'],
+      views: ['Board', 'List', 'Dashboard'],
       defaultView: 'Board',
       status: 'On track',
       owner: 'sam',
@@ -129,7 +129,7 @@ export const servicesOrg: Org = {
       { title: 'No default assignee', body: 'Routing is automation 01’s job. The form only collects; one place holds the logic.' },
     ],
   },
-  portfolio: { name: 'Client onboardings · Q4', owner: 'sam', note: 'Every client in their first 30 days. Each project’s status and its Waiting on field show the partners where to look.' },
+  portfolio: { name: 'Client onboardings · Q4', owner: 'sam', note: 'Every client in their first 30 days. Each project’s status, and a Dashboard chart of open tasks by Waiting on, show the partners where to look.' },
   goals: [
     {
       name: 'Grow recurring revenue to $180k a month by year end',

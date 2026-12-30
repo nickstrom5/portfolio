@@ -125,7 +125,7 @@ export const requestTriage: Automation = {
     { title: 'Someone adds a task by hand', body: 'It is routed the same way if Request type is set. If it isn’t, it goes to Needs info, which is the nudge to use the form.' },
     { title: 'A request type is added later', body: 'A new option, say Podcast, matches no path and lands in Needs info until a path is added. That is the safe failure.' },
     { title: 'The maker is on holiday', body: 'Change the assignee in one path while they are out. The automation doesn’t know about time off; Workload does, and Ava checks it on Mondays.' },
-    { title: 'A duplicate submission', body: 'Both tasks are routed. The second is merged by hand (Mark as duplicate), which keeps comments and followers.' },
+    { title: 'A duplicate submission', body: 'Both tasks are routed. The second is merged by hand (Merge duplicate tasks): its collaborators are added to the first, and it closes as [Duplicate] with its comments still on it.' },
   ],
   qa: [
     'One submission per request type ends in the right section with the right assignee.',

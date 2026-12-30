@@ -11,7 +11,7 @@ export const overdueEscalation: Automation = {
   problem:
     'Partners asked “where are we with Larkspur?” and the honest answer took a meeting. An overdue task looked the same whether the client hadn’t sent statements or the firm hadn’t started the setup.',
   solution:
-    'The moment an onboarding task goes overdue, an automation labels it. Client to-dos get Waiting on: Client, Sam added as a collaborator, and a post to #client-onboarding so he can decide whether to call. The firm’s own tasks get Waiting on: Us and Priya added, because an internal delay on a new client is a partner conversation. In the portfolio, the Waiting on column turns “are we late?” into “who do I call?”.',
+    'The moment an onboarding task goes overdue, an automation labels it. Client to-dos get Waiting on: Client, Sam added as a collaborator, and a post to #client-onboarding so he can decide whether to call. The firm’s own tasks get Waiting on: Us and Priya added, because an internal delay on a new client is a partner conversation. On the portfolio’s Dashboard, a chart by Waiting on turns “are we late?” into “who do I call?”.',
   automation: {
     name: '05 · Label and escalate overdue onboarding work',
     project: 'Onboarding · Larkspur Bakery',
@@ -77,12 +77,12 @@ export const overdueEscalation: Automation = {
   build: [
     { title: 'Trigger', body: 'Task is overdue, as soon as it becomes overdue.' },
     { title: 'Two paths', body: 'Section is Client to-dos: Waiting on Client, add Sam, Slack. No other path is matching: Waiting on Us, add Priya, comment.' },
-    { title: 'Portfolio column', body: 'Waiting on is added to the Client onboardings portfolio. Sorting by it is the partners’ Monday view.' },
+    { title: 'Portfolio chart', body: 'A portfolio lists projects, not tasks, so its Dashboard has a chart of incomplete tasks by Waiting on. That chart is the partners’ Monday view.' },
     { title: 'Status updates', body: 'Sam posts a weekly status on each at-risk onboarding. The portfolio rolls the latest one up, so nobody reads ten projects.' },
   ],
   edgeCases: [
     { title: 'The date moves after it went overdue', body: 'Moving the due date clears the overdue state. If the new date passes too, the automation fires again, so a second slip is never silent.' },
-    { title: 'Waiting on is stale', body: 'Once a late task is done, its Waiting on value stays as history. The portfolio filter shows only open tasks, so it never misleads.' },
+    { title: 'Waiting on is stale', body: 'Once a late task is done, its Waiting on value stays as history. The portfolio’s chart counts only open tasks, so it never misleads.' },
     { title: 'Weekends', body: 'A Friday due date goes overdue on Saturday at midnight. The Slack post waits in the channel for Monday, which is fine for a week-long onboarding.' },
   ],
   qa: [

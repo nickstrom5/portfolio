@@ -150,7 +150,7 @@ const decoder: [string, string][] = [
   ['When a record matches conditions', 'A trigger that fires when a record starts to meet a set of conditions. It does not fire again until the record stops matching and matches again.'],
   ['Action', 'One step of an automation: Find records, Create record, Update record, Send email, Run a script, Send a Slack message, and others.'],
   ['Conditional group', 'A step with branches: If, Otherwise if, and an optional Otherwise. The first branch whose conditions are met runs its actions. It is always the last step, so actions every branch needs go before it.'],
-  ['Repeating group', 'A set of steps that runs once for each item in a list, such as each record Find records returned. Like a conditional group, it is the last step of its list; it can sit inside a branch.'],
+  ['Repeating group', 'A set of steps that runs once for each item in a list, such as each record Find records returned. It can sit inside a branch, as its last step; outside one, steps can follow it and run once when every item is done.'],
   ['Token', 'A value from an earlier step dropped into an action’s setting, like {Trigger › Speaker email}. Shown here in braces.'],
   ['Run a script', 'An action that runs JavaScript with Airtable’s scripting API, for logic the built-in actions do not cover. It takes input variables and sets outputs.'],
   ['Run history', 'The list of an automation’s runs, each Successful or Failed, with what every step received and returned.'],

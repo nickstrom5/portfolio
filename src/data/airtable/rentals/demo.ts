@@ -32,6 +32,6 @@ export const demo: DemoForm = {
     { title: 'A form on Maintenance', body: 'Each report is a new Maintenance record. Status, Cost and the vendor lookups are not on the form; the automation and the repair board handle those.' },
     { title: 'Asset picker limited to a view', body: 'Asset is a link field. Its picker reads the Assets view “Active assets”, so retired gear cannot be reported, and the asset tag is the primary field, so typing the tag finds it.' },
     { title: 'Photos as attachments', body: 'The real form has a Photos attachment field; the crew take pictures on the tablet. This demo leaves it out because nothing you pick here is uploaded.' },
-    { title: 'The same form in an interface', body: 'The Warehouse interface has a Form page with the same fields, so interface-only crew can report damage without access to the base.' },
+    { title: 'One form, one link', body: 'The bench tablet opens the form from its shared link, so interface-only crew can report damage without access to the base. The trigger watches this one form.' },
   ],
 };

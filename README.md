@@ -349,7 +349,7 @@ work as on `/ghl/`: `/n8n/#recruiting`, `/n8n/#recruiting-screen-booked`,
 
 Three switchable case studies of Asana setups, each a fictional organization
 with its own sample workspace: a working intake form, its projects drawn in
-List, Board, Timeline, Calendar and Workflow views, the portfolio, goals,
+List, Board, Timeline and Calendar views, a map of the automations, the portfolio, goals,
 Workload and status update leadership reads, and a set of automations
 (Asana's current name for rules):
 

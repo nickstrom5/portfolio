@@ -26,7 +26,7 @@ const { cases, simulate } = await import('data:text/javascript;base64,' + Buffer
 
 const problems = [];
 let runs = 0;
-const VIEWS = new Set(['List', 'Board', 'Timeline', 'Calendar', 'Workflow', 'Dashboard', 'Overview', 'Files', 'Messages', 'Workload']);
+const VIEWS = new Set(['List', 'Board', 'Timeline', 'Calendar', 'Dashboard', 'Overview', 'Files', 'Messages', 'Workload']);
 
 for (const c of cases) {
   const id = c.org.id;

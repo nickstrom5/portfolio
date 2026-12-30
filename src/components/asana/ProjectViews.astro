@@ -1,7 +1,7 @@
 ---
 /**
  * A case's projects, each drawn in the views it uses: List, Board, Timeline,
- * Calendar and Workflow, all rendered from the same sample tasks. Tabs are
+ * Calendar, and a map of its automations, all rendered from the same sample tasks. Tabs are
  * wired by src/lib/asana/page.ts.
  */
 import type { CaseStudy, Project, SampleTask, ViewName } from '@/lib/asana/types';
@@ -14,12 +14,12 @@ interface Props {
 const { study } = Astro.props;
 const id = study.org.id;
 const people = Object.fromEntries(study.org.team.map((p) => [p.key, p]));
-const drawn: ViewName[] = ['List', 'Board', 'Timeline', 'Calendar', 'Workflow'];
+const drawn: ViewName[] = ['List', 'Board', 'Timeline', 'Calendar', 'Automation map'];
 const initials = (k?: string) => (k && people[k] ? people[k].name.split(' ').map((w) => w[0]).join('') : '');
 const first = (k?: string) => (k && people[k] ? people[k].name.split(' ')[0] : 'Unassigned');
 const due = (d?: number) => (d === undefined ? '' : `${weekday(d).slice(0, 3)} ${d + 1}`);
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const views = (p: Project) => drawn.filter((v) => p.views.includes(v) || v === 'Workflow');
+const views = (p: Project) => drawn.filter((v) => p.views.includes(v) || v === 'Automation map');
 const kind = (t: SampleTask) => (t.milestone ? 'milestone' : t.approval ? 'approval' : 'task');
 
 /** Timeline span: whole weeks covering every dated task. */
@@ -29,7 +29,7 @@ const span = (p: Project) => {
   const hi = Math.max(...days, 6);
   return { lo, days: Math.ceil((hi - lo + 1) / 7) * 7 };
 };
-/** Automations attached to each section, for the Workflow view. */
+/** Automations attached to each section, for the map (Asana itself dropped its Workflow tab in 2026). */
 const autosFor = (p: Project) => study.automations.filter((a) => a.automation.project === p.id);
 const sectionAutos = (p: Project, s: string) =>
   autosFor(p).filter((a) => a.automation.triggers.some((t) => t.type === 'moved' && t.section === s) || a.automation.paths?.some((x) => x.when.some((c) => c.type === 'section' && c.is === s)) || (s === study.form.section && p.id === study.form.project && a.automation.triggers.some((t) => t.type === 'added')));
@@ -162,7 +162,7 @@ const projectWide = (p: Project) => autosFor(p).filter((a) => !p.sections.some((
           </div>
         )}
 
-        <div class="a-view" id={`view-${pid}-workflow`} role="tabpanel" aria-labelledby={`vtab-${pid}-workflow`} hidden={start !== 'Workflow'} data-view="workflow">
+        <div class="a-view" id={`view-${pid}-automation-map`} role="tabpanel" aria-labelledby={`vtab-${pid}-automation-map`} hidden={start !== 'Automation map'} data-view="automation-map">
           <ol class="a-flow">
             {p.id === study.form.project && (
               <li class="a-flow-src"><span class="a-flow-k">Intake</span><strong>Form: {study.form.title}</strong><span>Lands in {study.form.section}</span></li>

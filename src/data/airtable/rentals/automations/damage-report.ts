@@ -82,7 +82,7 @@ export const damageReport: Automation = {
     type: 'When a form is submitted',
     table: 'Maintenance',
     view: 'Damage report',
-    summary: 'Runs once for each damage report sent through the form, on the bench tablet or in the Warehouse interface’s copy of it.',
+    summary: 'Runs once for each damage report sent through this form. The trigger watches one form, so a copy of it in an interface would not start it.',
     params: [
       { k: 'Table', v: 'Maintenance' },
       { k: 'Form', v: 'Damage report' },
@@ -219,7 +219,7 @@ export const damageReport: Automation = {
     { title: 'One group, three branches', body: 'Unsafe first, then Major, then Otherwise for Minor. Airtable runs the first branch that matches and nothing can follow the group, so the quote request appears in both the Unsafe and Major branches rather than in a shared step after them.' },
     { title: 'A lookup through a lookup', body: 'Maintenance › Vendor email looks up Assets › Vendor email, which looks up the synced Vendors table. When finance changes a vendor’s address, the next quote request goes to the new one.' },
     { title: 'Script only where actions fall short', body: 'Find records filters on conditions a person could type; matching bookings whose Assets include one record ID by date window is easier to read as twelve lines of script. It reads four fields and sets two outputs.' },
-    { title: 'Interface-only reporters', body: 'The crew are interface-only collaborators and submit the same form inside the Warehouse interface, so they never see purchase prices or client emails.' },
+    { title: 'Interface-only reporters', body: 'The crew are interface-only collaborators, so they never see purchase prices or client emails. The form opens from its shared link, saved on the bench tablet, with no access to the base.' },
   ],
   edgeCases: [
     { title: 'The asset has no vendor', body: 'Grip like the 20×20 frame is repaired in house and has no vendor. Its reports should be Minor; if one is marked Major, the quote email has no address and the run fails at that step, after the asset is already pulled. Jordan gets the failure email and the board still shows the report.' },

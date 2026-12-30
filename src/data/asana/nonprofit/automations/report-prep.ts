@@ -21,7 +21,7 @@ export const reportPrep: Automation = {
       {
         id: 'p-funder',
         label: 'Funder report',
-        when: [{ type: 'field', key: 'Report type', op: 'is', value: 'Funder report' }],
+        when: [{ type: 'field', key: 'Report type', op: 'is', value: 'Funder report' }, { type: 'section', is: 'Upcoming' }],
         actions: [
           {
             type: 'subtasks',
@@ -34,13 +34,13 @@ export const reportPrep: Automation = {
           },
           { type: 'collaborators', users: ['grace', 'ben'] },
           { type: 'move', section: 'Drafting' },
-          { type: 'slack', channel: '#grants', body: 'A funder report is due in 14 days. The checklist is on the task with an owner and date on each step.' },
+          { type: 'slack', channel: '#grants', body: 'A funder report is due in 14 days. The checklist is on the task with an owner on each step.' },
         ],
       },
       {
         id: 'p-board',
         label: 'Board report',
-        when: [{ type: 'field', key: 'Report type', op: 'is', value: 'Board report' }],
+        when: [{ type: 'field', key: 'Report type', op: 'is', value: 'Board report' }, { type: 'section', is: 'Upcoming' }],
         actions: [
           { type: 'subtasks', items: [{ name: 'Update the portfolio status', assignee: 'ben' }, { name: 'Executive director’s memo', assignee: 'rosa' }] },
           { type: 'move', section: 'Drafting' },
@@ -85,13 +85,13 @@ export const reportPrep: Automation = {
   build: [
     { title: 'Every report is a task', body: 'Due date, Report type and Grant on each. The year’s reports are entered once, in January, from the grant agreements.' },
     { title: 'Trigger', body: 'Due date is approaching: 14 days before.' },
-    { title: 'Two paths, no else', body: 'Funder report gets four subtasks, each with an assignee,, two collaborators, Drafting and Slack. Board report gets two subtasks and Drafting.' },
+    { title: 'Two paths, no else', body: 'Funder report gets four subtasks, each with an assignee, two collaborators, Drafting and Slack. Board report gets two subtasks and Drafting.' },
     { title: 'Dependencies', body: 'The Q3 report is blocked by Season data published in the field season project, a cross-project dependency, so the timeline shows when field delays will reach the funder.' },
     { title: 'Milestone', body: 'Q3 funder report submitted is a milestone, linked to the goal “Submit every funder report on time”.' },
   ],
   edgeCases: [
     { title: 'A report added with less than 14 days to go', body: 'The moment has passed, so no checklist appears. Grace adds it from the saved task template in one click.' },
-    { title: 'The funder extends the deadline', body: 'Grace moves the due date; the trigger fires 14 days before the new date instead. If the checklist already exists, it isn’t added twice, because it fires once per due date and the old one has passed.' },
+    { title: 'The funder extends the deadline', body: 'Grace moves the due date, and the trigger fires again 14 days before the new one. Both paths also check that the task is still in Upcoming, so a report already in Drafting doesn’t get a second checklist.' },
     { title: 'A report that is already done', body: 'Due date triggers only fire for open tasks, so an early submission is never re-opened as work.' },
   ],
   qa: [

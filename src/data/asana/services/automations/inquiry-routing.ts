@@ -128,7 +128,7 @@ export const inquiryRouting: Automation = {
   edgeCases: [
     { title: 'Submitted on a Friday night', body: 'Due tomorrow lands on Saturday. The firm treats Monday morning as on time, and the Dashboard chart counts overdue, not due, so it stays honest.' },
     { title: 'Elena is booked solid', body: 'Fractional CFO leads still go to her: only she can scope them. She hands the call to Priya when she must, by reassigning, which keeps the history.' },
-    { title: 'The same business submits twice', body: 'Both are routed. Owen merges the second into the first with Mark as duplicate, which keeps both sets of answers.' },
+    { title: 'The same business submits twice', body: 'Both are routed. Owen merges the second into the first with Merge duplicate tasks. It closes as [Duplicate] with its answers still on it, and he copies anything new across.' },
     { title: 'Spam', body: 'A junk submission has a Service like any other and gets routed. The partner moves it to Not a fit; the public form’s Report abuse link exists for worse.' },
   ],
   qa: [

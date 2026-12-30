@@ -154,7 +154,7 @@ export const conflictCheck: Automation = {
     { title: 'Writes only what changed', body: 'The script compares each record’s current flag and note with the new ones and updates only those that differ, in calls of at most 50 records, the limit for updateRecordsAsync. A quiet night writes nothing.' },
     { title: 'Flags clear themselves', body: 'A booking that no longer clashes is unticked on the next run. The Conflicts view is always tonight’s truth, not a list somebody has to tidy.' },
     { title: 'Email only when there is news', body: 'The email sits in a conditional group on the script’s conflicts output. Most nights the run succeeds and Andre hears nothing.' },
-    { title: 'Inside the limits', body: 'Scripts in automations have 30 seconds to run. Forty live bookings is about 800 pairs, which takes a fraction of a second; at a few thousand live bookings this would move to a nightly window of dates instead.' },
+    { title: 'Inside the limits', body: 'On the Team plan a script in an automation has 180 seconds to run. Forty live bookings is about 800 pairs, which takes a fraction of a second; at a few thousand live bookings this would move to a nightly window of dates instead.' },
   ],
   edgeCases: [
     { title: 'Same-day return and pickup', body: 'A light back Friday morning and out Friday afternoon counts as a clash, because the dates overlap. That is deliberate: the desk confirms the timing with both clients rather than finding out at the dock.' },

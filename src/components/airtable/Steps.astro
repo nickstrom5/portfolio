@@ -4,8 +4,8 @@
  * action, and for a group its card with the steps inside. A conditional
  * group shows its branches side by side, If first, Otherwise last; a
  * repeating group shows the steps it runs for each item. A group is always
- * the last step of its list. Recursive through Astro.self, since a branch or
- * loop can hold another group.
+ * the last step of its list here. Recursive through Astro.self, since a
+ * branch or loop can hold another group.
  */
 import type { Action, IconName, Step } from '@/lib/airtable/types';
 import Icon from './Icon.astro';
@@ -72,7 +72,7 @@ const label = (i: number, when?: string) => (!when ? 'Otherwise' : i === 0 ? 'If
         <div class="g-txt">
           <span class="g-kind">{s.kind === 'if' ? 'Conditional group' : 'Repeating group'}</span>
           <span class="g-name">{s.kind === 'if' ? `${s.branches.length} ${s.branches.length === 1 ? 'branch' : 'branches'}` : `For each item in ${s.over}`}</span>
-          <p class="g-sum">{s.kind === 'if' ? `Runs the first branch whose conditions are met${hasElse ? ', or Otherwise' : ', or nothing'}. Nothing comes after it.` : 'Its steps run once per item, with Current item tokens. Nothing comes after it.'}</p>
+          <p class="g-sum">{s.kind === 'if' ? `Runs the first branch whose conditions are met${hasElse ? ', or Otherwise' : ', or nothing'}. Nothing comes after it.` : 'Its steps run once per item, with Current item tokens. Inside a branch, it comes last.'}</p>
         </div>
         <span class="g-state" aria-hidden="true"></span>
       </div>

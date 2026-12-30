@@ -8,9 +8,9 @@
  * and synced fields cannot be written to; a "matches conditions" trigger fires
  * only when a record starts to match; actions run top to bottom, a conditional
  * group runs the first of its branches whose conditions are met (or its
- * Otherwise branch), a repeating group runs its steps once per item, and
- * either kind of group is the last step of its list; and a failed action
- * stops the run, keeps what the earlier actions did, and emails the
+ * Otherwise branch) and is the last step of its list, a repeating group runs
+ * its steps once per item (Airtable allows steps after one that is not in a
+ * branch; no automation here needs that); and a failed action stops the run, keeps what the earlier actions did, and emails the
  * automation's owner. Time is simulated.
  *
  * Dates and the sample week are shared with /n8n/'s engine.

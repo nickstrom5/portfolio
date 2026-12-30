@@ -117,7 +117,7 @@ const shots = screenshots[o.id] ?? [];
     <div class="container">
       <span class="eyebrow">The projects</span>
       <h3 class="gx-h3">The same tasks, in the view each person needs</h3>
-      <p class="lede">A view is just a way of looking at a project’s tasks: a list, a board of columns, a timeline, a calendar, or the Workflow view that shows where work comes in and which automations run in each section. Pick a project, then a view.</p>
+      <p class="lede">A view is just a way of looking at a project’s tasks: a list, a board of columns, a timeline or a calendar. The Automation map is drawn for this page: it shows where work comes in and which automations run in each section. Pick a project, then a view.</p>
       {inFull(index) ? <ProjectViews study={study} /> : <Part id={`${o.id}/projects`} what="the projects" />}
     </div>
   </div>

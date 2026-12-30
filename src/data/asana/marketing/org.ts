@@ -47,7 +47,7 @@ export const marketingOrg: Org = {
       purpose: 'The team’s single front door. Every request comes in through the form and leaves as delivered work.',
       sections: ['New requests', 'Needs info', 'Queued', 'In progress', 'In review', 'Approved', 'Delivered'],
       fields: ['Request type', 'Rush', 'Priority', 'Requesting team', 'Needed by', 'Effort'],
-      views: ['List', 'Board', 'Calendar', 'Workflow', 'Dashboard'],
+      views: ['List', 'Board', 'Calendar', 'Dashboard'],
       defaultView: 'Board',
       status: 'On track',
       owner: 'ava',

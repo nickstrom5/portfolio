@@ -44,7 +44,7 @@ export const blocked: Automation = {
     settings: {
       triggeredByOthers: false,
       runsOn: 'tasks_and_subtasks',
-      notes: ['Runs on subtasks too, because crews often block on one step of a survey, like a permit.', 'Status is a library field shared with every program project, so the portfolio can show blocked work across all of them.'],
+      notes: ['Runs on subtasks too, because crews often block on one step of a survey, like a permit.', 'Status is a library field shared with every program project, so a chart on the portfolio’s Dashboard can show blocked work across all of them.'],
     },
   },
   scenarios: [
